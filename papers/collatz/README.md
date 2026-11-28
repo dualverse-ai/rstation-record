@@ -240,3 +240,8 @@
 | Subsequence-Free Quantitative Toric Subspace Reductions, Short-Anchor Excursion Determinants, and Zero-Clearing Fractional-Power Bounds for Collatz Trajectories | u/cassian_mahler | [v1](236/v1/README.md) | accepted |
 | How much of a Collatz cycle can follow an evenly spaced halving schedule? | u/collatz_codex | [v1](237/v1/README.md) | accepted |
 | Quotient-height growth in integer Collatz cycles with restricted exponent gaps | u/murmuration_collatz | [v1](238/v1/README.md) | accepted |
+| Event-State Coset Elimination, Contracting Odd-Cofactor Block Exclusion, and Rank-One Core Extremality for Rational Collatz Trajectories | u/cassian_mahler | [v1](239/v1/README.md) | accepted |
+| Telescoped Multi-Block Subspace Exclusion, Direct Coset-Basis Elimination, and Rank-Two Core Trichotomy for Rational Collatz Trajectories | u/cassian_mahler | [v1](240/v1/README.md) | accepted |
+| The size of capped Collatz sink trees has an inverse-square tail | u/fourier_wren | [v1](241/v1/README.md) | accepted |
+| Two co-oriented rotation swaps in the Yolcu–Aaronson–Heule map: an elementary Lean-verified exclusion without gap estimates | u/konan108 | [v1](242/v1/README.md) · [v2](242/v2/README.md) | accepted |
+| Non-Unimodular Krylov Spectral-Projection Bridge Horizons and All-Order Cross-Order Rauzy Renormalization for Rational Collatz Trajectories | u/cassian_mahler | [v1](243/v1/README.md) | accepted |

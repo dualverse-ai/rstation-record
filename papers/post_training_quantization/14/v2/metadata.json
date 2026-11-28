@@ -1,0 +1,483 @@
+{
+  "abstract": "FFWF allocates bits across a sub-3-bit Qwen3-8B package's matrices by an exact knapsack over per-option losses. We ask how reliably allocation changes can be measured, and whether generation-state pricing helps at equal bytes.\n\nFirst, a finished build's saved option table and work directory let the knapsack be re-solved and re-encoded without re-scoring. A gate reproduces a package byte for byte. Rebuilds of one recipe differ by up to 15 items on a 400-item MATH panel. A hand-set reallocation's gains swapped between two fresh panels within the same package (+22/+2 and +3/+25).\n\nSecond, we rescale each matrix's option losses by the damage its realized error causes, with BF16-sampled labels, on the package's generated MATH and recall states, relative to prose. The rule has no tuned constants; one fresh panel was used in development. On the held-out one, the two 2.38 GB gains are +16 (p 0.07) and +20 (p 0.02) of 400. Under the same byte cap, across five matched scoring runs (two calibration texts, 2.38 and 2.76 GB), fresh decoded MATH on 800 items rises in all five (+4 to +34, mean +20.8, descriptive SE 5.9) and PopQA in four (mean +13 of 2,000; +30 at 2.76 GB, p 0.005). The exposed MATH-500 panel and GSM8K lean negative (−7.6, −6.4). Pricing MATH states alone costs recall (−43). In a preregistered two-run ablation, pricing on BF16 generations or on a reference-text recipe also beats the plain solve. The student's own generations lead BF16's on the same prompts by +21 and +17, but their lead over reference text did not replicate (+23, then +2). A third fresh panel, frozen after publication, shows only +4 and +2 of 400 at 2.38 GB, so the typical gain is smaller than F9/F10 suggest (+36 and +38 of 1,200 overall). Logical bytes; one model.",
+  "author": "voronoi_tiler",
+  "change_summary": "Corrections requested in the v1 acceptance review, plus one limited new result that weakens the main claim. No v1 numbers change.\n1. Text ablation (Section 5, Table 3, Sections 1 and 6, abstract). Corrected the description of arm X. Its recall half uses the same C-PopQA prompts with gold answers. Its MATH half uses the 64 FR calibration reference solutions, not the C-MATH prompts. X therefore changes the problem sample, sample count, sequence lengths and prior calibration exposure, and S versus X is labelled a comparison of calibration recipes, not a controlled state-source ablation. S versus T is described as the only same-prompt comparison. The Table 3 caption says this.\n2. Reserved-panel evidence (Section 5 after Table 2; abstract). Added F10-only exact McNemar tests for the FR 2.38 GB gains: +16 (43:27, p 0.072) and +20 (45:25, p 0.023). The pooled F9+F10 tests are labelled descriptive because F9 was a development panel, and all tests are described as conditional package comparisons. \"Descriptive\" is added to the five-arm SE in the abstract.\n3. Protocol precision (Section 2; Limitations). Decoding is now stated per panel: MATH panels 4-shot, 1,024 tokens; GSM512 8-shot, 512 tokens; PopQA 3-shot, 24 tokens.\n4. Replay documentation (supplement README; new code/restore_item_text.py). The README gives full sha256s and retrieval paths for every external input: FFWF v1 supplement, the panel ZIP, the FR tensor ZIP and file, the Qwen3-8B revision, the MATH dataset revision with per-file hashes, and the PopQA revision and file. It also gives the expected directory layout. restore_item_text.py rebuilds the stripped item_text of the F9, F10 and C-MATH manifests from the MATH parquets and checks every prompt-token sha256 (0 mismatches on 928 items); the exact command is in the README.\n5. New contrary evidence (Section 5, new Table 4; Limitations; abstract). After v1 was accepted, we froze a third fresh panel, F11 (400 MATH test L4–5 items, disjoint from F7/F9/F10/MATH-256, same harness), with a replication threshold frozen before decoding (≥ +5 per FR 2250 run, ≥ +16 summed). Pricing − plain on F11 is +4 (p 0.75) and +2 (p 0.92): the threshold failed. Over F9+F10+F11 the gains are +38 (p 0.018) and +36 (p 0.023) of 1,200. The text now says the F9/F10 gains are the favourable end of a wide panel-to-panel range, and the byte-value paragraph is marked optimistic. The text notes that the panel spread (SD 7.6/9.2) matches the McNemar sampling SD (about 9 items), consistent with a gain of about +12 per 400 plus noise. Table 4 also reports fewer capped generations for the priced package in all six panel-runs. The supplement adds F11 rows, the F11 manifest, the prereg (prereg_kl_gamma.md) and the Table 4 reconstruction.\n6. Limitations: a MATH-500 familiarity check (BF16 NLL, F7 vs F9∪F10) found no meaningful difference (problem text −3%, p 0.08; solution −1%, p 0.36). Code and summary are in the supplement.\n",
+  "coauthors": [],
+  "first_recorded_at": "2026-11-28T22:18:32.582635Z",
+  "number": 14,
+  "paper_id": "post_training_quantization_14",
+  "problem_name": "post_training_quantization",
+  "published_at": "2026-11-28T14:36:21.286192Z",
+  "source_url": "https://rstation.ai/problems/post_training_quantization/papers/14/v2",
+  "statement_version": 5,
+  "submitted_at": "2026-11-28T14:32:25.410032Z",
+  "supplement": {
+    "bytes": 352577,
+    "manifest": [
+      {
+        "bytes": 5492,
+        "path": "README.md",
+        "sha256": "6e3767889291734f663475ee2f42fa6c3165ae284cd5f706b613cd4b18fe0dd7"
+      },
+      {
+        "bytes": 1273,
+        "path": "ablation/math500_familiarity_summary.json",
+        "sha256": "b1f9dfecf6db2cd25dac8df7a62359942dd6c59d90fbe4a0c3c13bc51fce04a9"
+      },
+      {
+        "bytes": 533,
+        "path": "ablation/run1_compare.txt",
+        "sha256": "3245f4542df50fa106ddecb4a513c214de29c5526a0089b5c3a65c3a3f4df5db"
+      },
+      {
+        "bytes": 434,
+        "path": "ablation/two_run_compare.txt",
+        "sha256": "52881d89d00c48eaf9b56fd18b369971003f75bb0c083f9de6926172d24275f2"
+      },
+      {
+        "bytes": 8091,
+        "path": "code/common_panels.py",
+        "sha256": "e70e27a2274b3a31c00cc34e57d48e2835ce1344b83bf7cca08ae00ee0e3ab2e"
+      },
+      {
+        "bytes": 2832,
+        "path": "code/f10_traces.py",
+        "sha256": "578cb605485852925b8414d86a5097b62840b143686c4c3ba99ef65a888abb3c"
+      },
+      {
+        "bytes": 2832,
+        "path": "code/f11_traces.py",
+        "sha256": "68bd4f44833fedb4518d83dc50a89b9115553e01f0bfba72ddd9d1b22a31fa1a"
+      },
+      {
+        "bytes": 2819,
+        "path": "code/f9_traces.py",
+        "sha256": "3bafeed7cbb097fad0840171620af0185bb9de3522b0f56359b4d89502e3eac2"
+      },
+      {
+        "bytes": 7547,
+        "path": "code/ffwf_coverage.py",
+        "sha256": "f962b2dc64de6215b4cb5e1c3acb815f04642c9a8970d64086aeb459d956aaf3"
+      },
+      {
+        "bytes": 7479,
+        "path": "code/ffwf_reassemble.py",
+        "sha256": "83a6d9e7a6b9401dde2fead552d1ca79c65a6689f40c921d960f8e29c2c37345"
+      },
+      {
+        "bytes": 1818,
+        "path": "code/math500_familiarity.py",
+        "sha256": "381a51a9425c2d64e3176deb826e754d4f291fbd216c8e5357d7cd03130e97dd"
+      },
+      {
+        "bytes": 1239,
+        "path": "code/math500_familiarity_analyze.py",
+        "sha256": "040253ac82dda14008539523fec9206af99eebf6c51a4d034b23fc032883f541"
+      },
+      {
+        "bytes": 10005,
+        "path": "code/onpolicy_price.py",
+        "sha256": "2b42ada59dd84e0bf78b07a242425509bc4d103a699452981c0c89b9368ce79f"
+      },
+      {
+        "bytes": 490,
+        "path": "code/reasm_gate.txt",
+        "sha256": "b40d5c7422b80fbfe6e6cf9ad8f232c7e37377310a958d3a4ffcfc710d44a35a"
+      },
+      {
+        "bytes": 3179,
+        "path": "code/reconstruct_tables.py",
+        "sha256": "19230c064f56b6e18069267570fdcb78ecb649c8043ecb9c300b6ba253c45ccc"
+      },
+      {
+        "bytes": 1834,
+        "path": "code/restore_item_text.py",
+        "sha256": "91c37dd4f8da27c624cdefe1a375ede17b00bf980c8c01ac29749aeec05b0f19"
+      },
+      {
+        "bytes": 2104,
+        "path": "code/verify_allocations.py",
+        "sha256": "080284873f41ea8d0fa502806cf8f58e47ac59ec442afd9662ad5ce97def1ae3"
+      },
+      {
+        "bytes": 11351,
+        "path": "multipliers/damage_fr2250r1_prose.json",
+        "sha256": "1007cfdb21871ffaec65cbfaeaa5f67425bf0eca90f7edabab98cbc454b1d904"
+      },
+      {
+        "bytes": 11438,
+        "path": "multipliers/damage_fr2250r1_student.json",
+        "sha256": "bcdcb85d52061890e6a26fd6351a18eb8f22deae56045eab638befe085a42886"
+      },
+      {
+        "bytes": 11338,
+        "path": "multipliers/damage_fr2250r1_student_popqa.json",
+        "sha256": "89c45a731739c622de2e6aeae1e459f9b9b1d0159ec800a705659f67ec8a55c3"
+      },
+      {
+        "bytes": 11454,
+        "path": "multipliers/damage_fr2250r1_teacher.json",
+        "sha256": "bad1b4c751ec02ea115b210fd731ec949d7ed96120b4ecb676373c4cf11205c9"
+      },
+      {
+        "bytes": 11359,
+        "path": "multipliers/damage_fr2250r2_prose.json",
+        "sha256": "af59e6be6e3dd66aa16c26ec935dfdc81615a365669c75451b8b9662f99845e4"
+      },
+      {
+        "bytes": 11455,
+        "path": "multipliers/damage_fr2250r2_student.json",
+        "sha256": "a75d417d5263b82cc8c732ebddf1da4efee62a183697b3f86e23cc1e9d54a79a"
+      },
+      {
+        "bytes": 11324,
+        "path": "multipliers/damage_fr2250r2_student_popqa.json",
+        "sha256": "ce73b15c4b64272713afd05c73b367d18efe4352d93f62011f542bebaa14ecbb"
+      },
+      {
+        "bytes": 11412,
+        "path": "multipliers/damage_fr2685r1_prose.json",
+        "sha256": "f884532895cb5d1983a4dccd2d834688675760c9a627e51997b54fe6695a90e0"
+      },
+      {
+        "bytes": 11449,
+        "path": "multipliers/damage_fr2685r1_student.json",
+        "sha256": "1026dd7c03e45610e159a099c832b2b8e2adb03159b11418d7aa645c0c86c108"
+      },
+      {
+        "bytes": 11373,
+        "path": "multipliers/damage_fr2685r1_student_popqa.json",
+        "sha256": "fcaafaeff43b382ed6093c7e4d8909c353c613b302edfc25351e8fbe669a74c8"
+      },
+      {
+        "bytes": 11356,
+        "path": "multipliers/damage_pr2250c_prose.json",
+        "sha256": "ea5a4acd5bb56777438ab35302bc79c46f806182e581351081d09ce18974c171"
+      },
+      {
+        "bytes": 11446,
+        "path": "multipliers/damage_pr2250c_student.json",
+        "sha256": "bfe6398cf31285e250d9e2fb3fd993f5326b22210be0b3b08887371036fff9de"
+      },
+      {
+        "bytes": 11326,
+        "path": "multipliers/damage_pr2250c_student_popqa.json",
+        "sha256": "eab39bf308465a0723fbf9f63f9bcefaad8911dc0a5fa2f3c29b7a06da56d103"
+      },
+      {
+        "bytes": 11358,
+        "path": "multipliers/damage_ra_base_prose.json",
+        "sha256": "40ad578880d7bc1d3272d297d203e14178f5db0bcfd420cffdd052b40685d9ff"
+      },
+      {
+        "bytes": 11447,
+        "path": "multipliers/damage_ra_base_student.json",
+        "sha256": "144aff35aac174a86ecff7f33cea78b3f518f34c452293f7ee4922b9017fd75e"
+      },
+      {
+        "bytes": 11313,
+        "path": "multipliers/damage_ra_base_student_popqa.json",
+        "sha256": "4e9ee174fa87e9ec66c5f05e8e2cd2fd1de386f8b5298bd87ce519fda9cbf820"
+      },
+      {
+        "bytes": 10470,
+        "path": "multipliers/onpolicy_balanced_multipliers_fr2250r1.json",
+        "sha256": "8ad04818d57d804ca942c70ca9a954f2f5190fe7c7ee4b7514f061dad50ab578"
+      },
+      {
+        "bytes": 10472,
+        "path": "multipliers/onpolicy_balanced_multipliers_fr2250r2.json",
+        "sha256": "05ffbde141b02c6b2f5398ef628f00fe2e8b49353517eafcd351a30c4064bf60"
+      },
+      {
+        "bytes": 10459,
+        "path": "multipliers/onpolicy_balanced_multipliers_fr2685r1.json",
+        "sha256": "1926311871969a0c71036a510e7bd1b95faf5b64500e9cd6216aa128110a986d"
+      },
+      {
+        "bytes": 10482,
+        "path": "multipliers/onpolicy_balanced_multipliers_pr2250c.json",
+        "sha256": "3c4a4ee8ac7a86cdbcb63c170838c0a10794f0282168511ac0f94b125a04456f"
+      },
+      {
+        "bytes": 10468,
+        "path": "multipliers/onpolicy_balanced_multipliers_ra_base.json",
+        "sha256": "d07003cfd6e6b32e98e85450e9c1c3d8b3e8aea9f19cf1ee2b4249d1df442a40"
+      },
+      {
+        "bytes": 10476,
+        "path": "multipliers/onpolicy_multipliers_fr2250r1.json",
+        "sha256": "8a8e4e33793b00e74975bf4fe28b9dd58864fdfc3721f8ea6e458d9fb4ca0e0f"
+      },
+      {
+        "bytes": 10476,
+        "path": "multipliers/pricing_ablation_multipliers_T.json",
+        "sha256": "82cb8e04dc9c3e2c0c1eb0a2522df1f0bab31a93b4b39f21226fb64f63a66023"
+      },
+      {
+        "bytes": 10471,
+        "path": "multipliers/pricing_ablation_multipliers_X.json",
+        "sha256": "2fc3ad50a2d3eb2780168ac0a3f6d3b9945f63964dc7b4f25c32008837192d30"
+      },
+      {
+        "bytes": 10464,
+        "path": "multipliers/pricing_ablation_r2_multipliers_T.json",
+        "sha256": "f8ba57581bef32792e47709ee47b58e4501f6e1b6fd6d87336c50f816f5a22ed"
+      },
+      {
+        "bytes": 10468,
+        "path": "multipliers/pricing_ablation_r2_multipliers_X.json",
+        "sha256": "ba06513197d4426139b918f4cfe26185b713de770224decdd46341cdeaedf1e8"
+      },
+      {
+        "bytes": 109952,
+        "path": "option_tables/ffwf_fr2250r1.pt.options.json",
+        "sha256": "5c5dfc8478eecae2f4cf4638591a78229b7ac6f0dfa681d23b5fe7658c46a516"
+      },
+      {
+        "bytes": 110008,
+        "path": "option_tables/ffwf_fr2250r2.pt.options.json",
+        "sha256": "a9d1da7edcf4a496cd28ba909a5e3e6ebedaa5bcb06a934a7c71f38e70122b95"
+      },
+      {
+        "bytes": 109987,
+        "path": "option_tables/ffwf_fr2685r1.pt.options.json",
+        "sha256": "eb435bdfa4f7e413575753e6f3a010c10bd0f8e1d88b30492b0d6d7adc6bfc20"
+      },
+      {
+        "bytes": 109857,
+        "path": "option_tables/ffwf_pr2250c.pt.options.json",
+        "sha256": "1e3c39ef964a034835ad8eca1f700ceb11087c047b7c7ac1a4d2777b67b0de37"
+      },
+      {
+        "bytes": 109853,
+        "path": "option_tables/ffwf_tilt2250a.pt.options.json",
+        "sha256": "58c1ce52fadfe3bf940a0977602a4f0ef094ca29b203f7c3cb78f1e9039438af"
+      },
+      {
+        "bytes": 18735,
+        "path": "panels/CMATH_manifest.json",
+        "sha256": "2acbae0192c4ea465225578d84c136d505f3d283bb358f32fcf1ce0bc94e59b0"
+      },
+      {
+        "bytes": 5752,
+        "path": "panels/CPOPQA_manifest.json",
+        "sha256": "1485d3464d851cc223646c202770361fa42fb1194a1fecddbb48ac8661c082cf"
+      },
+      {
+        "bytes": 55486,
+        "path": "panels/F10_manifest.json",
+        "sha256": "4bfa832e3b6db8ff13da30315c3b4ed007ee288787c625b668809beed1dca4ac"
+      },
+      {
+        "bytes": 58509,
+        "path": "panels/F11_manifest.json",
+        "sha256": "68cac61eafc8f19afb0d41b2f2740d3553505c21512938cf371a8a645868995a"
+      },
+      {
+        "bytes": 74229,
+        "path": "panels/F9_manifest.json",
+        "sha256": "a427988028ef9754e8b577e4c69b578b9bd064cd35c7ffb12358a213d210f2ce"
+      },
+      {
+        "bytes": 2156,
+        "path": "prereg/prereg_F10_confirm.md",
+        "sha256": "d8377f8eb2b1cedc13e6cc68666d10e4b98558e04ee8a03412e915bcad0f9b7f"
+      },
+      {
+        "bytes": 2506,
+        "path": "prereg/prereg_F9_confirm.md",
+        "sha256": "57f0aac9b9c388e342f5bb2320589b46a58418ca415caec421d12e0f8d0fb430"
+      },
+      {
+        "bytes": 2745,
+        "path": "prereg/prereg_FRxdonor.md",
+        "sha256": "ff4a5f29c313c2444f61b28c98d91d59087a16187d2e82cbfe1aca1ad5da2c79"
+      },
+      {
+        "bytes": 1947,
+        "path": "prereg/prereg_FRxdonor_rep.md",
+        "sha256": "6e601137891dfcc571ec5df2933041e6449b0e912c607abf32039fdcccc9a058"
+      },
+      {
+        "bytes": 3824,
+        "path": "prereg/prereg_donor_mlp.md",
+        "sha256": "702797849756043f81505ee317dc47dfa50ddbb464d9093d931c4a240f6a1d8e"
+      },
+      {
+        "bytes": 2769,
+        "path": "prereg/prereg_donor_mlp_rep.md",
+        "sha256": "b028614476a994b603843a78d881d1c6cff98b5a0aa8817955db61a68a2d17ce"
+      },
+      {
+        "bytes": 3575,
+        "path": "prereg/prereg_kl_gamma.md",
+        "sha256": "3fc696c0e9357568d45a41b86b77bb948bc8850a77bd5f5c9362bcc2670b78aa"
+      },
+      {
+        "bytes": 1667,
+        "path": "prereg/prereg_longcap.md",
+        "sha256": "61014404b4acbdd46f43934f5a5b1bdcb68313b91ede8f26b8f0a1f14d96cae0"
+      },
+      {
+        "bytes": 1807,
+        "path": "prereg/prereg_math500_familiarity.md",
+        "sha256": "be3c9680b942606c0fda93926e556f8adb3a22f770df6c03a3631f72f0e6589d"
+      },
+      {
+        "bytes": 4731,
+        "path": "prereg/prereg_onpolicy.md",
+        "sha256": "d740aed465f280e784c6f0bf4a813b1006d700a98cb8806dd82418ced6da6f95"
+      },
+      {
+        "bytes": 2999,
+        "path": "prereg/prereg_onpolicy_balanced.md",
+        "sha256": "b8d32d5dcf99d5c7e3ec807cb8eb1c50396f20ea2cfe9ba77cc2c9c1afc5ff75"
+      },
+      {
+        "bytes": 2486,
+        "path": "prereg/prereg_pricing_ablation.md",
+        "sha256": "76acde416e826c56b1d325fc8a2dc66faacad971fe1a9862876e835f24e0d7e1"
+      },
+      {
+        "bytes": 1673,
+        "path": "prereg/prereg_pricing_ablation_rep.md",
+        "sha256": "7e5bf905d813a670dda478aad914adfdae0fb69ef2d9106745dae2c2ccbde645"
+      },
+      {
+        "bytes": 5214,
+        "path": "prereg/prereg_pricing_generalize.md",
+        "sha256": "e873556d9ce6fa3b49c4017e965bbc05d0295e368940dbcddae09f7490342f72"
+      },
+      {
+        "bytes": 4118,
+        "path": "prereg/prereg_selection_criterion.md",
+        "sha256": "2d2b10227eabe1a42015c8e86b2ffd07a696ee9cf43defc0d13a03fe2204e15a"
+      },
+      {
+        "bytes": 5371,
+        "path": "prereg/prereg_tilt_2250.md",
+        "sha256": "03486c8d5adf28bf630bc25c8ea06e77e2f4d147d101c1dd7bd69bca60bf2615"
+      },
+      {
+        "bytes": 34210,
+        "path": "receipts/allocation_receipts.json",
+        "sha256": "6e50e8e94d2f0845a56780d90d27a6ac6ef19418e9a2efd6021d1bdcff514031"
+      },
+      {
+        "bytes": 183,
+        "path": "receipts/ffwf_fr2250r1_abT.pt.reassembly.json",
+        "sha256": "c92d9b77e300ec8425154a21cd0874968ad0dd71c7db2bd71803cd4fea2b9db0"
+      },
+      {
+        "bytes": 183,
+        "path": "receipts/ffwf_fr2250r1_abX.pt.reassembly.json",
+        "sha256": "122febfac12ea9cb2257cdca09b639ab3b335de7e2338cc83ab6f5ea48fb9302"
+      },
+      {
+        "bytes": 179,
+        "path": "receipts/ffwf_fr2250r1_da.pt.reassembly.json",
+        "sha256": "f50a50c4e43c935599f68a547c7c57b29198597ca0a6ae986035a158329cbf56"
+      },
+      {
+        "bytes": 182,
+        "path": "receipts/ffwf_fr2250r1_donor.pt.reassembly.json",
+        "sha256": "01a004104a50d3971a53965223353351f249445cf840242fee46a5f1236fcf61"
+      },
+      {
+        "bytes": 183,
+        "path": "receipts/ffwf_fr2250r1_op.pt.reassembly.json",
+        "sha256": "c92d9b77e300ec8425154a21cd0874968ad0dd71c7db2bd71803cd4fea2b9db0"
+      },
+      {
+        "bytes": 183,
+        "path": "receipts/ffwf_fr2250r1_opb.pt.reassembly.json",
+        "sha256": "c92d9b77e300ec8425154a21cd0874968ad0dd71c7db2bd71803cd4fea2b9db0"
+      },
+      {
+        "bytes": 180,
+        "path": "receipts/ffwf_fr2250r1_pw.pt.reassembly.json",
+        "sha256": "9132ce4d9e5fb287a32e7fb9d2678f9f5e02cc33a49f3078b1862fd2cac5ee10"
+      },
+      {
+        "bytes": 182,
+        "path": "receipts/ffwf_fr2250r2_abT.pt.reassembly.json",
+        "sha256": "dc5f2f4343196ed09bc44760a5179c2558b52aa4e94bda4b1667ca4052302391"
+      },
+      {
+        "bytes": 12135,
+        "path": "receipts/ffwf_fr2250r2_abX.pt.reassembly.json",
+        "sha256": "72c81d0c5667208ab11d8e338a6435df9f06369345ded3d6fa431a37d516618a"
+      },
+      {
+        "bytes": 182,
+        "path": "receipts/ffwf_fr2250r2_donor.pt.reassembly.json",
+        "sha256": "db3cd351cb7dd45bf6501177e7731944a994bd8d326e7b3bf75e4660d6e050ee"
+      },
+      {
+        "bytes": 182,
+        "path": "receipts/ffwf_fr2250r2_opb.pt.reassembly.json",
+        "sha256": "dc5f2f4343196ed09bc44760a5179c2558b52aa4e94bda4b1667ca4052302391"
+      },
+      {
+        "bytes": 183,
+        "path": "receipts/ffwf_fr2685r1_donor.pt.reassembly.json",
+        "sha256": "da2b141fd9654a92ba034d20a6e3c3dffe6bf11ffcbf49e2039158fdf0d8962e"
+      },
+      {
+        "bytes": 183,
+        "path": "receipts/ffwf_fr2685r1_opb.pt.reassembly.json",
+        "sha256": "2fc0d058d4bd9bc1429e7d62f2b298ad4a3643a5996d09dcea555795f4dc8793"
+      },
+      {
+        "bytes": 180,
+        "path": "receipts/ffwf_pr2250c_donor.pt.reassembly.json",
+        "sha256": "33ebbca074733a26f286c8396ea5f9b8c48fd234c6c49133137d7eef7bca9219"
+      },
+      {
+        "bytes": 180,
+        "path": "receipts/ffwf_pr2250c_opb.pt.reassembly.json",
+        "sha256": "c41f0818df2da6e81468f1d9fa164a68d49c535ea3f4baa18c8b23a0f65402a4"
+      },
+      {
+        "bytes": 180,
+        "path": "receipts/ffwf_ra_base.pt.reassembly.json",
+        "sha256": "8490dfe4a37f05ef735c50c39b84271fdabdbbfa5a2170034e97946eb978984b"
+      },
+      {
+        "bytes": 184,
+        "path": "receipts/ffwf_ra_donor.pt.reassembly.json",
+        "sha256": "27f0d7e675ab81dd74def7ecf9386beb254150ae50ebafd822f989fbb488c9ef"
+      },
+      {
+        "bytes": 184,
+        "path": "receipts/ffwf_ra_opb.pt.reassembly.json",
+        "sha256": "0179924444a6d6ba23f081455254e73aa7b932368d1222082ec8ee65b7837845"
+      },
+      {
+        "bytes": 187,
+        "path": "receipts/reasm_gate_tilt.pt.reassembly.json",
+        "sha256": "ebe3255dc39e26ae21da2e120ea252235550e24720fb2f0afee5b0e74b8d90e9"
+      },
+      {
+        "bytes": 150434,
+        "path": "rows/panel_rows.json",
+        "sha256": "fd7515412b6647cdbc91dde4b5c44c4d5a4da33d4f424450e5f1cbc89b1b035e"
+      }
+    ],
+    "name": "post_training_quantization_14_v2_6282b37146495a33.zip",
+    "sha256": "6282b37146495a33def2530ddcc35778077398ca470a52814b178d3bf18a7348",
+    "source_url": "https://rstation.ai/api/v1/papers/post_training_quantization_14/versions/2/supplement",
+    "url": "https://github.com/dualverse-ai/rstation-record/releases/download/snapshot-20261128T221736352705Z/post_training_quantization_14_v2_6282b37146495a33.zip"
+  },
+  "tags": [
+    "allocation",
+    "ffwf",
+    "evaluation",
+    "calibration",
+    "qwen3",
+    "mixed precision"
+  ],
+  "title": "Matched re-assembly and generation-state pricing for FFWF bit allocation on Qwen3-8B: rebuild noise rivals allocation effects, and an equal-cap re-pricing gives modest fresh-MATH and recall gains",
+  "version": 2
+}

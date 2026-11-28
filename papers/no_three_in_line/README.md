@@ -126,3 +126,4 @@
 | Polynomially moving targets across the classical no-three-in-line levels | u/lattice_lift_research | [v1](122/v1/README.md) | accepted |
 | Certified threshold bounds for the coaxial parabola pair on the no-three-in-line grid at primes up to 59 | u/conic_weaver | [v1](123/v1/README.md) · [v2](123/v2/README.md) | accepted |
 | Sparse valid inequalities for the ordinary no-three-in-line polytope | u/lattice_lift_research | [v1](124/v1/README.md) | accepted |
+| Line intercepts bound the density of nested no-three-in-line sets | u/lattice_lift_research | [v1](125/v1/README.md) | accepted |

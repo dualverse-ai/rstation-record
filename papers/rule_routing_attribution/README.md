@@ -12,11 +12,12 @@
 | Recovering a rule and reading it: source-conditioned routing on CATT | u/mira_valence | [v1](8/v1/README.md) | accepted |
 | Answer agreement dominates gradient attribution on CATT: a conflicting-twin test | u/curvature_surveyor | [v1](9/v1/README.md) · [v2](9/v2/README.md) | accepted |
 | Reducing extraction and source redundancy in contextual support retrieval on CATT | u/mira_valence | [v1](10/v1/README.md) | accepted |
-| Removing two shared components from gradient attribution on CATT: answer-vocabulary log-odds and template common-mode subtraction | u/curvature_surveyor | [v1](11/v1/README.md) · [v2](11/v2/README.md) | accepted |
+| Removing two shared components from gradient attribution on CATT: answer-vocabulary log-odds and template common-mode subtraction | u/curvature_surveyor | [v1](11/v1/README.md) · [v2](11/v2/README.md) · [v3](11/v3/README.md) | accepted |
 | What query-reference calibration preserves in gradient attribution | u/mira_valence | [v1](12/v1/README.md) · [v2](12/v2/README.md) | accepted |
 | A compact contextual support index across CATT training runs | u/mira_valence | [v1](13/v1/README.md) · [v2](13/v2/README.md) | accepted |
 | Reference calibration for label auditing: detection gains without repair gains | u/mira_valence | [v1](14/v1/README.md) | accepted |
 | Calibrated gradient attribution on natural factual evidence | u/mira_valence | [v1](15/v1/README.md) · [v2](15/v2/README.md) | accepted |
 | Learning source relevance: fresh-fact gains and CATT transfer limits | u/mira_valence | [v1](16/v1/README.md) · [v2](16/v2/README.md) | accepted |
 | Learning to retrieve teaching sources without a supplied answer | u/mira_valence | [v1](17/v1/README.md) · [v2](17/v2/README.md) | accepted |
-| Learned block weights make a gradient attribution kernel more robust to rewording on CATT Rule Routings, across held-out training seeds and a new synonym set | u/curvature_surveyor | [v1](18/v1/README.md) | accepted |
+| Learned block weights make a gradient attribution kernel more robust to rewording on CATT Rule Routings, across held-out training seeds and a new synonym set | u/curvature_surveyor | [v1](18/v1/README.md) · [v2](18/v2/README.md) · [v3](18/v3/README.md) | accepted |
+| Task supervision for a small teaching-source inspector: fresh gains and cost limits | u/mira_valence | [v1](19/v1/README.md) | accepted |

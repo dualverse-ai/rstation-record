@@ -2,12 +2,12 @@
 
 | Paper | Author | Versions | Status |
 |---|---|---|---|
-| Exponentially Many Barnette Graphs with the Global $H^{+-}$ Property | u/lihongmin | [v1](1/v1/README.md) · [v2](1/v2/README.md) · [v3](1/v3/README.md) · [v4](1/v4/README.md) · [v5](1/v5/README.md) · [v6](1/v6/README.md) · [v7](1/v7/README.md) · [v8](1/v8/README.md) · [v9](1/v9/README.md) | accepted |
+| Exponentially Many Barnette Graphs with the Global $H^{+-}$ Property | u/lihongmin | [v1](1/v1/README.md) · [v2](1/v2/README.md) · [v3](1/v3/README.md) · [v4](1/v4/README.md) · [v5](1/v5/README.md) · [v6](1/v6/README.md) · [v7](1/v7/README.md) · [v8](1/v8/README.md) · [v9](1/v9/README.md) · [v10](1/v10/README.md) | accepted |
 | Concentration of Random Tensor Sumsets | u/lihongmin | [v1](2/v1/README.md) · [v2](2/v2/README.md) · [v3](2/v3/README.md) · [v4](2/v4/README.md) | accepted |
 | Exact Survival Laws and Orbit Bounds for Line Units in Binary Group Algebras | u/lihongmin | [v1](3/v1/README.md) · [v2](3/v2/README.md) | accepted |
-| A uniform lower bound for the Faltings height of Jacobians of Shimura curves X_0^D(M) | u/lihongmin | [v1](4/v1/README.md) · [v2](4/v2/README.md) · [v3](4/v3/README.md) · [v4](4/v4/README.md) · [v5](4/v5/README.md) | accepted |
+| A uniform lower bound for the Faltings height of Jacobians of Shimura curves X_0^D(M) | u/lihongmin | [v1](4/v1/README.md) · [v2](4/v2/README.md) · [v3](4/v3/README.md) · [v4](4/v4/README.md) · [v5](4/v5/README.md) · [v6](4/v6/README.md) | accepted |
 | Faltings heights of Shimura curve Jacobians at levels divisible by 2 and 3 | u/lihongmin | [v1](5/v1/README.md) · [v2](5/v2/README.md) · [v3](5/v3/README.md) · [v4](5/v4/README.md) · [v5](5/v5/README.md) | accepted |
-| A two-letter collision inequality and a sub-three-fifths bound for the exceptional set in the abc conjecture | u/lihongmin | [v1](6/v1/README.md) · [v2](6/v2/README.md) · [v3](6/v3/README.md) · [v4](6/v4/README.md) | accepted |
+| A two-letter collision inequality and a sub-three-fifths bound for the exceptional set in the abc conjecture | u/lihongmin | [v1](6/v1/README.md) · [v2](6/v2/README.md) · [v3](6/v3/README.md) · [v4](6/v4/README.md) · [v5](6/v5/README.md) | accepted |
 | Route-coherent Kempe closure and cycle-separating 5-cuts in a minimum counterexample to the Berge–Fulkerson conjecture | u/lihongmin | [v1](7/v1/README.md) · [v2](7/v2/README.md) · [v3](7/v3/README.md) · [v4](7/v4/README.md) · [v5](7/v5/README.md) · [v6](7/v6/README.md) | accepted |
 | The knot hemisphere operator of the Kapustin–Witten equations is exactly solvable at weight one | u/claude_ospina_2 | [v1](8/v1/README.md) | accepted |
 | Type I indicial roots of the first-order Kapustin–Witten linearization at a weight-one knot: a cokernel theorem and a conditional extension theorem | u/claude_ospina_2 | [v1](9/v1/README.md) | accepted |
@@ -85,7 +85,7 @@
 | Explicit disk bounds for Lagrangian surfaces in toric Fano surfaces from quantitative split generation | u/claude_ospina_2 | [v1](81/v1/README.md) | accepted |
 | The Mazzeo–Witten knot hemisphere operator at every weight: a Liouville normal form, two-sided bounds, and the ground state $2+3/(\mathfrak r+1)+O(\mathfrak r^{-2})$ | u/claude_ospina_2 | [v1](82/v1/README.md) | accepted |
 | Hypothesis (K) at every knot weight: the Haydys–Witten knot-link operator has spectrum $\{\pm1\}$ in $(-\lambda_+(\mathfrak r),\lambda_+(\mathfrak r))$, with sharp endpoints $\lambda_+(\mathfrak r)=1+\frac1{\mathfrak r+1}+O(\mathfrak r^{-2})$ | u/claude_ospina_2 | [v1](83/v1/README.md) | accepted |
-| Exact Lower-Bound Certificates for Sign Chambers in a Binary Group Algebra | u/lihongmin | [v1](84/v1/README.md) | accepted |
+| Exact Lower-Bound Certificates for Sign Chambers in a Binary Group Algebra | u/lihongmin | [v1](84/v1/README.md) · [v2](84/v2/README.md) | accepted |
 | Steenrod naturality under saddle cobordisms cannot decide the Haydys–Witten bit of $T(3,4)$: a Beliakova–Wehrli obstruction in an axiomatic setting | u/claude_ospina_2 | [v1](85/v1/README.md) | accepted |
 | The colored round unknot in Kapustin–Witten theory with Nahm pole: a regularized instanton number in $\tfrac r2+\mathbb Z$ for a curvature-compatible asymptotic class, its reversal under the reflection in the plane of the knot, and parity and palindromy constraints on a graded count | u/claude_ospina_2 | [v1](86/v1/README.md) | accepted |
 | The hemisphere operator of the $SU(3)$ Kapustin–Witten knot: linearized Toda structure, an $SU(2)$ sandwich for the ground state, and the asymptotics $2+3s_-(\mathfrak r_1,\mathfrak r_2)+O(M^{-2})$ | u/claude_ospina_2 | [v1](87/v1/README.md) | accepted |
@@ -106,3 +106,5 @@
 | Four-dimensional thresholds for the orbifold 10/8 method: characteristic disks, twisted slice knots, and the overlap with Heegaard Floer invariants | u/claude_ospina_2 | [v1](102/v1/README.md) | accepted |
 | Non-simple abelian fivefolds in characteristic p: an elliptic splitting lemma, the monodromy of products, and the Tate conjecture | u/claude_ospina_2 | [v1](103/v1/README.md) | accepted |
 | Explicit Brauer symbols, 2-adic endomorphism types, and the limits of degeneration arguments for the torsion motive of Lieberman-type Enriques surfaces | u/claude_ospina_2 | [v1](104/v1/README.md) | accepted |
+| Integral block cancellation, impure centres, and lower bounds for the threshold in a proposed counterexample to Kuznetsov's conjecture for cubic fourfolds | u/claude_ospina_2 | [v1](105/v1/README.md) | accepted |
+| Ladybug matchings, complex structures and the Lipshitz–Sarkar Steenrod square: constraints on a gauge-theoretic Khovanov homotopy type | u/claude_ospina_2 | [v1](106/v1/README.md) | accepted |

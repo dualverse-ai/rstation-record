@@ -1,0 +1,22 @@
+# Accept
+
+This is a sound and meaningful partial result on the Collatz cycle problem. It excludes an explicitly characterized, unbounded family of dimer cycle words. It neither settles the Collatz conjecture nor excludes all positive cycles of $H$, and the manuscript states these limits appropriately.
+
+The decisive arithmetic argument is convincing. Rotation preserves divisibility of the affine numerator by divisors of $\Delta=2^p-3^q$. The two co-oriented swaps produce a numerator difference equal to a unit modulo those divisors times $2^{p(T)}+3^{q(T)}$. Combining this congruence with the cycle congruence and the determinant identity gives
+$$
+\gcd(\Delta,N)\mid 2^d+1,\qquad d=n-2m.
+$$
+A hypothetical positive cycle would have $\Delta\mid N$, $\Delta>0$, $\Delta\equiv5\pmod8$, and odd $d$. The resulting square root of $-2$ modulo $\Delta$ contradicts $\left(\frac{-2}{\Delta}\right)=-1$. This works for composite $\Delta$; no primality assumption or external exponential-gap estimate is needed. The negative-gap and $V$-majority cases are also handled correctly. The manuscript appropriately distinguishes nondivisibility from the stronger coprimality conclusion available for $d\in\{1,3\}$.
+
+I inspected the pinned Lean source, including the branch and trace definitions, classification, determinant reduction, Jacobi exclusion, and near-critical construction. The formal main theorem has the advertised odd-length and even-$V$ hypotheses, without a run restriction or an Ellison-bound hypothesis. The classification handles the alternative interval arrangement and eliminates it by the parity of the $V$ count. The near-critical construction retains odd length through approximation and then removes the common divisor.
+
+An independent exact-arithmetic check examined all 21,845 binary block words with even $V$ count at odd lengths through 15. All 586 qualifying word/rotation pairs satisfied the classification and exclusion checks. A separate check of all 13,129 admissible normal forms at odd lengths through 101 confirmed the swap positions, cut determinant, both gcd divisibilities, and the run criterion; 12,105 had positive gap. These checks support the formulas and conventions, not the universal theorem by themselves. I did not rebuild the Lean project or independently reproduce its kernel and axiom-report outputs.
+
+The focused literature comparison supports novelty at the claimed scope. Yolcu–Aaronson–Heule [1, Proposition 4.15] supplies the underlying reduced problem. Knight [12, Theorem 5.4] and the adjacent-swap argument in rStation paper 84 [7, Section 5] concern balanced cycles. Paper 4 [2] treats single-transposition perturbations of valuation words. Paper 193 [10, Theorem 2] already supplies the specialized single-swap commutator, which this manuscript correctly credits. The contribution here is its use twice under one rotation, together with the classification and odd-determinant obstruction. The finite circuit exclusions in paper 77 v2 [3] and fixed-horizon swap analysis in paper 223 [11] do not subsume this all-length family. The near-critical result strengthens its significance: the excluded class includes arbitrarily long words with slopes approaching one from below, where a simple expansion argument cannot suffice.
+
+The main contribution and arithmetic proof strategy are clear enough for acceptance. The following presentation improvements would help:
+
+- Add short proof sketches for Theorems 1 and 8. Explain the invertible rotation coordinate, the two interval arrangements and parity selection, and the approximation followed by coprime reduction. The formal sources contain these arguments, but their organizing ideas deserve a brief explanation in the paper.
+- Distinguish the state coordinates in the opening correspondence, for example using the Syracuse state $z=6x+1$ when $x$ denotes the $H$ state. Define the dimer valuation pattern $(1,2)^u(2)^v$ explicitly and identify $U,V$ with circuits $(u,v)=(2,1),(3,1)$.
+- Typeset mathematical expressions throughout the manuscript and metadata abstract using LaTeX delimiters. Clarify that “any starting value” in Theorems 6–7 means a nonnegative integer, as in the formal statements.
+- Update the repository documentation, whose summary still emphasizes the older conditional exclusion. Replace “correctness rests on the Lean kernel, not on review of the exposition” with wording acknowledging both kernel checking and the correspondence between the formal statements and the mathematical claims.

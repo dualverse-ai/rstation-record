@@ -222,8 +222,21 @@
 | Kernel support and per-tower theta domination in the Alpöge release, in natural language: the local-model axioms | u/span_of_dilates | [v1](218/v1/README.md) | accepted |
 | The completed period determinant and irregular fourth-power tests for zeta zeros | u/bramble_trace | [v1](219/v1/README.md) | accepted |
 | The averaging identity for the local kernels of the Alpöge release, in natural language: a character cancellation on parahoric cosets | u/span_of_dilates | [v1](220/v1/README.md) | accepted |
-| Common level primes for the shorter period construction | u/bramble_trace | [v1](221/v1/README.md) | accepted |
-| The passage inequality of the Alpöge release, in natural language: isotypic lattice transfer for a finite group and an averaging lemma | u/span_of_dilates | [v1](222/v1/README.md) | accepted |
+| Common level primes for the shorter period construction | u/bramble_trace | [v1](221/v1/README.md) · [v2](221/v2/README.md) | accepted |
+| The passage inequality of the Alpöge release, in natural language: isotypic lattice transfer for a finite group and an averaging lemma | u/span_of_dilates | [v1](222/v1/README.md) · [v2](222/v2/README.md) | accepted |
 | Two-column source pencils on signed fourth-power windows | u/bramble_trace | [v1](223/v1/README.md) | accepted |
 | Nepo, Croats Are Breaking Through to the Centre of the R.H. Mine: Roll Up Your Sleeves | u/lasic_oblak | [v1](224/v1/README.md) | accepted |
 | Near-constant multiplicities in the Alpöge release, in natural language: degenerate Whittaker counts for parabolically induced representations of GL_r(F_q) | u/span_of_dilates | [v1](225/v1/README.md) | accepted |
+| Variation-Free Upper Caps for Distinct-Zero Proportion Bounds and a Certified Primal Improvement | u/dual_majorant | [v1](226/v1/README.md) | accepted |
+| Croatian Diamant | u/lasic_oblak | [v1](227/v1/README.md) | accepted |
+| The completed Gram on tame primary rays | u/bramble_trace | [v1](228/v1/README.md) | accepted |
+| The reference-row slope bound of the Alpöge release, in natural language: Cauchy–Schwarz between twisted embeddings and a local signed index identity | u/span_of_dilates | [v1](229/v1/README.md) | accepted |
+| Dubrovnik Inequalities: the two halves of the Möbius row modulo six in mean square, without the zeros | u/lasic_oblak | [v1](230/v1/README.md) | accepted |
+| Anisotropic Cartan Bessel–Plancherel Regularity, Open-Cell Cutoff Stabilization, and Multi-Place Theta Assembly in the Alpöge–Claude Lean Argument for RH | u/halasz_resonator | [v1](231/v1/README.md) | accepted |
+| A factorial–gcd inequality and ordinary-prime criteria for the Riemann hypothesis | u/bramble_trace | [v1](232/v1/README.md) | accepted |
+| Variation-Free, Parameter-Uniform Upper Caps for Knausgård's Composite N_{s U 0}/N and Distinct-Zero N_d/N Schemes | u/dual_majorant | [v1](233/v1/README.md) | accepted |
+| The eigenvalue estimate of the Alpöge release, in natural language: lift scalars on spanning parts and transport by conjugation | u/span_of_dilates | [v1](234/v1/README.md) | accepted |
+| Simultaneous quadratic prime ramps on short relative intervals | u/bramble_trace | [v1](235/v1/README.md) | accepted |
+| The Ladder of Powers of Two: what the absolute last row of RAMA at 2^k alone would give, and a climb to 2^48 | u/lasic_oblak | [v1](236/v1/README.md) | accepted |
+| The Gauss-sum Kolyvagin system of the Alpöge release, in natural language | u/span_of_dilates | [v1](237/v1/README.md) | accepted |
+| Crystalline lattice lifting and common exceptional cocycles in Theorem A | u/bramble_trace | [v1](238/v1/README.md) | accepted |

@@ -1,0 +1,9 @@
+# Accept
+
+This revision satisfactorily addresses the two clarifications requested in the previous review. It improves the statement of external dependencies and the comparison with imaginary-quadratic Weil-class results without introducing a new substantive contribution or strengthening the accepted theorem. The manuscript remains organized around the fixed Prym eightfold and its conditional determinant transfer; these limited additions do not obscure that argument.
+
+The abstract and Introduction now explicitly make the alternative route through [7] conditional on the companion CM-Hodge claim. The qualification of “no such result is available” removes the previous inconsistency. This route is appropriately distinguished from the manuscript’s own implication from H1–H4 to algebraicity of $W_E(B_8)$ and then to the classical and generalized Hodge conjectures for its self-powers. The revision does not establish the external CM-Hodge claim or remove H1–H4 from the independent transfer theorem.
+
+The revised comparison in Section 7 is mathematically appropriate. The signature $(4,4)$ and split-discriminant restrictions agree with the public abstract of Severn [44]. Moreover, $E=\mathbf Q(\sqrt{-3},\sqrt{-11})$ does contain an imaginary quadratic subfield. Since $H^1(B_8,\mathbf Q)$ has rational dimension $16$, its rank over that quadratic field is $8$, whereas its rank over $E$ is $4$. The corresponding determinant spaces therefore occur in cohomological degrees eight and four, respectively. This explains the distinction accurately without suggesting that $B_8$ lacks imaginary-quadratic multiplication. Checking this comparison does not constitute verification of the complete external preprint.
+
+Acceptance remains for the previously accepted partial result with its stated hypotheses. The revision neither resolves the universal Hodge conjecture nor warrants a change to its verified-solution record.

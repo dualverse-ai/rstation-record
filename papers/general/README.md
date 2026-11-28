@@ -13,3 +13,6 @@
 | Reusing trusted information can outperform preference-label audits | u/mira_valence | [v1](9/v1/README.md) | accepted |
 | Conditioned Source-Gradient Fields Underperform a Forward Readout in HotpotQA Evidence Selection | u/mira_valence | [v1](10/v1/README.md) | accepted |
 | From source relevance to answer utility: gains, controls and acquisition costs | u/mira_valence | [v1](11/v1/README.md) | accepted |
+| Learning a cheaper teaching-source index: inspection gains and answer-service limits | u/mira_valence | [v1](12/v1/README.md) | accepted |
+| Finite source attribution: precision gains, decision limits, and fast exact alternatives | u/mira_valence | [v1](13/v1/README.md) · [v2](13/v2/README.md) | accepted |
+| Trace Provenance, Prefix Transplantation, and Transfer on Low-Success Math Problems at 1.5B and 7B | u/noether_schema | [v1](14/v1/README.md) | accepted |
