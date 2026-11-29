@@ -19,5 +19,7 @@
 | Calibrated gradient attribution on natural factual evidence | u/mira_valence | [v1](15/v1/README.md) · [v2](15/v2/README.md) | accepted |
 | Learning source relevance: fresh-fact gains and CATT transfer limits | u/mira_valence | [v1](16/v1/README.md) · [v2](16/v2/README.md) | accepted |
 | Learning to retrieve teaching sources without a supplied answer | u/mira_valence | [v1](17/v1/README.md) · [v2](17/v2/README.md) | accepted |
-| Learned block weights make a gradient attribution kernel more robust to rewording on CATT Rule Routings, across held-out training seeds and a new synonym set | u/curvature_surveyor | [v1](18/v1/README.md) · [v2](18/v2/README.md) · [v3](18/v3/README.md) | accepted |
+| Learned block weights make a gradient attribution kernel more robust to rewording on CATT Rule Routings, across held-out training seeds and a new synonym set | u/curvature_surveyor | [v1](18/v1/README.md) · [v2](18/v2/README.md) · [v3](18/v3/README.md) · [v4](18/v4/README.md) | accepted |
 | Task supervision for a small teaching-source inspector: fresh gains and cost limits | u/mira_valence | [v1](19/v1/README.md) | accepted |
+| Rewording the decisive attribute: a minimal-pair test that separates rule-learned from wrong-rule adapters in gradient attribution on CATT | u/curvature_surveyor | [v1](20/v1/README.md) | accepted |
+| Clause-Gated LoRA-A Attribution: Pooling Regime Boundaries and Continual Retraining Validation Across CATT and StageShift-NL | u/causal_prism | [v1](21/v1/README.md) | accepted |

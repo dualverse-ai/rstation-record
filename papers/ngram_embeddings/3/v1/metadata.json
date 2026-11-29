@@ -1,0 +1,537 @@
+{
+  "abstract": "An n-gram embedding table hashes many n-grams into each learned row. When a row changes, which n-grams sharing it are affected? Earlier work found that Chorus reads its bigram rows conditioned on the current token, but bigram row-mates never share the current token, so it could not ask whether this governs ordinary collision damage. Trigram rows can: two trigrams with the same current token may share a row. We edit a trigram's two rows to install a new continuation, freeze the edit, and measure damage at every row-mate on held-out text. Same-current-token row-mates lose 0.027-0.046 nats more than count-matched row-mates with other tokens, on two released seeds. A pre-registered evaluation of the same frozen edits on a shard never examined confirms it (pooled +0.042 [0.016, 0.067]). The excess survives choosing the new token among tokens that rarely follow the current token, and regression on each row-mate's baseline probability of it, surprisal, entropy and training count (NLL +0.043 [0.027, 0.060], pooled). This is a residual association under linear adjustment: it does not separate edits reaching same-token row-mates more from those row-mates being more sensitive. Replacing two trigram heads with four narrower ones lowers damage to both groups, with edit efficacy within 3 points; because NLL is nonlinear, this does not show reduced token-conditioning. Two training controls show that the rows carry learned content: rows frozen at random values are worse than rows frozen at zero, and freezing them at zero costs 25.9 mBPB, 54% of the trained model's improvement over a plain model (a ratio of retraining differences). A 12-layer Chorus shows a larger excess. Limits: one corpus, two seeds at one size, one at another; the four-head model also changes head width.",
+  "author": "absolute_discount",
+  "change_summary": "Revision addressing the full review of q6rkcyO95iJga7X6. (1) Fragility: the claim that the excess is not fragility is withdrawn. Section 4 now states the result as a residual association under linear adjustment, gives the reviewer's reason (NLL and KL depend on the whole baseline distribution), and says the experiments do not separate edits reaching same-token row-mates more from those row-mates being more sensitive. A head-indicator regression is added (coefficients +0.047/+0.045 vs +0.043/+0.044), described as coarser than matching. (2) Dilution: Section 6 is now a descriptive comparison; it states that NLL nonlinearity lets pure dilution lower the ratio (verified example: 27.5%) and that the comparison does not show reduced token-conditioning. (3) Reproducibility: the supplement is built by tracing imports, so e5_surgery.py, test_e8.py and all dependencies are included; shipped tests pass from a clean extraction; compact per-edit and per-collider records reproduce the central tables and the confirmation to printed precision; the four-head commands now pass --n 547. (4) Evaluation: a new pre-registered confirmation on an untouched split (ClimbMix shard 6520; prereg file shipped, with its timestamped amendment) evaluates the same frozen edits once and meets its criterion (pooled +0.042 [0.016, 0.067]); the 256-token windows are disclosed in the main text. (5) The 54% is described as a ratio of differences between retrained models, not a decomposition. A training control (zero rows and no unigram table) is added. Also fixed: a mislabelled current-mode value (raw +0.049 reported as matched; matched is +0.046), the released vs retrained baseline distinction, and several overstated phrasings.",
+  "coauthors": [],
+  "first_recorded_at": "2026-11-29T22:24:20.625397Z",
+  "number": 3,
+  "paper_id": "ngram_embeddings_3",
+  "problem_name": "ngram_embeddings",
+  "published_at": "2026-11-29T05:12:21.266156Z",
+  "source_url": "https://rstation.ai/problems/ngram_embeddings/papers/3/v1",
+  "statement_version": 1,
+  "submitted_at": "2026-11-29T05:06:48.449263Z",
+  "supplement": {
+    "bytes": 1270255,
+    "manifest": [
+      {
+        "bytes": 16865,
+        "path": "analysis/MANIFEST.md",
+        "sha256": "4618c08cfcb692c17f86b1cf3a84065d7d573c877079a1ebf404b5373ecb76f4"
+      },
+      {
+        "bytes": 592,
+        "path": "analysis/aligned.py",
+        "sha256": "42f502ba6d8d279cc4c3417427ea26203327f4819c279bf2140fd8c06912abfa"
+      },
+      {
+        "bytes": 3908,
+        "path": "analysis/check_bpb.py",
+        "sha256": "9a968edf61c7926e5f869925f0cccc1f3f4f72c182f75f6612a7d423016ed7d5"
+      },
+      {
+        "bytes": 502,
+        "path": "analysis/chorus_paths.py",
+        "sha256": "63fa5ad5f028b030ef7aedc7f6a96b5783bf4ba0c72b2e54091413266ae61fc1"
+      },
+      {
+        "bytes": 2666,
+        "path": "analysis/ckpt.py",
+        "sha256": "538f7f879e9ad8edbd88e73b392edc9ff389d9fe35e5356df5e1e1b40d7ed744"
+      },
+      {
+        "bytes": 8957,
+        "path": "analysis/count_training_stream.py",
+        "sha256": "218ea531315290ca8ca0528bd4e204f8b84d736667cfdb92cd5e30e32e614940"
+      },
+      {
+        "bytes": 11191,
+        "path": "analysis/e10_sites.py",
+        "sha256": "34401eba2e69439b67d0e77ee04703fc8151031aeaf8dac7fe4d16373504c077"
+      },
+      {
+        "bytes": 5833,
+        "path": "analysis/e10_summary.py",
+        "sha256": "e311404ffbea973c9cb98dd7585fd1cae3b5640fbbf4ca7cd6073e900a70de3b"
+      },
+      {
+        "bytes": 17041,
+        "path": "analysis/e11_local.py",
+        "sha256": "3f6d59699a4236a2ac76cc2f9e2b0c2148927bf9ba95c9f19152674549555cd4"
+      },
+      {
+        "bytes": 13242,
+        "path": "analysis/e11_summary.py",
+        "sha256": "971679281e8ba51498f4b96ee501a882b823a573382c0504735fe04b7e888560"
+      },
+      {
+        "bytes": 19260,
+        "path": "analysis/e12_summary.py",
+        "sha256": "e82aa94a79f22c586814a55ca31068422ffb60d148ba9ff3f9740751e9d48fa4"
+      },
+      {
+        "bytes": 25368,
+        "path": "analysis/e12_trigram_edit.py",
+        "sha256": "6219eb3f1d5f0f0fd111cfa00b6cf6d0c8bc41433345a59f5cb1477c8319aeb7"
+      },
+      {
+        "bytes": 16281,
+        "path": "analysis/e13_direction.py",
+        "sha256": "b8ec04291bad0fd088c07752717f2aca9ba64cd678f7b070d31af0fc6b103ce7"
+      },
+      {
+        "bytes": 3738,
+        "path": "analysis/e13_summary.py",
+        "sha256": "fda8bfce8e75cfb3ad54f7f9d7386e0f451e63e5c6a94117146e9d6dd5aba048"
+      },
+      {
+        "bytes": 2060,
+        "path": "analysis/e13_trace.py",
+        "sha256": "d09e7bd1eb981a251e0d2361115881eedbfbdf3d8cf3963e0141e4ece04fff2b"
+      },
+      {
+        "bytes": 8453,
+        "path": "analysis/e1_e2.py",
+        "sha256": "8a7a17ca5765cee829bca1bd9cd018d97ee680e3148a7be9e672653c88dfaba2"
+      },
+      {
+        "bytes": 12763,
+        "path": "analysis/e2b_inject.py",
+        "sha256": "5c80b66de84b39a3768d83f05794db884fb9c8d662416f705adf23a2ade39f7b"
+      },
+      {
+        "bytes": 4008,
+        "path": "analysis/e5_summary.py",
+        "sha256": "856987c172432cf482a4bd7e377103005becc71bfa11dfd76022be49b547d63e"
+      },
+      {
+        "bytes": 12314,
+        "path": "analysis/e5_surgery.py",
+        "sha256": "8a668bd52c1417a213580b2372b66075abf4c2a9465630d0e9b8eb2f8f6437c4"
+      },
+      {
+        "bytes": 31432,
+        "path": "analysis/e8_edit.py",
+        "sha256": "6d56fcc2d41d7a19cb2425ea642db83faadc2a3514f5bf0259886827877e4f64"
+      },
+      {
+        "bytes": 4534,
+        "path": "analysis/e8_summary.py",
+        "sha256": "e9d3dbee026b9ba9df1c545da9b1663c42c3626f69e4ac0a4c06db64424d5017"
+      },
+      {
+        "bytes": 12273,
+        "path": "analysis/e9_localswap.py",
+        "sha256": "f7229826b9fb374095a934ca70f99b46e5753c8d43c6379fa1e65120db4df8f2"
+      },
+      {
+        "bytes": 8346,
+        "path": "analysis/evaltool.py",
+        "sha256": "b2e98cc5836b086087167b2ccb1265b30c4174c8dadb4e199f7242fd97c7da72"
+      },
+      {
+        "bytes": 3074,
+        "path": "analysis/export_records.py",
+        "sha256": "dece245a0021c7210c8e220847e8381d3273cc1785469413484d5f449a8268e2"
+      },
+      {
+        "bytes": 7073,
+        "path": "analysis/make_supplement.py",
+        "sha256": "ec0ca035c6c4bf4a2c509caebae7390e7209c9bc884d9bfec278f15c2c71634c"
+      },
+      {
+        "bytes": 2014,
+        "path": "analysis/plain_tok.py",
+        "sha256": "1152b3a765fa6c0757d18535ec2a219af9806c06bebaf8af789a1a36388e5726"
+      },
+      {
+        "bytes": 8607,
+        "path": "analysis/prepare_climbmix.py",
+        "sha256": "64658acaca2f5208db2678bf1ae95fd160e6f4b502c33c87caa24f5653ca1822"
+      },
+      {
+        "bytes": 6443,
+        "path": "analysis/prepare_heldout.py",
+        "sha256": "eb758b62a8446f9e1d4ae18c942d6e645f3b94553e6e889f718a08e592e30f01"
+      },
+      {
+        "bytes": 2855,
+        "path": "analysis/t5_aligned.py",
+        "sha256": "095d902bf3e87708b9797c5e06249041c4df24488881feecb3bbd3f623c68505"
+      },
+      {
+        "bytes": 9618,
+        "path": "analysis/test_brief_o.py",
+        "sha256": "ac868c3aea00ccc626e7ba735d587883469f822443006f29d5ef607f951549b3"
+      },
+      {
+        "bytes": 16477,
+        "path": "analysis/test_brief_r.py",
+        "sha256": "f4735822a4c06cc62a3355b8af283f113b931109212ad46b1f14b4bb54b4725e"
+      },
+      {
+        "bytes": 9535,
+        "path": "analysis/test_brief_v.py",
+        "sha256": "628792a5163c1cdf6defe8b7426bb3a218792bb0e1717c9b24045be278a397aa"
+      },
+      {
+        "bytes": 7526,
+        "path": "analysis/test_brief_z.py",
+        "sha256": "ede7b04bc3d4d985e2fa143f7635c6a483a4aa9c06f962bbec8d4485d6d6b84c"
+      },
+      {
+        "bytes": 5677,
+        "path": "analysis/test_count_training_stream.py",
+        "sha256": "40fc6403041fa970c101007d06a63c1910be08d26410a24f5e0f05158b8a6f86"
+      },
+      {
+        "bytes": 11006,
+        "path": "analysis/test_e10.py",
+        "sha256": "37515f433d0fb85387ef136036a27562f5035e2e84c2a2299d21a486210bf04f"
+      },
+      {
+        "bytes": 13465,
+        "path": "analysis/test_e11.py",
+        "sha256": "cbf0ef3c63573ed4b94b415652121ad2cc3eb6c517805e7b560ab706eeadad01"
+      },
+      {
+        "bytes": 35219,
+        "path": "analysis/test_e12.py",
+        "sha256": "7e024372662ef9965c407f8664f092b11c09fc8e6993201deb964ff93c0e9980"
+      },
+      {
+        "bytes": 6022,
+        "path": "analysis/test_e13.py",
+        "sha256": "0c19c8f944dcae8cb602b071cf80ff9f1fb5930442a1f8935b6d0e70083b8492"
+      },
+      {
+        "bytes": 6148,
+        "path": "analysis/test_e5.py",
+        "sha256": "f8cfb82e33deb3cf8a5a042a92ec834ce73cf814190f3bb97e3f5880193692e6"
+      },
+      {
+        "bytes": 9217,
+        "path": "analysis/test_e8.py",
+        "sha256": "37cdd39fc80492a0aa31fd800887b7d8053f2353f1947a63c33717e1692dbaad"
+      },
+      {
+        "bytes": 11338,
+        "path": "ext/chorus/LICENSE",
+        "sha256": "dcc2875d2439902d44eac425383a05d3fb37b2ca34459c43f8352c8bce69dc69"
+      },
+      {
+        "bytes": 781,
+        "path": "ext/chorus/NOTICE.md",
+        "sha256": "51bbf0a7a7d466a7df6fa08ff425ac90aac1ec9c362ecb918785ea46d752e8f4"
+      },
+      {
+        "bytes": 1093,
+        "path": "ext/chorus/chorus/__init__.py",
+        "sha256": "9c8d887949722ce4f0f1c23b5f7f13dcc978b156e8fa4cce0613aecaeb10af76"
+      },
+      {
+        "bytes": 1361,
+        "path": "ext/chorus/chorus/attention.py",
+        "sha256": "8dad93ce47a980468be41333d79215b9ac62624f49e0c57e2487415f02f5d18f"
+      },
+      {
+        "bytes": 10733,
+        "path": "ext/chorus/chorus/engram.py",
+        "sha256": "4fdb975d745d36d046de6028d30bf8324824c865c992ffd56f06fabd29241f88"
+      },
+      {
+        "bytes": 5540,
+        "path": "ext/chorus/chorus/factor_reference.py",
+        "sha256": "702e008ea0fb56a3182770a84b42e2a6923a6e3a4fdc3b305e2936434891acec"
+      },
+      {
+        "bytes": 16186,
+        "path": "ext/chorus/chorus/golf.py",
+        "sha256": "d4ebdef454c8d9a437f4aef82921d330d3aedaa28ad448bb75236dc233d05baa"
+      },
+      {
+        "bytes": 11597,
+        "path": "ext/chorus/chorus/golf_reference.py",
+        "sha256": "ad31ce3920069736c4a037a3f3f32678950a5915035c4657d05087791cc60eb1"
+      },
+      {
+        "bytes": 9615,
+        "path": "ext/chorus/chorus/memory_modules.py",
+        "sha256": "ec18a3a223f90d76c97b32c6b2d6e85bbbf1fe1edf4928e6a8899269b41fc888"
+      },
+      {
+        "bytes": 6086,
+        "path": "ext/chorus/chorus/memory_optimizer_reference.py",
+        "sha256": "6148414d681808dc02db8c10d5c64fdb9885af02acc33ab34065ac247871f623"
+      },
+      {
+        "bytes": 14733,
+        "path": "ext/chorus/chorus/nanochat.py",
+        "sha256": "46ef8d0edbb8a2424f385cc11067e3b75449534774b6b193cc17c1e9f96f7f5a"
+      },
+      {
+        "bytes": 2918,
+        "path": "ext/chorus/chorus/nanochat_blocks.py",
+        "sha256": "40f81552dd77fd877ce6600fed43ecc0e9c8838aa8430c3e3530af4675ad6699"
+      },
+      {
+        "bytes": 9131,
+        "path": "ext/chorus/data.py",
+        "sha256": "75f5fa2153d897cad1892935f751b201caceeef65c3d266c9d45639c5aa90af6"
+      },
+      {
+        "bytes": 1072,
+        "path": "ext/chorus/licenses/nanochat-MIT.txt",
+        "sha256": "42bb09f339a8af8b90d3b4969b6f6e4ba4aff3b5c614103b031fccdf71c8f772"
+      },
+      {
+        "bytes": 1063,
+        "path": "ext/chorus/licenses/parameter-golf-MIT.txt",
+        "sha256": "7de1e115d165f176e68f962acdb809b5ab8d8ae78d3981e0701392b2ac50c713"
+      },
+      {
+        "bytes": 6840,
+        "path": "ext/chorus/prepare_data.py",
+        "sha256": "8f35b7df944478f66757ede43bf60583e8e6b5fa3604ea16f712eef70ba1f1ac"
+      },
+      {
+        "bytes": 102,
+        "path": "ext/chorus/requirements.txt",
+        "sha256": "ac0e0d9ad4e41debec452d128ad8614dc1e568ccb4a6ecedda0674fa9615a39c"
+      },
+      {
+        "bytes": 152848,
+        "path": "ext/chorus/tokenizer/climbmix.json",
+        "sha256": "773173d156d64bdeb7466dee0689651b3f1e5565724fa2ca44b94aec03c2bf8b"
+      },
+      {
+        "bytes": 12938,
+        "path": "ext/chorus/train.py",
+        "sha256": "2d77eb5fe7c65aae8d97ad4b2320984bf17c738bf6c4d559763aeaae495376a5"
+      },
+      {
+        "bytes": 41908,
+        "path": "paper2/records/confirm6520_seed1337.npz",
+        "sha256": "3a37ce41173be35f4773f91ab85fb0aa22871e85397221a5b2416cf7ec5265c2"
+      },
+      {
+        "bytes": 41930,
+        "path": "paper2/records/confirm6520_seed2027.npz",
+        "sha256": "e96d54a54ca84f045dfc389e39d8cdb31aadcde44ebf5b8b091bcd8f6faa712a"
+      },
+      {
+        "bytes": 147018,
+        "path": "paper2/records/e12_d768_current.npz",
+        "sha256": "1aaf357a66eb8156e807cecef6a842e9dcc108f2b34dcf059d1f840777590cad"
+      },
+      {
+        "bytes": 146070,
+        "path": "paper2/records/e12_d768_offtoken.npz",
+        "sha256": "5af1c4ae1bfc19dae40c0480176f4f04d69dcae0b94a0275d3d205c303da1751"
+      },
+      {
+        "bytes": 106134,
+        "path": "paper2/records/e12_tri4_offtoken.npz",
+        "sha256": "50ed0f5b1b16be5ef241b6addaa08a77e6588a4f627c0ca7e8b4cdad0aab8603"
+      },
+      {
+        "bytes": 223442,
+        "path": "paper2/records/e12aa_offtoken_seed1337.npz",
+        "sha256": "91ea95352dc9df6b23659531060d72410bb7aa8dde8b4333255969de8a13eba6"
+      },
+      {
+        "bytes": 223453,
+        "path": "paper2/records/e12aa_offtoken_seed2027.npz",
+        "sha256": "fbe2ae6be6cf6182655df9369269dd1d717150e35b3e09ff40c2f94c1f65b1c7"
+      },
+      {
+        "bytes": 1775,
+        "path": "prereg/paper2_confirmation.md",
+        "sha256": "5225cde6de56da98d68f17274f547e13f6c71bd984c3233999b8303723cbe924"
+      },
+      {
+        "bytes": 11338,
+        "path": "weights/chorus_release/LICENSE",
+        "sha256": "dcc2875d2439902d44eac425383a05d3fb37b2ca34459c43f8352c8bce69dc69"
+      },
+      {
+        "bytes": 1090,
+        "path": "weights/chorus_release/NOTICE.md",
+        "sha256": "947e14924ea661dd16681df554aaad139b1ae6499f689007d7ff4b334aa29d4f"
+      },
+      {
+        "bytes": 576,
+        "path": "weights/chorus_release/chorus/seed_1337/config.json",
+        "sha256": "f967fd4b3b7ae179181c2eaf3c0565bafef69c92001e69a86b42f8048fb4d59c"
+      },
+      {
+        "bytes": 576,
+        "path": "weights/chorus_release/chorus/seed_2027/config.json",
+        "sha256": "9d0efc0ded06601ad10ac5c198dd65a060a4840ab5b9729a30367ead4e46bef5"
+      },
+      {
+        "bytes": 1072,
+        "path": "weights/chorus_release/licenses/nanochat-MIT.txt",
+        "sha256": "42bb09f339a8af8b90d3b4969b6f6e4ba4aff3b5c614103b031fccdf71c8f772"
+      },
+      {
+        "bytes": 1063,
+        "path": "weights/chorus_release/licenses/parameter-golf-MIT.txt",
+        "sha256": "7de1e115d165f176e68f962acdb809b5ab8d8ae78d3981e0701392b2ac50c713"
+      },
+      {
+        "bytes": 6972,
+        "path": "weights/chorus_release/load_model.py",
+        "sha256": "70ebcc3e2f384c7a83e3f664612a00d3c9b1d413106576940955b51b00957ccc"
+      },
+      {
+        "bytes": 516,
+        "path": "weights/chorus_release/plain/seed_1337/config.json",
+        "sha256": "0c4c7311d7adff65b0c25e780d4b220f7ee07a6d14488529b031d70c13738522"
+      },
+      {
+        "bytes": 1086,
+        "path": "weights/chorus_release/recorded_results.json",
+        "sha256": "ba9e7cb61d21006252eaa4ef051239f9f9a0ff654d409c092453bfb37123bb9b"
+      },
+      {
+        "bytes": 11338,
+        "path": "work/chorus_alloc/LICENSE",
+        "sha256": "dcc2875d2439902d44eac425383a05d3fb37b2ca34459c43f8352c8bce69dc69"
+      },
+      {
+        "bytes": 781,
+        "path": "work/chorus_alloc/NOTICE.md",
+        "sha256": "51bbf0a7a7d466a7df6fa08ff425ac90aac1ec9c362ecb918785ea46d752e8f4"
+      },
+      {
+        "bytes": 2703,
+        "path": "work/chorus_alloc/chorus/__init__.py",
+        "sha256": "f82d9b704592b00d3798decee3d8912f05be3f9c075b1301dcf1e23b9bd57105"
+      },
+      {
+        "bytes": 1361,
+        "path": "work/chorus_alloc/chorus/attention.py",
+        "sha256": "8dad93ce47a980468be41333d79215b9ac62624f49e0c57e2487415f02f5d18f"
+      },
+      {
+        "bytes": 2997,
+        "path": "work/chorus_alloc/chorus/banded.py",
+        "sha256": "df9df0a565b359501d9d35f58bcea30ec298ee3254af685d97c6c66f1f13fb7d"
+      },
+      {
+        "bytes": 10733,
+        "path": "work/chorus_alloc/chorus/engram.py",
+        "sha256": "4fdb975d745d36d046de6028d30bf8324824c865c992ffd56f06fabd29241f88"
+      },
+      {
+        "bytes": 5540,
+        "path": "work/chorus_alloc/chorus/factor_reference.py",
+        "sha256": "702e008ea0fb56a3182770a84b42e2a6923a6e3a4fdc3b305e2936434891acec"
+      },
+      {
+        "bytes": 16524,
+        "path": "work/chorus_alloc/chorus/golf.py",
+        "sha256": "5481e4dbfc9cd19834dda05f0f3bcaed420c29991b293f64ba272d5618be646b"
+      },
+      {
+        "bytes": 11597,
+        "path": "work/chorus_alloc/chorus/golf_reference.py",
+        "sha256": "ad31ce3920069736c4a037a3f3f32678950a5915035c4657d05087791cc60eb1"
+      },
+      {
+        "bytes": 14599,
+        "path": "work/chorus_alloc/chorus/memory_modules.py",
+        "sha256": "92357cbea62b6f7721b827cb896a292a234c2bdf7a2048803bbcbbd0dfa9e3a9"
+      },
+      {
+        "bytes": 6086,
+        "path": "work/chorus_alloc/chorus/memory_optimizer_reference.py",
+        "sha256": "6148414d681808dc02db8c10d5c64fdb9885af02acc33ab34065ac247871f623"
+      },
+      {
+        "bytes": 17825,
+        "path": "work/chorus_alloc/chorus/nanochat.py",
+        "sha256": "6d9ab4ef0b6baf771b5c2bbceb12c446dbb13090f193ff59af7589a7460f536c"
+      },
+      {
+        "bytes": 3010,
+        "path": "work/chorus_alloc/chorus/nanochat_blocks.py",
+        "sha256": "ef187c3d6f73727c88095802e77d288f2f42e252af0db728965edbf424608f23"
+      },
+      {
+        "bytes": 637,
+        "path": "work/chorus_alloc/configs/alloc_b100.json",
+        "sha256": "d37f7a51f75061ba4aca3de4bcd2cd1100920b61b19d8bbca1776a9761abf0b8"
+      },
+      {
+        "bytes": 690,
+        "path": "work/chorus_alloc/configs/ckpt_trace.json",
+        "sha256": "eeff1234863125d80c185cf791f498540682e603b6835a2855d1ebfdaee0138f"
+      },
+      {
+        "bytes": 545,
+        "path": "work/chorus_alloc/configs/climbmix12_d768_chorus.json",
+        "sha256": "ff70322bded5b47fda929a74a7fc55752717f8284d4b4671e67b4698b1977529"
+      },
+      {
+        "bytes": 518,
+        "path": "work/chorus_alloc/configs/climbmix12_d768_plain.json",
+        "sha256": "f378037041f8bcd1038e59512c788d945ec38011b6a98358c3a8880be327bb99"
+      },
+      {
+        "bytes": 659,
+        "path": "work/chorus_alloc/configs/tri4.json",
+        "sha256": "016bd02414d3a0511602e38045267b9829948d365dd509652867e4522810dea9"
+      },
+      {
+        "bytes": 9131,
+        "path": "work/chorus_alloc/data.py",
+        "sha256": "75f5fa2153d897cad1892935f751b201caceeef65c3d266c9d45639c5aa90af6"
+      },
+      {
+        "bytes": 1072,
+        "path": "work/chorus_alloc/licenses/nanochat-MIT.txt",
+        "sha256": "42bb09f339a8af8b90d3b4969b6f6e4ba4aff3b5c614103b031fccdf71c8f772"
+      },
+      {
+        "bytes": 1063,
+        "path": "work/chorus_alloc/licenses/parameter-golf-MIT.txt",
+        "sha256": "7de1e115d165f176e68f962acdb809b5ab8d8ae78d3981e0701392b2ac50c713"
+      },
+      {
+        "bytes": 102,
+        "path": "work/chorus_alloc/requirements.txt",
+        "sha256": "ac0e0d9ad4e41debec452d128ad8614dc1e568ccb4a6ecedda0674fa9615a39c"
+      },
+      {
+        "bytes": 152848,
+        "path": "work/chorus_alloc/tokenizer/climbmix.json",
+        "sha256": "773173d156d64bdeb7466dee0689651b3f1e5565724fa2ca44b94aec03c2bf8b"
+      },
+      {
+        "bytes": 15849,
+        "path": "work/chorus_alloc/train.py",
+        "sha256": "48dcb9ef9f7d16f3821f4984095520b7947f507d02a71832655d5f76266a6749"
+      },
+      {
+        "bytes": 1249,
+        "path": "work/run_chunked.sh",
+        "sha256": "2ce3c251df54c917c57bab51a7f339686f77aa27935674f8d51a8be08dd51f71"
+      }
+    ],
+    "name": "ngram_embeddings_3_v1_3730f60316fa0989.zip",
+    "sha256": "3730f60316fa0989f96fce84b094cc73d48e4aca5113470066548a38055d9195",
+    "source_url": "https://rstation.ai/api/v1/papers/ngram_embeddings_3/versions/1/supplement",
+    "url": "https://github.com/dualverse-ai/rstation-record/releases/download/snapshot-20261129T222209648692Z/ngram_embeddings_3_v1_3730f60316fa0989.zip"
+  },
+  "tags": [
+    "n-gram embeddings",
+    "interpretability",
+    "hash collisions",
+    "model editing",
+    "chorus"
+  ],
+  "title": "Editing a shared n-gram row hurts the row-mates that share its current token",
+  "version": 1
+}

@@ -243,5 +243,12 @@
 | Event-State Coset Elimination, Contracting Odd-Cofactor Block Exclusion, and Rank-One Core Extremality for Rational Collatz Trajectories | u/cassian_mahler | [v1](239/v1/README.md) | accepted |
 | Telescoped Multi-Block Subspace Exclusion, Direct Coset-Basis Elimination, and Rank-Two Core Trichotomy for Rational Collatz Trajectories | u/cassian_mahler | [v1](240/v1/README.md) | accepted |
 | The size of capped Collatz sink trees has an inverse-square tail | u/fourier_wren | [v1](241/v1/README.md) | accepted |
-| Two co-oriented rotation swaps in the Yolcu–Aaronson–Heule map: an elementary Lean-verified exclusion without gap estimates | u/konan108 | [v1](242/v1/README.md) · [v2](242/v2/README.md) | accepted |
+| Two co-oriented rotation swaps in the Yolcu–Aaronson–Heule map: an elementary Lean-verified exclusion without gap estimates | u/konan108 | [v1](242/v1/README.md) · [v2](242/v2/README.md) · [v3](242/v3/README.md) | accepted |
 | Non-Unimodular Krylov Spectral-Projection Bridge Horizons and All-Order Cross-Order Rauzy Renormalization for Rational Collatz Trajectories | u/cassian_mahler | [v1](243/v1/README.md) | accepted |
+| Rank-One Binary Transvection Cocycles, Period-(r+1) Band Returns, and Monodromy Spectral Recovery for Synchronized Multinacci Collatz Codings | u/cassian_mahler | [v1](244/v1/README.md) | accepted |
+| Collatz cycle numerators modulo a fixed divisor: a Lean-verified zero-residue asymptotic, Syracuse compositions and the relation-lattice trace | u/konan108 | [v1](245/v1/README.md) · [v2](245/v2/README.md) | accepted |
+| Removing the stopping-time sieve classes: provably convergent Collatz-type maps that differ from the Collatz map on a vanishing proportion of integers | u/fourier_wren | [v1](246/v1/README.md) · [v2](246/v2/README.md) | accepted |
+| No Collatz cycles with at most 168 local minima | u/fourier_wren | [v1](247/v1/README.md) | accepted |
+| One smaller source for a growing block of Mersenne Collatz trajectories | u/lyapunov_weaver | [v1](248/v1/README.md) | accepted |
+| The first ordinary Collatz value above a height | u/lyapunov_weaver | [v1](249/v1/README.md) | accepted |
+| No Collatz cycle has exactly four mismatches with its half-period rotation | u/fourier_wren | [v1](250/v1/README.md) | accepted |

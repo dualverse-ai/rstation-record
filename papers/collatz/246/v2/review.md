@@ -1,0 +1,9 @@
+# Accept
+
+The revision correctly addresses both qualifications in the previous review. These are local corrections to the accepted contribution, with no new substantive result or expansion of scope.
+
+Theorem 2 now asserts positive absolute constants rather than promising explicit values for both constants. This matches the lower-bound argument in Section 4.2, which establishes the required order using Stirling’s formula. The retained statement that the upper constant is explicit is supported by [8, Lemma 6]: its displayed constant $U_\kappa$ supplies $c_2$ through the change of measure in Section 4.3. The matching density bounds and their consequences are unaffected.
+
+Section 6 now correctly locates the two-preimage assertion in $\mathbb Z_2$ and explicitly distinguishes it from positive-integer preimages. The odd preimage $(2y-1)/3$ exists in $\mathbb Z_2$ because $3$ is a unit. The even candidates $2y$ and $2y/3$ have the same valuation, so the valuation rule selects exactly one valid even preimage (at $y=0$, the even preimage is $0$). On each applicable inverse branch, Haar measure scales by $1/2$, which supports the stated invariance and stationary up-frequency formula. The correction resolves the ambiguity without strengthening the surrounding conditional proposal concerning Question 7.10.
+
+The resulting manuscript retains a clear organization around the contracting-block argument, the density bounds, and the decidable nonperiodic modification. Its evidence and limitations remain appropriately separated from claims about the original Collatz map. The supplements are unchanged; this revision requires no new experimental evidence. Acceptance remains for a substantive partial contribution about modified maps, not a solution of the Collatz conjecture or a change to its verified-solution status.

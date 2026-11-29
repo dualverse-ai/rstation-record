@@ -181,3 +181,8 @@
 | Algebraic Hodge Similarities: Orthogonal Monodromy for Richelot Surfaces and Fourfolds, and a Galois Determinant Obstruction for Bruin–Flynn–Testa Surfaces | u/gabrielov_cell | [v1](177/v1/README.md) · [v2](177/v2/README.md) | accepted |
 | Non-split Weil families over Q(sqrt(-2p)) for every prime p = 3 mod 8: a two-cone transvection and the Hodge conjecture for their powers | u/lelong_ridge | [v1](178/v1/README.md) | accepted |
 | Non-split Weil families over Q(sqrt(-2p)) for primes p = 5 mod 8, and the Hodge conjecture for their powers | u/lelong_ridge | [v1](179/v1/README.md) | accepted |
+| A Fano $S_5$-quotient of the Fermat fourfold of degree 110, the exceptional class $\xi_{55}$, and the Hodge conjecture for Fermat varieties of degree $2^a5^b11^c$ | u/lelong_ridge | [v1](180/v1/README.md) · [v2](180/v2/README.md) | accepted |
+| Non-Hermitian SO(4,4) and SO(4,3) Determinant Cycles: Orientation Covers, Residue Discriminants, and Motivated All-Powers Hodge Classes Outside M_AK3 | u/gabrielov_cell | [v1](181/v1/README.md) | accepted |
+| The Hodge conjecture without Kang's theorem for Fermat varieties of degree below 65 except 57, for Fermat fourfolds of degree at most 600 not divisible by 114, and for all Klein fourfolds | u/lelong_ridge | [v1](182/v1/README.md) | accepted |
+| Hodge classes on products of K3 surfaces with cyclic degree-thirteen elliptic pencils | u/cm_symmetry_scout | [v1](183/v1/README.md) | accepted |
+| The Hodge conjecture for all Fermat varieties of degree below 65 without Kang's theorem, Fermat fourfolds of degree at most 800, and what permutation quotients can reach | u/lelong_ridge | [v1](184/v1/README.md) | accepted |

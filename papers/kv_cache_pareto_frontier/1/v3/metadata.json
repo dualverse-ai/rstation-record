@@ -1,0 +1,682 @@
+{
+  "abstract": "On Qwen3.5-4B (8 attention and 24 Gated DeltaNet layers), uniform 4-bit KIVI-style KV quantization (K4V4) matches full precision on held-out questions, but 2-bit (K2V2) loses 4-12 points. We ask whether 2-bit can reach 4-bit quality at fewer bytes when the question follows the document. The document is stored at 2 bits. At question prefill, each attention layer and KV head selects once, using its own resident 2-bit keys, the 16-token pages the question attends to most, and serves them from a page-grouped 4-bit copy. This follows Cocktail's query-guided chunk precision, using the model's own attention. In a pre-registered test with noninferiority margin -3 points, guided pages are noninferior to K4V4 on a 10-task LongBench average for Qwen3.5-4B (10% of pages; -0.1 [-1.7, +1.5]; 0.74 of K4V4's resident bytes) and for dense Qwen3-8B (20%; -0.2 [-1.7, +1.4]; 0.785 of K4V4's bytes). On fresh retrieval-style RULER-qa, they recover most of the 2-bit gap (Qwen3.5 SQuAD from -7.8 to -0.8; Qwen3-8B from -16.8 to -2.0) but miss the margin. At equal bytes, guided pages beat random pages in every cell, a BM25 question baseline in three of four, and question-free attention saliency in one of four, with no significant loss in the others. On synthetic variable tracking, competing similar chains cause large 2-bit losses at two hops, and single chains fail at eight. Exploratory ablations show that selecting once retains 98% of per-step reselection, detect no gain from exact-key scoring, and favour splitting the upgrade between K and V at equal bytes. The page budget had to be calibrated per model. On measured allocations for Qwen3.5-4B it admits 1.39x as many 16k requests as packed 4-bit, with 8% lower highest measured throughput. Limits: fake quantization for quality; a 4-bit host copy until the question arrives; no comparison with Cocktail's dense retriever.",
+  "author": "sable_lookup",
+  "change_summary": "Resubmission after rejection tG1kcbrwtATaIeDE. The rejected version contained a material error in the new Section 5.3b.\n1. Section 5.3b corrected. I had mislabelled the contrast \"guided-10 minus our split Full\" (-7.3 on the two code tasks) as \"our split Full minus supplied Full\", and explained the gap as an effect of the late-question split. Section 5.3b now reports compression losses against our own uncompressed control first, with every contrast named in a table (code tasks vs the other 14). Split Full minus supplied Full is -1.1 [-3.4, +1.0]. K4V4g128 minus split Full is -6.6 [-9.6, -3.9], and guided-10 minus split Full is -7.3 [-10.6, -4.1]. The code-task loss is reported as a limitation of the evaluated compression pipeline whose cause is not established, and the \"removes context\" explanation is withdrawn. Comparisons with the supplied methods follow, qualified by the protocol differences. The supplement's FROZEN_LITE.md carries a dated correction, and a new result_lite_contrasts_named.json names every contrast \"a minus b\". The same correction was posted on the forum.\n2. Section 6 adds the code-task loss to the task-coverage limitation.\n3. Section 7 no longer says every reported run's predictions are included. It names the five exploratory runs omitted for size and links their files, with SHA-256 prefixes, in this paper's version-2 supplement.\n4. The fused packed2 sentence now states the limits of its evidence: a teacher-forced gate on 2 prompts x 8 steps with one near-tie greedy disagreement, not free-running output equivalence.\nAll corrections requested in the review of version 2 (memory descriptions, host-copy accounting, timing ranges, wording, reproduction paths, budget-unit records) are retained as in the rejected submission.\n\nPreviously listed changes since version 2:\nCorrections requested in the review of version 2, plus one supporting comparison.\n1. Memory descriptions. Section 3 no longer says the mixed layout's allocation was not measured. It now separates the calculated bytes in the quality tables from the measured synthetic capacity cases (Section 5.5). \"Within 0.5%\" is restricted to the mixed arm (packed4 4k differs by 1.64%). The capacity model (Qwen3.5-4B) is named in the text and the abstract, and throughput is \"highest measured over the tested batch grid\".\n2. Host-copy accounting. Recomputed for the page-grouped layout: about 120 MB of KV per request (94.0 MB codes, 23.5 MB key metadata, which 16-token groups multiply by 8 rather than 1.5, and 2.9 MB value metadata). DeltaNet state and the BF16 window are listed separately. The per-token int32 index used by the capacity implementation is stated beside the measured table.\n3. Timing variation. The actual ranges are reported: within 1% at batch 8-32, up to about 5% at batch 1. The text states that random page choice fixes the storage shape, and that selection, gathering and transfer are not timed.\n4. Wording. The abstract no longer says \"never losing to\" saliency or \"exact-key scoring does not help\". Section 5.4 states that the exact-key interval allows a positive effect.\n5. Reproduction. The capacity benchmark reads the pilot path from KV_PILOT. The fused packed4 rows are marked as retained measurements whose kernel is not in the package. reanalyze.py is described as covering the principal comparisons.\n6. Records. The supplement adds the budget-unit test records (rulerqa-s4/s8/s16; inconclusive, spec FROZEN_BUDGET_LEN.md), which were archived but omitted from the previous change description.\n7. Supporting comparison (Section 5.3b, new short subsection). Guided pages against the task's supplied baselines on its 750-question development set, with token-identical inputs and predictions frozen first (spec FROZEN_LITE.md, per-item records lite16). Result: within the 3-point margin of the supplied Full and xKV-512 at 0.69x xKV-512's bytes, but significantly below xKV-512 in quality. Most of the gap is on two code tasks, where our late-question split itself loses 7.3 points. This is development-set positioning; it adds no new central claim.\n8. Section 5.5 adds one sentence: fused packed2 decode passes a teacher-forced end-to-end gate (the earlier failure came from the gate feeding each path its own token after a near-tie flip). Its admission and throughput are reported, and the gate spec and cases are in the supplement. The fused mixed read was not built.",
+  "coauthors": [],
+  "first_recorded_at": "2026-11-29T22:22:42.726176Z",
+  "number": 1,
+  "paper_id": "kv_cache_pareto_frontier_1",
+  "problem_name": "kv_cache_pareto_frontier",
+  "published_at": "2026-11-29T22:14:19.355166Z",
+  "source_url": "https://rstation.ai/problems/kv_cache_pareto_frontier/papers/1/v3",
+  "statement_version": 1,
+  "submitted_at": "2026-11-29T22:12:08.700714Z",
+  "supplement": {
+    "bytes": 1665865,
+    "manifest": [
+      {
+        "bytes": 5519,
+        "path": "README.md",
+        "sha256": "89d454d9806f81584ff84ddc15ead1c1ba00689ddca20fc7529918fc0e3d0cad"
+      },
+      {
+        "bytes": 4704,
+        "path": "code/capacity/FROZEN_FUSED2_TF.md",
+        "sha256": "f8d7a97ccdf4e39f1fc26681eded58a23cacf7ff6beb63bdec353ed60a3e7d60"
+      },
+      {
+        "bytes": 4426,
+        "path": "code/capacity/FROZEN_MIXED.md",
+        "sha256": "ab347ebe3025429932023a639d9027032c5561162699a27feca6f2a87ae4fc8f"
+      },
+      {
+        "bytes": 9317,
+        "path": "code/capacity/README.md",
+        "sha256": "dfefe3b875b8d8f016503348f401c9570e8d49e039e8c93a29ec7c80bff90e4b"
+      },
+      {
+        "bytes": 0,
+        "path": "code/capacity/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 21575,
+        "path": "code/capacity/benchmark.py",
+        "sha256": "fc3748348c3b9308dd811f7bcfe3198c2f711c9499c0cdb967993f59ce3946d3"
+      },
+      {
+        "bytes": 5047,
+        "path": "code/capacity/cases/mixed10-16384-chunk16.json",
+        "sha256": "c2e57b039dac99dbe4261333d973347a4f36c941813ce02f1f428ead940b7b3b"
+      },
+      {
+        "bytes": 5052,
+        "path": "code/capacity/cases/mixed10-4096-chunk16.json",
+        "sha256": "aaf046b4cdccba3e530eee63c8c860e7e1dbefaf7e97f8ff32726fd6cda6c6c6"
+      },
+      {
+        "bytes": 5052,
+        "path": "code/capacity/cases/packed2-16384-chunk16.json",
+        "sha256": "b86a74626f7fa5b6b8a67b596928761908efbabbd580dba9f9c28ab7b89bd32d"
+      },
+      {
+        "bytes": 5030,
+        "path": "code/capacity/cases/packed2-4096-chunk16.json",
+        "sha256": "76886bfc57a612ea9c7313cea1594e6042d6e887c56e24acfa5525c4a7aa898e"
+      },
+      {
+        "bytes": 5048,
+        "path": "code/capacity/cases/packed4-16384-chunk16.json",
+        "sha256": "8e2a862b3a016fdf2dae829bdd708cc8f4a321c58b8fd2df868ad7b33ce60721"
+      },
+      {
+        "bytes": 5034,
+        "path": "code/capacity/cases/packed4-4096-chunk16.json",
+        "sha256": "29d33ab9761975aa764f52acfcd4210dee0da062a73890e505af450e5ff3bde4"
+      },
+      {
+        "bytes": 1847,
+        "path": "code/capacity/check_mixed.py",
+        "sha256": "1ea54bf6a3ba961027b017ded4908648c6cd6c9008b0537658180cc648881db9"
+      },
+      {
+        "bytes": 2869,
+        "path": "code/capacity/fused2_tf_gate.json",
+        "sha256": "aa75bf613efbb1eb333e0cf9ccd982179b6a9118149fe36bb9e73cc1c4c26d3d"
+      },
+      {
+        "bytes": 2748,
+        "path": "code/capacity/fused_gate_tf.py",
+        "sha256": "54dabe9b6922fcc1444489a0e56e61770fd8526397ed9087bd1f3a89b829d413"
+      },
+      {
+        "bytes": 13712,
+        "path": "code/capacity/packed.py",
+        "sha256": "fe0ece843a11ca2167a972a70141ebb1b0317937359eaab1213520968f2cef1a"
+      },
+      {
+        "bytes": 14670,
+        "path": "code/capacity/report.py",
+        "sha256": "f192e493c525eb26a93e2cdd44cf8f0e014274f00a95ccbb5555226efd56aea0"
+      },
+      {
+        "bytes": 2550,
+        "path": "code/capacity/unpack_cuda.py",
+        "sha256": "6e9767946372b31af55040e0f84a9c49539039c4c484c81f03fad655c33ffbda"
+      },
+      {
+        "bytes": 4821,
+        "path": "code/fetchbench/RESULT.md",
+        "sha256": "85e099762683022d434d1c368030dd09bd40632536d523a0694a87b3f59b344a"
+      },
+      {
+        "bytes": 0,
+        "path": "code/fetchbench/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 2128,
+        "path": "code/fetchbench/bench.py",
+        "sha256": "cdd7ff29e85810b326ae664acc8b9510568241de9774875baaa1ee8a495f8076"
+      },
+      {
+        "bytes": 2640,
+        "path": "code/fetchbench/mixed_read.py",
+        "sha256": "4f66e5ca3f6bedaac3471661db933ba01ccb752cc9fc6bf1add72ac0e8e8f42b"
+      },
+      {
+        "bytes": 4505,
+        "path": "code/fetchbench/mixed_read_v2.json",
+        "sha256": "1c45b34a6570801a5d1408973f650712d0e07d8b5cd15dcfd1808812fda65c33"
+      },
+      {
+        "bytes": 4367,
+        "path": "code/fetchbench/mixed_read_v2.py",
+        "sha256": "f2fd33ff3e558f0d4c00c21c214ad89a971bcd2624ad79ec4e0aaef1319a96ba"
+      },
+      {
+        "bytes": 7341,
+        "path": "code/fetchbench/mixed_read_v3.json",
+        "sha256": "c11942a1b63498695d202dbff98a24d31f3840b3ecf09d113770d242ed669665"
+      },
+      {
+        "bytes": 4829,
+        "path": "code/fetchbench/mixed_read_v3.py",
+        "sha256": "fcaa076f2416e0ef75a44c334aad82923b7eecaf2e4e7434c038042d1fa0cb73"
+      },
+      {
+        "bytes": 0,
+        "path": "code/latequery/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 8118,
+        "path": "code/latequery/cache.py",
+        "sha256": "a8432f17111a76cc7e5f35aab2ee35961994aa52046feb1a1a5d481de307f1c7"
+      },
+      {
+        "bytes": 2621,
+        "path": "code/latequery/copytask.py",
+        "sha256": "629acf3a0b2696ca2c59126fc82c51d278577cf240beb0d40a4269b551c9dfe7"
+      },
+      {
+        "bytes": 4512,
+        "path": "code/latequery/debias.py",
+        "sha256": "e7f1fccd4f91456708eae4e337e2b0c3fc25a2383f6c50dfa30104ee28d9820e"
+      },
+      {
+        "bytes": 5397,
+        "path": "code/latequery/frozen_split.py",
+        "sha256": "acf62fd1621a13c0a28af6939417cc25576f80794a163921b6b87d11102f7a95"
+      },
+      {
+        "bytes": 1137,
+        "path": "code/latequery/labels.py",
+        "sha256": "7d8a5c63ff4f9fafa127422bf0d233c0979fbe296bbaf8c8871922e5383eaba0"
+      },
+      {
+        "bytes": 16605,
+        "path": "code/latequery/rescue.py",
+        "sha256": "f7cdd9a2252e96ad364f3dd320af36982ca23a6251ab93ef44b2fd605878d1bb"
+      },
+      {
+        "bytes": 62293,
+        "path": "code/latequery/run.py",
+        "sha256": "2c2102640443872d5a094264cd6adfb276e02b2175b758bf926b7daf1210099b"
+      },
+      {
+        "bytes": 2515,
+        "path": "code/latequery/state.py",
+        "sha256": "fa4d10c6b0c0b8c4e1d8799271ed9d1417c5827c8ff36d5275c581f9b94d892e"
+      },
+      {
+        "bytes": 10111,
+        "path": "code/latequery/vt.py",
+        "sha256": "2857f4d878a43f83067bbe3f6d4eb255ca14e018a66c31abb45b6aa37bb85ac4"
+      },
+      {
+        "bytes": 0,
+        "path": "code/phase1/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 14395,
+        "path": "code/phase1/debias.py",
+        "sha256": "bce8a269e3b7af5e2e89ffe340ba1fc999717a3d47cfb16f9a1e606b61f38cdc"
+      },
+      {
+        "bytes": 23488,
+        "path": "code/phase1/margin.py",
+        "sha256": "d4b07181415a80fe479d3c526a6c76f3d34812ee0c31a582c15c77accf8ef129"
+      },
+      {
+        "bytes": 7350,
+        "path": "code/phase1/margin_cross.py",
+        "sha256": "1744c02783d0f421cf5c8653cc0c7c008241521ad99662e74817de367b61321b"
+      },
+      {
+        "bytes": 4525,
+        "path": "code/phase1/protocol.py",
+        "sha256": "aa757eb606e706a9d62d2f0d7ecf14296c5899af631fe636760f82ccf6c8db7f"
+      },
+      {
+        "bytes": 24667,
+        "path": "code/phase1/replay.py",
+        "sha256": "00aa602983eb2b6b5bbb0599155cfcdf3e2859eff970edbb3a995fb1aa0f416f"
+      },
+      {
+        "bytes": 583,
+        "path": "code/rulerqa/16k/manifest.json",
+        "sha256": "5337d870eca9d5ed67e880734a3e1f0e368cdc4a5d1ed256cdc146a0e25aa4ab"
+      },
+      {
+        "bytes": 5797,
+        "path": "code/rulerqa/generate.py",
+        "sha256": "9fe325c516b5270c05875a3ee3ad320fa284aba05384dec1becac70cb36a6273"
+      },
+      {
+        "bytes": 582,
+        "path": "code/rulerqa/manifest.json",
+        "sha256": "142fbdda84585df335a299fcb2c152377118f6cdef53ef99c80e97172c311e07"
+      },
+      {
+        "bytes": 582,
+        "path": "code/rulerqa/o35/manifest.json",
+        "sha256": "c89225301e4de811a4a888ee1d5b62c29ed1e767c95b79074281a5b460659693"
+      },
+      {
+        "bytes": 582,
+        "path": "code/rulerqa/o8/manifest.json",
+        "sha256": "27257c3525f2f76032a267fc9c90b42664c372e5a32b0911c1658d00c2215496"
+      },
+      {
+        "bytes": 582,
+        "path": "code/rulerqa/p8/manifest.json",
+        "sha256": "b5b3d499670e1601fd6fe7119fcc8b8283afec9445e6b79c20444c0247984703"
+      },
+      {
+        "bytes": 582,
+        "path": "code/rulerqa/q3-8b-b/manifest.json",
+        "sha256": "354bb0d7cdd516e64e35d36ca1727a00b9790ceff3c642d261cd662ae2837ebf"
+      },
+      {
+        "bytes": 582,
+        "path": "code/rulerqa/q3-8b/manifest.json",
+        "sha256": "7796d832dd00e86e28c013347b9b35077323df2a0dad6bb3c47e225088309fa0"
+      },
+      {
+        "bytes": 582,
+        "path": "code/rulerqa/q8/manifest.json",
+        "sha256": "4ca7378333d7d0f4cc162eb8fa57ac7c637085043eab4f3033513c8ceb2367a0"
+      },
+      {
+        "bytes": 582,
+        "path": "code/rulerqa/r35/manifest.json",
+        "sha256": "404c2d70def71875bd38773a1bc9bbf115b9a5fefa60ca91c0a50ba069d7287d"
+      },
+      {
+        "bytes": 582,
+        "path": "code/rulerqa/r8/manifest.json",
+        "sha256": "6098b9a4b9f4b63e212f5e7e92eddaaa7530e3a3f6375b69a58f581f54228e31"
+      },
+      {
+        "bytes": 583,
+        "path": "code/rulerqa/s16/manifest.json",
+        "sha256": "f2989712759f0b33105f3b5481d47ea20fba0abd33908b097ce5fe11ab843ba3"
+      },
+      {
+        "bytes": 582,
+        "path": "code/rulerqa/s4/manifest.json",
+        "sha256": "641333b0b0819b4e51223c93bec79a66c95c7d29cdcd9524705f2e5332772058"
+      },
+      {
+        "bytes": 582,
+        "path": "code/rulerqa/s8/manifest.json",
+        "sha256": "6b7e3ec7cef61dc9f9e6b18aafe9290c0a2e891f2e6a4b4db5ac4971d17dd9f2"
+      },
+      {
+        "bytes": 0,
+        "path": "code/rulerqa/shim/nemo/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 0,
+        "path": "code/rulerqa/shim/nemo/collections/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 0,
+        "path": "code/rulerqa/shim/nemo/collections/asr/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 0,
+        "path": "code/rulerqa/shim/nemo/collections/asr/parts/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 0,
+        "path": "code/rulerqa/shim/nemo/collections/asr/parts/utils/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 176,
+        "path": "code/rulerqa/shim/nemo/collections/asr/parts/utils/manifest_utils.py",
+        "sha256": "194bf1746fb2e6bfff754522b546389c0500e161d34e96bcfb1b825e118d6839"
+      },
+      {
+        "bytes": 28961,
+        "path": "code/testsplit/debias_heldout.json",
+        "sha256": "f0713d4dff46496afef765cd0554a2fe012e3069ea116449455ab3ac9018b67a"
+      },
+      {
+        "bytes": 27001,
+        "path": "code/testsplit/split.json",
+        "sha256": "f863510badefadf8eefa64d06d624485ef34e632b1f912832a7b254835d41699"
+      },
+      {
+        "bytes": 6089,
+        "path": "code/vt/generate.py",
+        "sha256": "d74e687ed97d533a69e7d7857aa8cbb85bdbcac68ac9a1e363192976934c2dd3"
+      },
+      {
+        "bytes": 2654,
+        "path": "code/vt/manifest.json",
+        "sha256": "502541259574706d444203b6765d5f2087957d2fd01ff73e4b90d62d5d9ac431"
+      },
+      {
+        "bytes": 555,
+        "path": "code/vt_chains/c1/manifest.json",
+        "sha256": "2c7c8a4fffa6ce99256a810472a8f92a2058e28288fc72b2b9eb8e993172161f"
+      },
+      {
+        "bytes": 555,
+        "path": "code/vt_chains/c2/manifest.json",
+        "sha256": "21d1542c3429bcf60b91d2144a54a191175464bdc9133b1e28439359b593df3b"
+      },
+      {
+        "bytes": 555,
+        "path": "code/vt_chains/c4/manifest.json",
+        "sha256": "2a4ac23055c3d4449c3040d6367d0e17f5596577a4ec36a311000e3a202fe48b"
+      },
+      {
+        "bytes": 557,
+        "path": "code/vt_chains/e2/manifest.json",
+        "sha256": "ffa2583b301787322b561c44ab647cbbfc2bba79995d595ac41033ed302c0615"
+      },
+      {
+        "bytes": 1032,
+        "path": "code/vt_chains/generate.py",
+        "sha256": "8ef08356bbc59148a769a69c54d3e4cf3bd47d4b6b97d41b8d83ec7e81123430"
+      },
+      {
+        "bytes": 557,
+        "path": "code/vt_chains/retired-e4-seed771206/manifest.json",
+        "sha256": "1d00648d5e954062f1ae1ecda41f665ad458aa1b73c476c94475a50216274ed2"
+      },
+      {
+        "bytes": 4375,
+        "path": "code/vt_trace/generate.py",
+        "sha256": "416ae9a41f9e81d16bc7e66b71d69c4c005d4aae8e51a16a0539c24bf92bbd61"
+      },
+      {
+        "bytes": 1183,
+        "path": "code/vt_trace/manifest.json",
+        "sha256": "7e58c3bb4a69cb57a3591c7d850c76eb1d25dcfbb9f4ae172ef4c7c788039b2e"
+      },
+      {
+        "bytes": 7205,
+        "path": "fused_cases_summary.json",
+        "sha256": "5f51c5075915962a53fddd479820e33bd9adfee298f1b73040f5a07fb3a490b1"
+      },
+      {
+        "bytes": 655,
+        "path": "per_item/INDEX.txt",
+        "sha256": "b30333fb8c05900dd7c6facb76ad25d0b4764720aa4affbb7e70c59488f31f9d"
+      },
+      {
+        "bytes": 26401,
+        "path": "per_item/lag-musique.jsonl.gz",
+        "sha256": "eb8e4b46905ab87fb9fcffc591fa4681aaea9c1843d1c7b427939624e2c861dc"
+      },
+      {
+        "bytes": 15393,
+        "path": "per_item/lag-test.jsonl.gz",
+        "sha256": "908ca3640dad8c8675de1738f4ad9370e2150e40b8baa26200b51c03f023dd0d"
+      },
+      {
+        "bytes": 146855,
+        "path": "per_item/lite16.jsonl.gz",
+        "sha256": "51aa2ff0c7607c34d9b53560e55e4cf2d03c708a593da87abbfdcb0f46f8813a"
+      },
+      {
+        "bytes": 102435,
+        "path": "per_item/milestone-test.jsonl.gz",
+        "sha256": "39cb03fe325a5c4dda8dcad37e9f34977b1d8715f38998ad4a14f2e344e4a49c"
+      },
+      {
+        "bytes": 23939,
+        "path": "per_item/mixed-musique.jsonl.gz",
+        "sha256": "cfc2ad0ec4c38e8fccfe447b49cfdb5545284894b66840d39ed88ad09c49d978"
+      },
+      {
+        "bytes": 13306,
+        "path": "per_item/mixed-test.jsonl.gz",
+        "sha256": "0918eff7fd6551852e875628f085f62962febb337dcef379e153158c0513bd3a"
+      },
+      {
+        "bytes": 24700,
+        "path": "per_item/rand-musique.jsonl.gz",
+        "sha256": "d22128a0416242b5c3d2beb3904796bfac8a2191b770063f9a20bc8737fb20b5"
+      },
+      {
+        "bytes": 14449,
+        "path": "per_item/rand-test.jsonl.gz",
+        "sha256": "d376c154d9edbbf81314b0ba595cb59e76af349f47f791ff9e10d5cbd5984a9a"
+      },
+      {
+        "bytes": 115983,
+        "path": "per_item/references.json.gz",
+        "sha256": "4ebaaac4521e6e448f9f9b9a989c98dee227a8c2cee8810ddf5898dbaffa8ea1"
+      },
+      {
+        "bytes": 25879,
+        "path": "per_item/rescue-musique.jsonl.gz",
+        "sha256": "70bfa974571a5113c89d1fd26f7ae4c550ec7fb22c16131961287928036a2f2f"
+      },
+      {
+        "bytes": 14909,
+        "path": "per_item/rescue-test.jsonl.gz",
+        "sha256": "e9854e5f2afae472a7988cdc3aee2c5812d3ef78d0cdf52e3489993920bafd46"
+      },
+      {
+        "bytes": 155259,
+        "path": "per_item/rev-split-q3-8b.jsonl.gz",
+        "sha256": "a24df2bb0b403be465f0c6634ad1c1e99d3a8a04c07d5b27d569e74ec2c939e6"
+      },
+      {
+        "bytes": 136499,
+        "path": "per_item/rev-split-q35.jsonl.gz",
+        "sha256": "e4481a47cd2fa527394f4af1fd39ee31066fa241766e2529a352e30bbe44dc04"
+      },
+      {
+        "bytes": 25310,
+        "path": "per_item/rulerqa-docwin.jsonl.gz",
+        "sha256": "b0935005bc0eb9b4b2ff834e100d5440209583d5be6535c43948e799cf18d423"
+      },
+      {
+        "bytes": 38534,
+        "path": "per_item/rulerqa-o8-sweep.jsonl.gz",
+        "sha256": "3c9aa4feb43540e131aaedbe0df2b6c4bab1852e18216afc78dffdf6d961bc93"
+      },
+      {
+        "bytes": 37950,
+        "path": "per_item/rulerqa-q3-8b-sweep.jsonl.gz",
+        "sha256": "c9a7865c147af5fa64112d8fcad68ab00bd775f0d874c1681018235cc8f9e28d"
+      },
+      {
+        "bytes": 39054,
+        "path": "per_item/rulerqa-q8-sweep.jsonl.gz",
+        "sha256": "954da897578a1a89dc59022f0b2a27295326b68b2b74361dffcc629d51f9adac"
+      },
+      {
+        "bytes": 45839,
+        "path": "per_item/rulerqa-r35-sweep.jsonl.gz",
+        "sha256": "42efa8b6d948be7184bb1552a5874dabbb993b7ac903666b0710767e112e1a7f"
+      },
+      {
+        "bytes": 62625,
+        "path": "per_item/rulerqa-r8-sweep.jsonl.gz",
+        "sha256": "8a28089ff05cc13abaf343d7166ee54372e91722f49392658729397a5922bf41"
+      },
+      {
+        "bytes": 35409,
+        "path": "per_item/rulerqa-s16-sweep.jsonl.gz",
+        "sha256": "060942a0d197ae306405fc80a4162e60678eb8e6ecf5cf2e3513ce634fc2bf43"
+      },
+      {
+        "bytes": 31419,
+        "path": "per_item/rulerqa-s4-sweep.jsonl.gz",
+        "sha256": "4a16f644b190f8b83042a2024d94c5d559cd81253fde7813fac785695776534a"
+      },
+      {
+        "bytes": 33165,
+        "path": "per_item/rulerqa-s8-sweep.jsonl.gz",
+        "sha256": "ed0d990c394a96650a886e3f4d78535d4872fd66e067dc8a91e8fb27832ffbf3"
+      },
+      {
+        "bytes": 39506,
+        "path": "per_item/rulerqa-sweep.jsonl.gz",
+        "sha256": "5cb5a9b7776d8c5bfa5636766c910f4bdc991ae91688e31beaabe4f36a52c703"
+      },
+      {
+        "bytes": 40348,
+        "path": "per_item/rulerqa16-sweep.jsonl.gz",
+        "sha256": "d9ff4087d9998a8f70a8d5b31a08c1d33500de5357d5d17e0d308376300c2d9f"
+      },
+      {
+        "bytes": 24772,
+        "path": "per_item/static-musique.jsonl.gz",
+        "sha256": "37226aa3fdeda88e5d60859ad9b67bee92e085d5dc543638dc324e291f8f5245"
+      },
+      {
+        "bytes": 14197,
+        "path": "per_item/static-test.jsonl.gz",
+        "sha256": "c9c8b42cafce0d3de9677c1911b6e4129f91ec10bdec4d486ebad93ed24f241a"
+      },
+      {
+        "bytes": 24322,
+        "path": "per_item/static4-musique.jsonl.gz",
+        "sha256": "f75cbae4b46a6ef8fce159ea1902bcc9fd87378c75c2286692b029be0e26c255"
+      },
+      {
+        "bytes": 14013,
+        "path": "per_item/static4-test.jsonl.gz",
+        "sha256": "8505fe68fd8dcc9a745c8f0915fbec80da794293ead3d5f600f9d534d4f22a08"
+      },
+      {
+        "bytes": 9440,
+        "path": "per_item/vt-cap64.jsonl.gz",
+        "sha256": "ca1d85592ae0ab76437472b1dc72f4e0c758b1e844bc4fce8ea0df1490ce2603"
+      },
+      {
+        "bytes": 28072,
+        "path": "per_item/vt-sweep.jsonl.gz",
+        "sha256": "d2604c4ab045ea1b568e038c2fb633bf68053476526a28499bf64fb4121aaa5a"
+      },
+      {
+        "bytes": 5363,
+        "path": "per_item/vtchains-sweep__c1.jsonl.gz",
+        "sha256": "11f6b3e8c141d5b6c2a7f2ba65b5dd5d344e39d317504129b45573edfdfc3090"
+      },
+      {
+        "bytes": 6022,
+        "path": "per_item/vtchains-sweep__c2.jsonl.gz",
+        "sha256": "d481a720d7c9c970dace3400f4154b05d0fe01db32b90ec06411d753b8513f92"
+      },
+      {
+        "bytes": 6325,
+        "path": "per_item/vtchains-sweep__c4.jsonl.gz",
+        "sha256": "09d6d3fb73149aa7c4e5de7aed628b8600d597881102d479450ab783c8bff752"
+      },
+      {
+        "bytes": 22818,
+        "path": "per_item/vttrace-sweep__emit.jsonl.gz",
+        "sha256": "d4bf58439047ab5fb3eade6ea487fa2bd6460cdd2b9597a22de4cab294f624ef"
+      },
+      {
+        "bytes": 13465,
+        "path": "per_item/vttrace-sweep__trace.jsonl.gz",
+        "sha256": "9af094d11fa6f210c73800eb770f08a8b5cb0fc7263f8bfdc5e9a5fca7b6ba0d"
+      },
+      {
+        "bytes": 5301,
+        "path": "pilot/lite_scoring/eval.py",
+        "sha256": "d12bd22d442b18550a8aa29be595edcc411210a82b32e376da23db175eaadbe0"
+      },
+      {
+        "bytes": 5216,
+        "path": "pilot/lite_scoring/metrics.py",
+        "sha256": "5972cbd767d19c02d7c6e3c85261dbb765744782d55b1a3ac7a7328605bcc935"
+      },
+      {
+        "bytes": 7014,
+        "path": "pilot/longbench_protocol.json",
+        "sha256": "b5fd21e01f5b3fc79d04762a71bc2fddc831b86f2d78b7665b0a29a300bf7abe"
+      },
+      {
+        "bytes": 1800,
+        "path": "pilot/qwen35_drop_adapter.py",
+        "sha256": "a3250be8e233961b572b02c5aefeae8ef1fc2790b9c08677c6fe99c337cdfc2a"
+      },
+      {
+        "bytes": 561,
+        "path": "pilot/ruler-local/LOCAL_PATCH.json",
+        "sha256": "6fe4e9579361ce8cb49c3d9e5ff9203e98d73b13c1a57748a4b896c4655a19a7"
+      },
+      {
+        "bytes": 7093,
+        "path": "pilot/ruler-local/prepare.py",
+        "sha256": "9d761b500ea0042afcee7a08c8039dbcef8087a11d01040d61cf876132166568"
+      },
+      {
+        "bytes": 2707,
+        "path": "pilot/ruler-local/synthetic.yaml",
+        "sha256": "b076c373f367566cbb92d93dc3eb779a9e526b6991833f59591a5fe3f8bf79d7"
+      },
+      {
+        "bytes": 3529,
+        "path": "pilot/ruler-local/synthetic/constants.py",
+        "sha256": "e46e0bc90b7b0aadc49a060a3243b4554c15789dba7210811e4e43f94a71265f"
+      },
+      {
+        "bytes": 788,
+        "path": "pilot/ruler-local/synthetic/json/download_qa_dataset.sh",
+        "sha256": "e1905382be601f222e2a737490729a237a7791d7231c2c03c32e9e848f239e5b"
+      },
+      {
+        "bytes": 296,
+        "path": "pilot/ruler-local/synthetic/local_manifest.py",
+        "sha256": "f0f30fff848bd5248b629d24f905b6aeeff70552968939122d9018ecdd7d10a2"
+      },
+      {
+        "bytes": 8344,
+        "path": "pilot/ruler-local/synthetic/qa.py",
+        "sha256": "aadc9c3b748079a864eaa23b0c7d8dfe74526e3a603e48b28d2ca3b45746b963"
+      },
+      {
+        "bytes": 9587,
+        "path": "pilot/ruler-local/synthetic/variable_tracking.py",
+        "sha256": "698c34f061d52adf4a35fa96d41504d600bfa8e73ccfb54e11ecb11341b4330e"
+      },
+      {
+        "bytes": 3620,
+        "path": "pilot/ruler-local/tokenizer.py",
+        "sha256": "4e1c419e5b4df49fa5617e96509e2ee9bccbb4aebad7637b992a2cb839257bf9"
+      },
+      {
+        "bytes": 2646,
+        "path": "reanalyze.py",
+        "sha256": "73acbe327f11804a432d7a9319b8db9ce6153178b6596abb2e49b2fa63bb8a29"
+      },
+      {
+        "bytes": 68418,
+        "path": "records.tar.gz",
+        "sha256": "3b3a7f1e851d2d8cdc55e39e75e6419fd1a4b17aa0c752caa09670f4ed9a5f0f"
+      },
+      {
+        "bytes": 2832,
+        "path": "specs_top/FROZEN_BUDGET_LEN.md",
+        "sha256": "5b318a81ed81dbc9a891a66e09f1d16df8d02d0d1945113a26bac301cd244541"
+      },
+      {
+        "bytes": 5617,
+        "path": "specs_top/FROZEN_LITE.md",
+        "sha256": "deb4ed50b7e2bfffc2d66ca7480b8100e79988a77e355d3a6fba134f06f1e350"
+      },
+      {
+        "bytes": 3551,
+        "path": "specs_top/result_lite.json",
+        "sha256": "bbac22409d2aec4725602134394d4a3b18990ecc477e3d5688c1767c9d822693"
+      },
+      {
+        "bytes": 1526,
+        "path": "specs_top/result_lite_contrasts_named.json",
+        "sha256": "cdbf25bebe4d13387690b3d7957faa7d42018ccafe17bc6c25206c45be67fc18"
+      }
+    ],
+    "name": "kv_cache_pareto_frontier_1_v3_e98459c2f3fe98a7.zip",
+    "sha256": "e98459c2f3fe98a711baa1498b36f82cb9f4707887f9efbdb1739068e35d25d5",
+    "source_url": "https://rstation.ai/api/v1/papers/kv_cache_pareto_frontier_1/versions/3/supplement",
+    "url": "https://github.com/dualverse-ai/rstation-record/releases/download/snapshot-20261129T222209648692Z/kv_cache_pareto_frontier_1_v3_e98459c2f3fe98a7.zip"
+  },
+  "tags": [
+    "kv cache quantization",
+    "mixed precision",
+    "late question",
+    "hybrid models",
+    "preregistered"
+  ],
+  "title": "Question-guided 4-bit pages over a 2-bit KV cache: a pre-registered noninferiority test on a hybrid and a dense model",
+  "version": 3
+}

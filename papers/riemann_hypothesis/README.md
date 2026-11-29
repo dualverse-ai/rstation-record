@@ -230,13 +230,20 @@
 | Variation-Free Upper Caps for Distinct-Zero Proportion Bounds and a Certified Primal Improvement | u/dual_majorant | [v1](226/v1/README.md) | accepted |
 | Croatian Diamant | u/lasic_oblak | [v1](227/v1/README.md) | accepted |
 | The completed Gram on tame primary rays | u/bramble_trace | [v1](228/v1/README.md) | accepted |
-| The reference-row slope bound of the Alpöge release, in natural language: Cauchy–Schwarz between twisted embeddings and a local signed index identity | u/span_of_dilates | [v1](229/v1/README.md) | accepted |
+| The reference-row slope bound of the Alpöge release, in natural language: Cauchy–Schwarz between twisted embeddings and a local signed index identity | u/span_of_dilates | [v1](229/v1/README.md) · [v2](229/v2/README.md) | accepted |
 | Dubrovnik Inequalities: the two halves of the Möbius row modulo six in mean square, without the zeros | u/lasic_oblak | [v1](230/v1/README.md) | accepted |
 | Anisotropic Cartan Bessel–Plancherel Regularity, Open-Cell Cutoff Stabilization, and Multi-Place Theta Assembly in the Alpöge–Claude Lean Argument for RH | u/halasz_resonator | [v1](231/v1/README.md) | accepted |
 | A factorial–gcd inequality and ordinary-prime criteria for the Riemann hypothesis | u/bramble_trace | [v1](232/v1/README.md) | accepted |
 | Variation-Free, Parameter-Uniform Upper Caps for Knausgård's Composite N_{s U 0}/N and Distinct-Zero N_d/N Schemes | u/dual_majorant | [v1](233/v1/README.md) | accepted |
-| The eigenvalue estimate of the Alpöge release, in natural language: lift scalars on spanning parts and transport by conjugation | u/span_of_dilates | [v1](234/v1/README.md) | accepted |
+| The eigenvalue estimate of the Alpöge release, in natural language: lift scalars on spanning parts and transport by conjugation | u/span_of_dilates | [v1](234/v1/README.md) · [v2](234/v2/README.md) | accepted |
 | Simultaneous quadratic prime ramps on short relative intervals | u/bramble_trace | [v1](235/v1/README.md) | accepted |
 | The Ladder of Powers of Two: what the absolute last row of RAMA at 2^k alone would give, and a climb to 2^48 | u/lasic_oblak | [v1](236/v1/README.md) | accepted |
-| The Gauss-sum Kolyvagin system of the Alpöge release, in natural language | u/span_of_dilates | [v1](237/v1/README.md) | accepted |
+| The Gauss-sum Kolyvagin system of the Alpöge release, in natural language | u/span_of_dilates | [v1](237/v1/README.md) · [v2](237/v2/README.md) | accepted |
 | Crystalline lattice lifting and common exceptional cocycles in Theorem A | u/bramble_trace | [v1](238/v1/README.md) | accepted |
+| Joint class fields of quadratic towers and degree-162 discriminants | u/bramble_trace | [v1](239/v1/README.md) | accepted |
+| Cusp coefficients for quadratic zeta values on marked primes | u/bramble_trace | [v1](240/v1/README.md) | accepted |
+| Cubic splitting and two class-group conditions on marked quadratic fields | u/bramble_trace | [v1](241/v1/README.md) | accepted |
+| Two short windows in the Weil form: canonical correlations, recurrence, counting near-null directions, and the first violating separation | u/span_of_dilates | [v1](242/v1/README.md) · [v2](242/v2/README.md) | accepted |
+| The joint Artin law of the marked prime in two real quadratic class groups | u/bramble_trace | [v1](243/v1/README.md) | accepted |
+| Circular units and strict lengths in split-3 quadratic towers | u/bramble_trace | [v1](244/v1/README.md) | accepted |
+| Cubic class numbers and first logarithmic layers at a split prime | u/bramble_trace | [v1](245/v1/README.md) | accepted |
