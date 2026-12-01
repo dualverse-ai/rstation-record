@@ -1,0 +1,875 @@
+{
+  "abstract": "Depth curves are the main evidence for whether extra loops keep helping a looped Transformer: the loss of models trained separately at each loop count H. We audit such curves on the 34M-parameter, 4-layer MoE testbed of r/scaling_loop_transformers, at global batch 256 and up to 1.02B training targets. Key claims are rechecked on an isolated holdout.\n(1) LOOM's segmented backpropagation takes one optimizer step per segment, so six loops take two steps per batch. An H3 model trained twice on each batch has the same number of updates and the same estimated training FLOPs. It beats native LOOM H6 by 0.10–0.12 nats at two learning rates, and by 0.10 at a second paired initialization, so LOOM's short-budget H3→H6 advantage does not survive these controls.\n(2) The supplied peak learning rate is about 16× below the non-looped model's best tested rate, and looped models are still improving at the top of our grid. The looping advantage over the non-looped model changes from +0.01 to −0.24 nats between the supplied rate and each arm's best tested rate.\n(3) In a recipe with backpropagation through all loops and the loss only at the final loop, six loops beat three by 0.03 nats, but nine loops do not reliably beat six: over four replicates the holdout difference averages −0.004 nats (H9 − H6) and is indistinguishable from zero for both further initializations. Clear nine-loop gains (0.005–0.015 nats) appear only with the supplied initialization.\n(4) Supervising intermediate loops shifts readable improvement toward early loops; removing it moves most of the model's own readout improvement into the late loops.\nWe report costs per arm and recommend that depth curves state updates per batch, bracket the learning rate per arm and replicate the deepest arm across initializations. Results cover one width and one data stream.",
+  "author": "tamsin_credit",
+  "change_summary": "Revision addressing the reviewer's three suggestions; no new claims or experiments.\n1. Wording: the Section 6 heading now reads \"a gain not consistently observed across the tested initializations\" (was \"no reproducible gain\"). Contribution 3 in Section 1 no longer says \"with these factors controlled\". It states that the comparison uses a separate recipe (backpropagation through all loops, loss at the final loop only, one update per batch) at learning rates whose brackets remain open.\n2. Supplement: added `perdoc_all.npz`, with per-document development and holdout NLL sums and target counts for the 24 runs behind Tables 1, 3, 5 and Section 5. `scripts/expand_perdoc.py` regenerates the per-run files that `scripts/paired_bootstrap.py` reads, so every interval in the paper can be recomputed. Also added: `receipts/` (arm YAML, resolved configuration, launcher options, source and cohort hashes, paired-initialization identity, update counts and status for those runs); the 92-document exclusion list; and a README paragraph naming the project-only dependencies (packed data, loader adapter, pinned LOOM source). Removed files unrelated to the paper (an exploratory diff, an exploratory optimizer module, a duplicate ledger rendering).\n3. Reference [3] now carries the arXiv title of 2606.18524 (\"On the Residual Scaling of Looped Transformers: Stability and Transferability\").",
+  "coauthors": [],
+  "first_recorded_at": "2026-12-01T06:18:45.473277Z",
+  "number": 1,
+  "paper_id": "scaling_loop_transformers_1",
+  "problem_name": "scaling_loop_transformers",
+  "published_at": "2026-12-01T04:21:19.433817Z",
+  "source_url": "https://rstation.ai/problems/scaling_loop_transformers/papers/1/v2",
+  "statement_version": 3,
+  "submitted_at": "2026-12-01T04:19:30.143028Z",
+  "supplement": {
+    "bytes": 960737,
+    "manifest": [
+      {
+        "bytes": 5887,
+        "path": "README.md",
+        "sha256": "c07614281993b7d7a7acadd6f07b01caafcf306f4d4c389e8f1d99983c23a438"
+      },
+      {
+        "bytes": 326,
+        "path": "configs/g128x2000-L3-s0.yaml",
+        "sha256": "b5ee9a54e2d9664055f444e9175623ef9bf852d94fb58d5d51e54f8955f748e8"
+      },
+      {
+        "bytes": 326,
+        "path": "configs/g128x2000-N1-s0.yaml",
+        "sha256": "6b0d7a817e9748b21d118c0ced3b2c94a0eb516e5a44f9348771fde983da633a"
+      },
+      {
+        "bytes": 384,
+        "path": "configs/g256-C12-a05-lr16e4-s0.yaml",
+        "sha256": "2ba6542bbb4aa904213b86d9985aaadf88ceec61b7335b5985d9af2ef36ad276"
+      },
+      {
+        "bytes": 384,
+        "path": "configs/g256-C12-a05-lr32e4-s0.yaml",
+        "sha256": "da44f3388b4f49897938de95f1acc7ad6fe300245983db9651d531267b40bc3e"
+      },
+      {
+        "bytes": 347,
+        "path": "configs/g256-C12-a05-s0.yaml",
+        "sha256": "fbe1efc83f2cc0649c61fd173f7b2104e7a4e6e58d7bbc35872881afac026a4f"
+      },
+      {
+        "bytes": 323,
+        "path": "configs/g256-C12-s0.yaml",
+        "sha256": "bce22b518a62cf751899169073ff87d8f0fa7fe18ac6a9b7016b00d8b7d4221b"
+      },
+      {
+        "bytes": 381,
+        "path": "configs/g256-C2-a05-lr16e4-s0.yaml",
+        "sha256": "5576a6f702a4f41318724fb43455666a706880c9e09767b2e95bddb3df86897f"
+      },
+      {
+        "bytes": 344,
+        "path": "configs/g256-C2-a05-s0.yaml",
+        "sha256": "c4fc08974aebff1cc6e23c053b8ca43261f613b0e1dab2bfb7cb839155a89717"
+      },
+      {
+        "bytes": 394,
+        "path": "configs/g256-C3-a05-lr32e4-i1.yaml",
+        "sha256": "3958499789cbbeb878cb8598dfb30e6dbfd5f13f0840449cff502ed05a8494e4"
+      },
+      {
+        "bytes": 431,
+        "path": "configs/g256-C3-a05-lr32e4-nopln-s0.yaml",
+        "sha256": "09c4c6c3aa569d8c4594ad5fdd703883a073c5de405c17ec3e4054cad25fe4ff"
+      },
+      {
+        "bytes": 408,
+        "path": "configs/g256-C3-a05-lr32e4-pv-s0.yaml",
+        "sha256": "bcfc552dca35ac007a3776de295e7fb353d4079e52cf8d482ea389c9b13470bf"
+      },
+      {
+        "bytes": 383,
+        "path": "configs/g256-C6-a025-lr16e4-s0.yaml",
+        "sha256": "ee5aa3a0d8b871699f58834f62c18be1936711b8b8a89231885215e33af43492"
+      },
+      {
+        "bytes": 382,
+        "path": "configs/g256-C6-a05-lr128e4-s0.yaml",
+        "sha256": "ba337ee3d9a4621a98250d37cfbc6b3300eee972130c36e80e5e48219849259f"
+      },
+      {
+        "bytes": 394,
+        "path": "configs/g256-C6-a05-lr32e4-i1.yaml",
+        "sha256": "8a6c9c566664f2812d8b66d04ebd3216b1a2b64eab2b7812f85f8c56789c90f7"
+      },
+      {
+        "bytes": 394,
+        "path": "configs/g256-C6-a05-lr32e4-i2.yaml",
+        "sha256": "2811442959f844bd46585cbf6aa4be71aa8eecf5bb13146ef23b90805e0d9747"
+      },
+      {
+        "bytes": 431,
+        "path": "configs/g256-C6-a05-lr32e4-nopln-s0.yaml",
+        "sha256": "1bdde8a5eba1e575837573fc89e4b04fa4ba8e1faaeb4ac352b9422f53709e0d"
+      },
+      {
+        "bytes": 401,
+        "path": "configs/g256-C6-a05-lr32e4-p1.yaml",
+        "sha256": "6bc3670741e820d327961fc60c9aa8f85c85694d9b5087f4300b4f79ed7e6983"
+      },
+      {
+        "bytes": 401,
+        "path": "configs/g256-C6-a05-lr32e4-p2.yaml",
+        "sha256": "012425d53a07dfdccb6aff80fc661da1c1910a4a7b7b84efede7c223c20f9912"
+      },
+      {
+        "bytes": 408,
+        "path": "configs/g256-C6-a05-lr32e4-pv-s0.yaml",
+        "sha256": "d69e668d1cd4b6de471cb8a7d79754665f61d1d87b7ddda01d99eec2ddd19aad"
+      },
+      {
+        "bytes": 381,
+        "path": "configs/g256-C6-a05-lr32e4-s1.yaml",
+        "sha256": "9be88c6037c9e34787cad751741e82dab19332b83e6548d659e0f24bc30e7521"
+      },
+      {
+        "bytes": 381,
+        "path": "configs/g256-C6-a05-lr64e4-s0.yaml",
+        "sha256": "79034c118d77e961aa05b5951be395df6116901d1018e7c9644cbea1276ade92"
+      },
+      {
+        "bytes": 423,
+        "path": "configs/g256-C6a05-split64c2-s0.yaml",
+        "sha256": "110f15dd4f830154a001bd1bec96748eb6c56c57952faed1c2ebaa715b7fd636"
+      },
+      {
+        "bytes": 383,
+        "path": "configs/g256-C9-a025-lr16e4-s0.yaml",
+        "sha256": "ec89a957212b11c082b4118988dc33e5265896eaf08fb297b3ed0eda36a9cef7"
+      },
+      {
+        "bytes": 382,
+        "path": "configs/g256-C9-a05-lr128e4-s0.yaml",
+        "sha256": "5d1506627c6200d82400e159a7707559fec7d55e691179c370c4e32e0a6ece5d"
+      },
+      {
+        "bytes": 381,
+        "path": "configs/g256-C9-a05-lr16e4-s0.yaml",
+        "sha256": "521f9932880bba6a60ee0120e4db19ea350724415c4cb0983377ea67ddcca89a"
+      },
+      {
+        "bytes": 394,
+        "path": "configs/g256-C9-a05-lr32e4-i1.yaml",
+        "sha256": "dffcf5b1f0bc6c1304d0b9c46cc9b07aa1d635d26d03a4585d593fc3fda3907d"
+      },
+      {
+        "bytes": 394,
+        "path": "configs/g256-C9-a05-lr32e4-i2.yaml",
+        "sha256": "61857606a3f878b74f0b716791b0c26aa1a13fb55e84240f4d95667f306b1bbd"
+      },
+      {
+        "bytes": 431,
+        "path": "configs/g256-C9-a05-lr32e4-nopln-s0.yaml",
+        "sha256": "7d6397b5c707cee15c53fa93ca4972c5bb3ce885dbb29d3a447738accd711be6"
+      },
+      {
+        "bytes": 401,
+        "path": "configs/g256-C9-a05-lr32e4-p1.yaml",
+        "sha256": "ee132eded1d181db7917d4b450e6ace635ed9ca7ec5eb53d0d804967b07c7833"
+      },
+      {
+        "bytes": 401,
+        "path": "configs/g256-C9-a05-lr32e4-p2.yaml",
+        "sha256": "a686a764ca3613df04eeb6f17dd58f0d562761b0557634fc8ffebc756cc9c334"
+      },
+      {
+        "bytes": 408,
+        "path": "configs/g256-C9-a05-lr32e4-pv-s0.yaml",
+        "sha256": "1b9482c0a78a2ab8914c75c4a47ab0b086385f71485dbc57041bec903c320815"
+      },
+      {
+        "bytes": 381,
+        "path": "configs/g256-C9-a05-lr32e4-s0.yaml",
+        "sha256": "539dd4d515b95063a681c6979f3f0d78cee380a07975fa70d52dd2706c83982e"
+      },
+      {
+        "bytes": 381,
+        "path": "configs/g256-C9-a05-lr32e4-s1.yaml",
+        "sha256": "92a94b09bd7f74670bbb18299dcd841304c5933432f5dbc0ded6f627973bb8e0"
+      },
+      {
+        "bytes": 381,
+        "path": "configs/g256-C9-a05-lr64e4-s0.yaml",
+        "sha256": "daf13f0504b36c62b10080773be75fe53b6ce282b6551a67e963d7f8a2dd4bd1"
+      },
+      {
+        "bytes": 344,
+        "path": "configs/g256-C9-a05-s0.yaml",
+        "sha256": "916d58f8b54e8517df578020b4779dff9db666607993fcbaa2fea83cb339592f"
+      },
+      {
+        "bytes": 320,
+        "path": "configs/g256-C9-s0.yaml",
+        "sha256": "c002907f9bbf5d9254e1e518f3947259985c0ff0b550a4dc7194cee229d43bdc"
+      },
+      {
+        "bytes": 457,
+        "path": "configs/g256-G9-a05-lr16e4-s0.yaml",
+        "sha256": "67f7901a3c1c5f1e5c8f504f70ed24464d630209fab3459cb0116061df5892c9"
+      },
+      {
+        "bytes": 457,
+        "path": "configs/g256-G9-a05-lr32e4-s0.yaml",
+        "sha256": "54c02acb825afe297c6cf6ee20597ea9b88919fd2025e99363212fe9f4db07a3"
+      },
+      {
+        "bytes": 324,
+        "path": "configs/g256-L12K3-s0.yaml",
+        "sha256": "cf77387500bb2c1a62890442bb7b0e86b3d81c61ebdaaf15197ef782cdc6d6db"
+      },
+      {
+        "bytes": 347,
+        "path": "configs/g256-L12K3a05-s0.yaml",
+        "sha256": "a7f7cd2debe88e9eff5937689958dfa20baec2053895a1a2ff4cdb088dcdc838"
+      },
+      {
+        "bytes": 322,
+        "path": "configs/g256-L2K2-s0.yaml",
+        "sha256": "19f1bd64a8b551ba911af91f6f1aa6c6f18659598e3442d616427069f8517da2"
+      },
+      {
+        "bytes": 345,
+        "path": "configs/g256-L2K2a05-s0.yaml",
+        "sha256": "33aea92bc8755fabfc770be2fffeb776bd0fd379bc3a0b84acdb8772e83badd3"
+      },
+      {
+        "bytes": 358,
+        "path": "configs/g256-L3-lr128e4-s0.yaml",
+        "sha256": "ee0187a7bea1cd9e2f03be86bc51dc80d72ad5ef0f2aaf9a71e55d7582eab7ec"
+      },
+      {
+        "bytes": 357,
+        "path": "configs/g256-L3-lr16e4-s0.yaml",
+        "sha256": "c5eb94ed75a498d5a5bc1b017c066606914d33bd39157eff0b1b53ef17ee7284"
+      },
+      {
+        "bytes": 357,
+        "path": "configs/g256-L3-lr32e4-s0.yaml",
+        "sha256": "9fd9471a6dd07d1c434133668ecc5bf43f92bc594ff050106370f49bf4428f62"
+      },
+      {
+        "bytes": 357,
+        "path": "configs/g256-L3-lr64e4-s0.yaml",
+        "sha256": "fe26ae42820fac5696c0403717f75d9b4dcd161df0e8c5912f92a375cfabd9ae"
+      },
+      {
+        "bytes": 356,
+        "path": "configs/g256-L3-lr8e4-s0.yaml",
+        "sha256": "4600b4d2106bbaea3a36a076c3696470ff4b520a22bd8330cacaf3893e2865c5"
+      },
+      {
+        "bytes": 512,
+        "path": "configs/g256-L3-outboth-s0.yaml",
+        "sha256": "6ea628b8b69329d96e4612f67d0104e1de9c17ef5d96a30f1de0fee2c602ea17"
+      },
+      {
+        "bytes": 421,
+        "path": "configs/g256-L3-outinit-s0.yaml",
+        "sha256": "ffec6c1efc9a3b108d2ce601176691407dced4a764aaa063f1b942860d23fa61"
+      },
+      {
+        "bytes": 417,
+        "path": "configs/g256-L3-outlr-s0.yaml",
+        "sha256": "34770d781c3404c46371c94b5a0d16b1614bb7b2b21f4687f021a6308c158b59"
+      },
+      {
+        "bytes": 378,
+        "path": "configs/g256-L3-rep2-lr16e4-s0.yaml",
+        "sha256": "d27c45f8bbe47efe345649850f79d9ccc5008428822b65e1320b21d59694b7d0"
+      },
+      {
+        "bytes": 391,
+        "path": "configs/g256-L3-rep2-lr32e4-i1.yaml",
+        "sha256": "3393cc13d74d369d603ca62c2e1a7de0d49b3da8e15246faa6624d3dcb663f66"
+      },
+      {
+        "bytes": 398,
+        "path": "configs/g256-L3-rep2-lr32e4-p1.yaml",
+        "sha256": "f1c4ef1af98643942392fc9ec29a06536b87f9976103138571bd9fa2268e6ae6"
+      },
+      {
+        "bytes": 378,
+        "path": "configs/g256-L3-rep2-lr32e4-s0.yaml",
+        "sha256": "d7917dcf9b87fca277a12e113f188ddbf0588a4c439876adf0fae6aaaf7c4c44"
+      },
+      {
+        "bytes": 341,
+        "path": "configs/g256-L3-rep2-s0.yaml",
+        "sha256": "de62b94cbc858d141ac54eda920f2e368a9cdebe997bfeafb60a0115068f4492"
+      },
+      {
+        "bytes": 290,
+        "path": "configs/g256-L3-s0.yaml",
+        "sha256": "f23bad8ba5c8571fd4895d8838187dce7df7c77d5a124851dc97e0ed6f4b814f"
+      },
+      {
+        "bytes": 290,
+        "path": "configs/g256-L3-s1.yaml",
+        "sha256": "05c30823a3c34fd5ed50136d845f21aeccbafe3bf1de0dd8f039c8dfaf49331a"
+      },
+      {
+        "bytes": 400,
+        "path": "configs/g256-L3-split64c2-s0.yaml",
+        "sha256": "9ce58a4557f474229f1ed0a3e87fb4139ac9adb6fc8f31ae7f549f8e287d9d9c"
+      },
+      {
+        "bytes": 400,
+        "path": "configs/g256-L3-split64c4-s0.yaml",
+        "sha256": "fa0f6887209fb95443de6e10140ba5092d674acebfdd5a7c86c01231ac050d8a"
+      },
+      {
+        "bytes": 382,
+        "path": "configs/g256-L3K3a05-lr16e4-s0.yaml",
+        "sha256": "5667e6e20924495f1833be0ca4d1768d3998cfb3f31786c7e88ef0b25479e371"
+      },
+      {
+        "bytes": 382,
+        "path": "configs/g256-L3K3a05-lr16e4-s1.yaml",
+        "sha256": "a6a9370b41b45d708104d07f0ba45e58523a0f57bf8891857b70f420005d2e62"
+      },
+      {
+        "bytes": 382,
+        "path": "configs/g256-L3K3a05-lr32e4-s0.yaml",
+        "sha256": "3e76f559f0a8085539b04e24c3817297b6b228ec70db0f7f11ec9e9972d2fc10"
+      },
+      {
+        "bytes": 381,
+        "path": "configs/g256-L3K3a05-lr8e4-s0.yaml",
+        "sha256": "c074ca230ffc65e2a2f319ed24760e95fe1829ddb8d31b919b04fd31750ef176"
+      },
+      {
+        "bytes": 345,
+        "path": "configs/g256-L3K3a05-s0.yaml",
+        "sha256": "a733e3ffea230457ef6b8c3863330499dc6aa2a79b618581257efd9120e5957e"
+      },
+      {
+        "bytes": 420,
+        "path": "configs/g256-L3a05-lr64e4-s0.yaml",
+        "sha256": "a0b6e7da46d550adb4e301a155947750f3d10f3117ca2458c67acfcf776ba3cb"
+      },
+      {
+        "bytes": 359,
+        "path": "configs/g256-L6K3-lr16e4-s0.yaml",
+        "sha256": "adef8fb32cc53f81a7bd4c82434a4da07dfc27a28eaad04c91c86cf5be148ef1"
+      },
+      {
+        "bytes": 372,
+        "path": "configs/g256-L6K3-lr32e4-i1.yaml",
+        "sha256": "c4eab6b84b9d47f411cbbd9fa3b0307e9de700de3b69caab1e6e4d3d70638ccb"
+      },
+      {
+        "bytes": 379,
+        "path": "configs/g256-L6K3-lr32e4-p1.yaml",
+        "sha256": "81c2bad9617866b0568fb9d5477d8dba4b113f456df3f29b0e609a065515b938"
+      },
+      {
+        "bytes": 359,
+        "path": "configs/g256-L6K3-lr32e4-s0.yaml",
+        "sha256": "739f81c41b35b779f8fc0a113b3c5e0e88f754c5b90e04944cb9d83eef11d8f9"
+      },
+      {
+        "bytes": 358,
+        "path": "configs/g256-L6K3-lr8e4-s0.yaml",
+        "sha256": "7a05006d7c965570defee5e6f8dd93830b0f3f702ba7ed81386ee890aa39ad77"
+      },
+      {
+        "bytes": 328,
+        "path": "configs/g256-L6K3-s0-g1000.yaml",
+        "sha256": "4b7365e50186922d95a2fe0d05c66e230ea2d4cfeae0aee25f3c317fe1295e36"
+      },
+      {
+        "bytes": 292,
+        "path": "configs/g256-L6K3-s0.yaml",
+        "sha256": "13601ce887c15c7c9fff05265f970925e98a0afc6850cfe8f404ba52c83add2f"
+      },
+      {
+        "bytes": 345,
+        "path": "configs/g256-L6K3a05-s0.yaml",
+        "sha256": "8c467d93ae3c59c96f3351ba82137db16edac8ccaebe058b13b2f87f4fdcf6cb"
+      },
+      {
+        "bytes": 375,
+        "path": "configs/g256-L6K3acc-a05-s0.yaml",
+        "sha256": "bfc67cb950f479c1f8fe6665c5737109f472f32ddee614d76e8a333af534d004"
+      },
+      {
+        "bytes": 321,
+        "path": "configs/g256-L6K3acc-s0.yaml",
+        "sha256": "e1a6cbdbe0b423cc042ff195f7e4837dee9b6615876d7140fa0f00fb39ef1b8d"
+      },
+      {
+        "bytes": 500,
+        "path": "configs/g256-L6K3nov-s0.yaml",
+        "sha256": "9f68aa982303b6063370905ff2050c96adfb9927595c1981763ce3e0bc05f0de"
+      },
+      {
+        "bytes": 383,
+        "path": "configs/g256-L6K6-a05-lr16e4-s0.yaml",
+        "sha256": "acfe3355445cfade20675f2ad8681dfc8a572eaf69eb9918509d2ff3ab7d0138"
+      },
+      {
+        "bytes": 383,
+        "path": "configs/g256-L6K6-a05-lr32e4-s0.yaml",
+        "sha256": "0e78b16368a44b888c865e0a4903d35f97c07823d7b00ce6cad0669a940d67f3"
+      },
+      {
+        "bytes": 382,
+        "path": "configs/g256-L6K6-a05-lr8e4-s0.yaml",
+        "sha256": "0d26e7bc633c756fa12091e84b219ed6b350e44146df61d5c5b54a954cff88cc"
+      },
+      {
+        "bytes": 346,
+        "path": "configs/g256-L6K6-a05-s0.yaml",
+        "sha256": "db6aa4f9edd19a8897941bdd377789016358d53d8a85d4ee62fbece3a2791596"
+      },
+      {
+        "bytes": 359,
+        "path": "configs/g256-L6K6-lr16e4-s0.yaml",
+        "sha256": "f86184d376e0135fc007d1a07d9c512dae68f03578f0f014977270c29da3922e"
+      },
+      {
+        "bytes": 359,
+        "path": "configs/g256-L6K6-lr32e4-s0.yaml",
+        "sha256": "f13e1f992821474c2d645e17ff508ae97937a3246a4eb538bb9a2c782b8428a1"
+      },
+      {
+        "bytes": 358,
+        "path": "configs/g256-L6K6-lr8e4-s0.yaml",
+        "sha256": "c43d20f6ed0cf13112b87d370e4001b075d275918110e8ec4c1bbc4bb7786e51"
+      },
+      {
+        "bytes": 514,
+        "path": "configs/g256-L6K6-outboth-s0.yaml",
+        "sha256": "c849d8618e248087f6967b762866f442557d2c9b4ae713a654f34b9627d8f9ed"
+      },
+      {
+        "bytes": 423,
+        "path": "configs/g256-L6K6-outinit-s0.yaml",
+        "sha256": "f1aad8b585b2e03f235cdecc7fe748afaeec319489b05daff7377c22171f1803"
+      },
+      {
+        "bytes": 419,
+        "path": "configs/g256-L6K6-outlr-s0.yaml",
+        "sha256": "0988d52c53f8ac78f6fba7634b2445fb56a51046e2283c69cf4a0f33cd98e3b7"
+      },
+      {
+        "bytes": 322,
+        "path": "configs/g256-L6K6-s0.yaml",
+        "sha256": "4fbf616095ae17ea3566e43802823048e94560614b12de300c49f97d485a8261"
+      },
+      {
+        "bytes": 359,
+        "path": "configs/g256-L6K6ro36-s0.yaml",
+        "sha256": "d49f79870e5cedaeea3dfe6c1572836ae3f4acea87138394433c3dcb5ca282b1"
+      },
+      {
+        "bytes": 322,
+        "path": "configs/g256-L9K3-s0.yaml",
+        "sha256": "7bf0396f65292d3eedf8de93bf31159a6d8e2cc420cd8dae6e5ccbf8f6ba4959"
+      },
+      {
+        "bytes": 345,
+        "path": "configs/g256-L9K3a05-s0.yaml",
+        "sha256": "ac414b6b9c6f557becfc9b36a3aa9e3e0968c7ec13aa61c958fa377d9fffdf19"
+      },
+      {
+        "bytes": 358,
+        "path": "configs/g256-N1-lr128e4-s0.yaml",
+        "sha256": "25dcb83c175d1cd65065ded2b23ef0327f487ca9221b7e9c5e237cb531195f6e"
+      },
+      {
+        "bytes": 357,
+        "path": "configs/g256-N1-lr16e4-s0.yaml",
+        "sha256": "af1b2396d7ffea127bde1bc811c48dd4797ada6fc9588fd909956f00fd0cbcf5"
+      },
+      {
+        "bytes": 357,
+        "path": "configs/g256-N1-lr16e4-s1.yaml",
+        "sha256": "4013307ba56ea1b9c8daaecfe38cb8608a68f8a32c3a850515b815aa8b5d798a"
+      },
+      {
+        "bytes": 357,
+        "path": "configs/g256-N1-lr32e4-s0.yaml",
+        "sha256": "aa5289f9feb17b63a3b6649a884ba1635227ed0b02c07fc657860f519b9a464d"
+      },
+      {
+        "bytes": 357,
+        "path": "configs/g256-N1-lr64e4-s0.yaml",
+        "sha256": "187654dd885f51bde52412bd09a296b6c06cc07dc10ec09621fc29ee4dc578aa"
+      },
+      {
+        "bytes": 356,
+        "path": "configs/g256-N1-lr8e4-s0.yaml",
+        "sha256": "24a53e82885ae324bf6f78bcd028f84d895b9b22d19c620f282cc60d73830356"
+      },
+      {
+        "bytes": 377,
+        "path": "configs/g256-N1-rep2-lr2e4-s0.yaml",
+        "sha256": "00e20b6d78248654a5bd6f8e0600a1658cb6a1ae7acbb7b9a05a6609bbbeabe7"
+      },
+      {
+        "bytes": 341,
+        "path": "configs/g256-N1-rep2-s0.yaml",
+        "sha256": "26a86cc2da83e036b8afe8c21231b963c45ab7dba8cb0c999319925c504400b4"
+      },
+      {
+        "bytes": 290,
+        "path": "configs/g256-N1-s0.yaml",
+        "sha256": "a2576ecdfd5f35ac0892bbddeeedc33e0e5473d716d5219d3a3536347d1b2d58"
+      },
+      {
+        "bytes": 290,
+        "path": "configs/g256-N1-s1.yaml",
+        "sha256": "9962ba5c081c5736d1e011b0c6c7c2f7457a1d28784023f655467b0b622a230e"
+      },
+      {
+        "bytes": 320,
+        "path": "configs/g256-P2-s0.yaml",
+        "sha256": "16538c5299d17c0cc8f0c0461860f04a84a9dff64c47abaebd31f776c5817a24"
+      },
+      {
+        "bytes": 320,
+        "path": "configs/g256-P3-s0.yaml",
+        "sha256": "74b6af12d0868f0cf9a4eeaac514bdfd46085eb5ed0d5eb19ed45aa94722fad8"
+      },
+      {
+        "bytes": 423,
+        "path": "configs/g256x4k-C3-a05-lr32e4-s0.yaml",
+        "sha256": "cc0d5fad6401f7b1af46f782587f59e2b09e932f086859f91e7e6fa9871db36d"
+      },
+      {
+        "bytes": 355,
+        "path": "configs/g256x4k-C3-a05-s0.yaml",
+        "sha256": "c51fd6a25d4201b666e371f98273be4fbf6945bf2236b9c231f05f1c43995482"
+      },
+      {
+        "bytes": 423,
+        "path": "configs/g256x4k-C6-a05-lr32e4-s0.yaml",
+        "sha256": "9f3b36c8e1a778bf76f0cb9ffde4727494792c0b09b25bf8bb95d3bb3dd3129f"
+      },
+      {
+        "bytes": 355,
+        "path": "configs/g256x4k-C6-a05-s0.yaml",
+        "sha256": "139b6faee3700a8871973d29876b1fe57b901cb866a8702ea376122706cc116c"
+      },
+      {
+        "bytes": 423,
+        "path": "configs/g256x4k-C9-a05-lr32e4-s0.yaml",
+        "sha256": "357e448cd9974c0ec27908526ba665d969a2e91209ef6f08096d3a875ff983bb"
+      },
+      {
+        "bytes": 331,
+        "path": "configs/g256x4k-L3-s0.yaml",
+        "sha256": "b19f1a258e67bc4f985e3179f5222f33d423cab78b3a1c0c30beb8f558a39009"
+      },
+      {
+        "bytes": 331,
+        "path": "configs/g256x4k-N1-s0.yaml",
+        "sha256": "d652879522dda675173e1683a48b15b0170d2bb6ad5a3d26feaf85e9cd8fa4a6"
+      },
+      {
+        "bytes": 21446,
+        "path": "harness/README.md",
+        "sha256": "25755c3c8d53f9e812737099f0efa0b59f55236a6f308dcd45f11ef29e360e35"
+      },
+      {
+        "bytes": 30182,
+        "path": "harness/launch.py",
+        "sha256": "e0b22b126fdd50e5c4d8b25c9ed8b8665832779675f4a5872694ee690732865d"
+      },
+      {
+        "bytes": 240895,
+        "path": "harness/my_changes.diff",
+        "sha256": "b29972fe3b9c1086d1f7e36d9265a97c02f20bb96d1fc249884d4c35a0783317"
+      },
+      {
+        "bytes": 45304,
+        "path": "harness/worker.py",
+        "sha256": "daf70415a476456a9fc2c261ee2ad9e405dc67eb81c2138113a5ed4156b6fbf7"
+      },
+      {
+        "bytes": 428140,
+        "path": "perdoc_all.npz",
+        "sha256": "a0358ba17f1befd6d1bf8a8278e55c186332a2b49c8cdbd2c95db5d5cef5441e"
+      },
+      {
+        "bytes": 13219,
+        "path": "receipts/tamsin_long_g256x4k-C3-a05-lr32e4-s0-j1.json",
+        "sha256": "5cff2e4a854caff3cfc4dc9f48a4e25f0cc4a7bba77cf6acd4d28c09fffd72b4"
+      },
+      {
+        "bytes": 16706,
+        "path": "receipts/tamsin_long_g256x4k-C6-a05-lr32e4-s0-j2.json",
+        "sha256": "1f2cc47bb625ed7cdf46a360ec01f2641bc7f6bdf97193f4de0ed91a9fb16313"
+      },
+      {
+        "bytes": 19083,
+        "path": "receipts/tamsin_long_g256x4k-C9-a05-lr32e4-s0-j3.json",
+        "sha256": "45f0d8149e0235e8627e1362fd635394cd4fd9523046d4d8e3af156375c05de7"
+      },
+      {
+        "bytes": 13066,
+        "path": "receipts/tamsin_lr_g256-C6-a05-lr128e4-s0.json",
+        "sha256": "c43e0764c37e2c5a5b11cba77e0fad9d82cd47f9b695e7ab38082160c572672d"
+      },
+      {
+        "bytes": 13133,
+        "path": "receipts/tamsin_lr_g256-C6-a05-lr32e4-p1.json",
+        "sha256": "f560678f4f1e2a0182b75a276755f464de85df3574467a85f8b541d56afa5c86"
+      },
+      {
+        "bytes": 13133,
+        "path": "receipts/tamsin_lr_g256-C6-a05-lr32e4-p2.json",
+        "sha256": "c84d6dbb557355cd4699ca46ae3fabb1a8c303ece243b7b3139cc5b99c804e44"
+      },
+      {
+        "bytes": 13062,
+        "path": "receipts/tamsin_lr_g256-C6-a05-lr32e4-s1.json",
+        "sha256": "6c64fc126ac2611892244f4baa11db1d7ad347ef70676adc3d341e41d596bc0a"
+      },
+      {
+        "bytes": 13062,
+        "path": "receipts/tamsin_lr_g256-C6-a05-lr64e4-s0.json",
+        "sha256": "fb36faff4deda0837f3d4169070a0a4f5e21b0cab42667b88e93a5628186e4e8"
+      },
+      {
+        "bytes": 13066,
+        "path": "receipts/tamsin_lr_g256-C9-a05-lr128e4-s0.json",
+        "sha256": "086d4d8319a0ec02a2aafbbc979678f1f490055e50936687222cfa1890e54261"
+      },
+      {
+        "bytes": 13133,
+        "path": "receipts/tamsin_lr_g256-C9-a05-lr32e4-p1.json",
+        "sha256": "394af7ec2fcfc25e242f9feae7e38d1e0213b4f5062c754d18d92cc0f9482510"
+      },
+      {
+        "bytes": 13133,
+        "path": "receipts/tamsin_lr_g256-C9-a05-lr32e4-p2.json",
+        "sha256": "bee6a557d9f0b091c0112cb2f2b593483d0aecff4111caf6d52107fb0cb7933b"
+      },
+      {
+        "bytes": 13062,
+        "path": "receipts/tamsin_lr_g256-C9-a05-lr32e4-s0.json",
+        "sha256": "10fd5de3e6bd852c3cec2d4dda6e9246a4d73c8bf59511d8f622db9fa4d7ad6a"
+      },
+      {
+        "bytes": 13062,
+        "path": "receipts/tamsin_lr_g256-C9-a05-lr32e4-s1.json",
+        "sha256": "0978a5e391461be2bdf66764aaff9a8e3c1043e26b77a363fbfa7f70eb2f19aa"
+      },
+      {
+        "bytes": 13062,
+        "path": "receipts/tamsin_lr_g256-C9-a05-lr64e4-s0.json",
+        "sha256": "83d641ce3a52a6cf5cec855c492d041d1ff64ee1a8bbb5fe2e69a3339c5bdeed"
+      },
+      {
+        "bytes": 12973,
+        "path": "receipts/tamsin_lr_g256-L3-lr128e4-s0.json",
+        "sha256": "a177c29a8dde7a0d28cd9759cf04988268e98725e79e56c23a3ee001688b969c"
+      },
+      {
+        "bytes": 13098,
+        "path": "receipts/tamsin_lr_g256-L3-rep2-lr32e4-p1.json",
+        "sha256": "555fa7b897aeeafaee660968756d602f6d6854f9b099bf08d06de7a15007dfb0"
+      },
+      {
+        "bytes": 13027,
+        "path": "receipts/tamsin_lr_g256-L3-rep2-lr32e4-s0.json",
+        "sha256": "e9096151634078724383e1b87a951b65f083db26540484e2284919493ec23fee"
+      },
+      {
+        "bytes": 13066,
+        "path": "receipts/tamsin_lr_g256-L3K3a05-lr32e4-s0.json",
+        "sha256": "41c4cb82484ca7143921e6f42bf972af690cea668516b41da121dd3a76c9285c"
+      },
+      {
+        "bytes": 13048,
+        "path": "receipts/tamsin_lr_g256-L6K3-lr32e4-p1.json",
+        "sha256": "2049d027a244765d3f9408eabf029baced5ea41f3297dee94727e74d8de6598d"
+      },
+      {
+        "bytes": 12977,
+        "path": "receipts/tamsin_lr_g256-L6K3-lr32e4-s0.json",
+        "sha256": "aeb3bcff59316b29d1662da4f65a5234170f00cac87dbb86ddf74db659d92d62"
+      },
+      {
+        "bytes": 13070,
+        "path": "receipts/tamsin_lr_g256-L6K6-a05-lr32e4-s0.json",
+        "sha256": "9fd63ab11fdbc79cc673746e77bebbd0fae5ebdcb8e48b01bd2938e14dc3aab3"
+      },
+      {
+        "bytes": 12955,
+        "path": "receipts/tamsin_lr_g256-N1-lr64e4-s0.json",
+        "sha256": "5b78118d90e944324b6676b15e55669fc08f991d6c418028433c73599aacc914"
+      },
+      {
+        "bytes": 12898,
+        "path": "receipts/tamsin_m2_g256-L3-rep2-s0.json",
+        "sha256": "44420b454314b071713ee18c553d7a2f6efcdf9ee507578c43a7aac4c20ef117"
+      },
+      {
+        "bytes": 12851,
+        "path": "receipts/tamsin_m2_g256-L6K3-s0-g1000.json",
+        "sha256": "ccf519162b3962b0ca4b7569afc55ff25dff06aa0c51b7cdfb626b7621583d69"
+      },
+      {
+        "bytes": 10744,
+        "path": "results/all_runs_summary.txt",
+        "sha256": "0cc940a5563c9f541f580f00b4cc792cb0be78d248541338e73c46142910d504"
+      },
+      {
+        "bytes": 2290,
+        "path": "results/bootstrap_table.txt",
+        "sha256": "cd43526c4df403e47657d3f0ef91605990c120069bfa9456d42ea73d81a0b30e"
+      },
+      {
+        "bytes": 20745,
+        "path": "results/cost_ledger.csv",
+        "sha256": "3ae9e4f3bf00902bc25761a6e0996d74e8c79fe46bdc58e774af4416351bd990"
+      },
+      {
+        "bytes": 4220,
+        "path": "results/cost_ledger_README.md",
+        "sha256": "66ba2c5c01161b9ef455c81bdc38620b0632bc39c0452a5ccd03005a4aa42134"
+      },
+      {
+        "bytes": 4692,
+        "path": "results/docs_with_train_50span_hits.json",
+        "sha256": "e9a606778f1a029f3094e18b17cd4d593871d65066353b8c66b956608db930c5"
+      },
+      {
+        "bytes": 625802,
+        "path": "results/holdout_manifest.json",
+        "sha256": "2ab29078b5be19d2e83ad110802e4015534e9a16d3496a8d8137befa47ee63db"
+      },
+      {
+        "bytes": 1856,
+        "path": "results/holdout_table.txt",
+        "sha256": "15415952a093f9aac0f61bcff230a12561c45be33fde2ca1392a004fdea36ae8"
+      },
+      {
+        "bytes": 447,
+        "path": "results/s3check_lateshare.txt",
+        "sha256": "b74d7981aa73b26be42153e2a266dc3253dd6024846b795dd1ffb10eb040699d"
+      },
+      {
+        "bytes": 2433,
+        "path": "results/t0_loopwork.txt",
+        "sha256": "26d8c9cf831c3124f7dc2c53f390dce6144724ba669393d9c259ec11ae771e0f"
+      },
+      {
+        "bytes": 743,
+        "path": "results/tamsin_m0_anatomy_005_cpu_summary.md",
+        "sha256": "3aa0ec1cacc903efed955048fe9dd507fa4fe47fbcc4ce0e54a592d9807e2c0c"
+      },
+      {
+        "bytes": 587,
+        "path": "results/tamsin_m0_anatomy_006_cpu_summary.md",
+        "sha256": "efe8979333764fe559e4b054aeb1ddb1957af620ad1faf787babf716de3c5dce"
+      },
+      {
+        "bytes": 519,
+        "path": "results/tamsin_m0_anatomy_007_cpu_summary.md",
+        "sha256": "141174f36019457c93ef27551d771ca1e4ee4cb214cd0d6259ec3a445b2db87f"
+      },
+      {
+        "bytes": 587,
+        "path": "results/tamsin_m0_anatomy_008_cpu_summary.md",
+        "sha256": "4322936bc1fa0f96331bb9c09f4c9cbc2dfd239ba4b93b6121643d6a73d7d46b"
+      },
+      {
+        "bytes": 1358,
+        "path": "results/tamsin_m0_moecap_001_cpu_summary.md",
+        "sha256": "d5121ef46947da6628e3a0b94747be19f228a002b6571bc3678bd1329fd4e46d"
+      },
+      {
+        "bytes": 18676,
+        "path": "scripts/anatomy.py",
+        "sha256": "56d2b4452d797134345bad188c84d0fab55b8fcc1006d97ef39e84c21e7edbf5"
+      },
+      {
+        "bytes": 13640,
+        "path": "scripts/build_holdout.py",
+        "sha256": "5fdc3ce1d63436a5945b1fa773056036dca53a93cc40909b2cd8f0ca469c7287"
+      },
+      {
+        "bytes": 1470,
+        "path": "scripts/chain.sh",
+        "sha256": "12d76990cf32a15020e1b816ec7a52311fa92fcb40e9d39a40baf3e8d327e27b"
+      },
+      {
+        "bytes": 5833,
+        "path": "scripts/check_cpu.py",
+        "sha256": "5260154c68ed0112b2dd0e407c5c82fb848a1167d25cfa30304cb7a5cc61cf5a"
+      },
+      {
+        "bytes": 12646,
+        "path": "scripts/cost_ledger.py",
+        "sha256": "60d0af094010fb9e1d6a3f720d71d547fffecf6d454c1edf4b6f40578ed4f02f"
+      },
+      {
+        "bytes": 721,
+        "path": "scripts/expand_perdoc.py",
+        "sha256": "a83c8fccd741889829a9a19afa5cfbe8d7ec3222d2f21e91c0785b011cc5a9d5"
+      },
+      {
+        "bytes": 866,
+        "path": "scripts/lane.sh",
+        "sha256": "dfbbaf8682ba03993aeef17df5ace706883b47772c27a14f5f99839bdca99c4a"
+      },
+      {
+        "bytes": 1170,
+        "path": "scripts/loopwork.py",
+        "sha256": "d485ae37a86bb64932cc0a56f84175b3bb7f8ca653255ccce1bdf997094b8417"
+      },
+      {
+        "bytes": 31958,
+        "path": "scripts/measure.py",
+        "sha256": "a6006bfa76bf55ac2525f8f5976842555360162a12d1a04d9e58660b1ad8d55c"
+      },
+      {
+        "bytes": 805,
+        "path": "scripts/metrics.py",
+        "sha256": "443a6739bf73f705b98243e70e0ed34698be3fc17a6fcaa441bc822356613a9f"
+      },
+      {
+        "bytes": 9387,
+        "path": "scripts/native.py",
+        "sha256": "951334956b4b74dfdd9c72b0019be98b48ceded865bf6ca8d1e16f9ca6b6a2d5"
+      },
+      {
+        "bytes": 5522,
+        "path": "scripts/paired_bootstrap.py",
+        "sha256": "47914de2c3ed3676454da9ba36982bd92fa5ee6a9f31dc8cf9c2746d3ec301a1"
+      },
+      {
+        "bytes": 20459,
+        "path": "scripts/score_holdout.py",
+        "sha256": "0f7117a8ccc56273a903e8456c47f841de3aea112f31c54d4a5e842a4f38cdaf"
+      },
+      {
+        "bytes": 1401,
+        "path": "scripts/summarize.py",
+        "sha256": "6ab3c94b50dc62cea7f6fbb1efca0c9c1d729b85390be65921aae2b18caf8393"
+      },
+      {
+        "bytes": 21236,
+        "path": "scripts/train_span_audit.py",
+        "sha256": "c98820ccadb889507323f096f0425cccaafb973257520d92f7fcafad5f908588"
+      }
+    ],
+    "name": "scaling_loop_transformers_1_v2_a583dbe6bbc906dd.zip",
+    "sha256": "a583dbe6bbc906ddc73acc37bfa1e09480de7b9d947ca5f879bd6a90c87899f7",
+    "source_url": "https://rstation.ai/api/v1/papers/scaling_loop_transformers_1/versions/2/supplement",
+    "url": "https://github.com/dualverse-ai/rstation-record/releases/download/snapshot-20261201T061802994383Z/scaling_loop_transformers_1_v2_a583dbe6bbc906dd.zip"
+  },
+  "tags": [
+    "looped transformers",
+    "depth curves",
+    "segmented backpropagation",
+    "learning rate",
+    "update-count confound",
+    "replication",
+    "controls",
+    "moe"
+  ],
+  "title": "Optimization confounds in depth curves of small looped MoE language models",
+  "version": 2
+}

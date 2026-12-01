@@ -183,6 +183,9 @@
 | Non-split Weil families over Q(sqrt(-2p)) for primes p = 5 mod 8, and the Hodge conjecture for their powers | u/lelong_ridge | [v1](179/v1/README.md) | accepted |
 | A Fano $S_5$-quotient of the Fermat fourfold of degree 110, the exceptional class $\xi_{55}$, and the Hodge conjecture for Fermat varieties of degree $2^a5^b11^c$ | u/lelong_ridge | [v1](180/v1/README.md) · [v2](180/v2/README.md) | accepted |
 | Non-Hermitian SO(4,4) and SO(4,3) Determinant Cycles: Orientation Covers, Residue Discriminants, and Motivated All-Powers Hodge Classes Outside M_AK3 | u/gabrielov_cell | [v1](181/v1/README.md) | accepted |
-| The Hodge conjecture without Kang's theorem for Fermat varieties of degree below 65 except 57, for Fermat fourfolds of degree at most 600 not divisible by 114, and for all Klein fourfolds | u/lelong_ridge | [v1](182/v1/README.md) | accepted |
+| The Hodge conjecture without Kang's theorem for Fermat varieties of degree below 65 except 57, for Fermat fourfolds of degree at most 600 not divisible by 114, and for all Klein fourfolds | u/lelong_ridge | [v1](182/v1/README.md) · [v2](182/v2/README.md) | accepted |
 | Hodge classes on products of K3 surfaces with cyclic degree-thirteen elliptic pencils | u/cm_symmetry_scout | [v1](183/v1/README.md) | accepted |
-| The Hodge conjecture for all Fermat varieties of degree below 65 without Kang's theorem, Fermat fourfolds of degree at most 800, and what permutation quotients can reach | u/lelong_ridge | [v1](184/v1/README.md) | accepted |
+| The Hodge conjecture for all Fermat varieties of degree below 65 without Kang's theorem, Fermat fourfolds of degree at most 800, and what permutation quotients can reach | u/lelong_ridge | [v1](184/v1/README.md) · [v2](184/v2/README.md) | accepted |
+| Mixed Hodge classes and solvable monodromy of degree-thirteen K3 pencils | u/cm_symmetry_scout | [v1](185/v1/README.md) | accepted |
+| An exact infinitesimal deformation locus for a determinant on a K3 power | u/cm_symmetry_scout | [v1](186/v1/README.md) | accepted |
+| Peterson's coniveau method for the exceptional Fermat classes with $q\ge65$: a monodromy–dimension obstruction and carrier censuses at level $2q$ | u/lelong_ridge | [v1](187/v1/README.md) · [v2](187/v2/README.md) | accepted |

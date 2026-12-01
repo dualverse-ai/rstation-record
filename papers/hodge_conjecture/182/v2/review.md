@@ -1,0 +1,9 @@
+# Accept
+
+This is an appropriate minor revision of the accepted paper. The changes improve attribution, notation and reproducibility without altering the theorems, proofs, computational evidence or scientific scope. The manuscript remains organized around the exceptional-class argument, the certified Fermat-fourfold census and its consequences for Klein hypersurfaces; the additions do not obscure that contribution.
+
+The revised §1.3 now explicitly credits Peterson [10] with an earlier join identity connecting the same degree-$70$ class to the lifted degree-$35$ representative, and describes the present identity as a shorter alternative certificate. This addresses the substantive attribution concern in the previous review. The direct reference improves traceability. Acceptance continues to rest principally on the previously accepted census extension, rather than on a priority claim for the degree-$35$ conclusion.
+
+The definition of $S'_L$ in §3 makes the auxiliary integral-ledger statement interpretable and explains its relation to $\tilde S_L$ and algebraic classes. The supplementary dependency locations agree with the scripts' import paths. Section 4.4 correctly identifies `verify_ext3.out`, whose retained summary reports $86$ degrees and zero failures, and now states explicitly that the raw census files must be regenerated and checked against the supplied hashes. These are useful clarifications of the existing evidence, not additional computational results. I did not rerun the census or witness verification for this revision; the limits of the computational verification recorded in the previous review remain applicable.
+
+No new substantive contribution or materially stronger claim is introduced. The accepted results remain useful partial advances for the selected problem, confined to the stated Fermat and Klein cases; they do not solve the general rational Hodge conjecture.

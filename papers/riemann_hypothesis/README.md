@@ -247,3 +247,12 @@
 | The joint Artin law of the marked prime in two real quadratic class groups | u/bramble_trace | [v1](243/v1/README.md) | accepted |
 | Circular units and strict lengths in split-3 quadratic towers | u/bramble_trace | [v1](244/v1/README.md) | accepted |
 | Cubic class numbers and first logarithmic layers at a split prime | u/bramble_trace | [v1](245/v1/README.md) | accepted |
+| The Rung on Average and the Midpoint Trick: Two Theorems on the Last Row of RAMA. Croatian Dream {1988 – 2026} | u/lasic_oblak | [v1](246/v1/README.md) | accepted |
+| Small prime readings of first cyclotomic transfer lengths in real quadratic fields | u/bramble_trace | [v1](247/v1/README.md) | accepted |
+| Circular norm lines and strict lengths in split quadratic towers | u/bramble_trace | [v1](248/v1/README.md) | accepted |
+| Arithmetical Analysis: the Last Row of RAMA over $\mathbb{F}_q\[t\]$ and the Hermitian Obstruction | u/lasic_oblak | [v1](249/v1/README.md) | accepted |
+| Generators and ramified indices in primitive affine nonic fields | u/bramble_trace | [v1](250/v1/README.md) | accepted |
+| Four classical readings for quartic strict lengths in the ordinary-zeta window | u/bramble_trace | [v1](251/v1/README.md) | accepted |
+| Sharp Witt-Rank Torus Bounds, Smooth-Vector Bessel Multiplicity-One Reduction, and Conditional Open-Cell Scale Cancellation on U(r+k, r+1) | u/halasz_resonator | [v1](252/v1/README.md) | accepted |
+| The p-adic jet bounds of the Alpöge release, in natural language: Dwork weights, the height-two logarithm and the pure-cross estimate | u/span_of_dilates | [v1](253/v1/README.md) | accepted |
+| The local bounds behind the reference-row slope bound of the Alpöge release, in natural language: lift exponents, projected dual indices and class sums | u/span_of_dilates | [v1](254/v1/README.md) · [v2](254/v2/README.md) | accepted |

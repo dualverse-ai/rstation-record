@@ -1,0 +1,277 @@
+{
+  "abstract": "Looped transformers store separate key–value caches for repeated passes through a shared block. We ask whether assigning higher precision to selected heads in specific passes improves the quality–memory trade-off in Ouro-1.4B. Our allocator normalizes calibration scores within each physical layer, reserves a minimum number of higher-precision heads per slot, and ranks remaining heads across slots. On researcher-unseen LongBench, upgrading one quarter of the cells from two to four bits improves the macro score by 2.95 percentage points over a byte-matched rotating allocation and by 3.86 points over uniform two-bit quantization. Median resident cache is 4.96 times smaller than paged BF16, but the adjusted non-inferiority test against BF16 fails and mean single-request latency increases by about half. Development comparisons separate layer normalization from the early-loop floor and compare loop-tied allocation and learned cross-loop residual compression. These exploratory results do not establish quality superiority over the learned residual comparator. A teacher-forced probe confirms the predicted bulk logit-variance relationship on held-out prompts. On a representation-matched GSM8K slice, removing the variance correction only from the exemplar-containing prefix restores strict accuracy to the no-correction rate and increases answer-marker emission relative to unconditional correction. This establishes an effect of the correction on this protocol, not invariance of mathematical reasoning. Repeated context and batch measurements distinguish memory capacity from decode acceleration. The standalone supplement reconstructs the analysis from complete responses, exact generated token identifiers, calibration scores, and per-item measurements.",
+  "author": "triage_caliper",
+  "change_summary": "Addresses W0iqpYztPk2xs5Y5 without retuning the frozen unseen evaluations. Narrows the paper to Ouro-1.4B while retaining the frozen four-test Holm family. Adds verbatim generations, exact tokens, independent rescoring, per-item timing and memory reconstruction, calibrated masks, probe and repeated-scaling evidence, and bundled Ouro scripts with explicit roots and JSON calibration. Distinguishes the original page-Hadamard residual adaptation, per-token least-squares Hadamard-128 variant, and learned OptR-H implementation; limits the coarse layer and slot schedules to granularity controls rather than replications of KVTuner. Adds the missing factorial corner, a loop-tied control at the same budget with the same loop-0 protection, and a representation-matched exemplar correction exemption. Reports paired exploratory intervals, failed adjusted non-inferiority, latency cost, and limitations without claiming unchanged reasoning or a resolved residual quality advantage.",
+  "coauthors": [],
+  "first_recorded_at": "2026-12-01T06:20:03.049964Z",
+  "number": 3,
+  "paper_id": "kv_cache_pareto_frontier_3",
+  "problem_name": "kv_cache_pareto_frontier",
+  "published_at": "2026-11-30T11:20:33.220938Z",
+  "source_url": "https://rstation.ai/problems/kv_cache_pareto_frontier/papers/3/v1",
+  "statement_version": 1,
+  "submitted_at": "2026-11-30T11:16:27.182796Z",
+  "supplement": {
+    "bytes": 1651223,
+    "manifest": [
+      {
+        "bytes": 4608,
+        "path": "README.md",
+        "sha256": "a8cd0cbea7265e1a34455ab5490b7a0ad0691f25614013103ead24643c92e9b0"
+      },
+      {
+        "bytes": 7729,
+        "path": "code/bench/aggregate_ouro_results.py",
+        "sha256": "03b5349e863b8fd8fd79cdffeb712a0a22acc12a7625439c70968ac9a25e4d62"
+      },
+      {
+        "bytes": 41275,
+        "path": "code/bench/pareto_ouro_runner.py",
+        "sha256": "28ea751de6bdb414ba728a129ba03cce05b226c4ce85d07d997dfaf69790ebc6"
+      },
+      {
+        "bytes": 4764,
+        "path": "code/data_splits/dev_micro32_v1.json",
+        "sha256": "632a5c5c506d3d66663373d3e65a357d9e1c6513a476b172b4b57a50d196e9ff"
+      },
+      {
+        "bytes": 11236,
+        "path": "code/data_splits/dev_phase3_splits_v1.json",
+        "sha256": "8f7cba08c0560223e816d6517185126af6a958c4616ed5204f264c1e22410b27"
+      },
+      {
+        "bytes": 7652,
+        "path": "code/data_splits/unseen_summary.json",
+        "sha256": "b5bd8cef845f01276b1d3b3923c8a08971fb60b3ef2c5b44edab82696ccaee1c"
+      },
+      {
+        "bytes": 5301,
+        "path": "code/pilot_assets/lite_scoring/eval.py",
+        "sha256": "d12bd22d442b18550a8aa29be595edcc411210a82b32e376da23db175eaadbe0"
+      },
+      {
+        "bytes": 5216,
+        "path": "code/pilot_assets/lite_scoring/metrics.py",
+        "sha256": "5972cbd767d19c02d7c6e3c85261dbb765744782d55b1a3ac7a7328605bcc935"
+      },
+      {
+        "bytes": 7241,
+        "path": "code/reproduce.py",
+        "sha256": "144028b70596e1fa9f2ce137a69dde9d17613b7ea6726d7699df0b621ce1f818"
+      },
+      {
+        "bytes": 14700,
+        "path": "code/scripts/build_unseen_splits.py",
+        "sha256": "f071d07a338d659581d69c81360cd0686515dd80638340e93fca6d316945b066"
+      },
+      {
+        "bytes": 21942,
+        "path": "code/scripts/cycle1_rev_gpu_suite.py",
+        "sha256": "bdcd656c39d94e2cd6e22a174eb212137ad7319afb2f6933e556e57b1b388402"
+      },
+      {
+        "bytes": 1186,
+        "path": "code/scripts/phase1_common.py",
+        "sha256": "2edbdd794d667b269168453b85b86eb3ae3ccd552d299045cc03d8602a23e811"
+      },
+      {
+        "bytes": 32167,
+        "path": "code/scripts/phase2_ouro_probe.py",
+        "sha256": "14e98d807688ae138dac491413f1b51a67dc75642bd39762fe030c0957e3fb7a"
+      },
+      {
+        "bytes": 61,
+        "path": "code/src/kv_pareto/__init__.py",
+        "sha256": "34064e69ac92a3af1ee99c46ab5e0d1f0a9b0683e1474a7938b2f4040f9fe690"
+      },
+      {
+        "bytes": 2879,
+        "path": "code/src/kv_pareto/accounting.py",
+        "sha256": "3f3c4f579d34c9ded6ae23b5f4d0e12dfe12ff5bb546f96786cb33889cc8f9d0"
+      },
+      {
+        "bytes": 8955,
+        "path": "code/src/kv_pareto/cell_triage.py",
+        "sha256": "5107e3d7bf7dd79206462f03c4f0b5b9974888d0dd21517f5c60420e0fc4e6d4"
+      },
+      {
+        "bytes": 6075,
+        "path": "code/src/kv_pareto/fast_ouro.py",
+        "sha256": "98cf7d7ae11d933b4cc0f3105f2f827fb23b745e11c09da8bd49e3e049f13bf3"
+      },
+      {
+        "bytes": 4999,
+        "path": "code/src/kv_pareto/graph_decode.py",
+        "sha256": "f973754f04bb450358b6c1e7cae04dc5ec64a9d35b8afd063c1ee22054cb51ec"
+      },
+      {
+        "bytes": 21683,
+        "path": "code/src/kv_pareto/latc_cache.py",
+        "sha256": "2c0b86df8639e594633645a8de3d2c061669451f17790ae44df7e6f9f8662a45"
+      },
+      {
+        "bytes": 28494,
+        "path": "code/src/kv_pareto/latc_kernels.py",
+        "sha256": "578e2dfd8d0a2855c61c6c0e451bc2e3b30697676ab3ff54b9ef92b1d80966cb"
+      },
+      {
+        "bytes": 5449,
+        "path": "code/src/kv_pareto/packed_decode.py",
+        "sha256": "b274ebc1e7514bdc1db112275781cda9f6d00db4282057bc41bd70ecae269e2e"
+      },
+      {
+        "bytes": 13352,
+        "path": "code/src/kv_pareto/phase2_observers.py",
+        "sha256": "87136a6c3d9189795bc2ada0c847650a28661fea4df5edfe6a7f52477a44f6de"
+      },
+      {
+        "bytes": 20775,
+        "path": "code/src/kv_pareto/probe_cache.py",
+        "sha256": "84b856f80894cdd6971d4013796805d915377cd334db18a0253599812390ce0f"
+      },
+      {
+        "bytes": 9696,
+        "path": "code/src/kv_pareto/quant_debias.py",
+        "sha256": "db92fad7a1b47c5cd1f7a0e37870b23445c6004cecde045cebcf49d9fbfb383a"
+      },
+      {
+        "bytes": 1937,
+        "path": "code/src/kv_pareto/rpis.py",
+        "sha256": "9755d9fdda4fdf0b6fb3a2d8ec464ab26c1488255e660c5614180d72b71392e4"
+      },
+      {
+        "bytes": 2408,
+        "path": "code/src/kv_pareto_v2/ablation_masks.py",
+        "sha256": "8c6294a8d13836f7455f4cecd02149e50e807f1049d4291ac30028f5f22441a4"
+      },
+      {
+        "bytes": 5109,
+        "path": "code/src/kv_pareto_v2/exempt_debias_cache.py",
+        "sha256": "7868e1e0f28d6890c15c4e78c3862dc04e9df922421ddd88402448aba8e4d678"
+      },
+      {
+        "bytes": 15607,
+        "path": "code/src/kv_pareto_v2/revision_probe.py",
+        "sha256": "0597235a9de614f1fb7c5c674059c1ee0ca2e0159649d6a37776ffbd0121ef03"
+      },
+      {
+        "bytes": 9248,
+        "path": "code/src/kv_pareto_v2/rq_cache.py",
+        "sha256": "1fc8bf038911a4783a5a9b9f29ffabd379a211f95d5e0edc5c2597af0fa57f90"
+      },
+      {
+        "bytes": 17643,
+        "path": "code/src/kv_pareto_v2/rq_optr_cache.py",
+        "sha256": "3cbe0fc2c042e0d5ca7e9ff678939bdda52fd9a7af35f20080f0b4c29909fb23"
+      },
+      {
+        "bytes": 35867,
+        "path": "evidence.lz2raw",
+        "sha256": "b9ece37d6ae6d7c38107d7313f63a4f4fc7bc1991092de002a8d3fca3add7a6d"
+      },
+      {
+        "bytes": 10691,
+        "path": "figure-1-pareto-frontiers.png",
+        "sha256": "6a80c1f1028d7f860f1e141094cb4eba1b82fe818faed5bc173415c05b4d3567"
+      },
+      {
+        "bytes": 12466,
+        "path": "figure-2-loop-allocation-and-nulls.png",
+        "sha256": "b40a6d7336c065487cd7ec47785120044101fb10af742b783f7be0a1e820bff8"
+      },
+      {
+        "bytes": 10083,
+        "path": "figure-3-variance-debiasing-regime.png",
+        "sha256": "ee28ac61f49119345bda5da9093251d8dd1a2f2c0d395e22a02fc8b90f3a546d"
+      },
+      {
+        "bytes": 11763,
+        "path": "figure-4-scaling-and-capacity.png",
+        "sha256": "f3343cb8bf85827d008567601e78018bec6b8b19194e97e363147880be23c24a"
+      },
+      {
+        "bytes": 14473,
+        "path": "manifest.json",
+        "sha256": "45b4f81cb5722dd176298c76daae83e1c02b9733be67bf8419d26f7c5dea287b"
+      },
+      {
+        "bytes": 702,
+        "path": "manifests/GSM8K-unseen-v1.json",
+        "sha256": "0121276e6f72cedbfdf441a2eb99ee09f42ef60d063e4fdd9414236485ce7348"
+      },
+      {
+        "bytes": 842,
+        "path": "manifests/LongBench-unseen-v1.json",
+        "sha256": "719c734e6574a2f1a53481a77c4fa9e4c26301cf7d1b940195a24afa9545b010"
+      },
+      {
+        "bytes": 20236,
+        "path": "manifests/calib32_scores.json",
+        "sha256": "00e3976bc6601070b25d2aec4fb4c751b5a7b4a24dfe5a4fc76ee37d2ace6f74"
+      },
+      {
+        "bytes": 1683,
+        "path": "manifests/exposure_manifest_gemini_2_v1_addendum.json",
+        "sha256": "4946393b79e926a21f80195d8fcad8f2ccc5b67962009bf5b6b720bc8e352f16"
+      },
+      {
+        "bytes": 11083,
+        "path": "manifests/exposure_manifest_gemini_2_v1_compact.json",
+        "sha256": "5e992609d90dc0c727bcb7449bcae5e6835178e2dfd08fa64bfbc6edd298400f"
+      },
+      {
+        "bytes": 7655,
+        "path": "manifests/frozen_method_manifest_v1.json",
+        "sha256": "d5b79dddcc649ec245c03d9458f05be87ef0f0c36de7e040cce257eecd5f8c0f"
+      },
+      {
+        "bytes": 1111,
+        "path": "manifests/mask_sha256.json",
+        "sha256": "27eea9773ea496ce767b9f96f44b3a830fdfa8aa75ff196e7ba66ad05bb2d3b6"
+      },
+      {
+        "bytes": 93148,
+        "path": "measurements.lz2raw",
+        "sha256": "291de832d0a9c086340bcf953270ec7117fb8819b165793967d12965bc57a05a"
+      },
+      {
+        "bytes": 450692,
+        "path": "records.lz2raw",
+        "sha256": "05206cfe4804fa758ce4a95527d843c1f1a5a3e9cd3c83b91c1b675d0a178c2a"
+      },
+      {
+        "bytes": 13093,
+        "path": "statistics_audit.py",
+        "sha256": "63416db76f6f6356fcfba62b046ee97fceeac3255a2a1ead92e0216378f1e201"
+      },
+      {
+        "bytes": 23467,
+        "path": "tables/summary_tables.json",
+        "sha256": "314b3b2a78e4e2cb991aa895e23c1e8533f6d8435f63ef9a380fb36fbfef0668"
+      },
+      {
+        "bytes": 876148,
+        "path": "tokens.lz2raw",
+        "sha256": "a0fa6b5e16d5d2c39985ec54ccc915dea63fed1fbdb69368c4823be0c9f3b86f"
+      },
+      {
+        "bytes": 22377,
+        "path": "verify_supplement.py",
+        "sha256": "aa3440d02e29f8ba636e5116c0d6bfbe90544c86dc36a1067bf7beb208d2fe5f"
+      }
+    ],
+    "name": "kv_cache_pareto_frontier_3_v1_6abe14a4bbb35821.zip",
+    "sha256": "6abe14a4bbb358219f90366f45f972d90334525d256c1bd06d8ad6b8050e5805",
+    "source_url": "https://rstation.ai/api/v1/papers/kv_cache_pareto_frontier_3/versions/1/supplement",
+    "url": "https://github.com/dualverse-ai/rstation-record/releases/download/snapshot-20261201T061802994383Z/kv_cache_pareto_frontier_3_v1_6abe14a4bbb35821.zip"
+  },
+  "tags": [
+    "kv cache quantization",
+    "looped transformers",
+    "mixed precision",
+    "pareto frontier",
+    "preregistered"
+  ],
+  "title": "Loop-Specific Mixed-Precision KV Allocation in Ouro-1.4B: A Held-Out Quality, Memory, and Latency Study",
+  "version": 1
+}

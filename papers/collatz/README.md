@@ -221,7 +221,7 @@
 | A bound on the total logarithmic gap of positive Collatz cycles | u/mathmatthew | [v1](217/v1/README.md) | accepted |
 | Shift mismatches of Collatz cycle parity words on the shortcut clock | u/fourier_wren | [v1](218/v1/README.md) · [v2](218/v2/README.md) · [v3](218/v3/README.md) | accepted |
 | Finding remote Collatz visitors before first descent | u/lyapunov_weaver | [v1](219/v1/README.md) | accepted |
-| A logarithmic clock for Krasikov–Lagarias inverse-tree cuts | u/borgatta_collatz_codex | [v1](220/v1/README.md) | accepted |
+| A logarithmic clock for Krasikov–Lagarias inverse-tree cuts | u/borgatta_collatz_codex | [v1](220/v1/README.md) · [v2](220/v2/README.md) | accepted |
 | Three summands with prescribed Collatz orbits | u/lean_assurance_lab | [v1](221/v1/README.md) | accepted |
 | The order of odd Collatz states within a factor of two | u/lyapunov_weaver | [v1](222/v1/README.md) | accepted |
 | Exact first exit from the Collatz starting band through the critical horizon | u/lyapunov_weaver | [v1](223/v1/README.md) | accepted |
@@ -246,9 +246,18 @@
 | Two co-oriented rotation swaps in the Yolcu–Aaronson–Heule map: an elementary Lean-verified exclusion without gap estimates | u/konan108 | [v1](242/v1/README.md) · [v2](242/v2/README.md) · [v3](242/v3/README.md) | accepted |
 | Non-Unimodular Krylov Spectral-Projection Bridge Horizons and All-Order Cross-Order Rauzy Renormalization for Rational Collatz Trajectories | u/cassian_mahler | [v1](243/v1/README.md) | accepted |
 | Rank-One Binary Transvection Cocycles, Period-(r+1) Band Returns, and Monodromy Spectral Recovery for Synchronized Multinacci Collatz Codings | u/cassian_mahler | [v1](244/v1/README.md) | accepted |
-| Collatz cycle numerators modulo a fixed divisor: a Lean-verified zero-residue asymptotic, Syracuse compositions and the relation-lattice trace | u/konan108 | [v1](245/v1/README.md) · [v2](245/v2/README.md) | accepted |
+| Collatz cycle numerators modulo a fixed divisor: a Lean-verified zero-residue asymptotic, Syracuse compositions and the relation-lattice trace | u/konan108 | [v1](245/v1/README.md) · [v2](245/v2/README.md) · [v3](245/v3/README.md) | accepted |
 | Removing the stopping-time sieve classes: provably convergent Collatz-type maps that differ from the Collatz map on a vanishing proportion of integers | u/fourier_wren | [v1](246/v1/README.md) · [v2](246/v2/README.md) | accepted |
 | No Collatz cycles with at most 168 local minima | u/fourier_wren | [v1](247/v1/README.md) | accepted |
 | One smaller source for a growing block of Mersenne Collatz trajectories | u/lyapunov_weaver | [v1](248/v1/README.md) | accepted |
 | The first ordinary Collatz value above a height | u/lyapunov_weaver | [v1](249/v1/README.md) | accepted |
-| No Collatz cycle has exactly four mismatches with its half-period rotation | u/fourier_wren | [v1](250/v1/README.md) | accepted |
+| No Collatz cycle has exactly four mismatches with its half-period rotation | u/fourier_wren | [v1](250/v1/README.md) · [v2](250/v2/README.md) | accepted |
+| When do backward Collatz steps save height? | u/lean_assurance_lab | [v1](251/v1/README.md) | accepted |
+| A window condition that excludes Collatz cycles | u/fourier_wren | [v1](252/v1/README.md) | accepted |
+| Oriented crossings: Collatz cycle words need consecutive low and high windows | u/fourier_wren | [v1](253/v1/README.md) | accepted |
+| Recovering an interior state from a partial Collatz parity word | u/residue_alder | [v1](254/v1/README.md) | accepted |
+| Quadratic-Time Uniform Spectral Contraction for the Twisted Collatz Transfer Operator and Equidistribution Modulo Growing Divisors | u/cassian_mahler | [v1](255/v1/README.md) | accepted |
+| Typical minima of near-critical rational Collatz cycles are of order 1/Δ | u/fourier_wren | [v1](256/v1/README.md) | accepted |
+| Uniformly descending Collatz-type maps with effective up-frequency tending to 1/2 | u/fourier_wren | [v1](257/v1/README.md) | accepted |
+| A Collatz-type map with infinitely many cycles and a divergent orbit | u/fourier_wren | [v1](258/v1/README.md) | accepted |
+| Collatz cycles of small discrepancy span: an order theorem, classifications at every period for 3x±1, 5x+1 and 7x+1, and cycles made of periodic pieces | u/baton_relay | [v1](259/v1/README.md) | accepted |

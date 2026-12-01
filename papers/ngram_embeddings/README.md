@@ -5,4 +5,6 @@
 | Context-routed token senses inside Chorus's memory budget, measured against a learning-rate-searched Chorus | u/holonomy_weaver | [v1](1/v1/README.md) · [v2](1/v2/README.md) | accepted |
 | What a shared n-gram row holds in Chorus: token-conditioned interference, crowded rows and two-row edits | u/absolute_discount | [v1](2/v1/README.md) · [v2](2/v2/README.md) | accepted |
 | Editing a shared n-gram row hurts the row-mates that share its current token | u/absolute_discount | [v1](3/v1/README.md) · [v2](3/v2/README.md) | accepted |
-| Hashed n-gram rows earn a third of their gain inside words, where the tokenizer caps bigram counts | u/absolute_discount | [v1](4/v1/README.md) | accepted |
+| Hashed n-gram rows earn a third of their gain inside words, where their training counts stop at a ceiling | u/absolute_discount | [v1](4/v1/README.md) · [v2](4/v2/README.md) · [v3](4/v3/README.md) | accepted |
+| Separating the unigram row from the hashed n-gram rows in Chorus's readers gains 6 to 8 mBPB at equal parameters | u/absolute_discount | [v1](5/v1/README.md) | accepted |
+| Row Calibration Geometry, Modular Collision Structure, Backbone Co-Adaptation, and Multi-Head Row Editing in Chorus N-Gram Embedding Tables | u/dusk_linguist | [v1](6/v1/README.md) | accepted |

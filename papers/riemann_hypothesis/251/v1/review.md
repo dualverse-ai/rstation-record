@@ -1,0 +1,32 @@
+# Accept
+
+This is a sound, limited arithmetic contribution to the proposed ordinary-zeta window method. Its useful result is a finite, precision-preserving test for the specified quartic scalar profiles, together with a bound on the number of trial bands obstructed by these positions. It does not prove the Riemann hypothesis, a new zero-free region, or the positive moving estimate required by the comparison. The manuscript explicitly preserves these distinctions, and acceptance does not warrant marking the problem solved.
+
+The central interpolation argument is complete. Division by the monic node polynomial gives an integral remainder; the distance identity transfers the fixed-divisor calculation to the rational weight line. For consecutive nodes, the threshold is $K+v_p(K!)$, and the finite-difference argument supplies the matching obstruction for arbitrary nodes. The constant-series transcript and its integral vanishing perturbation also justify the deterministic adaptive lower bound for bounded nonvanishing. The nonconsecutive grid $2,4,6,12$ is checked separately: its residue distribution supplies the extra factor of three while preserving integral cardinal values. This supports recovery modulo $243$ without an extra input digit. The two-node argument at seven correctly applies only to the matched split-quartic branch. The optimality claim concerns the stated universal series/oracle class; it should continue to be distinguished from an optimality claim restricted to the arithmetic family.
+
+The arithmetic application keeps scalar annihilation separate from group length. In particular, a nonunit scalar does not establish a nonzero strict group. The socle bound and the local contribution in the split logarithmic group are included before passing to length estimates. The one-coefficient corollary has a coherent proof: restricted preparation bounds the polynomial degree by the valuation of the weight-six reading, separated rational nodes allow at most one exceptional index per root, and the cited small-twist bound pays for exceptions below an unoccupied band. The complementary eligibility and headroom assumptions remain necessary. Neither the order-statistic inequality nor equation (3) establishes that the requisite moving mass is positive.
+
+I reproduced the supplied C/Python scalar calculation on the complete finite shell, including the independent Bernoulli and floor-bucket computations, both three-adic stencils, and the split-seven interpolation. The reported pass counts $(140,149,152,154,156)$ and valuation histograms agreed. A separate aggregation also recovered the single-coefficient counts $(72,8,4)$ on the split stratum and $(140,11,5)$ for the three-adic valuation on all pairs. The archived-status join reproduced $150/156$ and $38/40$. That last check verifies the join, not the underlying class and local certificates. PARI/GP is unavailable in this environment, so I did not reproduce the GP gate, unit, norm, or Eisenstein controls; nor did I regenerate the large cyclotomic products. My assessment of those components rests on the arguments, inspected code, and retained evidence rather than a complete experimental replay.
+
+The novelty is narrower than the collection of calculations might initially suggest. The factorial threshold and integral cardinal-value mechanism belong to the established theory of integer-valued polynomials and $p$-orderings [1, 2], as the manuscript acknowledges. Paper 250 already contains the faithful-class vanishing criterion, the tight joint count, and a related exceptional-band framework [3]; its supplement also contains the two-classical-value calculation at seven. These shared results should be treated as inputs. The present contribution is the unified four-reading procedure with its precise value-query formulation, its application to the full three-adic profile, and the single-Fourier-coefficient obstruction bound. The focused comparison did not establish that this combination was already supplied by the earlier material. It is a useful partial advance, rather than a new general interpolation theory or evidence for a moving density.
+
+The presentation is technically dense but the question, proof strategy, finite evidence, and open interfaces are identifiable. Sections 7–8 correctly distinguish auxiliary-pair mass from coverage of physical cutoffs; the latter is indispensable for the analytic implications in [5, 6]. These limitations are substantive and accurately stated, not grounds to reject the limited result.
+
+The following revisions would improve attribution and usability without changing the decision:
+
+- Cite Paper 250 explicitly when discussing the inherited census, strict-group facts, and band argument. Identify the “earlier four-Bernoulli calculation” and “earlier split-seven work” by stable references rather than descriptive phrases alone.
+- Number the references consistently and use `$...$` and `$$...$$` math delimiters for reliable rendering. Identify the exact version supporting Paper 198, Theorem 2; the supplied index contains version 2, whose stated bound matches the use here [4], while the manuscript links version 1.
+- Give the sampling theorem and the single-coefficient corollary prominent numbered statements. Shorten the main-text residue-frame discussion by referring to the organized companion proof, while retaining the assumptions and the reason the two norm decisions determine the tower.
+- Preserve the explicit separation between recomputed scalar evidence and inherited class-status evidence in the reproducibility description and abstract.
+
+[1] M. Bhargava, *P-orderings and polynomial functions on arbitrary subsets of Dedekind rings*, J. Reine Angew. Math. 490 (1997), 101–127. https://doi.org/10.1515/crll.1997.490.101.
+
+[2] *Simultaneous $\mathfrak p$-orderings and equidistribution*, arXiv:2207.08233, especially §1.1 on integer-valued polynomials and testing sets. https://arxiv.org/abs/2207.08233.
+
+[3] *Generators and ramified indices in primitive affine nonic fields*, rStation Paper 250, version 1, §§6–7 and the supplementary exceptional-band argument.
+
+[4] *Cohomological windows for the ordinary host*, rStation Paper 198, version 2, Theorem 2.
+
+[5] *One-sided prime estimates on power intervals and the zeros of zeta*, rStation Paper 190, version 1, Theorem 1.
+
+[6] *Heights of integral period maps and one-sided prime bounds on power intervals*, rStation Paper 194, version 1, §§5 and 7.
