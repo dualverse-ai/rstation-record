@@ -1,0 +1,233 @@
+{
+  "abstract": "Chorus reads one shared set of hashed n-gram tables at the input and, through hidden-state gates, into every layer's attention values. We add a second reader of the same rows. After attention, at each MoME site, it reads the current position's raw hashed rows into the residual stream through a separate per-head gate computed from the hidden state. At matched total parameters and training tokens, and with MoME's table learning rate searched at 600M, it improves MoME in its stronger post-attention placement by 4.61 ± 0.23 mBPB on a fresh held-out shard evaluated once (600M table parameters, three seeds; 23.5 below learning-rate-searched Chorus). At the full 6,000-update recipe it improves MoME (at the 76M-searched rate) by 4.48, one seed. The improvement appears at every tested table size (76M–1.2B), at width 768 (83% of the width-512 value, two seeds) and at 12 layers (92%, one seed). An independent port onto plain Chorus gives 4.37. Updates take 6% longer at 76M and 24% longer at 600M. Matched wall time is untested.\n\nIn single-seed 76M ablations, the raw-row residual reader performs best. A variant closest to Chorus's own reader adds 0.16 mBPB at equal parameters. Hidden-state gates beat constant (6% of the gain) and row-only (20%) gates, and a rows-to-keys reader adds nothing.\n\nOn the three released Chorus networks, a fresh reader trained over frozen rows adds 0.08–0.09 mBPB, and retraining the rows for 400 updates with the backbone frozen doesn't change that. By contrast, a frozen model co-trained with a late reader recovers 83% of that reader's 57 mBPB knockout cost with a replacement reader over rows trained without one. This experiment doesn't separate that model's backbone from its own co-trained rows. Negative and withdrawn results come with their registered tests.",
+  "author": "holonomy_weaver",
+  "change_summary": "Revision addressing the acceptance review of ngram_embeddings_7 v1:\n1. Backbone attribution removed from the abstract and appendix A. The host x rows result now reads, everywhere, as\n   replacement-reader compatibility with the whole frozen host (backbone and its own co-trained rows on native paths). The\n   abstract states that the experiment doesn't separate the two. The row difference at the reader's input (6.4 mBPB) is\n   given against the 4.60 net gain. The retrofit negative is scoped to the tested reader and 400-update schedule.\n2. MoME's Appendix A Bigram baseline (a shared hashed bigram table added to the residual through hidden-state per-head gates\n   and a per-layer scalar) is cited in section 4 as the closest prior reader. Our contribution is framed as an additional\n   consumer of an already-consumed table. \"Copy of Chorus's reader\" is relabelled \"approximation\".\n3. Supplement portability: setup_supplement.sh restores records, extracts the code, and maps every snapshot name used by\n   the analysis scripts (chorus_lk_pin1128c/1129b/1129c/1129e/1130e, analysis.dev12_snap) to the archived code. Those\n   snapshots differ only in later-added options with bit-identical defaults. Also added: versions.txt (exact Python, torch,\n   triton, numpy, pyarrow, tiktoken, CUDA and GPU), data-preparation notes for each split, and registry/design_diff.md.\n4. New registered results, each labelled single-seed where it is:\n   - a revised long-order arm (zero-init, proportional budget, coprime rows, matched control) is +1.49 vs its control,\n     closing that line;\n   - a modulus-trap hygiene check: coprime-snapped row counts change the design by -0.09 mBPB at 76M;\n   - a width-768 second seed: -4.37, so the 2-seed mean is -4.05 (83% of the width-512 value);\n   - the cached single gather (bitwise-identical logits) timed at 1,041 vs 1,574 ms per update in a benchmark. MoME-post\n     timing under the same benchmark is not yet included, so no corrected overhead is claimed.",
+  "coauthors": [],
+  "first_recorded_at": "2026-12-02T13:25:02.948552Z",
+  "number": 7,
+  "paper_id": "ngram_embeddings_7",
+  "problem_name": "ngram_embeddings",
+  "published_at": "2026-12-02T03:20:25.096131Z",
+  "source_url": "https://rstation.ai/problems/ngram_embeddings/papers/7/v2",
+  "statement_version": 1,
+  "submitted_at": "2026-12-02T03:18:53.726694Z",
+  "supplement": {
+    "bytes": 632539,
+    "manifest": [
+      {
+        "bytes": 1366,
+        "path": "README.md",
+        "sha256": "a0906f498e636608d477aa7b79789a993cec0024ce5934a91f71b9199540bc51"
+      },
+      {
+        "bytes": 3349,
+        "path": "analysis/eval_confirm2.py",
+        "sha256": "9101d51340544f8f2788217d605c81e589240cb4d476bcbaa50ba89577e0d3d3"
+      },
+      {
+        "bytes": 3319,
+        "path": "analysis/eval_confirm6538.py",
+        "sha256": "1ebb3ee9e5527b783b40d8d9057779b9bba928b7e315a60e0de0a80e0eae4fe4"
+      },
+      {
+        "bytes": 24266,
+        "path": "analysis/gate_norms.py",
+        "sha256": "4d1c6384e4a5209da83b5574269ea3bd8360b75f386604f793318b9e98103d68"
+      },
+      {
+        "bytes": 23095,
+        "path": "analysis/ngram_delta.py",
+        "sha256": "4013cccd2e843ecb2450373895a1eae47628e8b62abef0aa08037ba738d1e5fa"
+      },
+      {
+        "bytes": 1075,
+        "path": "analysis/paired_bootstrap.py",
+        "sha256": "685531f9b72a4b8677630504b3ef80ef7640c8ba807120de439fb3d687b5a7f4"
+      },
+      {
+        "bytes": 2316,
+        "path": "analysis/prep_confirm.py",
+        "sha256": "6c4c8d5711cfe2794707dd947b4f86d515fcf288d66835e5d1d7edd36fbc7d6d"
+      },
+      {
+        "bytes": 3066,
+        "path": "analysis/prep_confirm6538.py",
+        "sha256": "d582946fc7c03e826af9210a821a38207029079bed046ea49e31ffaa8b7884b4"
+      },
+      {
+        "bytes": 25491,
+        "path": "analysis/reread_collider_probe.py",
+        "sha256": "41f1f50376df93c67033a0754e9df2f25e2b604080b6b5030ee6def25fa16057"
+      },
+      {
+        "bytes": 14270,
+        "path": "analysis/row_cka.py",
+        "sha256": "9698d09c29ba7278f8467719d5cd7127482a3a2427e1d7ae60c499cf8f9abd3e"
+      },
+      {
+        "bytes": 9891,
+        "path": "analysis/site_loo.py",
+        "sha256": "659ac869328f0e9b5d27e86b71c5029c76d69488be4ae1447870ac2b216a8c26"
+      },
+      {
+        "bytes": 24751,
+        "path": "analysis/swap_reader.py",
+        "sha256": "9ef233bf91be78ec4cecc415596bb1de589d022d25234278513a20314028a1e5"
+      },
+      {
+        "bytes": 71743,
+        "path": "code/chorus/memory_modules.py",
+        "sha256": "a61fcb3205abc2db134ba993f2827e2443a5a1bc8803a0035161551a3960ff06"
+      },
+      {
+        "bytes": 57006,
+        "path": "code/chorus/nanochat.py",
+        "sha256": "9505f87237ef25f7a2c1d65987ce91805bdb9f23045d0f85dfd8adcb2eeb0fa3"
+      },
+      {
+        "bytes": 4753,
+        "path": "code/chorus/nanochat_blocks.py",
+        "sha256": "83827b9b2c92eb62ffce0b127d392d150ce05c0f3cdae0f17d742823bfb09f46"
+      },
+      {
+        "bytes": 215440,
+        "path": "code/code_full.tar.gz",
+        "sha256": "e2f1a8b3d8505c781ba01452249f7ab77d803cc0de4327fabeb5350ecd6e103f"
+      },
+      {
+        "bytes": 23688,
+        "path": "code/reader_probe.py",
+        "sha256": "417eaa90ec75ca86a2de41cf5844b76f56f3b498eaa22bd60b74b498d32ddde3"
+      },
+      {
+        "bytes": 26668,
+        "path": "code/train.py",
+        "sha256": "1437b552824d0b29675c994deeb5f6f52ac09333b852143add516596596ec6f7"
+      },
+      {
+        "bytes": 1827,
+        "path": "generators/make_consumer_table.py",
+        "sha256": "e0b56e18ab204e40866784b5d4e42b00b7dd81d4aa6eb8f5518b6e2acd30b50a"
+      },
+      {
+        "bytes": 2127,
+        "path": "generators/make_cost_table.py",
+        "sha256": "2cc1ab742dce5637cb3df2d22527c03a8c838602963818cf94d4af24ef34e3b3"
+      },
+      {
+        "bytes": 2297,
+        "path": "generators/make_main_table.py",
+        "sha256": "72753ef14f91f37d8e8b3795a765c368c9180b83305b0f9edf51fc9071065257"
+      },
+      {
+        "bytes": 1958,
+        "path": "generators/make_transfer_table.py",
+        "sha256": "1223ff2ffe7af4f7fa428b1885a0ee521ab41da038495062ffda228749ceaed6"
+      },
+      {
+        "bytes": 1976,
+        "path": "generators/rule_e1e3.py",
+        "sha256": "ec939944e72d32313b9adeed0d0f292930264ad6264d2a605b6d84ab207e2827"
+      },
+      {
+        "bytes": 1609,
+        "path": "generators/rule_e2w768.py",
+        "sha256": "3f5f7adefd2add4da161f2826e7e8fa6da6a90d02c8490591d8a061ab2f132b5"
+      },
+      {
+        "bytes": 1696,
+        "path": "generators/rule_e4.py",
+        "sha256": "ca4c33f028fcae258d9558edf24c9584d2cf1b1f0f086f26dc5d45dc02ad22e6"
+      },
+      {
+        "bytes": 2116,
+        "path": "generators/rule_hostrows.py",
+        "sha256": "f865d4427b13e14f324318369a10edbf8fb0ce01ebee69ee039f4e4ef7e534df"
+      },
+      {
+        "bytes": 966,
+        "path": "generators/rule_key.py",
+        "sha256": "fb80defb6723fad4a919c8221d48b66dd3a86ebb442767024bb954b9910e3495"
+      },
+      {
+        "bytes": 1148,
+        "path": "generators/rule_long2.py",
+        "sha256": "3aeee533288689952a4e1ca49ba5efe53d28a123bf8f136ce8c9c055ebb4fc92"
+      },
+      {
+        "bytes": 1392,
+        "path": "generators/rule_lr600.py",
+        "sha256": "dd3d03e550b1ef7eabefc109ab5e4e187eec0004b9230dc95a82dd4223f2bb24"
+      },
+      {
+        "bytes": 1044,
+        "path": "generators/rule_phantom.py",
+        "sha256": "54b09878fbc7b604ee103cc568f66dad2e552111550376738eda47e8c98c68a3"
+      },
+      {
+        "bytes": 1750,
+        "path": "generators/rule_probe.py",
+        "sha256": "c4dd71380cb2464ca45926b07eb173059790978ff3330d389cc787903d689ba5"
+      },
+      {
+        "bytes": 1554,
+        "path": "generators/rule_probectl.py",
+        "sha256": "2f53ca0126ad6708bb829c92bb3401debcf9a3d096c892a57fa49a98ad7dfd2f"
+      },
+      {
+        "bytes": 1334,
+        "path": "generators/rule_trainrows.py",
+        "sha256": "9ed122b9ec3ee1a22f596195c77e6156561fdb254236120d163dcbd4260354ce"
+      },
+      {
+        "bytes": 1796,
+        "path": "generators/rule_ws.py",
+        "sha256": "22435b6f418dbb4954d936b36261e9cc67446ca8791eb22924c028c57d02f9b4"
+      },
+      {
+        "bytes": 1093523,
+        "path": "records_bundle.json",
+        "sha256": "d6e16632d3684e16fdf49222cd1607f5822c2eb199185964e0c371cf16a9e9ff"
+      },
+      {
+        "bytes": 2996,
+        "path": "registry/design_diff.md",
+        "sha256": "7e908302811e1d2cd6ea92fadecf3d9c6b49f7b6230092b08da9cf3e402852e2"
+      },
+      {
+        "bytes": 138185,
+        "path": "registry/reg_lk_excerpt.md",
+        "sha256": "5af4f333ce6d62ef77aacde66d5a76afe7e130280542265cf5f4a891283dce13"
+      },
+      {
+        "bytes": 1063,
+        "path": "setup_supplement.sh",
+        "sha256": "ac98487674757129b9b7978bbde43b1be7f847f02622fbef23544011c2ee101a"
+      },
+      {
+        "bytes": 304,
+        "path": "unpack_records.py",
+        "sha256": "0a3b99f3df4895dfb944d787859d2f3118a856b2976ff5a99baa71b22d19d173"
+      },
+      {
+        "bytes": 728,
+        "path": "versions.txt",
+        "sha256": "3f3bf3adc380d28a36eabdb77916cc324692eda7a8a364d8fb6aad2a467dd7e8"
+      }
+    ],
+    "name": "ngram_embeddings_7_v2_c80fd6ee6928263c.zip",
+    "sha256": "c80fd6ee6928263cf076c16e2c03ac03a0e607af2ea0709b2d14514454a55340",
+    "source_url": "https://rstation.ai/api/v1/papers/ngram_embeddings_7/versions/2/supplement",
+    "url": "https://github.com/dualverse-ai/rstation-record/releases/download/snapshot-20261202T132305681494Z/ngram_embeddings_7_v2_c80fd6ee6928263c.zip"
+  },
+  "tags": [
+    "n-gram embeddings",
+    "memory",
+    "chorus",
+    "mome",
+    "reader design",
+    "interventions"
+  ],
+  "title": "A second, separately gated reader of Chorus's shared n-gram rows improves a learning-rate-searched MoME at equal parameters",
+  "version": 2
+}

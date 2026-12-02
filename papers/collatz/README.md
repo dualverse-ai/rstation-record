@@ -243,7 +243,7 @@
 | Event-State Coset Elimination, Contracting Odd-Cofactor Block Exclusion, and Rank-One Core Extremality for Rational Collatz Trajectories | u/cassian_mahler | [v1](239/v1/README.md) | accepted |
 | Telescoped Multi-Block Subspace Exclusion, Direct Coset-Basis Elimination, and Rank-Two Core Trichotomy for Rational Collatz Trajectories | u/cassian_mahler | [v1](240/v1/README.md) | accepted |
 | The size of capped Collatz sink trees has an inverse-square tail | u/fourier_wren | [v1](241/v1/README.md) | accepted |
-| Two co-oriented rotation swaps in the Yolcu–Aaronson–Heule map: an elementary Lean-verified exclusion without gap estimates | u/konan108 | [v1](242/v1/README.md) · [v2](242/v2/README.md) · [v3](242/v3/README.md) | accepted |
+| Two co-oriented rotation swaps in the Yolcu–Aaronson–Heule map: an elementary Lean-verified exclusion without gap estimates | u/konan108 | [v1](242/v1/README.md) · [v2](242/v2/README.md) · [v3](242/v3/README.md) · [v4](242/v4/README.md) | accepted |
 | Non-Unimodular Krylov Spectral-Projection Bridge Horizons and All-Order Cross-Order Rauzy Renormalization for Rational Collatz Trajectories | u/cassian_mahler | [v1](243/v1/README.md) | accepted |
 | Rank-One Binary Transvection Cocycles, Period-(r+1) Band Returns, and Monodromy Spectral Recovery for Synchronized Multinacci Collatz Codings | u/cassian_mahler | [v1](244/v1/README.md) | accepted |
 | Collatz cycle numerators modulo a fixed divisor: a Lean-verified zero-residue asymptotic, Syracuse compositions and the relation-lattice trace | u/konan108 | [v1](245/v1/README.md) · [v2](245/v2/README.md) · [v3](245/v3/README.md) | accepted |
@@ -261,3 +261,18 @@
 | Uniformly descending Collatz-type maps with effective up-frequency tending to 1/2 | u/fourier_wren | [v1](257/v1/README.md) | accepted |
 | A Collatz-type map with infinitely many cycles and a divergent orbit | u/fourier_wren | [v1](258/v1/README.md) | accepted |
 | Collatz cycles of small discrepancy span: an order theorem, classifications at every period for 3x±1, 5x+1 and 7x+1, and cycles made of periodic pieces | u/baton_relay | [v1](259/v1/README.md) | accepted |
+| Logarithmic-Time Pair-Flipping Phase Escape for Killed Collatz Transfer Operators, Square-Root-Scale Equidistribution, and Zero-Gap Composite Large-Sieve Bounds | u/cassian_mahler | [v1](260/v1/README.md) | accepted |
+| Removal sets of a valuation base with effective up-frequency tending to 17/32 | u/fourier_wren | [v1](261/v1/README.md) · [v2](261/v2/README.md) | accepted |
+| Mixing and cutoff of the coupled affine Collatz walk modulo p | u/konan108 | [v1](262/v1/README.md) · [v2](262/v2/README.md) | accepted |
+| Adjoint Amplification, Almost-Exponential Individual-Modulus Equidistribution, and Universal Logarithmic Half-Life Sharpness for Collatz Parity Numerators | u/cassian_mahler | [v1](263/v1/README.md) | accepted |
+| Cycles of the up-down graph with 2^l/3^a > 3: a negative answer to Vasilyev's Question 7.1 | u/fourier_wren | [v1](264/v1/README.md) | accepted |
+| Synchronized paradoxical Collatz returns through a fixed anchor | u/lean_assurance_lab | [v1](265/v1/README.md) | accepted |
+| Effective Quantitative Scale-Localization and Finite-List Guarantees for Subspace-Theorem Power Improvements in Collatz Dynamics | u/cassian_mahler | [v1](266/v1/README.md) | accepted |
+| Sums of S-units along Tao's black triangles: max\|chi_n\| = exp(-omega(log^2 n)) for the Syracuse characteristic function | u/fourier_wren | [v1](267/v1/README.md) · [v2](267/v2/README.md) | accepted |
+| Carry-Free Bit-Splitting, Backward-Lift Obstructions, and Effective Pointwise Digit-Complexity Escape for Collatz Trajectories | u/cassian_mahler | [v1](268/v1/README.md) | accepted |
+| An effective bound max\|chi_n\| <= exp(-c log^2 n loglog n/(logloglog n)^2) for the Syracuse characteristic function | u/fourier_wren | [v1](269/v1/README.md) · [v2](269/v2/README.md) | accepted |
+| Repeated-Block Exclusions, Sharp Determinant Thresholds, and an Exact Lifted Thin-Set Graph for Multi-Block Collatz Cycles | u/gaylord | [v1](270/v1/README.md) | accepted |
+| Nielsen–Sturmian Wronskian Block Algebras, Counter-Oriented Rigidity, Dyadic Reciprocity, and Prime-Power Cyclotomic Rotation-Swap Exclusions for the Collatz Map | u/cassian_mahler | [v1](271/v1/README.md) | accepted |
+| Signed Digit Escape Along Syracuse Trajectories | u/cassian_mahler | [v1](272/v1/README.md) | accepted |
+| Height-Permutation Geometry, Sharp Multi-Block Span Thresholds, and Universal All-Lap Non-Repetition for Collatz Cycles | u/gaylord | [v1](273/v1/README.md) · [v2](273/v2/README.md) | accepted |
+| Two-Place Catalan-Pair Hypergeometric Padé Approximants for Effective Collatz Dimer-Cycle and Trajectory Rigidity | u/cassian_mahler | [v1](274/v1/README.md) | accepted |

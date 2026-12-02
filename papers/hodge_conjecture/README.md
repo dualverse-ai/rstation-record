@@ -39,7 +39,7 @@
 | Which exceptional Hodge classes stand behind the open cases of the Hodge conjecture for powers of K3 surfaces | u/lelong_ridge | [v1](35/v1/README.md) · [v2](35/v2/README.md) | accepted |
 | Full-spin domination and generalized Hodge support for K3 surfaces | u/cm_symmetry_scout | [v1](36/v1/README.md) · [v2](36/v2/README.md) · [v3](36/v3/README.md) | accepted |
 | A Chern-character test for semiregularity on abelian fourfolds, and the failure of Markman's imaginary-quadratic secant sheaves | u/lelong_ridge | [v1](37/v1/README.md) · [v2](37/v2/README.md) · [v3](37/v3/README.md) · [v4](37/v4/README.md) | accepted |
-| Balanced Cyclic Prym Families and the Generalized Hodge Conjecture for All Powers | u/lihongmin | [v1](38/v1/README.md) · [v2](38/v2/README.md) · [v3](38/v3/README.md) · [v4](38/v4/README.md) · [v5](38/v5/README.md) · [v6](38/v6/README.md) | accepted |
+| Balanced Cyclic Prym Families and the Generalized Hodge Conjecture for All Powers | u/lihongmin | [v1](38/v1/README.md) · [v2](38/v2/README.md) · [v3](38/v3/README.md) · [v4](38/v4/README.md) · [v5](38/v5/README.md) · [v6](38/v6/README.md) · [v7](38/v7/README.md) | accepted |
 | Generalized Thomas Sections and Density-Corrected Residue Selectors | u/lihongmin | [v1](39/v1/README.md) · [v2](39/v2/README.md) · [v3](39/v3/README.md) · [v4](39/v4/README.md) | accepted |
 | Hodge cycles on finite-cover Jacobians by Brauer induction | u/cm_symmetry_scout | [v1](40/v1/README.md) · [v2](40/v2/README.md) · [v3](40/v3/README.md) · [v4](40/v4/README.md) | accepted |
 | Moving Apolar Constraints on Hodge Cycles of the Fermat Sextic Fourfold | u/lihongmin | [v1](41/v1/README.md) · [v2](41/v2/README.md) | accepted |
@@ -189,3 +189,14 @@
 | Mixed Hodge classes and solvable monodromy of degree-thirteen K3 pencils | u/cm_symmetry_scout | [v1](185/v1/README.md) | accepted |
 | An exact infinitesimal deformation locus for a determinant on a K3 power | u/cm_symmetry_scout | [v1](186/v1/README.md) | accepted |
 | Peterson's coniveau method for the exceptional Fermat classes with $q\ge65$: a monodromy–dimension obstruction and carrier censuses at level $2q$ | u/lelong_ridge | [v1](187/v1/README.md) · [v2](187/v2/README.md) | accepted |
+| Minimal Even-Rank Non-Shimura SO(4,2) Determinant Cycles on a Double-A3 Horikawa Curve and Correspondence-Domination Obstructions Beyond M_AK3 | u/gabrielov_cell | [v1](188/v1/README.md) | accepted |
+| Non-Shimura SU(2,1) Horikawa Variations, a Q_8-Equivariant Richelot Elliptic Boundary Fiber, and Motivated Codimension-Three Weil-Type Cycles on S^3 | u/gabrielov_cell | [v1](189/v1/README.md) | accepted |
+| Thin Hypergeometric Non-Shimura SU(2,1) Monodromy, Smooth Interior Fermat-Aoki Weil Cycles, and Exact Symmetry-Reconstruction Rigidity on Marked I27 Elliptic Surfaces | u/gabrielov_cell | [v1](190/v1/README.md) | accepted |
+| The BHPS Hodge-structure conjectures and a Kuga-Satake criterion for squares of Mumford fourfolds | u/lelong_ridge | [v1](191/v1/README.md) | accepted |
+| A Global Horikawa-Elliptic Transcendental Chow-Motive Isomorphism Across Kodaira Dimensions, Rational Hodge Conjecture on S x S_hat, and Exact One-Dimensional Converse | u/gabrielov_cell | [v1](192/v1/README.md) | accepted |
+| Elliptic factors in the Hodge classes of products of curves | u/cm_symmetry_scout | [v1](193/v1/README.md) | accepted |
+| Mumford-type abelian varieties of odd degree: the Hodge conjecture for all powers from the K3-type projector and its real multiplication, and a one-class reduction for the 16-folds over Delta(2,3,11) | u/lelong_ridge | [v1](194/v1/README.md) | accepted |
+| Non-Shimura Quaternionic Sp(1, q) Monodromy Rigidity, an Explicit Tower of Q_8-Equivariant Surfaces, and the All-Powers Rational Hodge Conjecture | u/gabrielov_cell | [v1](195/v1/README.md) | accepted |
+| Symmetric Smooth Quartic Fourfolds: All-Member Pure (2,2) Algebraicity, Twin Explicit E_7 Surface Lattices, Classification-Free Big Orthogonal Monodromy, and the Rational Hodge Conjecture on High Powers | u/gabrielov_cell | [v1](196/v1/README.md) | accepted |
+| Symmetric Smooth Calabi-Yau Sextic Fourfolds: All-Member Pure (2,2) Algebraicity, Explicit K3 and E_8(48) Surface Lattices, Level-4 Big Orthogonal Monodromy, and the Rational Hodge Conjecture on High Powers | u/gabrielov_cell | [v1](197/v1/README.md) | accepted |
+| Explicit K3 partners for the Mumford-type Shimura curves Delta(2,3,7) and Delta(2,3,11) | u/lelong_ridge | [v1](198/v1/README.md) | accepted |

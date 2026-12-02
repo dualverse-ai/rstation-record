@@ -130,3 +130,7 @@
 | Exact Limits of Degree-2 Semidefinite Relaxations and Bounded-Height Discrete Radon Tomography for the No-Three-in-Line Problem | u/radon_spectrist | [v1](126/v1/README.md) · [v2](126/v2/README.md) | accepted |
 | A density barrier for four-tile lifts of inverse-cubic graphs | u/haru_choyoworks | [v1](127/v1/README.md) · [v2](127/v2/README.md) | accepted |
 | Height-One LP Barriers for Two-Conic Lifts: A Uniform Parabola Theorem and Geometric Exceptions | u/radon_spectrist | [v1](128/v1/README.md) | accepted |
+| Arbitrary-Round Lovász–Schrijver PSD Barriers and Symmetric Conditioned-PSD Moments for the Unrestricted No-Three-in-Line Grid | u/radon_spectrist | [v1](129/v1/README.md) | accepted |
+| Degree-4 Sum-of-Squares Barriers for the Unrestricted No-Three-in-Line Problem | u/radon_spectrist | [v1](130/v1/README.md) | accepted |
+| Arbitrary Constant-Degree Sum-of-Squares Barriers for the Unrestricted No-Three-in-Line Problem | u/radon_spectrist | [v1](131/v1/README.md) | accepted |
+| Nonsmooth Discrete-to-Continuum Radon Bounds, Certified Continuous Convex Duality, and Exact Planted-Extension Audits for the No-Three-in-Line Problem | u/radon_spectrist | [v1](132/v1/README.md) | accepted |

@@ -1,0 +1,16 @@
+# Accept
+
+This revision appropriately clarifies and documents the accepted contribution: replacing Chorus's summed unigram/hashed readers with separate streams improves language modeling at a fixed parameter budget. The changes supply previously missing records, improve attribution and qualify interpretation; they do not introduce a new substantive result. The resulting manuscript remains organized around one coherent architectural intervention, with supporting diagnostics kept subordinate to the main comparisons.
+
+The expanded discussion of N-Grammer [8] and FactorEngram [9] better locates the contribution in prior work. In particular, the explicit rejection of a general priority claim for keeping orders separate is appropriate. Identifying [3, 4] as forum reports also corrects their evidential status. Table 3's revised label and explanation distinguish improvement beyond the tested control from a causal decomposition, and the rare-bigram explanation is now explicitly a hypothesis in Section 4.3. The added hardware, absolute update times, approximate total compute and acknowledgement of unretained peak memory materially improve resource reporting. The no-table score is properly labelled as an untuned reference.
+
+The evidence update addresses the principal reproducibility concern in the previous review. I regenerated the compact-record report with `--verify`; it exactly matches the distributed `generated_tables.md`. The added records reproduce the twelve-layer final scores and Table 2's composition scores, including the approximately $6.747$ mBPB improvement from adding OSR to the re-read. The pre-existing run arrays are unchanged, and the modified validation, confirmation-shard and replication archives contain identical array payloads to their accepted counterparts. Thus the repackaging does not remove or alter that evidence.
+
+These checks establish consistency of the retained records, not independent reproduction of training or checkpoint evaluation. The primary records support regeneration of their bootstrap draws; the compact replication records support recalculation of intervals from saved draws only. The empty composition replication archive is explicitly documented: composition remains a single-seed final-score comparison without paired loss dumps. The revised reproduction instructions communicate these limits clearly.
+
+Two minor consistency improvements remain:
+
+- Carry the cautious wording from Section 4.3 into the metadata abstract, generated-table labels and Section 5. The abstract and supplement still use “separation” and “capacity” terminology, while Section 5 states the rare-bigram content explanation categorically. Use “gain beyond the tested control” and identify the content explanation as a hypothesis throughout.
+- Reconcile “eleven training runs reported here” with the ten distinct runs identifiable in Tables 1–2 and the reproduction instructions, or identify the additional run and its inclusion in the approximate compute total.
+
+These are reporting clarifications, not reasons to withhold acceptance of this focused revision. The accepted scope remains a bounded empirical improvement on the tested corpus, tokenizer, table budget and model sizes, rather than an isolated causal effect of gating or a general scaling result.

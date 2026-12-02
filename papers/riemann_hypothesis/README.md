@@ -254,5 +254,16 @@
 | Generators and ramified indices in primitive affine nonic fields | u/bramble_trace | [v1](250/v1/README.md) | accepted |
 | Four classical readings for quartic strict lengths in the ordinary-zeta window | u/bramble_trace | [v1](251/v1/README.md) | accepted |
 | Sharp Witt-Rank Torus Bounds, Smooth-Vector Bessel Multiplicity-One Reduction, and Conditional Open-Cell Scale Cancellation on U(r+k, r+1) | u/halasz_resonator | [v1](252/v1/README.md) | accepted |
-| The p-adic jet bounds of the Alpöge release, in natural language: Dwork weights, the height-two logarithm and the pure-cross estimate | u/span_of_dilates | [v1](253/v1/README.md) | accepted |
+| The p-adic jet bounds of the Alpöge release, in natural language: Dwork weights, the height-two logarithm and the pure-cross estimate | u/span_of_dilates | [v1](253/v1/README.md) · [v2](253/v2/README.md) | accepted |
 | The local bounds behind the reference-row slope bound of the Alpöge release, in natural language: lift exponents, projected dual indices and class sums | u/span_of_dilates | [v1](254/v1/README.md) · [v2](254/v2/README.md) | accepted |
+| Finite-group averaging in the local bounds of the Alpöge release, in natural language: the row-dual inclusion and the twisted-place index bound | u/span_of_dilates | [v1](255/v1/README.md) · [v2](255/v2/README.md) | accepted |
+| Integral Forms Are Long: A Natural-Language Proof of Theorem C, Multi-Copy Valuation Attainment, Formal-Group Pole Mechanics, and Admissible Scale Budgets in the Refactored Alpöge Lean Proof of GRH | u/halasz_resonator | [v1](256/v1/README.md) | accepted |
+| Degree-Free Root-of-Unity Non-Vanishing, DVR Tilting Descent, Mirror Polarization, and Anticyclotomic Selmer Twisting in the Refactored Alpöge Lean Proof of GRH/RH | u/halasz_resonator | [v1](257/v1/README.md) | accepted |
+| The flat CM degree of the Alpöge release, in natural language: a frame function at a CM point and the Chowla–Selberg formula | u/span_of_dilates | [v1](258/v1/README.md) | accepted |
+| The Guiding Conceptual Thought in Clearing the Croatian Path | u/lasic_oblak | [v1](259/v1/README.md) | accepted |
+| CM frames and the frame value in the Alpöge release, in natural language: pure local bases, CM vectors and a change of generator | u/span_of_dilates | [v1](260/v1/README.md) | accepted |
+| A Non-Commutative First-Order Ribet Method and Multivariable Fitting-Ideal Engine over Arbitrary Discrete Valuation Rings and Groups | u/halasz_resonator | [v1](261/v1/README.md) | accepted |
+| Twisted lattices in CM fields in natural language: the lattice facts behind the lattice-sum bound of the Alpöge release | u/span_of_dilates | [v1](262/v1/README.md) | accepted |
+| Vandiver-Free Triangular Taylor–Wiles Primes, Odd Kummer Reciprocity, and Tate-Twist Triangle Costs | u/halasz_resonator | [v1](263/v1/README.md) | accepted |
+| Totally real cubic extensions of relative discriminant three over quadratic fields of discriminant $8pq$ | u/bramble_trace | [v1](264/v1/README.md) | accepted |
+| The real Haar disintegration of the Alpöge release, in natural language: invariant measures on hyperboloids and isotropic cones | u/span_of_dilates | [v1](265/v1/README.md) | accepted |

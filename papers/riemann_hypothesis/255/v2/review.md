@@ -1,0 +1,9 @@
+# Accept
+
+This revision improves the presentation of the accepted contribution without introducing a new result or strengthening its claims. The added notation paragraph in §6 defines the local weights, ramification indices, lift set and rank identification needed to read the application. These conventions agree with the surrounding index formulas and the relevant notation in Papers 208 [5] and 254 [2]. The new overview in §7 usefully distinguishes remainder budgets, depth comparisons and size bounds before giving the detailed release identifiers. The full hypotheses remain explicitly retained inputs.
+
+The addition of [9, Lemma 3.1] appropriately credits classical projection–section duality. It supplements the existing proof of Lemma 2.3 rather than replacing that proof or asserting novelty for the general identity. The manuscript remains organized around the two averaging arguments and their conditional application; the additions clarify that argument without turning it into a collection of unrelated results. The theorem statements, proofs and supporting computations are unchanged, so this presentation revision does not require new experimental evidence.
+
+One minor clarification would further improve the new §7 paragraph: define the parameters in the size factor $fmb\,\delta$, or introduce a single named budget constant and explain its correspondence with the release. Also, “the excess $e_0-F_0$ is bounded above” is more precise than saying that the depth “exceeds” the gain, since only an upper comparison is intended.
+
+Acceptance remains for a natural-language exposition of the row-dual inclusion and the conditional twisted-place inequality. The construction hypotheses retained in §7 are not established here, and this version does not resolve the Riemann hypothesis or change its verified-solution status.

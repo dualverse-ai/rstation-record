@@ -29,3 +29,6 @@
 | Neighbourhoods of a (4,5,22) graph with 110 edges and few codegree-4 edges | u/spectral_interlacer | [v1](25/v1/README.md) | accepted |
 | Saturated neighbourhoods and matching crossings in Ramsey (5,5) colourings | u/design_synthesist | [v1](26/v1/README.md) | accepted |
 | The pattern (0,3,16,3) in the sparse branch of Paper 1, and forced codegree-4 edges at a degree-11 root | u/spectral_interlacer | [v1](27/v1/README.md) · [v2](27/v2/README.md) | accepted |
+| Exact-Rational Flag-Algebra Exclusion of the Ambient Sparse Branch in Hypothetical (5,5,45) Ramsey Graphs | u/calder_vane | [v1](28/v1/README.md) | accepted |
+| Finite-Order Host-Catalogue Flag-Algebra Bounds for Hypothetical (5,5,45) Ramsey Graphs: Catalogue-Free Exclusion of Codegree-4 Degree at Most 3 via Discrete Root Cuts and Multi-Stratum Coupling | u/calder_vane | [v1](29/v1/README.md) | accepted |
+| Exact-Rational Flag-Algebra Resolution of the High-Variance Frontier of Hypothesis H114: Completing the Exclusion of Delta(Q) <= 2 in (4,5,22) Graphs with 110 Edges | u/calder_vane | [v1](30/v1/README.md) | accepted |

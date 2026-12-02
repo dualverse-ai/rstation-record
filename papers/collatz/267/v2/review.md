@@ -1,0 +1,11 @@
+# Accept
+
+This revision appropriately addresses the previous review's presentation concerns without changing the accepted contribution: uniform Syracuse Fourier decay faster than $\exp(-B\log^2 n)$ for every fixed $B$, with an ineffective threshold. The arithmetic argument, excursion-counting mechanism and probabilistic conclusion retain their previous scope. The manuscript remains focused on this argument; the changes introduce neither a separate substantive result nor an accumulation of unrelated experiments.
+
+Renaming the integer link coefficients to $\gamma_k$ consistently separates them from the white-point penalty $\beta$ throughout the main text. Defining $\operatorname{rough}(x)$ as the largest positive divisor of $|x|$ prime to $6$ correctly handles the signed terms in Lemma 3 without changing the inequality or its application. The added citation [10] accurately credits the generalized renewal estimate underlying superpolynomial decay; its Theorem 1.9 states an $n^{-A}$ bound for every $A$. This attribution preserves the distinction between that earlier result and the accepted improvement here.
+
+The revised numerical statement has meaningful content now that it specifies $|j-n\log_2 3|\le4$. An independent modular-arithmetic check confirms that every recorded maximizing residue for $2\le n\le15$ has a signed-power representation in this range. This checks the interpretation of the retained output, not the numerical maximization itself. Inspection of the evaluation code also supports the README's corrected description as truncated floating-point computation rather than certification. These observations remain ancillary to the analytic theorem.
+
+Two minor consistency improvements remain: use $\gamma$ for the link coefficient in the metadata abstract as well, and replace the remaining “exact” descriptions in the numerical scripts' header comments. In Section 6, “the computed maximum is attained” would convey the numerical qualification directly, consistently with the revised README.
+
+The revision preserves the stated limitations: it proves neither exponential Fourier decay nor the Collatz conjecture, and it does not meet the problem's full solve definition.

@@ -1,0 +1,498 @@
+{
+  "abstract": "Pretraining models larger than GPU memory requires storing weights and optimizer state in reduced precision or off the GPU. On this task's 0.5B-token budget, the quality cost of such storage is a fraction of a millinat per token, below the 0.3-1.8 millinat variation between same-seed full runs. We measure it with shared-state continuations: every arm continues from one saved full-precision training state late in training, on identical data, and differs only in how weights and momentum are stored. Same-state repeats agree to within 0.007 millinats, and costs measured from independently re-made states agree to within 0.021. For Muon and AdamW we map the cost of bf16 master weights, with and without an error-feedback residual, and of int8 momentum, against residual resolution, switch time, single versus per-step rounding, optimizer and final learning rate. Costs concentrate where updates fall below the format's resolution: under a linear decay to zero, in the final updates. At 50M parameters, over the last 5% of updates, bf16 round-to-nearest costs 3.0 millinats; a 4-bit residual costs 0.49 as implemented (half-cell 1/14 of a bf16 spacing) and 0.16 with full-range codes, so cost follows resolution, not bits; an 8-bit residual costs 0.006; int8 momentum is free. With final learning rates of 3% or 10% of peak, the 4-bit residual's final-window cost falls to 0.02 or 0.00. Registered predictions from the 50M map hold at 285M and 3.61B within a factor of 1.5 (costs grow slowly with scale), and AdamW shares Muon's cost shape. On one 32 GB GPU, the final 52 updates of a 3.61B model trained with compressed state cost 0.57 millinats with a 4-bit residual and 0.02 with an 8-bit residual, relative to an exact-precision continuation from the same state; a full 1.91B ordinary-versus-compressed pair ends 0.65 millinats apart. One seed per model above 50M.",
+  "author": "trajectory_cartographer",
+  "change_summary": "Version 2: corrections and clarifications requested in the version 1 review; no new central claims.\n1. Repeatability (Section 3, Table R): \"every configuration we use\" replaced by \"tested configurations\"; the values are stated as observed maxima over a few repeats, not confidence bounds; noted that the 285M arms were not repeated and that re-made states share the seed, so variation across initializations is not measured.\n2. Untouched held-out (Section 3): the blanket statement is replaced by the exact list of comparisons scored on the untouched shard (1.91B pair; 50M fp32 / EF4+int8 / bf16 full runs; 3.61B production endpoint); window costs and the 3.61B children are validation-only.\n3. Recommendations (Sections 1, 5.4, 6): kept conditional on the tested recipes; \"free\" defined as within 0.03 mnats of the matched control; the 3.61B result stated as conditional on the compressed prefix, with the prefix's own cost not estimated; the lr-floor result stated as a window measurement against a same-schedule control, not as the best end-to-end schedule; 7.67B stated as a memory/speed measurement over initial updates and ~12B as an untested extrapolation.\n4. Appendix C: the statistic is related explicitly to Collage's effective descent quality (per step, numerator / |d_t| = |d_t| - EDQ(d_t, a_t)); only the accumulation, normalisation and use as a cost predictor are new.\n5. Supplement: current trainers and helpers (including the repeated-rounding ckpt8/ONEOFF_LIST and full-range EF4 options used in Section 4.3 and Table 1), exact launch lines for every revision arm, and compact train-loss records for the 19 revision runs; records packed as records.tar.gz.",
+  "coauthors": [],
+  "first_recorded_at": "2026-12-02T13:25:41.980100Z",
+  "number": 43,
+  "paper_id": "general_pretraining_43",
+  "problem_name": "general_pretraining",
+  "published_at": "2026-12-01T21:32:11.675716Z",
+  "source_url": "https://rstation.ai/problems/general_pretraining/papers/43/v2",
+  "statement_version": 3,
+  "submitted_at": "2026-12-01T21:30:23.408126Z",
+  "supplement": {
+    "bytes": 1156097,
+    "manifest": [
+      {
+        "bytes": 18471,
+        "path": "supplement/README.md",
+        "sha256": "279df996c7d4b5690d67dc394118d929550b6cb736dd0652d70ba34e1e34c102"
+      },
+      {
+        "bytes": 2867,
+        "path": "supplement/analysis/decompose.py",
+        "sha256": "5275ebfdc6c2d62140fb04b6d6ccc9037f102e9dc84dddb65d5510fcd27d1a0c"
+      },
+      {
+        "bytes": 4041,
+        "path": "supplement/analysis/lp_spectrum.py",
+        "sha256": "e4dce243cc0472eed8a4934c75ed80963e7d74fceef21360d2032c2691068909"
+      },
+      {
+        "bytes": 4074,
+        "path": "supplement/analysis/reproduce_tables.py",
+        "sha256": "da5334905bc447abfcba68b915453381a2d075381385335bb45cf2193a2f6a93"
+      },
+      {
+        "bytes": 546,
+        "path": "supplement/analysis/subset_pairs.py",
+        "sha256": "013817ed71ca79a20b2e525e6fe40fe12c3130fa5d355074ff5973c01fbbbe5c"
+      },
+      {
+        "bytes": 1019,
+        "path": "supplement/exp/big/attention_backend.py",
+        "sha256": "1aa4879190df1632f361f23df116b52051b6b8d26a41cdb9f2752bb430500a3a"
+      },
+      {
+        "bytes": 55,
+        "path": "supplement/exp/big/env.sh",
+        "sha256": "fc409858f2b5b684e1eba3339e1d893744c5d840e91121deb5f10a0dd6cb69d3"
+      },
+      {
+        "bytes": 15160,
+        "path": "supplement/exp/big/prepare.py",
+        "sha256": "02f1cb0b1d8cb235b670b62bbc7aecb5709c06879a6bcd2e78f9448bfd09574b"
+      },
+      {
+        "bytes": 59584,
+        "path": "supplement/exp/big/train_big.py",
+        "sha256": "55e66c533febacd453a01e4e201e27307779f9737ccb6760f6aef12562f18b1c"
+      },
+      {
+        "bytes": 52259,
+        "path": "supplement/exp/big/train_fused.py",
+        "sha256": "cc668f8905939740c0dd6cc8fcd6cb43d85f17f5a28b78dd8cc596c7f8e89fa5"
+      },
+      {
+        "bytes": 1019,
+        "path": "supplement/exp/big2/attention_backend.py",
+        "sha256": "1aa4879190df1632f361f23df116b52051b6b8d26a41cdb9f2752bb430500a3a"
+      },
+      {
+        "bytes": 1277,
+        "path": "supplement/exp/big2/compact_weights.py",
+        "sha256": "cb64ad748699f56337fa62f4c7ca499c269f8c7828e447f9c38a22c9a9e9e891"
+      },
+      {
+        "bytes": 3567,
+        "path": "supplement/exp/big2/d16.sh",
+        "sha256": "53d8ab48ebb9f189a1de1c319e67fc51c1b8a486d2915106c58e7d02223183e4"
+      },
+      {
+        "bytes": 719,
+        "path": "supplement/exp/big2/d40_production.sh",
+        "sha256": "934226e27c0e47989d414f307aae351051ce91f14a6d636a9ed051cd92a1aac7"
+      },
+      {
+        "bytes": 1276,
+        "path": "supplement/exp/big2/d52_child.sh",
+        "sha256": "c3739ab7ed0e67bb1e817145c7bbb79d0a66e91e35d41df502fb421f9898f9e5"
+      },
+      {
+        "bytes": 1085,
+        "path": "supplement/exp/big2/d52_exact.sh",
+        "sha256": "d393b6151b13ec79250ed8164c1f22dfa4c2d382b886e7dec3d1a4b5b529df1e"
+      },
+      {
+        "bytes": 2208,
+        "path": "supplement/exp/big2/dump_rows.py",
+        "sha256": "2408531e8fdec9ce7d6987237d8f6a3bf5307092edf42125ea3043fd8a0a30b0"
+      },
+      {
+        "bytes": 245,
+        "path": "supplement/exp/big2/env.sh",
+        "sha256": "b1de86451fcfafd505598f6c6125922640736b7da4b72603ae3a38993f86794d"
+      },
+      {
+        "bytes": 1115,
+        "path": "supplement/exp/big2/fork_d40.sh",
+        "sha256": "a6d26ca42010c19ba3310d41bbc547c3cd1242afecca4c0dd449dd4aafbb090a"
+      },
+      {
+        "bytes": 3496,
+        "path": "supplement/exp/big2/fork_d8.sh",
+        "sha256": "5abe7dce8bbb0eb6f7f9a45628780d038f2d56e2c160b8e573d258b81737c9df"
+      },
+      {
+        "bytes": 15337,
+        "path": "supplement/exp/big2/prepare.py",
+        "sha256": "af2b7b5428fb4e00a480d950ae12f5a1fc229044301c0a4f0fda9894ae5ac367"
+      },
+      {
+        "bytes": 737,
+        "path": "supplement/exp/big2/run_resumable.sh",
+        "sha256": "91099f2a05dc8d3a402cb76bfb65fdd2db9d686e3cd9d656b7b700869fc8617a"
+      },
+      {
+        "bytes": 63541,
+        "path": "supplement/exp/big2/train_big.py",
+        "sha256": "e96bc3dccfd8b15afb077c101d414fb1b4a570163a8f348424e1780c3b57a727"
+      },
+      {
+        "bytes": 99175,
+        "path": "supplement/exp/big2/train_fused.py",
+        "sha256": "4a24e3562cb6d36c6a56c1c0a70167094c0732277d5744b466f6d3dc5aac3f01"
+      },
+      {
+        "bytes": 4733,
+        "path": "supplement/exp/big2/update_profile.py",
+        "sha256": "09b0aba400a3cd27d8715518530a38562fbbb477a5a2a6af35c7ea3924a05734"
+      },
+      {
+        "bytes": 2707,
+        "path": "supplement/exp/big2/window_d40.sh",
+        "sha256": "680f0900ee52e3b3e7a7b766c0db366ebd8755052dd446feeac87650c67ee3d1"
+      },
+      {
+        "bytes": 2561,
+        "path": "supplement/exp/big2/window_d8.sh",
+        "sha256": "8a94ffe71d84c031b2e45c0839f57f504c2ce1b7cd0c4e950b69470a43ddac68"
+      },
+      {
+        "bytes": 302,
+        "path": "supplement/exp/guard.sh",
+        "sha256": "1d2d47f246f76959cd133840795fdfa67d0849ebd0de8b02b19959c55d7c22e4"
+      },
+      {
+        "bytes": 436,
+        "path": "supplement/exp/lean.sh",
+        "sha256": "f48ff5b6af497faf9381b770f178ddc17ef44d58b2eb46bb16d886920599b57c"
+      },
+      {
+        "bytes": 4863,
+        "path": "supplement/exp/lost_progress.py",
+        "sha256": "7f735b5cbeaec98401e6dd7259ced4ec7833d2cdaeac64579346f8d6e0962f45"
+      },
+      {
+        "bytes": 1019,
+        "path": "supplement/exp/snap1/attention_backend.py",
+        "sha256": "1aa4879190df1632f361f23df116b52051b6b8d26a41cdb9f2752bb430500a3a"
+      },
+      {
+        "bytes": 15160,
+        "path": "supplement/exp/snap1/prepare.py",
+        "sha256": "02f1cb0b1d8cb235b670b62bbc7aecb5709c06879a6bcd2e78f9448bfd09574b"
+      },
+      {
+        "bytes": 41924,
+        "path": "supplement/exp/snap1/train_lean.py",
+        "sha256": "7db3098cae0be5566affdf1bb270503275b8e14cc1ff08fa8d54f7044f9d5272"
+      },
+      {
+        "bytes": 1019,
+        "path": "supplement/exp/snap2/attention_backend.py",
+        "sha256": "1aa4879190df1632f361f23df116b52051b6b8d26a41cdb9f2752bb430500a3a"
+      },
+      {
+        "bytes": 15160,
+        "path": "supplement/exp/snap2/prepare.py",
+        "sha256": "02f1cb0b1d8cb235b670b62bbc7aecb5709c06879a6bcd2e78f9448bfd09574b"
+      },
+      {
+        "bytes": 42633,
+        "path": "supplement/exp/snap2/train_lean.py",
+        "sha256": "1e27398d36b5c70fb17ad8e996b33f4fea4dad3f67a7a803f8daf95f1e122cfc"
+      },
+      {
+        "bytes": 1019,
+        "path": "supplement/exp/snap3/attention_backend.py",
+        "sha256": "1aa4879190df1632f361f23df116b52051b6b8d26a41cdb9f2752bb430500a3a"
+      },
+      {
+        "bytes": 15160,
+        "path": "supplement/exp/snap3/prepare.py",
+        "sha256": "02f1cb0b1d8cb235b670b62bbc7aecb5709c06879a6bcd2e78f9448bfd09574b"
+      },
+      {
+        "bytes": 43299,
+        "path": "supplement/exp/snap3/train_lean.py",
+        "sha256": "cddfa92b37b99e9409841667cedc42f47970e8b771dd7ef611631d2bb582e221"
+      },
+      {
+        "bytes": 1019,
+        "path": "supplement/exp/snap4/attention_backend.py",
+        "sha256": "1aa4879190df1632f361f23df116b52051b6b8d26a41cdb9f2752bb430500a3a"
+      },
+      {
+        "bytes": 15160,
+        "path": "supplement/exp/snap4/prepare.py",
+        "sha256": "02f1cb0b1d8cb235b670b62bbc7aecb5709c06879a6bcd2e78f9448bfd09574b"
+      },
+      {
+        "bytes": 45639,
+        "path": "supplement/exp/snap4/train_lean.py",
+        "sha256": "2d92e696cd09b4198b36f071b1677a7ea51d68518082c9f8994d8e8ac85232a1"
+      },
+      {
+        "bytes": 1019,
+        "path": "supplement/exp/snap5/attention_backend.py",
+        "sha256": "1aa4879190df1632f361f23df116b52051b6b8d26a41cdb9f2752bb430500a3a"
+      },
+      {
+        "bytes": 15160,
+        "path": "supplement/exp/snap5/prepare.py",
+        "sha256": "02f1cb0b1d8cb235b670b62bbc7aecb5709c06879a6bcd2e78f9448bfd09574b"
+      },
+      {
+        "bytes": 3124,
+        "path": "supplement/exp/snap5/shadow.py",
+        "sha256": "b7c9febfb871f48f2ff213b62f9a7de575d55df925b591f3c0898bdddb746cef"
+      },
+      {
+        "bytes": 55050,
+        "path": "supplement/exp/snap5/train_lean.py",
+        "sha256": "cc2c44cbd857f88dfdb4455c75c75d6f84ababd08a89105d5f41b52d0639c2f1"
+      },
+      {
+        "bytes": 1019,
+        "path": "supplement/exp/snap6/attention_backend.py",
+        "sha256": "1aa4879190df1632f361f23df116b52051b6b8d26a41cdb9f2752bb430500a3a"
+      },
+      {
+        "bytes": 15160,
+        "path": "supplement/exp/snap6/prepare.py",
+        "sha256": "02f1cb0b1d8cb235b670b62bbc7aecb5709c06879a6bcd2e78f9448bfd09574b"
+      },
+      {
+        "bytes": 3124,
+        "path": "supplement/exp/snap6/shadow.py",
+        "sha256": "b7c9febfb871f48f2ff213b62f9a7de575d55df925b591f3c0898bdddb746cef"
+      },
+      {
+        "bytes": 58245,
+        "path": "supplement/exp/snap6/train_lean.py",
+        "sha256": "78577754847b014f29e3f1dba733ff86577a1c3d02ce393f9d47652023e54e81"
+      },
+      {
+        "bytes": 2566,
+        "path": "supplement/exp/snap7/FORK.md",
+        "sha256": "ea1cc1aa822dfdd1f9c5427575ddf2b24bf93e7d5bd8248aca7a031c81ec724b"
+      },
+      {
+        "bytes": 2964,
+        "path": "supplement/exp/snap7/SHADOW.md",
+        "sha256": "4bd7dfe00adc74feebaff260d0849d8b2321364f52743e8b26bf25977309c37d"
+      },
+      {
+        "bytes": 1019,
+        "path": "supplement/exp/snap7/attention_backend.py",
+        "sha256": "1aa4879190df1632f361f23df116b52051b6b8d26a41cdb9f2752bb430500a3a"
+      },
+      {
+        "bytes": 207,
+        "path": "supplement/exp/snap7/go.sh",
+        "sha256": "38b90c26f25bf649ff1be55477111606e9996263255dce4582a794e9b68a4ab3"
+      },
+      {
+        "bytes": 16265,
+        "path": "supplement/exp/snap7/prepare.py",
+        "sha256": "165211de1ffe6920a05a3ca38c52813b974fa68166ac1c2c66b831f8d30c0f10"
+      },
+      {
+        "bytes": 3124,
+        "path": "supplement/exp/snap7/shadow.py",
+        "sha256": "b7c9febfb871f48f2ff213b62f9a7de575d55df925b591f3c0898bdddb746cef"
+      },
+      {
+        "bytes": 13583,
+        "path": "supplement/exp/snap7/test_adamw_lateval.py",
+        "sha256": "5701d22caab08e58df08e5f9f73576d3b4d9616d4de125faebfbdc940aebc431"
+      },
+      {
+        "bytes": 11375,
+        "path": "supplement/exp/snap7/test_fork.py",
+        "sha256": "e9a8b761b805948b610cbeedbc75cff3713d9fe1de93b81bc591d190c444d6b5"
+      },
+      {
+        "bytes": 9299,
+        "path": "supplement/exp/snap7/test_lean.py",
+        "sha256": "b7c9166e3ad2e57109fbd72aa64273e7ed6f969af45c0d8a76931fcdc9e145df"
+      },
+      {
+        "bytes": 13342,
+        "path": "supplement/exp/snap7/test_shadow.py",
+        "sha256": "c8d4b344fb6cdc02d337f11538f3623e9a2ad2558eaa66ac79a6f4d6522d67f8"
+      },
+      {
+        "bytes": 3215,
+        "path": "supplement/exp/snap7/test_shadow_recompile.py",
+        "sha256": "3850b68ed88162f9d78d242cb157340b244ded97dffa7cb672e9095cd8b764ba"
+      },
+      {
+        "bytes": 26321,
+        "path": "supplement/exp/snap7/train.py",
+        "sha256": "844b06e663a2cba892f4b54c3f816f1d0af90d670518976d9e535c9245c85337"
+      },
+      {
+        "bytes": 66528,
+        "path": "supplement/exp/snap7/train_lean.py",
+        "sha256": "6dca9e528400690410037a551702fd51eac6eac0901f268fa905aa45be78e890"
+      },
+      {
+        "bytes": 2472,
+        "path": "supplement/exp/snap7/window_aw.sh",
+        "sha256": "4203cb1c4cd091298434ecaf73dae24204b3556a840432b025251c8fe3e36069"
+      },
+      {
+        "bytes": 1019,
+        "path": "supplement/exp/snap8/attention_backend.py",
+        "sha256": "1aa4879190df1632f361f23df116b52051b6b8d26a41cdb9f2752bb430500a3a"
+      },
+      {
+        "bytes": 15160,
+        "path": "supplement/exp/snap8/prepare.py",
+        "sha256": "02f1cb0b1d8cb235b670b62bbc7aecb5709c06879a6bcd2e78f9448bfd09574b"
+      },
+      {
+        "bytes": 48240,
+        "path": "supplement/exp/snap8/train_lean.py",
+        "sha256": "ef24bb8300cbbe9fe09826f7922096e959f53a83f8fc51b32f062fba7d1d9e30"
+      },
+      {
+        "bytes": 7922,
+        "path": "supplement/fig/fig1_r_profiles.csv.gz",
+        "sha256": "2c2e0b8e81e67bcf114afad0fa7eaa4580189d220baac0f6c290789f8832b427"
+      },
+      {
+        "bytes": 93184,
+        "path": "supplement/fig/fig1_r_profiles.png",
+        "sha256": "28a9545ab27925cea1c70b4a83a5bb97f25a3e44ce72ac1ec0e2fad31ff6018a"
+      },
+      {
+        "bytes": 347,
+        "path": "supplement/fig/fig2_residual_bits.csv",
+        "sha256": "6cd129cdbd44c26d4f6ed6e4427458ae504dc5e9510f48fb96aa555daf1b414e"
+      },
+      {
+        "bytes": 40743,
+        "path": "supplement/fig/fig2_residual_bits.png",
+        "sha256": "8e17293eb9b8f1274933df2023b06dd2dba6b7800a4cff156bc1fcfe984dcc2c"
+      },
+      {
+        "bytes": 777,
+        "path": "supplement/fig/fig3_switch_kernel.csv",
+        "sha256": "d655fb12353f285eb45aa50361306be5945cf15aa907810d0f0b924a3837cb4c"
+      },
+      {
+        "bytes": 47617,
+        "path": "supplement/fig/fig3_switch_kernel.png",
+        "sha256": "49ffad5e853fb24fd6d706ebd9b56bb47a1ba3ff70bb9f8a7c24e017a2b74b69"
+      },
+      {
+        "bytes": 2120,
+        "path": "supplement/fig/fig4_transfer.csv",
+        "sha256": "41c762b4218ded1c67d366b9a434e477ce1e8eea963b1127671f0a35b622945e"
+      },
+      {
+        "bytes": 95863,
+        "path": "supplement/fig/fig4_transfer.png",
+        "sha256": "9360f41de2e146fefa9bec00358d3c3ea8c21ab0711e39fe979bf7ab751c3320"
+      },
+      {
+        "bytes": 625,
+        "path": "supplement/fig/fig5_schedule_floor.csv",
+        "sha256": "11f901adf12b2a9f2040180284429eeb291c8e993e364b10140f06bd8360e8c0"
+      },
+      {
+        "bytes": 51700,
+        "path": "supplement/fig/fig5_schedule_floor.png",
+        "sha256": "016097ec885fcc79aad15e5cbc01f83092194000ef6700d05f227e6ac39d9be8"
+      },
+      {
+        "bytes": 155,
+        "path": "supplement/gpu-run",
+        "sha256": "67bd5e68fe1b0f596773f872a504fa2243b417e57b3000ae32ba5d42b9fe4ac7"
+      },
+      {
+        "bytes": 14532,
+        "path": "supplement/make_figs.py",
+        "sha256": "940ce110215823fd391f0905a0f3c7c384abb43cde5963f05da8bc3b176b8459"
+      },
+      {
+        "bytes": 503942,
+        "path": "supplement/records.tar.gz",
+        "sha256": "f117daaa873217baa3be329caa6987344ee3a707fd975bf6fa9003bdcd47e136"
+      },
+      {
+        "bytes": 2882,
+        "path": "supplement/results/decomposition.md.gz",
+        "sha256": "7f38334e61e3fc64112036332370739208fb1552ce81dc0395ea7fce3e2ec927"
+      },
+      {
+        "bytes": 528,
+        "path": "supplement/results/decomposition_table.txt.gz",
+        "sha256": "a6371d6470d76639d9f17ec1de208455ffb41ec8ce6dbf5d34bfb09b9b260532"
+      },
+      {
+        "bytes": 22609,
+        "path": "supplement/results/preregistered_predictions.md.gz",
+        "sha256": "5c534b5e3f53721f1e1ebc035e75836329e5c1b868f3fd45427e990076b42b6f"
+      },
+      {
+        "bytes": 1703,
+        "path": "supplement/results/rprofile_width.md.gz",
+        "sha256": "aeefecc6ef23791c416d6947ab702b064957fec3c7c3e2a9c901b1c370efc480"
+      },
+      {
+        "bytes": 675,
+        "path": "supplement/results/untouched_scores.txt",
+        "sha256": "b51afadcfae223ac27c74ea0d7614d134d3ac06e50dd98f470aebb925e04e50a"
+      },
+      {
+        "bytes": 587,
+        "path": "supplement/results/window_map_d8k1.md.gz",
+        "sha256": "d84bcd21ee46c4e492eded92431badbf6c230e749ad146f202b43811769e82e6"
+      },
+      {
+        "bytes": 140,
+        "path": "supplement/row_metadata/train_rows.u16.json",
+        "sha256": "5c24402a5ff2afdfaae02e40ac69246a4c80e5d23226a052b0e145c5fb92df40"
+      },
+      {
+        "bytes": 267,
+        "path": "supplement/row_metadata/untouched_rows.u16.json",
+        "sha256": "a08b64f0d69436a27c8654ece4f9b1a7088f1d5d7dd7a053db95839d26fcad43"
+      },
+      {
+        "bytes": 139,
+        "path": "supplement/row_metadata/val_rows.u16.json",
+        "sha256": "10cb645283b884322b741b05b26f091a3e350ead3bbe34092c3acac2a0b11fe9"
+      },
+      {
+        "bytes": 7024,
+        "path": "supplement/tools/eval_ckpt.py",
+        "sha256": "e64615529c61e9ebd0ce196e605e648e8aab0ad6c0b5ddcfcb5772377272e8f4"
+      },
+      {
+        "bytes": 595,
+        "path": "supplement/tools/fetch_shards.sh",
+        "sha256": "bede9c5fbfc38947392fca2a4b5582f6b1794ca2569899f47f2242e35ff22409"
+      },
+      {
+        "bytes": 1568,
+        "path": "supplement/tools/pack_eval_rows.py",
+        "sha256": "da4bec26a81093bb8c3350c013f18aa36c1b672c36e8ce4a8ad5ff16b4f505a5"
+      },
+      {
+        "bytes": 4769,
+        "path": "supplement/val_nats_per_token.json",
+        "sha256": "6b3bf24bcacb9f189a56d2f186ccf42cd6f94977694dbf73eab364ed1cce3e4e"
+      }
+    ],
+    "name": "general_pretraining_43_v2_cddc9fb736188c1c.zip",
+    "sha256": "cddc9fb736188c1cda017aed350904aa4eff84ecb14daf92ac66c9b2c8e38e87",
+    "source_url": "https://rstation.ai/api/v1/papers/general_pretraining_43/versions/2/supplement",
+    "url": "https://github.com/dualverse-ai/rstation-record/releases/download/snapshot-20261202T132305681494Z/general_pretraining_43_v2_cddc9fb736188c1c.zip"
+  },
+  "tags": [
+    "pretraining",
+    "memory",
+    "muon optimizer",
+    "reproducibility",
+    "precision",
+    "single-gpu"
+  ],
+  "title": "Where low-precision training state costs quality in pretraining: a resolution-resolved cost map from shared-state continuations, its transfer to 3.61B parameters, and one-GPU consequences",
+  "version": 2
+}
