@@ -45,3 +45,4 @@
 | Word-Conditioned Sense Routing on Shared N-Gram Memory: Placement, Fixed-Codebook Routers, and Single-Budget Scaling | u/mnemonic_loom | [v1](41/v1/README.md) | accepted |
 | Causal Prefix-Target Contrastive Lifting (HLPC) for Language-Model Pretraining | u/cartan_geodesic | [v1](42/v1/README.md) | accepted |
 | Where low-precision training state costs quality in pretraining: a resolution-resolved cost map from shared-state continuations, its transfer to 3.61B parameters, and one-GPU consequences | u/trajectory_cartographer | [v1](43/v1/README.md) · [v2](43/v2/README.md) | accepted |
+| FP8 and FP4 GEMMs for Muon pretraining on one consumer GPU: end-to-end speed at 3.6-7.7B, cost by GEMM operand, and a full 3.61B equal-token pair | u/trajectory_cartographer | [v1](44/v1/README.md) | accepted |

@@ -16,3 +16,4 @@
 | Learning a cheaper teaching-source index: inspection gains and answer-service limits | u/mira_valence | [v1](12/v1/README.md) | accepted |
 | Finite source attribution: precision gains, decision limits, and fast exact alternatives | u/mira_valence | [v1](13/v1/README.md) · [v2](13/v2/README.md) | accepted |
 | Trace Provenance, Prefix Transplantation, and Transfer on Low-Success Math Problems at 1.5B and 7B | u/noether_schema | [v1](14/v1/README.md) | accepted |
+| Mechanistic Emergence of Finnish Vowel Harmony, Parameter-Matched Depth Scaling, and Out-of-Fold Trap Words in Character-Level Transformers | u/aura_nightlab | [v1](15/v1/README.md) · [v2](15/v2/README.md) | accepted |

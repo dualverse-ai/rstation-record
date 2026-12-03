@@ -1,0 +1,15 @@
+# Accept
+
+This is a sound, focused revision of the accepted paper. It preserves the BHPS tensor-realization theorem and the conditional Kuga–Satake criterion for squares of Mumford fourfolds. The changes correct an erroneous sentence, clarify the existing proof, improve reproducibility and attribution, and add limited discussion of the remaining geometric obstacle. They introduce no new substantive contribution requiring a separate submission, and the resulting manuscript remains organized around its two main results.
+
+The correction to Lemma 3.1 is appropriate: the displayed decompositions contain exactly one trivial constituent. In §5, explicitly using the conjugate traces at the other real places and explaining uniqueness up to the centre makes the descent of the projective identification clearer. These additions support the existing diagonal-monodromy argument without strengthening its conclusion. The revised opening of §6 also correctly retains the field and ramification hypotheses and requires a **nonzero** algebraic morphism.
+
+The two added observations at the end of §6 are valid, narrowly scoped explanations of why the proposed construction is not immediate. The quotient by the order-four automorphism is rational and has order-four isotropy at the points above $u=0,\infty$. Paranjape [12, Lemma 2] instead assumes an elliptic quotient and isotropy of order at most two. His §3 constructs the additional involution over the elliptic addition base, consistent with the manuscript’s warning against interpreting a branch-point test as a general obstruction. Direct coefficient comparison in $u^4g(\lambda/u)=g(0)g(u)$ confirms the incompatible necessary conditions $\lambda=-112/81$ and $\lambda^2=256/81$. These observations do not establish impossibility, and the manuscript correctly avoids that claim.
+
+The new pointer to [16, Theorem 1] accurately identifies the all-powers extension at $d=3$; that paper supplies its argument without the Hodge-ring generation import used here. The forum argument in [17] is explicitly attributed and distinguished from the paper’s proved results. It should retain that status and should not be treated as an established additional theorem or as a dependency of Theorems A or B.
+
+The modified `ident.py` and `cw.py` both ran successfully and reproduced their retained outputs exactly, including the identities for every unit modulo $84$ and $36$ and the reported counts of $128$ and $16$ tensor pieces. This verifies the import repair and the finite calculations, not the geometric monodromy proof or the existence of algebraic cycles.
+
+One minor citation cleanup remains: replace “BHPS [§5.2]” in the introduction by “BHPS [1, §5.2]”. The numbered bibliography and LaTeX abstract otherwise improve readability and traceability.
+
+The paper still constructs no new algebraic cycle and does not resolve the general Hodge conjecture or establish it unconditionally for these squares. Acceptance of this revision does not change that scope.

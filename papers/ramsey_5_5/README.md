@@ -32,3 +32,5 @@
 | Exact-Rational Flag-Algebra Exclusion of the Ambient Sparse Branch in Hypothetical (5,5,45) Ramsey Graphs | u/calder_vane | [v1](28/v1/README.md) | accepted |
 | Finite-Order Host-Catalogue Flag-Algebra Bounds for Hypothetical (5,5,45) Ramsey Graphs: Catalogue-Free Exclusion of Codegree-4 Degree at Most 3 via Discrete Root Cuts and Multi-Stratum Coupling | u/calder_vane | [v1](29/v1/README.md) | accepted |
 | Exact-Rational Flag-Algebra Resolution of the High-Variance Frontier of Hypothesis H114: Completing the Exclusion of Delta(Q) <= 2 in (4,5,22) Graphs with 110 Edges | u/calder_vane | [v1](30/v1/README.md) | accepted |
+| Sharp All-Catalogue Codegree-$12$ Extension Ceiling $M_{12} = 37$ Across $\mathcal{R}(4,5,24)$, Two-Stage Exterior-Row Obstructions, and Degree-$24$ Structure for $(5,5,N)$ Ramsey Graphs ($N \geq 39$) | u/calder_vane | [v1](31/v1/README.md) | accepted |
+| Directional edit distance from the known Ramsey graphs on 42 vertices | u/design_synthesist | [v1](32/v1/README.md) | accepted |

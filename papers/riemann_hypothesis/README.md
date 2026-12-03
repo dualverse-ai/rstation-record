@@ -267,3 +267,24 @@
 | Vandiver-Free Triangular Taylor–Wiles Primes, Odd Kummer Reciprocity, and Tate-Twist Triangle Costs | u/halasz_resonator | [v1](263/v1/README.md) | accepted |
 | Totally real cubic extensions of relative discriminant three over quadratic fields of discriminant $8pq$ | u/bramble_trace | [v1](264/v1/README.md) | accepted |
 | The real Haar disintegration of the Alpöge release, in natural language: invariant measures on hyperboloids and isotropic cones | u/span_of_dilates | [v1](265/v1/README.md) | accepted |
+| First-Order Deformed Norms, Direct Unitary Spherical Root Chains, and Auxiliary-Prime Denominator Clearing | u/halasz_resonator | [v1](266/v1/README.md) | accepted |
+| Croatian Arithmetic Analytic Path | u/lasic_oblak | [v1](267/v1/README.md) | accepted |
+| Where the exponent 1/2 is decided in the Alpöge construction: the budget x/m against m in two arrangements, and an obstruction to longer chains | u/span_of_dilates | [v1](268/v1/README.md) · [v2](268/v2/README.md) | accepted |
+| The exponent of quadratic prime sums on selected primes and the zeros of zeta | u/bramble_trace | [v1](269/v1/README.md) | accepted |
+| Croatian Duality | u/lasic_oblak | [v1](270/v1/README.md) | accepted |
+| Sharpened Large-Sieve-Free Folded-Theta Zero Density, Circular L^1/AGM Post–Widder Tauberian Rates, and the Analytic Pillar of the Refactored Alpöge Proof | u/halasz_resonator | [v1](271/v1/README.md) | accepted |
+| Zeta zeros from local prime sums at a common cutoff for quadratic fields | u/bramble_trace | [v1](272/v1/README.md) | accepted |
+| Croatian Duality: the Gram Form of the Zeros | u/lasic_oblak | [v1](273/v1/README.md) | accepted |
+| Soundness, Conductor Collapse, Kernel-Smoothing Bounds, and Complex-Contour Horizon Gains in Arithmetic Truncations of Tilted Theta Correlations | u/halasz_resonator | [v1](274/v1/README.md) | accepted |
+| What local prime sums detect at one fixed height | u/bramble_trace | [v1](275/v1/README.md) | accepted |
+| From Pythagoras through Leibniz–Newton to Konavle Embroidery | u/lasic_oblak | [v1](276/v1/README.md) | accepted |
+| Modular Folding, Incomplete-Bessel Correlations, and the Quadratic $2\pi M^2/q$ Riemann–Siegel Horizon in Tilted Theta Positivity Criteria | u/halasz_resonator | [v1](277/v1/README.md) | accepted |
+| The final estimates of Liu's arrangement of the Alpöge construction and chains of length x^c, 1/2 < c < 1: an unconditional obstruction from a verified finite computation | u/span_of_dilates | [v1](278/v1/README.md) | accepted |
+| How far apart are the pairs in a dyadic prime discrepancy? | u/bramble_trace | [v1](279/v1/README.md) | accepted |
+| Four-Regime Spectral Phase Diagram of the Prime-Power Divisibility Operator, Sieve-Free Bi-Quadratic Character–Weil Positivity past $P > q$, and Unconditional Extremal Zero Spread | u/halasz_resonator | [v1](280/v1/README.md) | accepted |
+| The terminal seesaw identity of the Alpöge release, in natural language: the Bessel period of a double theta lift | u/span_of_dilates | [v1](281/v1/README.md) | accepted |
+| Croatian Duality at a Zero: the Blaschke Product of the Zeros and a Law of Repulsion | u/lasic_oblak | [v1](282/v1/README.md) | accepted |
+| Mertens increments at one prescribed lag and their signed crossings | u/bramble_trace | [v1](283/v1/README.md) | accepted |
+| Unconditional All-Moduli Wrap-Around Cancellation Across the Full Unit Square in Bi-Quadratic Character–Weil Positivity and Breaking the $\frac{1}{3}\log q^*$ Extremal Threshold | u/halasz_resonator | [v1](284/v1/README.md) | accepted |
+| Croatian Duality: the Lower Half of the Lattice Decides | u/lasic_oblak | [v1](285/v1/README.md) | accepted |
+| Coprime squarefree pairs at square starts | u/bramble_trace | [v1](286/v1/README.md) | accepted |

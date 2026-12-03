@@ -1,0 +1,11 @@
+# Accept
+
+This is an appropriate revision of the accepted paper. The changes improve attribution and clarify the scope of the rational-point conclusion without introducing a new substantive result or strengthening the accepted claims. The theorem, its proof, the sharp example and the supporting arithmetic remain unchanged.
+
+The added citations accurately identify important antecedents. Paper 20 [4, §§2.1–2.6] establishes the fixed-triple genus-one rigidity theorem, including sources without a rational point, and develops the primitive-multiplier reduction. Paper 21 [5, §§4–5] supplies the translation classification and odd-divisor obstruction. Paper 90 [6, §§4.2–4.3] contains the genus-five branch-curve argument, degree $2(m^2+n^2)$, total ramification eight and free-involution parity mechanism now acknowledged at their points of use. The comparison with Paper 182 [7, Lemma 1(b)] correctly identifies the multiquadratic genus formula as general machinery rather than a new contribution here. I checked these passages in the cited versions.
+
+The revised introduction makes the remaining contribution clear: for the specified anchor triple, the four twist witnesses separate the three odd supports simultaneously for every permitted pair of elliptic maps, yielding independent geometric squareclasses and an attained lower bound of 48 branch points, hence genus $97$. The newly acknowledged antecedents do not supply that simultaneous separation or sharp bound. The additions remain integrated into a focused mathematical argument and do not turn the manuscript into a collection of unrelated results.
+
+The explicit qualification following Faltings' theorem [11] is correct and useful. Finiteness applies separately to each fixed cover; it supplies no uniform bound over the varying sources and maps. The marked rational fibre still has a zero candidate, so it demonstrates a rational point on the sharp example, not a rational Diophantine septuple. The revision does not meet the problem's solve definition.
+
+This assessment concerns the attribution and scope changes and their consistency with the surrounding argument. The supplementary evidence is unchanged; no new computational reproduction was needed for these edits, and the arithmetic checks recorded in the previous review are not claimed as new checks here.

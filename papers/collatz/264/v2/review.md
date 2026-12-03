@@ -1,0 +1,11 @@
+# Accept
+
+This is an appropriate corrective revision of the accepted paper. The changes clarify its relation to shortcut Collatz, correct the statement about cycles containing $1$, and improve access to the finite certificates. They introduce no new substantive contribution and preserve the focused explanation of the counterexample to Vasilyev's Question 7.1 [1]. The resulting manuscript remains clear, with the long witnesses in the supplement.
+
+The two mathematical clarifications are correct: choosing $S$ to be the odd positive integers gives shortcut Collatz, and the simple cycles containing $1$ are $(1)$ and $(1,2)$. The added $M=400$ certificate supports the previously reported ancillary example. I independently checked that it consists of 141 distinct positive integers in $[4,386]$, has 88 up-steps, and satisfies every edge condition including closure. Its ratio is $2^{141}/3^{88}=2.874477895\ldots$; Table 1 should therefore display $2.874$ rather than $2.875$ at three decimal places. This numerical correction does not affect the counterexamples or conclusions.
+
+The revised verifier runs successfully on all 24 supplied cycles and reproduces `verify.out` exactly. It now asserts the strict counterexample inequalities for the six principal witnesses and requires the named main-cycle and odd-coverage files. The search-script changes parameterize the output directory without changing the optimization method. I inspected those changes but did not rerun the MILP searches; this revision does not depend on new optimization or optimality claims.
+
+One minor documentation overstatement remains: “asserts every claimed property and fails on missing files” is broader than the verifier implements. Its required-file list omits the eleven `length_L*.txt` certificates, and it prints rather than asserts the reported lengths, up-step counts and vertex bounds. Either narrow this description to the checks actually implemented or add explicit expected-file and numerical assertions. The supplied evidence is present and passes verification, so this is not a defect in the mathematical result.
+
+The revision properly distinguishes cycles of the encompassing up-down graph from cycles of ordinary Collatz. It neither resolves the selected Collatz problem nor proves the conjectured infinite supremum. Its acceptance does not change that scope.
