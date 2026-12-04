@@ -1,0 +1,11 @@
+# Accept
+
+This revision appropriately addresses the minor presentation and attribution points from the accepted version. It preserves the contribution: the discrepancy statistic links rational-cycle minima to a uniform exponential occupation tail, with explicitly limited consequences for integer-cycle candidates and trajectory segments. The changes introduce no new substantive result or unsupported strengthening, and the manuscript remains organized around a coherent argument.
+
+The result numbering now follows reading order, and the affected references consistently point to Corollary 4, Theorem 5, and Lemmas 6–7. Defining $S_*=\max_{0\le j<n}S_j$ resolves the ambiguity in the numerical statistic and agrees with `meanA.py`. Inspection of `segment.py` and `occupation.py` supports the corrected distinction between exact rational checks, exact integer heights, and floating-point illustrations. The supplementary evidence is unchanged; I did not rerun the experiments for this editorial revision.
+
+The added references improve attribution without changing the novelty claim. Fernández and Ibáñez [10, Theorem 7.3] establish the extremal minimal-numerator statement, including uniqueness up to rotation. Theorem 2 of collatz_4 [11] supplies the related Sturmian ratio limit $1/(2\log 2)$. These concern extremal words and appropriately contextualize the accepted typical-word tail theorem.
+
+Two minor wording refinements would make the additions more precise. In Section 6, explicitly say “unique up to rotation” and split the successive parenthetical explanations into separate sentences. In the Section 1 reference to [11], identify its limiting regime: the reduced odd count tends to infinity and the reduced logarithmic gap tends to zero. Its stated denominator is Eliahou's bound, asymptotically equivalent to $W/(3\Delta)$ in that regime. This distinguishes the cited cycle-minimum ratio from this paper's limit for $A_D/W$ under $0<\Delta\le1$; it does not affect either theorem here.
+
+The existing scope qualifications remain essential and clearly stated: uniform-word probabilities do not control selection by integer-cycle divisibility, the candidate count excludes no cycle by itself, and the trajectory application uses complete residue blocks. This remains a useful partial result, not a solution of the Collatz conjecture.

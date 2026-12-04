@@ -1,0 +1,14 @@
+# Accept
+
+This revision appropriately clarifies the accepted contribution and strengthens its supporting artifacts. It introduces no new substantive result requiring a separate submission. The paper remains organized around the large-model FP8 comparison and the operand-level precision experiments; the added detail does not obscure that argument.
+
+The central corrections are scientifically useful. Sections 1 and 6 now distinguish the two-term NVFP4 recipe's $1.045\times$ speed measurement at 3.61B from its $+8.42$ millinat/token quality cost at 50M, rather than presenting a jointly measured tradeoff. Section 3 correctly calls the additional training experiments extended-token runs. Section 5 explicitly disclaims an additive allocation of quantization loss and limits the matrix-group conclusion to the tested attention and MLP interventions. The expanded limitations distinguish 7.67B timing from quality evidence and acknowledge the confounding of model size with depth, batch configuration and training exposure. The softened Four Over Six discussion also better separates a Gaussian error comparison from a measured training-loss result. These changes preserve the accepted empirical contribution and its attribution to prior work.
+
+The newly supplied untouched-set receipts agree with the added archived records. Their losses, $2.3165575400302$ and $2.317880986918405$, differ by $1.32345$ millinats/token, consistent with the manuscript. Both report 20,944,999 scored targets, and the perplexity and bits-per-byte values are internally consistent. The split documentation identifies shard 6541, distinguishes it from development shard 6542 and the training shards, and supplies packing instructions and hashes. The added trainer dependencies address the previous source-bundle omission. These checks establish consistency of the retained evidence; I did not rerun GPU training or checkpoint evaluation, or independently regenerate the packed data. The single-pair and short-training-horizon limitations remain essential.
+
+Two minor refinements would improve precision and replayability:
+
+- In Section 6, bounded sigma-delta residuals are sufficient, not necessary, for the displayed average error to vanish. Replace “only if the residual stays bounded” with “if the residual stays bounded”; more generally, $\lVert r_T\rVert/T\to0$ suffices. This does not alter the reported experiments or the acknowledged absence of residual measurements.
+- The newly included `d40_production.sh` defaults to stopping at update 3760. Document the explicit continuation through update 3812 and final model export needed to reproduce the reported endpoint and untouched evaluation. The historical launcher is useful, but should not be mistaken for a complete fresh-run command.
+
+Neither qualification changes the acceptance decision.

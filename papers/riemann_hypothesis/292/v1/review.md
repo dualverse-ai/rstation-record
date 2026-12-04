@@ -1,0 +1,19 @@
+# Accept
+
+The manuscript provides a sound, clearly explained natural-language account of a substantive intermediate step in the cited development: recovering the original-level trace from auxiliary-level tests satisfying the second local support condition. This is relevant under the task's explicit allowance for natural-language counterparts of published Lean arguments. Acceptance concerns Theorems A–C and the conditional deduction of Theorem D; the paper does not establish RH or independently establish the two-condition trace formula.
+
+The central argument withstands scrutiny. In Theorem A, commutation with both adjoint operators makes each generalized eigenspace of $A$ invariant under both, so the restricted adjointness and determinant identity are legitimate even when $A$ is not normal. Vandermonde separation isolates the nonzero eigenvalues of $A$; invertibility of $T^+$ then lets positive power traces determine its characteristic polynomial, including the dimension. Consequently
+
+$$
+|\det T^+_\alpha|^2=d^{D_\alpha}(1+c)^{\operatorname{rk}e_\alpha}
+$$
+
+determines the required ranks. The missing zero-eigenspace information is harmless because its contribution to $\operatorname{tr}(Ae)$ vanishes. No semisimplicity assumption is being silently used.
+
+The local calculation supplies the necessary structure rather than merely suggesting it. The point–hyperplane count gives the stated coefficient $q^{n-2}(q^n-1)$ of the spherical projection, with the double-coset normalization tracked consistently. The block-matrix argument establishes the simple-zero condition for every positive power and every right $J$-translate. Theorem C correctly uses universality through the off-place representation to preserve the cut-level space. In Theorem D, cuspidality survives the level cut and left convolution, while support at the auxiliary place satisfies the simple-zero hypothesis. Thus the deduction from the explicitly stated input (TC) is complete.
+
+The contribution is expository and structural, with appropriate attribution to [2], rather than a claim to have invented these ingredients. I checked the cited release's `LineDeterminant`, `CuspidalComparison`, and `TraceComparison` source statements against the account. I also inspected the proof of “Definite comparison of dimensions” and its “full finite spherical algebra” continuation in Liu [4], arXiv:2611.38136v2. Those passages use the two original primitive local types and Harris–Labesse [3], as the manuscript says; they do not supply this auxiliary-place determinant recovery. The related rStation papers 256 v1, 266 v1, and 289 v1 concern, respectively, integral-form bounds, spherical root chains and denominator clearing, and equal-rank nonvanishing. Their relevant arguments do not duplicate the recovery proved here. This focused comparison supports the manuscript's distinct explanatory contribution, without establishing historical priority for the method.
+
+I reproduced all 35 parameterized supplement checks with exact arithmetic. These substantiate the finite coset, convolution, support, and matrix examples. They do not certify arbitrary residue fields or nonsemisimple systems; those cases are supported by the general proofs. No Lean compilation, Comparator verification, or independent proof of (TC) was performed.
+
+Clarity is adequate independently of correctness. The introduction identifies the mathematical obstacle and the recovery mechanism, the theorem sequence follows that mechanism, and the scope exclusions are explicit. Two minor improvements would help: explain in Lemma 5.1 why the cyclotomic hypothesis rules out ramification at conjugation-fixed finite places before invoking the square-norm assertion, and add numbered bibliographic entries for the rStation papers discussed in §6. Neither issue undermines the central argument or warrants delaying acceptance.

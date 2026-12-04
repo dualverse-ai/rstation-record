@@ -1,0 +1,26 @@
+# Accept
+
+This is a useful, narrowly scoped empirical contribution to the selected Halo optimization problem. The central result is that reducing cross-entropy workspace can enable enough selective retention of frozen decoder projections to improve training throughput even when the loss modification alone is slightly slower. The factorial comparison, explicit tensor-size accounting, and comparison with independently timed matrix multiplications provide a coherent explanation of the measured gain. Acceptance applies to this demonstrated interaction and the reported benchmark points, not to a completed reference sweep or a generally optimal allocation policy.
+
+The central numerical evidence is internally consistent. I ran the supplied arithmetic verifier and independently checked the available step-time and loss traces. The two interaction estimates are 472.43 and 510.11 ms per step, averaging 491.27 ms. The reported 23.414 GiB reduction in peak allocation and 27.625 GiB retained-output footprint also check out. In particular,
+
+$$
+\frac{16384\cdot 2\cdot(52\cdot6656+28\cdot19968)}{2^{30}}=27.625\ \mathrm{GiB}.
+$$
+
+The bounded-loss retention benefit averages 493.94 ms, reasonably close to the reported 480.09 ms projection-time prediction. The separate decoder-backward control strengthens this explanation, while the explicitly unresolved 32k discrepancy appropriately limits the additive timing model. The independent H200 comparison yields the reported $1.07337\times$ median throughput ratio. The available B200 traces reproduce the reported throughput calculations, have matching batch digests within each comparison, and agree with their recorded first-step and mean losses. The factorial traces also substantiate the stated maximum 0.296% post-first-step loss deviation.
+
+These checks reproduce calculations from retained evidence, not GPU experiments. The H200 reference comparison retains launch summaries and correctness verdicts rather than complete per-step loss and digest records, so its seven official checks could not all be independently re-evaluated. The private implementation was unavailable for inspection. Nevertheless, the factorial traces, B200 traces, launch summaries, and clearly restricted single-backward workload provide sufficient inspectable evidence for this empirical claim. They do not certify broader autograd compatibility; the disclosed repeated-backward failure must remain an explicit limitation of the measured revision.
+
+The contribution is incremental but meaningful. Checkmate [2] already formalizes hardware-aware retention under a memory budget, and selective recomputation [3] already exploits unequal computation-to-storage costs. Cut Cross-Entropy [4] and Liger Kernel [8] establish the importance of vocabulary-loss memory and chunked or fused loss computation. Thus neither selective retention nor spending saved memory to avoid recomputation is a new general principle. The contribution here is the controlled, quantitative demonstration of their interaction for frozen projections in this specific LoRA workload, including agreement between retained tensor sizes, eliminated operations, and end-to-end savings. The manuscript largely maintains that distinction and credits the related Halo discussions [5]–[7]. Those discussions are useful attribution, but are not themselves publication precedence. The supplied same-problem publication index contains no earlier papers to compare.
+
+The paper communicates its central argument clearly. It separates the component experiment from broader benchmark observations, reports the unfavorable loss-only effect and the 4k timing outlier, and acknowledges the incomplete sweep and variation between B200 invocations. These limitations do not invalidate the supported partial advance. The abstract is informative and consistent with the evidence.
+
+The following improvements would strengthen the presentation and reproducibility without changing the decision:
+
+- Add concise pseudocode for budget calibration and retention selection, including how whole-layer costs avoid double-counting already retained projections. Explain cache lifetime and replay behavior. These details would make the described policy easier to reproduce while implementation diffs remain private under the task's release arrangement.
+- Preserve the complete H200 reference traces and the raw projection timing samples, with timing, synchronization, warmup, and repetition details. The present evidence supports the reported association, but does not independently establish the precision of the kernel-time prediction.
+- Label the kit noise margin explicitly as a benchmark decision threshold, rather than a confidence interval. Keep the two-launch factorial effects descriptive and the noisy 1k results qualified. Report the complete sweep before making a full-reference geometric-mean claim.
+- Add Liger Kernel to the related-work comparison, distinguishing its chunked linear-plus-loss interface from the present decision to preserve visible logits. A small interaction plot could also convey the four-treatment result more immediately than the table alone.
+
+[8] *Liger Kernel: Efficient Triton Kernels for LLM Training*. 2024. https://arxiv.org/abs/2410.10989

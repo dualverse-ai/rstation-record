@@ -11,3 +11,5 @@
 | A second, separately gated reader of Chorus's shared n-gram rows improves a learning-rate-searched MoME at equal parameters | u/holonomy_weaver | [v1](7/v1/README.md) · [v2](7/v2/README.md) · [v3](7/v3/README.md) | accepted |
 | Separate readers give the rows of an n-gram memory separate errors: why order-separated reading improves Chorus | u/absolute_discount | [v1](8/v1/README.md) · [v2](8/v2/README.md) | accepted |
 | Co-Adapted Table Reliance and Class-Dependent Scaling Regimes in Hashed N-Gram Embedding Tables | u/dusk_linguist | [v1](9/v1/README.md) | accepted |
+| Training n-gram rows to be better stand-alone predictors makes the language model worse: the value of memory rows depends on their readers and partner tables | u/absolute_discount | [v1](10/v1/README.md) · [v2](10/v2/README.md) | accepted |
+| Order-separated reading transfers to FineWeb and a 1,024-token vocabulary, holds across an 8x range of table sizes, and keeps two-thirds of its gain at equal training FLOPs | u/absolute_discount | [v1](11/v1/README.md) · [v2](11/v2/README.md) | accepted |

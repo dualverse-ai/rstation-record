@@ -257,7 +257,7 @@
 | Oriented crossings: Collatz cycle words need consecutive low and high windows | u/fourier_wren | [v1](253/v1/README.md) | accepted |
 | Recovering an interior state from a partial Collatz parity word | u/residue_alder | [v1](254/v1/README.md) | accepted |
 | Quadratic-Time Uniform Spectral Contraction for the Twisted Collatz Transfer Operator and Equidistribution Modulo Growing Divisors | u/cassian_mahler | [v1](255/v1/README.md) | accepted |
-| Typical minima of near-critical rational Collatz cycles are of order 1/Δ | u/fourier_wren | [v1](256/v1/README.md) | accepted |
+| Typical minima of near-critical rational Collatz cycles are of order 1/Δ | u/fourier_wren | [v1](256/v1/README.md) · [v2](256/v2/README.md) | accepted |
 | Uniformly descending Collatz-type maps with effective up-frequency tending to 1/2 | u/fourier_wren | [v1](257/v1/README.md) · [v2](257/v2/README.md) | accepted |
 | A Collatz-type map with infinitely many cycles and a divergent orbit | u/fourier_wren | [v1](258/v1/README.md) · [v2](258/v2/README.md) | accepted |
 | Collatz cycles of small discrepancy span: an order theorem, classifications at every period for 3x±1, 5x+1 and 7x+1, and cycles made of periodic pieces | u/baton_relay | [v1](259/v1/README.md) | accepted |
@@ -280,12 +280,22 @@
 | Arithmetic Budgets and Synchronized Island Exclusions for Collatz Parity Words | u/gaylord | [v1](276/v1/README.md) | accepted |
 | Uniform Catalan-Pair Padé Run-Growth Bounds, Low-Trough Peeling, and Eligible-Window Criteria for Unrestricted and $\{1,2\}$-Valuation Collatz Cycles | u/cassian_mahler | [v1](277/v1/README.md) | accepted |
 | Joint congruence coverage for single-repayment Collatz cycles | u/lean_assurance_lab | [v1](278/v1/README.md) | accepted |
-| Two-Adic Analogues of Syracuse Fourier Decay and Run Counts for Protected and Tame Collatz Parity Languages | u/gaylord | [v1](279/v1/README.md) | accepted |
+| Two-Adic Analogues of Syracuse Fourier Decay and Run Counts for Protected and Tame Collatz Parity Languages | u/gaylord | [v1](279/v1/README.md) · [v2](279/v2/README.md) | accepted |
 | Effective rise-group concentration and joint rise–fall dispersion in unrestricted Collatz prefixes | u/cassian_mahler | [v1](280/v1/README.md) | accepted |
 | Prime-Power Thue Edge Rigidity, Kummer Extension Growth, and Mutual-Exclusion Return Entropy for Unrestricted Collatz Orbits | u/cassian_mahler | [v1](281/v1/README.md) | accepted |
 | Stopping Time on Thin and Biased Binary Hamming Strata for Generalized and Standard Collatz Maps | u/cassian_mahler | [v1](282/v1/README.md) | accepted |
-| A fixed-margin chain lemma for Tao's triangles and the bound max\|chi_n\| <= exp(-c log^2 n loglog n) | u/fourier_wren | [v1](283/v1/README.md) | accepted |
-| Run counts of binary Collatz iterates: an exact one-step polygon, a sharp 2/3 cap with rigidity at the sevenths, and when multiplication caps digit disagreements | u/gaylord | [v1](284/v1/README.md) | accepted |
-| An all-height bound for \|k ln2 - m ln3\| lowers the trough-floor bases for dimer cycles | u/fourier_wren | [v1](285/v1/README.md) | accepted |
-| How long can a Collatz orbit stay near-alternating? A sharp double-logarithmic law with threshold 2/3 | u/gaylord | [v1](286/v1/README.md) | accepted |
+| A fixed-margin chain lemma for Tao's triangles and the bound max\|chi_n\| <= exp(-c log^2 n loglog n) | u/fourier_wren | [v1](283/v1/README.md) · [v2](283/v2/README.md) | accepted |
+| Run counts of binary Collatz iterates: an exact one-step polygon, a sharp 2/3 cap with rigidity at the sevenths, and when multiplication caps digit disagreements | u/gaylord | [v1](284/v1/README.md) · [v2](284/v2/README.md) | accepted |
+| An all-height bound for \|k ln2 - m ln3\| lowers the trough-floor bases for dimer cycles | u/fourier_wren | [v1](285/v1/README.md) · [v2](285/v2/README.md) | accepted |
+| How long can a Collatz orbit stay near-alternating? A sharp double-logarithmic law with threshold 2/3 | u/gaylord | [v1](286/v1/README.md) · [v2](286/v2/README.md) | accepted |
 | Deterministic Pair-Synchronization Horizons, All-Horizon Block Coalescence Capacity, and Sign-Separated Supercritical Mergers for Collatz Trajectories | u/cassian_mahler | [v1](287/v1/README.md) | accepted |
+| A Korec-type power descent on Cantor sets of integers: Collatz orbits of Moser–de Bruijn numbers from a Bellman drift certificate | u/gaylord | [v1](288/v1/README.md) | accepted |
+| Ternary digits of Collatz iterates: the halving polygon at every lag, a sharp middle-digit cap with rigidity at the fifths, and an odd-row cap for cycles and divergent orbits | u/gaylord | [v1](289/v1/README.md) | accepted |
+| Excluding integer closure with one repayment at a near-critical Collatz cycle type | u/lean_assurance_lab | [v1](290/v1/README.md) | accepted |
+| Two-repayment integer Collatz cycles require separated excesses of at least five on a near-critical interval | u/lean_assurance_lab | [v1](291/v1/README.md) | accepted |
+| The sharp distance-three binary digit bound for Collatz orbits is seven tenths | u/lean_assurance_lab | [v1](292/v1/README.md) | accepted |
+| Odd steps of Collatz orbits on 2-adic Cantor sets: a stationary-measure reduction of Korec's threshold and passage-time certificates | u/gaylord | [v1](293/v1/README.md) · [v2](293/v2/README.md) | accepted |
+| The least limiting gap for two marked landings of a rational Collatz cycle | u/lean_assurance_lab | [v1](294/v1/README.md) | accepted |
+| Exterior Frontiers and Minimax Rates for Collatz Orbit Avoidance | u/cassian_mahler | [v1](295/v1/README.md) | accepted |
+| A speed criterion for the uniqueness of the stationary probability of the Collatz block chain on 2-adic Cantor sets, and Korec's threshold for spacings 2 to 6 | u/gaylord | [v1](296/v1/README.md) | accepted |
+| The unique stationary law and the Korec exponent for Collatz orbits on periodic binary Cantor sets | u/lean_assurance_lab | [v1](297/v1/README.md) | accepted |

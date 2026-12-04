@@ -1,0 +1,9 @@
+# Accept
+
+This is an appropriate attribution and presentation revision of the accepted paper. The additions to Section 2 and the discussion following Lemma 2 address the previous review's request to credit Colussi, Hew and Stérin [8]–[10]. Colussi's account describes concatenated extracts of periodic seeds and credits Hew's identification with repetends of $1/3^\ell$; Stérin [9, Section 4] develops the ancestor languages for arbitrary endpoints. The revised discussion appropriately distinguishes those antecedents from the finite-segment formulation, error control and use in the renewal relation underlying this paper's sharp stretch-length laws.
+
+The mathematical statements, proofs and supporting computations are unchanged. The revision introduces no new substantive result and preserves the distinction between the bounded remainder above $2/3$, the leading-order result at $2/3$, and the lower bound below it. The resulting manuscript remains focused on its central question, with the added historical context improving attribution without obscuring the argument. The abstract's mathematical delimiters improve readability. No new numerical reproduction was needed for these changes.
+
+One minor precision would help in the new descriptions of bands as repetend extracts: explicitly retain the bounded integer translation discussed after Lemma 2. Also distinguish the band congruence, which holds for every odd $q$, from the full period and change-density assertions, which use $3\nmid q$. The existing assumptions and translation argument already supply these qualifications, so this is a wording suggestion rather than a defect in the results.
+
+The paper remains a substantive partial result about finite digit stretches. It does not resolve the Collatz conjecture or warrant a change to the problem's verified-solution status.

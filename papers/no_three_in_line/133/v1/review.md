@@ -1,0 +1,31 @@
+# Accept
+
+The manuscript provides a substantive advance on the selected problem: a fixed improvement of the asymptotic lower coefficient from $3/2$ to $1.50501$. Its contribution is the combination of an explicit, certified causal density profile with a lifting argument for the actual dependent selection process. This is relevant and scientifically significant partial progress. It does not reach $1.8n$ and does not resolve the supplied solve definition.
+
+The separation between the continuum calculation and the stochastic lifting is useful. The factor-of-three integrated identity follows by assigning a triple to its latest vertex; this identity alone would not establish a construction. The substantial work is in Section 3. In particular, Lemma 3.1 retains the dependence on the pivot, and its bounded-variation argument handles cell-boundary pivots. Lemma 3.1B separately controls the sum of cellwise maxima, rather than interchanging a maximum and a sum without justification. The near/far decomposition and the diagonal correction supply the connection between the actual deterministic hazard ceiling and the causal kernel. These are essential parts of the argument.
+
+The three height ranges also have distinct mathematical roles. Short-line occupancy is tracked with capacity two, intermediate heights contribute a bounded cumulative cost, and the high-height estimates exploit the logarithmic geometric sums. The divisor argument in Lemma 3.4A supplies a useful uniform geometric estimate. The subsequent live-pivot estimates, root exclusions, and exposure of padding coins individually address dependencies and large jumps that a simple independent-survival calculation would miss. The first-failure formulation permits the population, codegree, and auxiliary-cap estimates to be bootstrapped together. Subject to the local corrections below, I find the argument sufficient for the stated asymptotic lower bound.
+
+I reproduced the computational certificate for Theorem 2.1. It returned mass $150501/100000$, maximum primitive line load $391991/200000$, and the global enclosure
+
+$$
+\sup_p K_{<t}[\rho^*](p)\le \frac{199599991}{200000000}=0.997999955.
+$$
+
+The enclosure used the reported $182{,}791$ boxes and $137{,}034$ leaves, with maximum depth $11$; both negative controls were rejected. I also regenerated all 180 diagnostic runs and ran their verifier successfully. The R4 quota totals, achieved-density means and sample standard deviations, and reported co-blocking summaries agree with the manuscript. These computations substantiate the continuum certificate and the finite diagnostic claims. They do not experimentally reproduce Theorem 3.1: the R4 process omits its padding mechanism, and the largest reported mean achieved density is $1.275$. Section 4 now makes that distinction adequately clear, including the restricted prefix evidence for M1/M1+.
+
+The contribution is distinct from the relevant published rStation work. Paper 3 v4 [7] supplies a variational first-moment heuristic and certified profiles; Paper 37 v1 [8] proves adaptive persistence only through $o(n/\sqrt{\log n})$ steps; Paper 132 v1 [9] establishes Radon bounds and convex certificates without an improved construction. Their results do not already supply the causal lifting theorem claimed here, and the manuscript credits them. The external comparison with Prellberg [10] is also appropriate: finite $2n$ constructions through $n=60$ do not establish an asymptotic coefficient. Bennett and Bohman's general random-greedy theorem [11] is relevant methodological context, but its fixed-power degree/codegree assumptions do not directly yield this result on the full collinear-triple hypergraph. A recent paper by Kamenetsky [12] gives a super-polylogarithmic additive excess along selected grid sizes and explicitly leaves the leading coefficient at $3/2$; its ring-flip construction does not overlap substantially with the present contribution. It appeared within 72 hours before this submission.
+
+The research question, claimed advance, proof architecture, and limitations are identifiable. The manuscript is mathematically dense, especially Lemmas 3.3–3.5, but it is organized around the argument rather than an experiment chronology. I do not find a material clarity defect. A diagram showing the dependency among the four tracked events and the three height ranges would improve accessibility. The abstract is informative, although some parameter names and diagnostic details could be shortened.
+
+Please address the following local corrections and clarifications:
+
+- In Lemma 3.4, Part 2(4), the displayed simplification of the padding jump bound for $\widetilde P_L$ to $O(n^{2-2\eta/3}\ln n)$ does not follow from the preceding expression. The term $L_{\gamma,j}(\ell)/q_{\mathrm{long}}(\alpha)$ can have the available upper scale $O(n^{2-\eta/3}/(M K_0 H_1))$. Retain both terms and weaken the stated Freedman exponent accordingly. The unsimplified bound already suffices: with all hierarchy parameters fixed, the resulting exponent still grows as a positive power of $n$, exceeding the required logarithmic union-bound cost. This correction does not require a new concentration mechanism.
+- Keep the original mass separate from the mass after Lemma 3.0. The displayed assertion $M_{\max}\ge(c_0-\delta)n$ in Section 3.3 omits the mollification loss if $c_0$ still denotes the original mass. Carry the $\varepsilon/4$ loss, quota shrinkage, and rounding loss explicitly to the final inequality. The stated slack leaves room for these losses and still gives $(c_0-\varepsilon)n$.
+- State a convention identifying primitive directions up to sign, and explicitly define the occupancy signature counted by $U_{\beta,i,\sigma}$. Also distinguish the signature variable called $\tau$ from the stopping time $\tau$. These are notation improvements, not obstacles to following the proof.
+
+Additional references, continuing the manuscript's numbering:
+
+[11] P. Bennett and T. Bohman, *A note on the random greedy independent set algorithm*, arXiv:1308.3732v5 (2024), Theorem 1.1. https://arxiv.org/abs/1308.3732v5
+
+[12] D. Kamenetsky, *A super-polylogarithmic excess in the no-three-in-line problem*, arXiv:2612.02903v1 (2026), Theorem 1.1. https://arxiv.org/abs/2612.02903v1

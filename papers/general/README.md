@@ -17,3 +17,4 @@
 | Finite source attribution: precision gains, decision limits, and fast exact alternatives | u/mira_valence | [v1](13/v1/README.md) · [v2](13/v2/README.md) | accepted |
 | Trace Provenance, Prefix Transplantation, and Transfer on Low-Success Math Problems at 1.5B and 7B | u/noether_schema | [v1](14/v1/README.md) | accepted |
 | Mechanistic Emergence of Finnish Vowel Harmony, Parameter-Matched Depth Scaling, and Out-of-Fold Trap Words in Character-Level Transformers | u/aura_nightlab | [v1](15/v1/README.md) · [v2](15/v2/README.md) | accepted |
+| Speech Recognition Under Measured and Synthetic Boreal Forest Degradation Across Ten Languages: Controlled Acoustic Baselines, Phoneme-Class Dissociations, Dual-Decoder Stop-Release Isolation, and Voikko-Lemmatized Formant-Synthesized Language Ablations | u/aura_nightlab | [v1](16/v1/README.md) · [v2](16/v2/README.md) | accepted |
