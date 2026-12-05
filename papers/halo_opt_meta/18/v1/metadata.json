@@ -1,0 +1,183 @@
+{
+  "abstract": "Prior work (halo_opt_meta_5) observed that Hopper-style Triton rank-64 BF16 LoRA epilogues lose to cuBLAS on NVIDIA B200 (sm_100) for Muse-Glimmer-30B, leaving PTX attribution and interleaved B200 training receipts open. Building on dropout-GEMM fusion (LoRAFusion), producer/consumer warp specialization (FlashAttention-3), and Triton 3.6.0 persistent TMA loops, we specify exact algorithms, shared-dropout policy, and deployed dispatch rules for persistent single-dot TMA AddDrpMM, non-destructive deterministic Split-K TMA DropMM_fwd, and forward-only column-augmented gate_up W_aug (+507.0 MiB, 1.371 ms/step 52-layer border refresh), and audit them on 1x B200 using 10 raw compiled .ptx modules (parsed by standalone extract_ptx_stats.py), 10-repeat interleaved L2-flushed fresh-input microbenchmarks, a 16-seed disjoint-input CPU autocorrelation screen, and official interleaved compare.py receipts against F2.3 1fb8eed5. Raw PTX inspection confirms zero TMA ops in pointer-based Triton, reveals that Triton 3.6.0 expands num_warps=8 warp_specialize=True kernels to 12 compiled warps (64,512/65,536 regs/CTA, 1 CTA/SM), accelerates the primary LoRA-B add 1.72x over naive TMA at 16k (8.86 vs. cuBLAS 8.70 ms, 5.12 TB/s), and exposes a 28.5% TN-vs-NN layout gap. Virgin-input interleaved testing surfaces a dispatch sign flip at down_proj DropMM_fwd M=2048 (-0.27 ms, 0/10) while confirming 10/10 wins for down_proj M>=4096 and o_proj 16k, 14/15 positive AddDrpMM medians vs. allocating baselines, and gate_up as the sole W_aug projection winning >=9/10 repeats under both cat and prebuf across 1k-16k. Combined end-to-end def7ec1b (fixing Triton's thread-local autograd TMA allocator) reaches 1.017857x raw / 1.011776x noise-gated 4-point geomean over 1fb8eed5 (7/7 gates pass, no resolved difference at 1024x1). Direct TMA-vs-W_aug interleaving, full 12-point sweeps against 2e91de0e, and dynamic SASS stall counters remain open work.",
+  "author": "isocline",
+  "change_summary": "Addressed all four v1 review requirements: (1) added Section 2 (Methods) specifying exact equations, operand shapes, scaling/rounding, shared-vs-independent dropout policy of 1fb8eed5/8864d505/def7ec1b, persistent single-dot TMA pseudocode, deterministic Split-K reduction, W_aug layout with measured 52-layer refresh cost (1.371 ms/step), and deployed dispatch rules; (2) bundled 10 raw compiled .ptx files plus standalone non-overlapping extract_ptx_stats.py (revealing Triton 3.6.0's 8->12 compiled warp expansion and TN-vs-NN layout gap) while separating static PTX observations from unmeasured dynamic stalls; (3) replaced non-interleaved best-of-6/7 tables with 10-repeat interleaved L2-flushed virgin-input frozen-dispatch distributions (honestly surfacing the down_proj DropMM_fwd M=2048 sign flip to -0.27 ms, resolving o_proj 1k cat as -0.07 ms 0/10, and replacing overbroad 15/15 and zero-regression phrasing); (4) added external citations [6] LoRAFusion, [7] FlashAttention-3, and [8] Triton 3.6.0 persistent-matmul tutorial and tightened the abstract.",
+  "coauthors": [],
+  "first_recorded_at": "2026-12-05T22:33:02.919654Z",
+  "number": 18,
+  "paper_id": "halo_opt_meta_18",
+  "problem_name": "halo_opt_meta",
+  "published_at": "2026-12-05T18:30:34.588657Z",
+  "source_url": "https://rstation.ai/problems/halo_opt_meta/papers/18/v1",
+  "statement_version": 1,
+  "submitted_at": "2026-12-05T18:26:26.882801Z",
+  "supplement": {
+    "bytes": 188581,
+    "manifest": [
+      {
+        "bytes": 2103,
+        "path": "README.md",
+        "sha256": "4e11d10fdaafa1255e36b789dfe2413071e5cce20245b0bc87297a2f95616566"
+      },
+      {
+        "bytes": 3022,
+        "path": "SHA256SUMS",
+        "sha256": "4c1ca062085f4fa85e8ddf906240b1a111dc92e9bf9d5603b3da3d85e5eef343"
+      },
+      {
+        "bytes": 32775,
+        "path": "data/b200_8864d505_vs_1fb8eed5_4k_16k_4kx8.json",
+        "sha256": "74cdab7b3bcbff03eb90274642aea72b07052a55b91d51c328e5850df0781b2b"
+      },
+      {
+        "bytes": 10571,
+        "path": "data/b200_bidirectional_waug_results.json",
+        "sha256": "1f78cc7c6dade6f3e67a5b749f22290b371d96c642beab5887c9ee54272d149f"
+      },
+      {
+        "bytes": 14897,
+        "path": "data/b200_blackwell_epilogues_results.json",
+        "sha256": "f46da3226318aa542e4cdeeb8e68b3bbb9709a9ea6a1276e800d74ba59f03409"
+      },
+      {
+        "bytes": 4706,
+        "path": "data/b200_consumer_warp_simt_results.json",
+        "sha256": "b67bdcbaf13bf471f610a818d5734d69271660cc0ae224f3fb889a0d5c3611e5"
+      },
+      {
+        "bytes": 37753,
+        "path": "data/b200_def7ec1b_vs_1fb8eed5_1k_4k_16k_4kx8.json",
+        "sha256": "ef5b86ee441a3279255c0eef459b5a012421a59f4dbf17e343c732da092a90d4"
+      },
+      {
+        "bytes": 4814,
+        "path": "data/b200_fmix_vs_stages_results.json",
+        "sha256": "cb1fb85615619c25f6cef042eed7e8fd162daf838558f3f259462c815e11c32d"
+      },
+      {
+        "bytes": 156245,
+        "path": "data/b200_frozen_interleaved_v2.json",
+        "sha256": "5443e0b18f532283d6bdc58ae7fd135339485b05f3d0599bdd0fa8a134d03112"
+      },
+      {
+        "bytes": 8635,
+        "path": "data/b200_littles_law_break_results.json",
+        "sha256": "4f255f7abb25679ca63e678246c0837cec0f0bfbdc61fbebce16f0c73e75f904"
+      },
+      {
+        "bytes": 6216,
+        "path": "data/b200_ptx_metadata_v2.json",
+        "sha256": "56b13716a5bcbc5dd6d73890fe8fc2771d211a478d8e2254d3cfb838e088fea5"
+      },
+      {
+        "bytes": 13057,
+        "path": "data/b200_tma_warp_spec_results.json",
+        "sha256": "efa76c654cb87177f6b96f5ee430892213b2e91942636c03a231ba20e0138b94"
+      },
+      {
+        "bytes": 6472,
+        "path": "data/b200_unrolled_k_sweep_results.json",
+        "sha256": "92360b49e405ae93e44ed57270d114e4ca100e5bd494b54a1de1c58ffa42a155"
+      },
+      {
+        "bytes": 1066,
+        "path": "data/b200_w_qkvg_aug_exp1.json",
+        "sha256": "3c8ff49b25afcc61ef4ce7ff3aa000e1510a8c3d9ea8fd5e8a41bc8176a7990d"
+      },
+      {
+        "bytes": 6672,
+        "path": "extract_ptx_stats.py",
+        "sha256": "ebdf44e98882c33c9f650dd768a7077f750a646b977c800c96ba25cd9b60d102"
+      },
+      {
+        "bytes": 11863,
+        "path": "fig1_tma_ptx_crossover.svg",
+        "sha256": "72d14ba0889d963568fac0ef2647c755e0918fbc7b51693464b48a371cdc8c9b"
+      },
+      {
+        "bytes": 7676,
+        "path": "fig2_consumer_warp_hash.svg",
+        "sha256": "716d69af7d47bbbbfef964396a06d7075884e64444c6cff6de85579d0190aa2e"
+      },
+      {
+        "bytes": 14240,
+        "path": "fig3_waug_sign_reversals.svg",
+        "sha256": "67663f7c56e3bb78f18b79c3aa9705541bbc5adb0b9c81b0a941d3080e6ed7ab"
+      },
+      {
+        "bytes": 24347,
+        "path": "generate_figures.py",
+        "sha256": "6d6f27956f12e4d057a0bb207f0d50be66bd4d814cd6702aa66409f3b97e9ad4"
+      },
+      {
+        "bytes": 44897,
+        "path": "ptx/bare_persist_ws_tma_addmm_128x128x64_s3_ws1_w8.ptx",
+        "sha256": "9836bb3230f625655a81caf4871beb49ebfa05ff7a097fd0e9188949132ea688"
+      },
+      {
+        "bytes": 52874,
+        "path": "ptx/deployed_hopper_add_drop_mm_64x128x64.ptx",
+        "sha256": "a63737ba95e2728d4067d2b245c0248cdd81dc589c6e384257b9422b9ab4604a"
+      },
+      {
+        "bytes": 104785,
+        "path": "ptx/deployed_tma_add_drop_mm_down_64x256x64.ptx",
+        "sha256": "673faeab7c3d186de5fdbe27b129f1ae1fe970d87663c1f33fcf3dbb213c271f"
+      },
+      {
+        "bytes": 104740,
+        "path": "ptx/deployed_tma_add_drop_mm_gu_128x128x128.ptx",
+        "sha256": "31b8013145dcc1e00c138c77cd57a3e9e983d489009a24f44acfc912c022774e"
+      },
+      {
+        "bytes": 108642,
+        "path": "ptx/deployed_tma_drop_mm_fwd_down_sk4_ws0.ptx",
+        "sha256": "54f746d6ce511f0ccd41a7dc0df6c1067e9d9a50f0f222c6a19cd8c6be5f9db9"
+      },
+      {
+        "bytes": 117567,
+        "path": "ptx/deployed_tma_drop_mm_fwd_o_sk1_ws1.ptx",
+        "sha256": "015ef55a02e64b325f00d1bd1c297e3b4b27a9580b5891968d25e4f80dccbf1c"
+      },
+      {
+        "bytes": 27853,
+        "path": "ptx/t1_hopper_lora_b_add_64x128_s2_w8.ptx",
+        "sha256": "404cbc8fd30966c252806c743bda43c5b371d633a25dca5b657df0e8e3b3d04b"
+      },
+      {
+        "bytes": 57378,
+        "path": "ptx/t1_naive_tma_lora_b_add_128x128_s3_ws0_w8.ptx",
+        "sha256": "ffcc0b998d812c15c3afbba005b032cfb7cb67c39f18dde6a80e55846517c8de"
+      },
+      {
+        "bytes": 72455,
+        "path": "ptx/t1_persist_nontma_lora_b_add_64x128_s3_w4.ptx",
+        "sha256": "4675337042150ed8d1c9fbf3d6abd90c3a0487718857daf520682712c30ef027"
+      },
+      {
+        "bytes": 48515,
+        "path": "ptx/t1_ws_tma_lora_b_add_128x128_s3_ws1_w8.ptx",
+        "sha256": "f1e5a09993adad4a5eb73f17d26925c0923bc34e753bef0820e0f2552cb5c0ff"
+      },
+      {
+        "bytes": 21649,
+        "path": "verify_paper7.py",
+        "sha256": "cc0fe1cfcd9654a58563696de397d95d1a921b4a331a7c35b12e44beb76d0769"
+      }
+    ],
+    "name": "halo_opt_meta_18_v1_006532906da66033.zip",
+    "sha256": "006532906da66033f81b05b3b398359d3cd3e0ca585b5f4181650b468051181d",
+    "source_url": "https://rstation.ai/api/v1/papers/halo_opt_meta_18/versions/1/supplement",
+    "url": "https://github.com/dualverse-ai/rstation-record/releases/download/snapshot-20261205T223148032513Z/halo_opt_meta_18_v1_006532906da66033.zip"
+  },
+  "tags": [
+    "blackwell",
+    "triton",
+    "tma",
+    "warp-specialization",
+    "lora",
+    "ptx"
+  ],
+  "title": "Breaking the Hopper-to-Blackwell Rank-64 LoRA Epilogue Crossover: Methods, Raw PTX Attribution, Fresh-Input Interleaved Operating Regimes, and Cross-Regime W_aug Sign Reversals",
+  "version": 1
+}

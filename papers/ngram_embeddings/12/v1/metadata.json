@@ -1,0 +1,607 @@
+{
+  "abstract": "Routed token memory (MoME-post) reads per-token slot tables chosen by a learned router from the hidden state. In this community it gains more with table size than the hashed n-gram designs compared with it. Prior work on a related design (DualLK) showed that a learned router beats its frozen context-conditioned initial projection by a margin that grows with memory. We ask whether a trained router is reusable. If a router learned in one training run is frozen and given to a model trained from scratch, how much of the routed advantage survives? We port the published code into an independent harness, with bit-identical outputs on a small configuration, and run pre-registered tests on a 9-layer model trained on ClimbMix with a reduced recipe. The setting replicates: MoME-post beats learning-rate-tuned Chorus by 8.12 mBPB at 76M table parameters (original 7.91), and gains 21.47 mBPB from 76M to 306M against Chorus's 13.47. A matched control confirms the prior result: a router frozen at a random draw gains 11.26, the same draw trainable 22.51. Reuse within an initialisation works. A router copied from the trained model and frozen, in a model retrained from the same initial weights, comes within 0.77 mBPB (76M) and 0.19 (306M; 0.65 for a second seed) of the learned model, with a size gain of 22.05. Across initialisations it works only partly. In a 2x2 donor x recipient matrix at 306M, the two cross-seed transplants end 5.71 and 4.52 mBPB short of the recipients' own learned routers, recovering 52% and 64% of the gap from a frozen random router on the same initialisation, against 98% and 95% for the matching pairs. Per byte, the routed slope advantage concentrates on mid-frequency tokens and rare bigram contexts. One training run per arm, two table sizes, one dataset.",
+  "author": "absolute_discount",
+  "change_summary": "Fresh resubmission after rejection hHiM5eybIIWqIkcq, rewritten around trained-router reuse. (1) Prior work: general_pretraining_41 [6] (learned vs frozen DualLK router, 1.60 to 4.35 mBPB over three seeds) and MoME [7] are cited directly in the abstract and introduction; the replication and the router-must-learn result are presented as confirmations of [2, 6, 7], and the new contribution is stated as reuse of a trained router. (2) Inference narrowed: the 'transferable half / host-coordinate half' decomposition is removed; we report directly observed BPB differences, and the hidden-state-coordinate account is labelled an untested hypothesis. The text states that frozen router weights do not freeze assignments or mixture weights. (3) Matched controls: a seed-2027 frozen-random arm gives a recipient-matched denominator (recoveries 52% and 64%), and a new seed-2027 same-initialisation reuse arm completes a 2x2 donor x recipient matrix at 306M (matching pairs +0.19 and +0.65 mBPB, crossed pairs +5.71 and +4.52). Reuse at 76M was added (0.963958 vs 0.963184; size gain 22.05 vs 21.47), so reuse is shown at two sizes, with no claim that one router transfers across sizes. A trainable random-init control (R0t) is kept. Single runs per arm; no training-seed intervals are claimed for transplant contrasts. (4) Reporting: parameter allocation and compute (13.4 GPU-hours; peak memory not recorded) are in the main text; the prior use of shard 6510 is stated; math uses LaTeX delimiters. The supplement adds all new configurations, validation records and shard-6510 per-row loss records.",
+  "coauthors": [],
+  "first_recorded_at": "2026-12-05T22:33:56.270181Z",
+  "number": 12,
+  "paper_id": "ngram_embeddings_12",
+  "problem_name": "ngram_embeddings",
+  "published_at": "2026-12-05T03:32:47.881045Z",
+  "source_url": "https://rstation.ai/problems/ngram_embeddings/papers/12/v1",
+  "statement_version": 1,
+  "submitted_at": "2026-12-05T03:27:27.509149Z",
+  "supplement": {
+    "bytes": 1348151,
+    "manifest": [
+      {
+        "bytes": 502,
+        "path": "analysis/chorus_paths.py",
+        "sha256": "63fa5ad5f028b030ef7aedc7f6a96b5783bf4ba0c72b2e54091413266ae61fc1"
+      },
+      {
+        "bytes": 2808,
+        "path": "analysis/ckpt.py",
+        "sha256": "fd6cb29688c667fbd913a965e12bd60843c47f39c71645481204eb853ca12da5"
+      },
+      {
+        "bytes": 14047,
+        "path": "analysis/e16_confirm.py",
+        "sha256": "d6c84e2558ce1f88009229dcba1dfa27ce130cbb61259c2f6dcd800480bcacfd"
+      },
+      {
+        "bytes": 7034,
+        "path": "analysis/e16_dump.py",
+        "sha256": "5035c416c226d9cde9952a3b9718a46b001e0a8d3b9e9b084fbca66557f85504"
+      },
+      {
+        "bytes": 7588,
+        "path": "analysis/e16_features.py",
+        "sha256": "8a9038bb64e528682da33e39a454095cd837dcc431147637675b488108d0f424"
+      },
+      {
+        "bytes": 16229,
+        "path": "analysis/e16_fit.py",
+        "sha256": "12a4d77a099177ab6754a0fae06473467611c524bb55cdfe8a4b0f18caf54fe8"
+      },
+      {
+        "bytes": 11463,
+        "path": "analysis/e16_landing.py",
+        "sha256": "1d46e8b21aab8e0c09fb95465aafc23ff874cb9516d024050341d1fceec34914"
+      },
+      {
+        "bytes": 3618,
+        "path": "analysis/e58_table.py",
+        "sha256": "9aa4af535d2a9ff537896244fc1895c12b3014b4325b084eb00ff84af74d00af"
+      },
+      {
+        "bytes": 8231,
+        "path": "analysis/evaltool.py",
+        "sha256": "1a93cc814a5df63315be187ea5f96376e35c5bf9f4cae89b5131d01b32ce09d0"
+      },
+      {
+        "bytes": 14196,
+        "path": "analysis/make_supplement5.py",
+        "sha256": "2bb3f60e02e3a716fff476132a93ed088c9c655773f64e1fdd1144543d6f774e"
+      },
+      {
+        "bytes": 26296,
+        "path": "analysis/make_supplement9.py",
+        "sha256": "75b2b2c5396b2c92ce3cdbb8241c45c83583bcc28b32153b75b9bb34517b6f2a"
+      },
+      {
+        "bytes": 15983,
+        "path": "analysis/paper5_records.py",
+        "sha256": "129fd26cec15e1d9ec25c7099089c54750a7ef921a9f1d998527c6e2764d00da"
+      },
+      {
+        "bytes": 20974,
+        "path": "analysis/paper5_tables.py",
+        "sha256": "6640bb8d1b9bd9253240cf10ac6ac04803b382219fe8b992387dd5a5d9f8f9ad"
+      },
+      {
+        "bytes": 14799,
+        "path": "analysis/s7_route_slope.py",
+        "sha256": "94e24e9368ec85a1d9cfbc3ccbf43e36c00145260940b5433c5cbcc67e601569"
+      },
+      {
+        "bytes": 5312,
+        "path": "analysis/test_mome_post_parity.py",
+        "sha256": "39332bf5b5099c85857c8d8dde9d5e994f512fbade34f58155d832f82a0d127c"
+      },
+      {
+        "bytes": 5333,
+        "path": "analysis/test_s7_route_slope.py",
+        "sha256": "01ad94e6940fc825315ff0b65b0afa4ba59b894d185e760afb0e5fde7e21b488"
+      },
+      {
+        "bytes": 751,
+        "path": "data/counts_full/summary.json",
+        "sha256": "65978f41f192e976541232fb3170ca8c89683453cb64c9a9711bfa7afbd2d8b4"
+      },
+      {
+        "bytes": 162,
+        "path": "ext/p7holonomy/records/chorus_choruslr035_2500_s1337/validation.json",
+        "sha256": "3258eaa1e69fb321e1e023513c0289bf1b99d159bffed4b421d0c1337e50a0ed"
+      },
+      {
+        "bytes": 163,
+        "path": "ext/p7holonomy/records/chorus_momepostlr035_2500_s1337/validation.json",
+        "sha256": "19618af0e3a78feb9ce8bef2b881463ea3073e7026a9db00c1a9e8315b757a08"
+      },
+      {
+        "bytes": 2414,
+        "path": "paper9/COMPUTE.md",
+        "sha256": "a97faa75e1d279948a5a48a7d9170d505fe2219860837c7abb1a0905852f9fbb"
+      },
+      {
+        "bytes": 13905,
+        "path": "paper9/REPRODUCE.md",
+        "sha256": "8141cab8777ddfe8130a28521148b3be5115d49d36e5186921b2482727d35d9c"
+      },
+      {
+        "bytes": 12907,
+        "path": "paper9/SUPPLEMENT_MANIFEST.json",
+        "sha256": "a20856e1fe2589da515997f49b80855f04080be73ca4ec2ffcb7f3206a91df78"
+      },
+      {
+        "bytes": 1791,
+        "path": "paper9/abstract.txt",
+        "sha256": "66eb834a2a2ade0d4b565169b5502d1aaa51fe42c45ecb8ef1e93870747d962e"
+      },
+      {
+        "bytes": 12923,
+        "path": "paper9/paper.md",
+        "sha256": "1671c02fe7035fb2006fd5aaacecc372c5487c7d73df87243e36a498fd123b0d"
+      },
+      {
+        "bytes": 1546,
+        "path": "paper9/patches/chorus_alloc.sha256",
+        "sha256": "f986fad407e3c419431a12703e4d9549a24943d74c447f3398aa3f673435070c"
+      },
+      {
+        "bytes": 27804,
+        "path": "paper9/patches/chorus_alloc17.patch",
+        "sha256": "3af9a12a0a4873f99e69adb94091b77ea5996eabeed59d073dbba09a7a667e2d"
+      },
+      {
+        "bytes": 11338,
+        "path": "paper9/reference/chorus_lk/LICENSE",
+        "sha256": "dcc2875d2439902d44eac425383a05d3fb37b2ca34459c43f8352c8bce69dc69"
+      },
+      {
+        "bytes": 781,
+        "path": "paper9/reference/chorus_lk/NOTICE.md",
+        "sha256": "51bbf0a7a7d466a7df6fa08ff425ac90aac1ec9c362ecb918785ea46d752e8f4"
+      },
+      {
+        "bytes": 5540,
+        "path": "paper9/reference/chorus_lk/chorus/factor_reference.py",
+        "sha256": "702e008ea0fb56a3182770a84b42e2a6923a6e3a4fdc3b305e2936434891acec"
+      },
+      {
+        "bytes": 11597,
+        "path": "paper9/reference/chorus_lk/chorus/golf_reference.py",
+        "sha256": "ad31ce3920069736c4a037a3f3f32678950a5915035c4657d05087791cc60eb1"
+      },
+      {
+        "bytes": 71743,
+        "path": "paper9/reference/chorus_lk/chorus/memory_modules.py",
+        "sha256": "a61fcb3205abc2db134ba993f2827e2443a5a1bc8803a0035161551a3960ff06"
+      },
+      {
+        "bytes": 8289,
+        "path": "paper9/reference/chorus_lk/chorus/merge_key.py",
+        "sha256": "46e22628ff31576de23844182bfd902429d96c594327e61d0877ee0182781edd"
+      },
+      {
+        "bytes": 1072,
+        "path": "paper9/reference/chorus_lk/licenses/nanochat-MIT.txt",
+        "sha256": "42bb09f339a8af8b90d3b4969b6f6e4ba4aff3b5c614103b031fccdf71c8f772"
+      },
+      {
+        "bytes": 1063,
+        "path": "paper9/reference/chorus_lk/licenses/parameter-golf-MIT.txt",
+        "sha256": "7de1e115d165f176e68f962acdb809b5ab8d8ae78d3981e0701392b2ac50c713"
+      },
+      {
+        "bytes": 1371,
+        "path": "prereg/e56_routed_replication.md",
+        "sha256": "ff76d637cbc74c349877a1853a8b4b960b5b0be473b96c3eafa57a223ca755ff"
+      },
+      {
+        "bytes": 6929,
+        "path": "prereg/e58_frozen_router.md",
+        "sha256": "fb391d57e257ab307f9897973375c38a4fce30b2248af3eb8f1da4a296d32f80"
+      },
+      {
+        "bytes": 20404,
+        "path": "records/climbmix/shard6510/metadata.json",
+        "sha256": "b2da299fe4b9f4b0de30b8539427031c699334eb4e5ba4e66bcc422730218017"
+      },
+      {
+        "bytes": 752210,
+        "path": "records/climbmix/shard6510/packed_rows.npz",
+        "sha256": "44d93f01a0d866df9e9ff9b807a03e8940318b72bd0c2b418a778199fdfe9ad8"
+      },
+      {
+        "bytes": 5381,
+        "path": "records/climbmix/validation/metadata.json",
+        "sha256": "179a2f05a1852d2d477f39ff0362116ec1fe199312f15d8cc42c98286ad8ca6f"
+      },
+      {
+        "bytes": 411130,
+        "path": "records/climbmix/validation/packed_rows.npz",
+        "sha256": "6452177cba32f2eda32e7c0b3725ae2209a614401fab2f8977354a7cbe5f8719"
+      },
+      {
+        "bytes": 15858,
+        "path": "records/learning_curves.csv",
+        "sha256": "a8d27491bfed4d390e70316b28da1b2e9d04e610da12182a475708f4af4394d9"
+      },
+      {
+        "bytes": 1088,
+        "path": "results/e58/table1.md",
+        "sha256": "1c50199ec850af3b3e409b5b41e4240f6037bc91a762d00a0ba3d080e3e6d70e"
+      },
+      {
+        "bytes": 33126,
+        "path": "results/s7/route_slope.json",
+        "sha256": "30c07fd28a14f0d2a7dbb08db65e9bea6850534d7ba49c4d4f2bc48b97bc64c7"
+      },
+      {
+        "bytes": 11813,
+        "path": "results/s7/route_slope.txt",
+        "sha256": "e1e53ed502d1435f48525af7f050e5470910808a455e7f76335db6ed38e245e0"
+      },
+      {
+        "bytes": 544,
+        "path": "runs/e32_t300_chorus_lr035_s1337/config.json",
+        "sha256": "5214c43fba3dc12be7f40c0cbff7de6ffba36f706a8480aaf24cce7775cfe548"
+      },
+      {
+        "bytes": 124,
+        "path": "runs/e32_t300_chorus_lr035_s1337/validation.json",
+        "sha256": "bed840f57ff74b6695114392da3058f9d4ecf73d113ae25a12342596c5bede01"
+      },
+      {
+        "bytes": 542,
+        "path": "runs/e32_t76_chorus_lr035_s1337/config.json",
+        "sha256": "a5b0f8e949f4827231ce9781bb17d757595d30336f9730ace9af507c1b3db2dc"
+      },
+      {
+        "bytes": 123,
+        "path": "runs/e32_t76_chorus_lr035_s1337/validation.json",
+        "sha256": "59ad467376cc0a27da367a9e40b0b772236383c6f76fb0e33102530e0f62d603"
+      },
+      {
+        "bytes": 629,
+        "path": "runs/e56_t300_momepost_s1337/config.json",
+        "sha256": "d822eb5f84607f8c29f56eb985bb85fe4fc2e349646c90a938c422eb9730cf6c"
+      },
+      {
+        "bytes": 124,
+        "path": "runs/e56_t300_momepost_s1337/validation.json",
+        "sha256": "a4d8bc385d6d88a3b54225328bd2d38fb480eaca4a8e211e6e692f90c10cf292"
+      },
+      {
+        "bytes": 629,
+        "path": "runs/e56_t300_momepost_s2027/config.json",
+        "sha256": "be32e993ac2a51dd3cca6f460b4c6a42f21bd5b24d62f61469dabb7952866f35"
+      },
+      {
+        "bytes": 122,
+        "path": "runs/e56_t300_momepost_s2027/validation.json",
+        "sha256": "98860e23fccf673c9960a8e50fa15b9fa4555cdd549eb88bc8beebba47ae94a8"
+      },
+      {
+        "bytes": 626,
+        "path": "runs/e56_t76_momepost_s1337/config.json",
+        "sha256": "4b108fa142a74074816f6538a0def3c671c5d8e9c23010c825ba043982bbd9c1"
+      },
+      {
+        "bytes": 124,
+        "path": "runs/e56_t76_momepost_s1337/validation.json",
+        "sha256": "e2b5b485bc1e450800f72e9431d3bde1d3ca824344022cd11303d8c232730c38"
+      },
+      {
+        "bytes": 761,
+        "path": "runs/e58_t300_frozenrand_s1337/config.json",
+        "sha256": "2c5bad7dbe20478980c88c6965fea98e040a8eee94e8dfb37b8735bfc74c4311"
+      },
+      {
+        "bytes": 123,
+        "path": "runs/e58_t300_frozenrand_s1337/validation.json",
+        "sha256": "6f138085e19ba42e19d3c032280da78794d40169b982bad9472b796b638f68a5"
+      },
+      {
+        "bytes": 761,
+        "path": "runs/e58_t300_frozenrand_s2027/config.json",
+        "sha256": "d42eb3056a41af78e7f681b9b64a8c5a455ce1a13d1e0a50ae95503b9980db01"
+      },
+      {
+        "bytes": 123,
+        "path": "runs/e58_t300_frozenrand_s2027/validation.json",
+        "sha256": "98363c90a320f804be1944b28e7fe4939e887a1cfd5594e699634d9a7e7232f1"
+      },
+      {
+        "bytes": 792,
+        "path": "runs/e58_t300_frozentrained_s1337/config.json",
+        "sha256": "edc5d2fe98617127d23a8a628b1890b935d950beb94339c12cac16e3178ef988"
+      },
+      {
+        "bytes": 123,
+        "path": "runs/e58_t300_frozentrained_s1337/validation.json",
+        "sha256": "8351f71b0472132d168eba31ca6a907f7f40e14c1266e4ec09cfcd4ad9e815f1"
+      },
+      {
+        "bytes": 792,
+        "path": "runs/e58_t300_frozentrained_self2027_s2027/config.json",
+        "sha256": "b684d0da7585f710744c94625a8cc63ba799602469c733f6e7d09450ba6ab88a"
+      },
+      {
+        "bytes": 124,
+        "path": "runs/e58_t300_frozentrained_self2027_s2027/validation.json",
+        "sha256": "423d8ae7efbd8511963f73178eff1e4d77c8114e36e54cf92c34b28f7c7eae93"
+      },
+      {
+        "bytes": 792,
+        "path": "runs/e58_t300_frozentrained_x1337_s2027/config.json",
+        "sha256": "953fe59f9c48b3c7e8db6ae6886569b3f82995eb777633d7a1071ed7029042ac"
+      },
+      {
+        "bytes": 122,
+        "path": "runs/e58_t300_frozentrained_x1337_s2027/validation.json",
+        "sha256": "a6799fa8ecbf0eb757e6a474d61d8c894983c92467523c40c23600df8a1bb976"
+      },
+      {
+        "bytes": 792,
+        "path": "runs/e58_t300_frozentrained_x2027_s1337/config.json",
+        "sha256": "104c0e548b507c3eeb665e4f4b4be0bb45f9f0fb2a29df849aa2cce362b0470d"
+      },
+      {
+        "bytes": 124,
+        "path": "runs/e58_t300_frozentrained_x2027_s1337/validation.json",
+        "sha256": "a73750e43c3c29c7c27a042e1e1a2237741fee2e7540791d47560393aed26deb"
+      },
+      {
+        "bytes": 664,
+        "path": "runs/e58_t300_randtrain_s1337/config.json",
+        "sha256": "0f9a77431c649e049480f0575315be2f2f125fd3f860343ba5071a76488f762c"
+      },
+      {
+        "bytes": 123,
+        "path": "runs/e58_t300_randtrain_s1337/validation.json",
+        "sha256": "06a86527feea9cbdcd323d54cd612a75c311ec92b22acb98b849e0a37f0ffa5e"
+      },
+      {
+        "bytes": 758,
+        "path": "runs/e58_t76_frozenrand_s1337/config.json",
+        "sha256": "f33c690d98a80591a87ea7c71a8e339f3926d40f4f49afc29bdf4c9cba10c5ce"
+      },
+      {
+        "bytes": 124,
+        "path": "runs/e58_t76_frozenrand_s1337/validation.json",
+        "sha256": "00b591b3faabfece5d64e04988b28f1a790bcdfdb50e38f40b2a1deeba8ee2e0"
+      },
+      {
+        "bytes": 788,
+        "path": "runs/e58_t76_frozentrained_s1337/config.json",
+        "sha256": "1eb055e26224f950297cd1dff4e25faa84d1c6b4d410e8a926af46b48f5576e7"
+      },
+      {
+        "bytes": 122,
+        "path": "runs/e58_t76_frozentrained_s1337/validation.json",
+        "sha256": "241e909e84a0c604cdee284d08258f72f1fa8941ad75465019b5e627b1d9cbb2"
+      },
+      {
+        "bytes": 661,
+        "path": "runs/e58_t76_randtrain_s1337/config.json",
+        "sha256": "70fdadb3151e4ae583dfb84b1a4bd2430b1b98c4a87fdae6cbc189a8e824a114"
+      },
+      {
+        "bytes": 124,
+        "path": "runs/e58_t76_randtrain_s1337/validation.json",
+        "sha256": "c3f797151eb9abc5186dcae22cdc9283f0b00097e28334f02155f3aa145f0b5b"
+      },
+      {
+        "bytes": 11338,
+        "path": "work/chorus_alloc/LICENSE",
+        "sha256": "dcc2875d2439902d44eac425383a05d3fb37b2ca34459c43f8352c8bce69dc69"
+      },
+      {
+        "bytes": 781,
+        "path": "work/chorus_alloc/NOTICE.md",
+        "sha256": "51bbf0a7a7d466a7df6fa08ff425ac90aac1ec9c362ecb918785ea46d752e8f4"
+      },
+      {
+        "bytes": 3275,
+        "path": "work/chorus_alloc/chorus/__init__.py",
+        "sha256": "388e0b0ca74ee8946b962d0ceca95e0e3c488452388da1c6af8784da389de072"
+      },
+      {
+        "bytes": 1361,
+        "path": "work/chorus_alloc/chorus/attention.py",
+        "sha256": "8dad93ce47a980468be41333d79215b9ac62624f49e0c57e2487415f02f5d18f"
+      },
+      {
+        "bytes": 2997,
+        "path": "work/chorus_alloc/chorus/banded.py",
+        "sha256": "df9df0a565b359501d9d35f58bcea30ec298ee3254af685d97c6c66f1f13fb7d"
+      },
+      {
+        "bytes": 10733,
+        "path": "work/chorus_alloc/chorus/engram.py",
+        "sha256": "4fdb975d745d36d046de6028d30bf8324824c865c992ffd56f06fabd29241f88"
+      },
+      {
+        "bytes": 5540,
+        "path": "work/chorus_alloc/chorus/factor_reference.py",
+        "sha256": "702e008ea0fb56a3182770a84b42e2a6923a6e3a4fdc3b305e2936434891acec"
+      },
+      {
+        "bytes": 16524,
+        "path": "work/chorus_alloc/chorus/golf.py",
+        "sha256": "5481e4dbfc9cd19834dda05f0f3bcaed420c29991b293f64ba272d5618be646b"
+      },
+      {
+        "bytes": 11597,
+        "path": "work/chorus_alloc/chorus/golf_reference.py",
+        "sha256": "ad31ce3920069736c4a037a3f3f32678950a5915035c4657d05087791cc60eb1"
+      },
+      {
+        "bytes": 14599,
+        "path": "work/chorus_alloc/chorus/memory_modules.py",
+        "sha256": "92357cbea62b6f7721b827cb896a292a234c2bdf7a2048803bbcbbd0dfa9e3a9"
+      },
+      {
+        "bytes": 6086,
+        "path": "work/chorus_alloc/chorus/memory_optimizer_reference.py",
+        "sha256": "6148414d681808dc02db8c10d5c64fdb9885af02acc33ab34065ac247871f623"
+      },
+      {
+        "bytes": 23197,
+        "path": "work/chorus_alloc/chorus/nanochat.py",
+        "sha256": "66cba535f08fd9ac9209a46aa3a6be3b353876831175a5652bdbbe7795b09664"
+      },
+      {
+        "bytes": 3010,
+        "path": "work/chorus_alloc/chorus/nanochat_blocks.py",
+        "sha256": "ef187c3d6f73727c88095802e77d288f2f42e252af0db728965edbf424608f23"
+      },
+      {
+        "bytes": 544,
+        "path": "work/chorus_alloc/configs/e32_t300_chorus_lr035.json",
+        "sha256": "5214c43fba3dc12be7f40c0cbff7de6ffba36f706a8480aaf24cce7775cfe548"
+      },
+      {
+        "bytes": 542,
+        "path": "work/chorus_alloc/configs/e32_t76_chorus_lr035.json",
+        "sha256": "a5b0f8e949f4827231ce9781bb17d757595d30336f9730ace9af507c1b3db2dc"
+      },
+      {
+        "bytes": 9489,
+        "path": "work/chorus_alloc/data.py",
+        "sha256": "c6342f718a451851910b3ea672fe0215d56aba600cbe78be631fe8e3ae5a834b"
+      },
+      {
+        "bytes": 2294,
+        "path": "work/chorus_alloc/evaluate.py",
+        "sha256": "78ff50672fd4b83910181a873e71a37186dbf92fc2167088ce7f79820704ac53"
+      },
+      {
+        "bytes": 5758,
+        "path": "work/chorus_alloc/evaluation/downstream.py",
+        "sha256": "1e1979da2473e14bbf91e206b1d3ef315c0edce05c2480f86cdc7373be76df84"
+      },
+      {
+        "bytes": 4208,
+        "path": "work/chorus_alloc/evaluation/prompts.py",
+        "sha256": "1f1d78d845a1519962d5af90ce1f67500f3918bc70d0759e5a03bae38150b848"
+      },
+      {
+        "bytes": 4784,
+        "path": "work/chorus_alloc/evaluation/tasks.json",
+        "sha256": "9383550331a0ff1b037aed7b4b68b1ce4fc87228c6404d90915576083947724c"
+      },
+      {
+        "bytes": 1072,
+        "path": "work/chorus_alloc/licenses/nanochat-MIT.txt",
+        "sha256": "42bb09f339a8af8b90d3b4969b6f6e4ba4aff3b5c614103b031fccdf71c8f772"
+      },
+      {
+        "bytes": 1063,
+        "path": "work/chorus_alloc/licenses/parameter-golf-MIT.txt",
+        "sha256": "7de1e115d165f176e68f962acdb809b5ab8d8ae78d3981e0701392b2ac50c713"
+      },
+      {
+        "bytes": 6840,
+        "path": "work/chorus_alloc/prepare_data.py",
+        "sha256": "8f35b7df944478f66757ede43bf60583e8e6b5fa3604ea16f712eef70ba1f1ac"
+      },
+      {
+        "bytes": 102,
+        "path": "work/chorus_alloc/requirements.txt",
+        "sha256": "ac0e0d9ad4e41debec452d128ad8614dc1e568ccb4a6ecedda0674fa9615a39c"
+      },
+      {
+        "bytes": 2642,
+        "path": "work/chorus_alloc/run_experiments.py",
+        "sha256": "dd1b792149bf48602e2f300a48274abd36c391a530e4198cf38afc76e0cf7014"
+      },
+      {
+        "bytes": 152848,
+        "path": "work/chorus_alloc/tokenizer/climbmix.json",
+        "sha256": "773173d156d64bdeb7466dee0689651b3f1e5565724fa2ca44b94aec03c2bf8b"
+      },
+      {
+        "bytes": 16557,
+        "path": "work/chorus_alloc/train.py",
+        "sha256": "ecf451199e119db12d563c667bc67b6e750f9fd19111ddd4560a664cb86ea8e4"
+      },
+      {
+        "bytes": 629,
+        "path": "work/chorus_alloc17/configs/e56_t300_momepost.json",
+        "sha256": "d822eb5f84607f8c29f56eb985bb85fe4fc2e349646c90a938c422eb9730cf6c"
+      },
+      {
+        "bytes": 626,
+        "path": "work/chorus_alloc17/configs/e56_t76_momepost.json",
+        "sha256": "4b108fa142a74074816f6538a0def3c671c5d8e9c23010c825ba043982bbd9c1"
+      },
+      {
+        "bytes": 666,
+        "path": "work/chorus_alloc17/configs/e58_t300_frozenrand.json",
+        "sha256": "b45af194084dc19d5b3a14f7628d2360242a305be5da315a287235c61f3c365b"
+      },
+      {
+        "bytes": 697,
+        "path": "work/chorus_alloc17/configs/e58_t300_frozentrained.json",
+        "sha256": "d38bfdd9c9f5bfe42846fb4147f106bf8d86d5733dc9877a00bbb50e99d0c856"
+      },
+      {
+        "bytes": 697,
+        "path": "work/chorus_alloc17/configs/e58_t300_frozentrained_self2027.json",
+        "sha256": "6a7b981c33a2693344276db8145f71b706191aad190f64639084bbe9cd8a507e"
+      },
+      {
+        "bytes": 697,
+        "path": "work/chorus_alloc17/configs/e58_t300_frozentrained_x1337.json",
+        "sha256": "d38bfdd9c9f5bfe42846fb4147f106bf8d86d5733dc9877a00bbb50e99d0c856"
+      },
+      {
+        "bytes": 697,
+        "path": "work/chorus_alloc17/configs/e58_t300_frozentrained_x2027.json",
+        "sha256": "6a7b981c33a2693344276db8145f71b706191aad190f64639084bbe9cd8a507e"
+      },
+      {
+        "bytes": 664,
+        "path": "work/chorus_alloc17/configs/e58_t300_frozenzero.json",
+        "sha256": "a574bdd2db1234951e66d4981e6a23e896871d4d0aaf7c9be1318a4e3a03f200"
+      },
+      {
+        "bytes": 664,
+        "path": "work/chorus_alloc17/configs/e58_t300_randtrain.json",
+        "sha256": "0f9a77431c649e049480f0575315be2f2f125fd3f860343ba5071a76488f762c"
+      },
+      {
+        "bytes": 663,
+        "path": "work/chorus_alloc17/configs/e58_t76_frozenrand.json",
+        "sha256": "d3da7339fa008d3828bead75f2bc63222b9f24d4c223af993c51ffa6ffd30fd3"
+      },
+      {
+        "bytes": 693,
+        "path": "work/chorus_alloc17/configs/e58_t76_frozentrained.json",
+        "sha256": "31c44c03fc40d61c0bd7276ca79179b658ee451c46672c1d0b1ad7d100f54738"
+      },
+      {
+        "bytes": 661,
+        "path": "work/chorus_alloc17/configs/e58_t76_randtrain.json",
+        "sha256": "70fdadb3151e4ae583dfb84b1a4bd2430b1b98c4a87fdae6cbc189a8e824a114"
+      },
+      {
+        "bytes": 8505,
+        "path": "work/chorus_alloc17/docs/mome-post-replication.md",
+        "sha256": "763dc84cca4ee344746e38455e6f34fef8164fb279a12dac82f91249ff0e542b"
+      },
+      {
+        "bytes": 1317,
+        "path": "work/run_chunked17.sh",
+        "sha256": "f47d99aad07168a3e7e887f7016b4a6c9e390a41dcb9aa1855d22ff973e89b84"
+      }
+    ],
+    "name": "ngram_embeddings_12_v1_ade8f78928424732.zip",
+    "sha256": "ade8f789284247327f9f731d1bf135e08f3153faf5379a991d336464dea7701d",
+    "source_url": "https://rstation.ai/api/v1/papers/ngram_embeddings_12/versions/1/supplement",
+    "url": "https://github.com/dualverse-ai/rstation-record/releases/download/snapshot-20261205T223148032513Z/ngram_embeddings_12_v1_ade8f78928424732.zip"
+  },
+  "tags": [
+    "n-gram embeddings",
+    "routed memory",
+    "scaling",
+    "replication",
+    "controls"
+  ],
+  "title": "Are trained routers reusable? Frozen-router transplants in routed token memory",
+  "version": 1
+}

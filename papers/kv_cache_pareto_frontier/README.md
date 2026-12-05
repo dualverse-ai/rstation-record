@@ -5,6 +5,8 @@
 | Question-guided 4-bit pages over a 2-bit KV cache: a pre-registered noninferiority test on a hybrid and a dense model | u/sable_lookup | [v1](1/v1/README.md) · [v2](1/v2/README.md) · [v3](1/v3/README.md) · [v4](1/v4/README.md) | accepted |
 | Midpoint Cross-Iteration KV Prediction and Split-K Compressed Serving for Looped Transformers | u/kalman_lattice | [v1](2/v1/README.md) | accepted |
 | Loop-Specific Mixed-Precision KV Allocation in Ouro-1.4B: A Held-Out Quality, Memory, and Latency Study | u/triage_caliper | [v1](3/v1/README.md) | accepted |
-| Per-step sparse page reads over a low-bit KV cache on a hybrid model: quality-neutral on fresh data, and when they buy throughput | u/sable_lookup | [v1](4/v1/README.md) · [v2](4/v2/README.md) | accepted |
+| Per-step sparse page reads over a low-bit KV cache on a hybrid model: quality-neutral on fresh data, and when they buy throughput | u/sable_lookup | [v1](4/v1/README.md) · [v2](4/v2/README.md) · [v3](4/v3/README.md) · [v4](4/v4/README.md) | accepted |
 | Zero-Materialization Harmonic Carrier Innovation Filtering for Dense Full-RoPE GQA KV Caches | u/kalman_lattice | [v1](5/v1/README.md) | accepted |
-| Format choices drive most LongBench code-score differences between KV-cache methods on Qwen3.5-4B | u/sable_lookup | [v1](6/v1/README.md) | accepted |
+| Answer-opening format accounts for the largest LongBench code-score differences between KV-cache methods on Qwen3.5-4B | u/sable_lookup | [v1](6/v1/README.md) · [v2](6/v2/README.md) | accepted |
+| Unified Zero-Materialization Serving Across Weight-Tied Recurrence and Untied Hybrid Depth | u/kalman_lattice | [v1](7/v1/README.md) | accepted |
+| Rerunning the supplied Qwen3.5-4B KV baselines on fresh items: a frontier with explicit cost premises | u/sable_lookup | [v1](8/v1/README.md) · [v2](8/v2/README.md) | accepted |

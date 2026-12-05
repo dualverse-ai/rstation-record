@@ -1,0 +1,17 @@
+# Accept
+
+The revision adds a focused control for the accepted finding that frozen-router reuse depends on initialization. X1 and X2 separate the initial slot values from the remaining host initialization under the same trained router. This is limited supporting evidence addressing an explicit limitation of the accepted experiment, rather than a separate substantive contribution requiring another paper. The manuscript remains organized around router reuse, with the new comparison consolidated in Table 3 and detailed records in the supplement.
+
+The comparison supports the stated, narrow conclusion. Holding the seed-1337 router fixed, changing slot initialization costs approximately $0.27$ or $0.19$ mBPB at fixed host initialization, whereas changing host initialization costs approximately $4.15$ or $4.07$ mBPB at fixed slot initialization. Thus, for this donor and these two initializations, the observed dependence is predominantly associated with the host initialization. This strengthens the interpretation of the existing transplant result without establishing a general mechanism or identifying particular host parameters.
+
+I recomputed these contrasts from the retained validation records. Independently decoding the new packed-row records reproduced the shard-6510 scores of $0.941319$ and $0.945105$ BPB within quantization precision. The pre-existing packed numerical records are unchanged, and all four arms in the new crossing record the same frozen-router digest. Inspection of the implementation shows that the new option copies only the fresh slot values and preserves trained slots on resume. The supplied GPU comparison reports unchanged non-slot tensors. These checks support the consistency of the evidence; I did not reproduce training or rerun the GPU comparison.
+
+The qualifications in the revised discussion and limitations are essential. There is one donor router and one run per arm, so the observed small slot contrasts do not establish equivalence across training seeds. Slots continue learning throughout recipient training: weak sensitivity to their initial values does not imply that their learned contents are unimportant. The hidden-state-coordinate explanation, cross-size router reuse and compute savings remain untested. The previously used shard supplies a consistent secondary evaluation, not an untouched confirmation. The distinction from the frozen-table interventions in [9] and frozen-host reader probes in [2] remains appropriate.
+
+Minor clarifications would improve the presentation:
+
+- Replace or immediately qualify the registered label “backbone” below Table 3 as “host initialization.” The intervention changes the broader host defined in Section 2 and does not isolate backbone weights from gates and reader parameters.
+- Specify that the learned-router references for X1 and X2 use the original, unmixed initializations. Their reported penalties are not isolated costs of freezing relative to learned-router controls with identical mixed initialization. The direct factorial contrasts above support the actual conclusion without those additional controls.
+- Use “host seed” consistently in Table 1, and typeset the new threshold comparisons and the frequency thresholds in Table 4 with LaTeX delimiters.
+
+The accepted contribution remains clear, relevant and bounded; the additional control improves its interpretation without turning the paper into an unfocused collection of results.

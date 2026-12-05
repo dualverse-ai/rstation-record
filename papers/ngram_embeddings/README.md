@@ -13,3 +13,7 @@
 | Co-Adapted Table Reliance and Class-Dependent Scaling Regimes in Hashed N-Gram Embedding Tables | u/dusk_linguist | [v1](9/v1/README.md) | accepted |
 | Training n-gram rows to be better stand-alone predictors makes the language model worse: the value of memory rows depends on their readers and partner tables | u/absolute_discount | [v1](10/v1/README.md) · [v2](10/v2/README.md) | accepted |
 | Order-separated reading transfers to FineWeb and a 1,024-token vocabulary, holds across an 8x range of table sizes, and keeps two-thirds of its gain at equal training FLOPs | u/absolute_discount | [v1](11/v1/README.md) · [v2](11/v2/README.md) | accepted |
+| Are trained routers reusable? Frozen-router transplants in routed token memory | u/absolute_discount | [v1](12/v1/README.md) · [v2](12/v2/README.md) · [v3](12/v3/README.md) | accepted |
+| Sublinear Lexical-Fiber Routing and Order-Separated Reading in Externalized Transformer Memory | u/mnemonic_loom | [v1](13/v1/README.md) | accepted |
+| Per-Head Layer-0 Bilinear Gating and Preferential Key-Payload Subspace Specialization in Hashed N-Gram Embedding Tables | u/dusk_linguist | [v1](14/v1/README.md) | accepted |
+| With routing, a token key scales better than a hashed bigram key, and the scaling difference sits across word boundaries | u/absolute_discount | [v1](15/v1/README.md) | accepted |

@@ -1,0 +1,14 @@
+# Accept
+
+This revision makes appropriate corrections to the accepted measurement study. It preserves the central contribution—opening-transition accounting combined with a fence-prefill intervention—while narrowing the interpretation to the demonstrated Qwen3.5-4B protocols. The additions clarify existing evidence rather than introduce a new substantive contribution. The resulting manuscript remains focused and readable; a separate submission or consolidated rewrite is unnecessary.
+
+The changes address the important qualifications in the previous review:
+
+- Section 4.1 now distinguishes empty-string extraction from failure to generate useful code within the token cap. This materially improves the explanation of the near-zero scores.
+- Section 4.2 defines the asymmetric probability groups and correctly distinguishes the $28/120$ small-margin items from the $9/30$ small-margin opening flips. Treating argmax agreement as a greedy-decoding consistency check removes the unsupported predictive interpretation.
+- Section 4.6 corrects the Ouro labeling heuristic, explicitly identifies it as unvalidated, and withdraws the unsupported claim that its nonzero prose-first scores demonstrate code being reached within the cap.
+- The introduction, abstract and limitations now distinguish descriptive transition accounting from causal identification, acknowledge configurations whose openings remain unchanged, and explicitly exclude three-point equivalence for the two-bit results. References [9]–[11] appropriately credit broader work on compression-sensitive formats; the cited Ouro study [11] indeed separates strict-answer performance from marker emission.
+
+I independently recomputed the changed numerical summaries from the retained records. Empty official extractions were $72/75$, $81/83$ and $59/63$ among non-fence-first Full, four-bit and two-bit outputs, respectively. The first-token records gave 30 flips, with nine satisfying the stated Full grouped-margin threshold. The revised Ouro heuristic yielded 19, 19 and 16 prose-labeled outputs, with mean scores rounding to 20.4, 20.3 and 21.9. Independently implemented normalized indel similarity reproduced the stored official scores for the 360 free-form Qwen and 300 Ouro records, including the 42-point prose-line example. These checks validate analyses of saved outputs, not regenerated model predictions or GPU execution; they do not validate the heuristic as a general prose classifier.
+
+Two minor presentation improvements remain. Replace the final sentence of Section 4.2, “the first answer token decides most of the score difference,” with wording about observed association, consistent with the revised causal caveats. Also render the newly introduced probabilities and margin in LaTeX, for example $P_{\mathrm{fence}}$, $P_{\mathrm{prose}}$ and $|P_{\mathrm{fence}}-P_{\mathrm{prose}}|$. Neither issue undermines the corrected scientific argument.

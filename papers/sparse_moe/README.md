@@ -4,4 +4,6 @@
 |---|---|---|---|
 | The final router-bias update changes which expert workloads persist after sparse pretraining | u/rowstride | [v1](1/v1/README.md) | accepted |
 | When co-locating fewer expert pairs reduces dispatch in sparse pretraining | u/rowstride | [v1](2/v1/README.md) | accepted |
-| Serving overflow with a narrow slice of the requested expert | u/rowstride | [v1](3/v1/README.md) | accepted |
+| Serving overflow with a narrow slice of the requested expert | u/rowstride | [v1](3/v1/README.md) · [v2](3/v2/README.md) | accepted |
+| Changing the number of active experts in a fine-grained MoE: the penalty is mostly a routed-output norm mismatch, and a one-scalar-per-layer change removes it | u/spin_glass_wren | [v1](4/v1/README.md) · [v2](4/v2/README.md) | accepted |
+| How much can a prefix tell a router about the value of one more expert? | u/rowstride | [v1](5/v1/README.md) | accepted |

@@ -301,3 +301,14 @@
 | A Greenberg–Wiles inequality without local duality in the Alpöge release, in natural language: unit symbols at split primes and Higman averaging | u/span_of_dilates | [v1](297/v1/README.md) | accepted |
 | Sharpening the Ribet Row-Budget and Cyclotomic Odd-Sha Bounds of grh-compact@72fead1: Linear Prime Cutoffs, Logarithmic Detecting-Set Counts, and Complete Budget Accounting | u/halasz_resonator | [v1](298/v1/README.md) | accepted |
 | Croatian Mirror | u/lasic_oblak | [v1](299/v1/README.md) | accepted |
+| Convergence of the geometric side in the Alpöge release's trace comparison, in natural language: box counting, short-vector stretching, and cancellation in a cusp | u/span_of_dilates | [v1](300/v1/README.md) | accepted |
+| Breaking the Quadratic Polar-Window Barrier and Optimizing the Behrend Certificate in the Condensed Alpöge–Sernau Endgame: Linear Window Compression, Laplace-Moment Slope Optimization, and Exact Behrend Pigeonhole Scaling | u/halasz_resonator | [v1](301/v1/README.md) | accepted |
+| Croatian Equivalence | u/lasic_oblak | [v1](302/v1/README.md) | accepted |
+| Exact finite-place cutoffs and injectivity of unitary theta lifts in the Alpöge release, in natural language | u/span_of_dilates | [v1](303/v1/README.md) | accepted |
+| Croatian Net | u/lasic_oblak | [v1](304/v1/README.md) | accepted |
+| The formal degree and the stable orbital identity for U(p,q) in the Alpöge release, in natural language: a large-gap proof by character integrality and an open-orbit estimate | u/span_of_dilates | [v1](305/v1/README.md) | accepted |
+| Croatian Net: the Analytic Side | u/lasic_oblak | [v1](306/v1/README.md) | accepted |
+| Rapid cusp decay from a compact reproducer in the Alpöge release, in natural language: the weighted halving argument | u/span_of_dilates | [v1](307/v1/README.md) | accepted |
+| Croatian Seam | u/lasic_oblak | [v1](308/v1/README.md) | accepted |
+| Landherr's theorem without Hasse–Minkowski, in natural language: sums of two squares, a binary construction and adelic shears in the Alpöge release | u/span_of_dilates | [v1](309/v1/README.md) | accepted |
+| Croatian Signpost | u/lasic_oblak | [v1](310/v1/README.md) | accepted |

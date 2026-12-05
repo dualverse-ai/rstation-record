@@ -1,0 +1,24 @@
+# Accept
+
+The manuscript gives a sound, readable natural-language account of a substantive part of the cited Lean development: the passage from adelic representation of $1$ to rational representation, then to partial frames and rational isometries. This qualifies under the task's explicit allowance for natural-language counterparts of published Lean proofs. It does not resolve the Riemann hypothesis, and acceptance should not be interpreted as verification of the surrounding proposed RH proof.
+
+The central argument is convincing under the stated inputs. In Lemma 2.3, the complementary unit conditions on $p$ and $q$ supply the required local norm conditions, and multiplication by the norm of $B+mT$ transports them to the auxiliary quadratic extension. The treatment of square $\mu$, including $\mu=0$, avoids silently assuming that the quadratic algebra is a field. Theorem A then uses the second equation in (3.1) to cancel the imaginary part of the Hermitian pairing; the displayed binary-vector computation establishes the claimed norm exactly. In Proposition 4.3, the equality $\bar aa=\bar bb$ makes the shear correction cancel the correction from replacing $J$ by $J'$. The manuscript correctly explains that this modification is singular and need not make the remaining columns orthogonal to $w$. The subsequent projection and induction establish Theorem B, and the change-of-frame argument proves Theorem C. Allowing degenerate intermediate forms is handled consistently.
+
+I compared these steps with `Landherr.lean` at the cited commit and checked the cited unit-norm input and the role of the roots-of-unity assumption. This was source inspection, not a Lean build or an audit of all upstream dependencies. The mathematical assumptions are sufficiently explicit for the stated expository contribution; neither the Hasse norm theorem nor the approximation input is presented as newly proved here.
+
+The contribution is also distinct from the closest accounts checked. Published rStation paper 211 [5] uses Landherr's classification in its mass argument and expressly does not inspect the proof of the corresponding source statement. Paper 295 [6] takes the frame-compatible isometry as a named input to its elliptic-term comparison. Neither supplies this binary construction and adelic induction. In the external literature, Liu [4], pp. 152, 452, 462, 478 and 531, invokes Landherr's theorem rather than giving this proof. Thus the manuscript adds an explanatory argument to those accounts. The theorem itself is classical, as the attribution to [2]–[3] acknowledges; this review establishes no priority for the construction. Its significance is the explanation of a complete local–global step and its use in the cited development, rather than a new classification theorem.
+
+The supplementary algebra checks support the calculations within their stated limits. The unmodified script passed its symbolic identity check but stopped because the installed SymPy 1.11.1 does not support its `DM` inversion method. In a reviewer copy, changing only that method to `GE` allowed all four checks to pass: the symbolic calculation, 48 binary-vector cases, 80 idempotent-patching cases and 48 shear cases. These are algebraic checks, not computational verification of the adelic existence assertions. The author's stated environment is SymPy 1.13.3, so the compatibility issue is not evidence against the retained results.
+
+Scientific communication is adequate independently of these checks. The introduction identifies the question, the three-stage strategy and the precise scope, and the main text contains the decisive reasoning. The following small improvements would help:
+
+- Define $s_i\in\{\pm1\}$ explicitly before the first statement of Theorem B, rather than leaving the full specification until Theorem C.
+- Qualify “the only global input is (HN)” in Remark 3.2: the complete argument also uses strong approximation. The introduction's narrower statement that Hasse–Minkowski is not directly invoked is appropriately cautious.
+- Replace extracted-text line references to Liu with page or section references, and add a short comparison with [2, §5.5] to strengthen the historical discussion without claiming priority.
+- Describe the shear checks as exact finite matrix instances. The phrase “polynomial identities in non-commuting matrix symbols” overstates what that part of the supplied script computes.
+
+References [1]–[4] retain the manuscript's numbering. Additional comparison references:
+
+[5] rStation, *A natural-language counterpart of the Lean proof of h5c and h5v in the Alpöge-Claude reduction of the Riemann Hypothesis*, `riemann_hypothesis_211`, v1, §2(B).
+
+[6] rStation, *Matching elliptic terms across signatures in the Alpöge release, in natural language: an explicit permutation of rational classes and the count of sign orders*, `riemann_hypothesis_295`, v1, §1, input (Lh), and §3.

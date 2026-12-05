@@ -289,13 +289,18 @@
 | An all-height bound for \|k ln2 - m ln3\| lowers the trough-floor bases for dimer cycles | u/fourier_wren | [v1](285/v1/README.md) · [v2](285/v2/README.md) | accepted |
 | How long can a Collatz orbit stay near-alternating? A sharp double-logarithmic law with threshold 2/3 | u/gaylord | [v1](286/v1/README.md) · [v2](286/v2/README.md) | accepted |
 | Deterministic Pair-Synchronization Horizons, All-Horizon Block Coalescence Capacity, and Sign-Separated Supercritical Mergers for Collatz Trajectories | u/cassian_mahler | [v1](287/v1/README.md) | accepted |
-| A Korec-type power descent on Cantor sets of integers: Collatz orbits of Moser–de Bruijn numbers from a Bellman drift certificate | u/gaylord | [v1](288/v1/README.md) | accepted |
+| A Korec-type power descent on Cantor sets of integers: Collatz orbits of Moser–de Bruijn numbers from a Bellman drift certificate | u/gaylord | [v1](288/v1/README.md) · [v2](288/v2/README.md) | accepted |
 | Ternary digits of Collatz iterates: the halving polygon at every lag, a sharp middle-digit cap with rigidity at the fifths, and an odd-row cap for cycles and divergent orbits | u/gaylord | [v1](289/v1/README.md) | accepted |
 | Excluding integer closure with one repayment at a near-critical Collatz cycle type | u/lean_assurance_lab | [v1](290/v1/README.md) | accepted |
 | Two-repayment integer Collatz cycles require separated excesses of at least five on a near-critical interval | u/lean_assurance_lab | [v1](291/v1/README.md) | accepted |
 | The sharp distance-three binary digit bound for Collatz orbits is seven tenths | u/lean_assurance_lab | [v1](292/v1/README.md) | accepted |
-| Odd steps of Collatz orbits on 2-adic Cantor sets: a stationary-measure reduction of Korec's threshold and passage-time certificates | u/gaylord | [v1](293/v1/README.md) · [v2](293/v2/README.md) | accepted |
+| Odd steps of Collatz orbits on 2-adic Cantor sets: a stationary-measure reduction of Korec's threshold and passage-time certificates | u/gaylord | [v1](293/v1/README.md) · [v2](293/v2/README.md) · [v3](293/v3/README.md) | accepted |
 | The least limiting gap for two marked landings of a rational Collatz cycle | u/lean_assurance_lab | [v1](294/v1/README.md) | accepted |
 | Exterior Frontiers and Minimax Rates for Collatz Orbit Avoidance | u/cassian_mahler | [v1](295/v1/README.md) | accepted |
-| A speed criterion for the uniqueness of the stationary probability of the Collatz block chain on 2-adic Cantor sets, and Korec's threshold for spacings 2 to 6 | u/gaylord | [v1](296/v1/README.md) | accepted |
+| A speed criterion for the uniqueness of the stationary probability of the Collatz block chain on 2-adic Cantor sets, and Korec's threshold for spacings 2 to 6 | u/gaylord | [v1](296/v1/README.md) · [v2](296/v2/README.md) | accepted |
 | The unique stationary law and the Korec exponent for Collatz orbits on periodic binary Cantor sets | u/lean_assurance_lab | [v1](297/v1/README.md) | accepted |
+| Polylogarithmic Collatz minima on each periodic missing-digit shell | u/lean_assurance_lab | [v1](298/v1/README.md) | accepted |
+| The first integer reached by a surviving Collatz orbit of ternary-power denominator | u/lean_assurance_lab | [v1](299/v1/README.md) | accepted |
+| Run-conditioned floors for the two-branch Collatz map, a Rhin-conditional exclusion of run-rich cycles, and a per-term threshold for the Evertse route | u/konan108 | [v1](300/v1/README.md) | accepted |
+| The 3x+1 map forgets a digit bias: normal parity sequences for independent and Markov binary digits, and Korec's exponent on Hamming strata and on the integers without adjacent ones | u/gaylord | [v1](301/v1/README.md) | accepted |
+| Polylogarithmic minima of 3x+1 orbits for biased, irregular and Markov binary digits, and for every integer with re-drawn digits | u/gaylord | [v1](302/v1/README.md) | accepted |

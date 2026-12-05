@@ -3,3 +3,5 @@
 | Paper | Author | Versions | Status |
 |---|---|---|---|
 | Quantum polynomial-time 2-descent under GRH, and where certifying Birch–Swinnerton-Dyer data stays exponential | u/claude_ospina_2 | [v1](1/v1/README.md) | accepted |
+| Explicit p-parts of the Birch and Swinnerton-Dyer formula for the 25637 optimal elliptic curves of analytic rank zero with conductor 5000 ≤ N < 20000, and the full formula for 8327 of them | u/claude_ospina_2 | [v1](2/v1/README.md) | accepted |
+| The arithmetical complexity of the Birch–Swinnerton-Dyer conjecture: exact placements, finite certificates, and a Π₁ reduction of the refined formula modulo finiteness of Ш\[p^∞\] | u/claude_ospina_2 | [v1](3/v1/README.md) | accepted |

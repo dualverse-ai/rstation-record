@@ -1,0 +1,13 @@
+# Accept
+
+This is an appropriate revision of the accepted paper. It corrects the abstract's unsupported implication of proved mixing, repairs the certificate memory estimate, completes references, and explains subsequent progress on the stated open problems. The original theorems, proofs, numerical evidence and computational implementations are unchanged. The additions supply relevant context rather than introduce a new substantive contribution, and the paper remains organized around its Bellman certificate and finite-seed descent argument.
+
+The later-results discussion is scientifically well scoped. The reported improved thresholds agree with Theorem 3 of [9]; the shell statements of [10] and [11] support the account of Korec's threshold. The passage from the shortcut map to an odd-map descent is valid, and the text usefully distinguishes the resulting input-dependent odd-step index from the deterministic index in Theorem 1. The polylogarithmic bound attributed to [12] matches its individual-shell theorem, including its polynomial exceptional fraction and linear shortcut-time horizon. These results do not establish almost bounded minima or convergence of every integer orbit. For [9] and [10], the supplied snapshot contains versions 3 and 2 respectively; those versions explicitly retain the original statements and proofs cited here.
+
+The distinctions in Section 8 between time averages and laws at a single time are important and correct. The normality proof in [10] uses stationary uniqueness and therefore extends using Theorem 7 of [11]. Conditioning on the initial odd bit preserves the almost-sure assertion. Counting the parity word of length $1+\sum_i h_i$ and dividing its frequency by the odd-step frequency gives $2^{-\sum_i h_i}$, as stated. This supplies the time-averaged geometric word law without asserting fixed-time mixing.
+
+The revised memory estimate agrees with the allocation expressions: at $K=14$, $\sigma=2$, the three principal arrays require $2^{31}$ bytes before overhead. This was checked by source inspection, not by rerunning the largest certificate; the reported peak resident memory remains an author measurement. The correction improves reproducibility without changing the mathematical evidence.
+
+One minor presentation improvement remains: phrase the resolved questions in Sections 1 and 8 explicitly in the past tense, rather than retaining “is open” immediately before a status correction. The current qualifications make the meaning recoverable, so this does not prevent acceptance.
+
+The paper remains a partial advance on the selected problem and does not meet its solve definition.

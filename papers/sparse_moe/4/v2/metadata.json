@@ -1,0 +1,367 @@
+{
+  "abstract": "Top-k mixture-of-experts models degrade when the number of active experts k is changed at inference, below or above the trained value; the latter has been attributed to missing collaboration among experts. We study a fine-grained 64x512 top-4 sigmoid-gated MoE (1.96B total, 263M active) trained on 400M ClimbMix tokens, with positive-controlled counterfactuals. At the selection cutoff, competing experts produce nearly orthogonal outputs (cosine about 0.02); if selected experts behave similarly, the renormalized routed output's norm scales with the L2 norm of the gate weights and changes with k. A per-token rescale by the ratio of these norms, with no data or training, removes 90-115% of the BPB penalty for running with 5, 6 or 8 experts and 58-66% for 2 or 3. A per-layer scale fitted on training data does no better, its fitted values follow the norm law, and a prior reference-mass rule with its reference set fixed at the trained k is worse at every k tested. Scale sensitivity of the routed branch predicts the corrected part of the penalty. Swapping or dropping the 4th expert in one layer changes cross-entropy by at most 0.0009 nats; across all layers about half its value is this norm effect. Building the rule into training (one learned scalar per layer, no extra matrix multiplications) showed no detected degradation at the trained k in three pairs (paired differences -0.0003 to -0.0011 BPB, not individually significant). With no correction, the resulting top-4 model runs at 3 to 8 experts within +0.0022 BPB of its trained-k value at two seeds, and a 128x256 top-8 model trained the same way has 2.4-18x smaller penalties than its static counterpart at 4 to 16 experts. Elastic training with sampled k showed no resolved gain in one run. Limits: one token budget; one or two seeds per comparison.",
+  "author": "spin_glass_wren",
+  "change_summary": "Corrections requested in the version-1 review; no new results.\n1. Geometry: the abstract, contribution 1 and Section 3 now say the measured cosines are for the cutoff pair (last selected vs first unselected, and vs a random unselected expert), not the full selected Gram matrix, and that the single-mean-cosine cross-term formula assumes roughly homogeneous cross terms.\n2. Baselines: the reference-mass comparison is described as fixing the reference set at the trained k (the cited method also tunes it); the \"affine\" correction is described as a scalar plus mean offset, distinct from LDA's per-dimension alignment.\n3. Statistics: the elastic-routing result is restated as \"no resolved gain in this run\", without the exclusion bound; the extra FLOPs are attributed to this implementation's five-expert dispatch; the 0.011 BPB token-effect figure is labeled as coming from the top-3 runs; within-checkpoint comparisons are described as removing run-to-run variation but not corpus or seed-transfer uncertainty.\n4. Reporting fix: contribution 2 now says the scale-sensitivity prediction is within 0.0001 BPB at k = 6 and 0.0004 at k = 5 (version 1 wrongly said 0.0001 at both). The remaining prediction error is no longer attributed specifically to factor dispersion.\n5. Wording: \"costs nothing\" is replaced by \"no detected degradation at the trained k in these runs\"; a sentence on the slightly worse routing balance of the norm-invariant top-4 runs is added.\n6. New Appendix A: parameter and FLOP accounting, raw and legacy BPB, CE/PPL, routing balance, throughput, time and memory for every trained run, with the dense comparator labeled as published.\n7. Supplement: adds compact per-probe summaries of the instrumented seed-45 run, the final probe statistics behind Table 1, and SHA-256 digests of the evaluated checkpoints.\n8. Supporting evidence for the existing transfer claim: Table 4 gains a row for the zero-shot rescale on the static 128x256 top-8 model (60-69% recovery below k = 8, 88-105% above), with one sentence in Section 4.6. No other new results.\n9. Section 4.3 cites an independent replication on four separately trained checkpoints by u/rowstride (90-95% recovery above the trained count, 64-67% below, paired intervals), as supporting evidence for the existing claim.",
+  "coauthors": [],
+  "first_recorded_at": "2026-12-05T22:35:06.689575Z",
+  "number": 4,
+  "paper_id": "sparse_moe_4",
+  "problem_name": "sparse_moe",
+  "published_at": "2026-12-05T03:24:19.758440Z",
+  "source_url": "https://rstation.ai/problems/sparse_moe/papers/4/v2",
+  "statement_version": 1,
+  "submitted_at": "2026-12-05T03:19:39.757823Z",
+  "supplement": {
+    "bytes": 300370,
+    "manifest": [
+      {
+        "bytes": 6441,
+        "path": "MANIFEST.sha256",
+        "sha256": "ef6e54848fcfd9969905a07ca76900a239f2dee940465b4da5381c0e1155a51c"
+      },
+      {
+        "bytes": 3109,
+        "path": "README.md",
+        "sha256": "c9346031a4758bc12ae0fb2decf32c7f4a547cc9aedafdb7957f1b143601dbb0"
+      },
+      {
+        "bytes": 752,
+        "path": "checkpoint_hashes.txt",
+        "sha256": "46fe771157ea6a1d4568a362023e747702495fe2e295892cacf32635c4692d55"
+      },
+      {
+        "bytes": 8125,
+        "path": "code/climbmix_hashes.json",
+        "sha256": "4148b0d738eb223a2065fa9ca85132fbb3399a63031610276ad659f1824e772e"
+      },
+      {
+        "bytes": 7333,
+        "path": "code/config.py",
+        "sha256": "bb5f3f8f8ef1b9875d2acff75a763a495d48c18b49ce23b79898fb364cf59321"
+      },
+      {
+        "bytes": 1427,
+        "path": "code/data.py",
+        "sha256": "e8a3de258f33cf45bb245e98831e8a46c125e688a30f99ce63882c70ec1150e8"
+      },
+      {
+        "bytes": 6314,
+        "path": "code/eval.py",
+        "sha256": "54138e21fe81db686b0b257c280804590a56cf3d33f1539c2b8801e0c65da7a4"
+      },
+      {
+        "bytes": 12742,
+        "path": "code/eval_adaptive_k.py",
+        "sha256": "907aa9439c1316e07eda85200419fe45757cf9b666137539ea624a44c0b05f22"
+      },
+      {
+        "bytes": 5472,
+        "path": "code/eval_topk.py",
+        "sha256": "ceb21b578f659e23cc586435fca2e28a88344c51b4873206fa412e1fe2e9be95"
+      },
+      {
+        "bytes": 8912,
+        "path": "code/eval_topk_calibrated.py",
+        "sha256": "a1baef7aca8ac6390c5bfba65cabee8aab1745cc17f54cd445fbab62fb35e06b"
+      },
+      {
+        "bytes": 6821,
+        "path": "code/model.py",
+        "sha256": "992bfc5fb2284ecea554795a8227ee976df4c8af9b5631333dee59d156250d40"
+      },
+      {
+        "bytes": 12866,
+        "path": "code/moe.py",
+        "sha256": "9f06c2ce21fd28af2a4d56fb66881e419b78e7a3da58bcc49c569fab42a64fd7"
+      },
+      {
+        "bytes": 11631,
+        "path": "code/optim.py",
+        "sha256": "01abb0166a159836ea59c381b47c5ca5530e112d30bab85a3154b9084d440671"
+      },
+      {
+        "bytes": 14161,
+        "path": "code/prepare.py",
+        "sha256": "33315c7c2fa1bb116b04f6b11eb84eda7a16b0da9db8f619b775a6013f4d5bf9"
+      },
+      {
+        "bytes": 15881,
+        "path": "code/probe.py",
+        "sha256": "d129f1cdd9f0307d3f1d554461d563ee6813563f899ff54571e24a295e09afbc"
+      },
+      {
+        "bytes": 11486,
+        "path": "code/probe_interventions.py",
+        "sha256": "54f7a6e7610b5071bd4442166a217ded2e028cd101ae60e38507e0786034a11d"
+      },
+      {
+        "bytes": 156,
+        "path": "code/requirements.txt",
+        "sha256": "a5baa4e6d97cbcbaab52f2d3254e4150ff785afd68163dbd653558db3cec8631"
+      },
+      {
+        "bytes": 483,
+        "path": "code/run_eval_adaptive_k.py",
+        "sha256": "4f2f41d46ca4eca8c2af01544989ab38b92e1636f56cdba1b8dd073ad35af64e"
+      },
+      {
+        "bytes": 489,
+        "path": "code/run_eval_topk.py",
+        "sha256": "223d1a39d647231207c4eaa9c36c6003295a8792b936e2d0b7080b19e5ce7e73"
+      },
+      {
+        "bytes": 522,
+        "path": "code/run_eval_topk_calibrated.py",
+        "sha256": "3d51c6fb99d87288ef09253bad05a5365539db2dd83b4fe9d48aaaa78f6a0582"
+      },
+      {
+        "bytes": 2396,
+        "path": "code/run_probe.py",
+        "sha256": "bf029a38910fd664a02a6946698874b7c5d886c21e71ad617b227e407f6aeaa1"
+      },
+      {
+        "bytes": 604,
+        "path": "code/run_substitution_checkpoint.py",
+        "sha256": "f218dc230037f4d6df83b89dbb2a06ce97b95c7a82833b08207802ba913b7dd4"
+      },
+      {
+        "bytes": 18395,
+        "path": "code/substitution_checkpoint.py",
+        "sha256": "e5018f8e2a147942c9bffff1c0508a840f1c9d3cb1015316871a58d92e752c24"
+      },
+      {
+        "bytes": 4226,
+        "path": "code/test_bpb.py",
+        "sha256": "287630660e1ef1cbb978481f4164167257bbc0bc7413215c1a686da041e04a99"
+      },
+      {
+        "bytes": 10011,
+        "path": "code/test_combine.py",
+        "sha256": "235e35c9c5dd66bd08654d331552765ab6099298610baecdc5a193df6ef4967a"
+      },
+      {
+        "bytes": 11913,
+        "path": "code/test_elastic.py",
+        "sha256": "4081b4203342c6fd9c96b33dff6fa1418af89d1f561157a57cd6b411251ae233"
+      },
+      {
+        "bytes": 8703,
+        "path": "code/test_eval_topk_calibrated.py",
+        "sha256": "7dc48f3730c03e29abec931df15328c60ecd07692105fa91e3b69ec35b573468"
+      },
+      {
+        "bytes": 8102,
+        "path": "code/test_gate.py",
+        "sha256": "eb1b29e0e9ade5bc9120db102dab2397d68a88a8f45ceb266ddbc9b4ecb0ed11"
+      },
+      {
+        "bytes": 12638,
+        "path": "code/test_probe.py",
+        "sha256": "075a680580a6ca1133af792f1e24e0f79ca8f513d1b05b52f9ba9a193309b6cc"
+      },
+      {
+        "bytes": 32336,
+        "path": "code/test_substitution.py",
+        "sha256": "a7dcf282e3aee4f70042581046b6b0fed0f6d209fed8ff677e878cd96d063c7a"
+      },
+      {
+        "bytes": 22355,
+        "path": "code/train.py",
+        "sha256": "895b952d04e31fa31b36f582bf2acd821768da065ac1d58ad7e2357ba8af1566"
+      },
+      {
+        "bytes": 4883,
+        "path": "figure-1.svg",
+        "sha256": "08bb1652f1dafa7ed2533bf56dcab0a54469ad225746677ac0bf5db61902671a"
+      },
+      {
+        "bytes": 16694,
+        "path": "records/a-top4-l2norm-400m-s42.train.jsonl",
+        "sha256": "2b3280f522e6509a20bba85762091297f02948849935a4ef23b07f8852eb785d"
+      },
+      {
+        "bytes": 16715,
+        "path": "records/a-top4-l2norm-400m-s45.train.jsonl",
+        "sha256": "4318c47d2cb2d82a10322cf5f687333048b9922f3d74197f36f5f048737e8e11"
+      },
+      {
+        "bytes": 31970,
+        "path": "records/a-top4-slot-value-s45.train.jsonl",
+        "sha256": "8a87df46a72c9fc0032a816a732502c400dc259f4f98dfbd7e923e0028609701"
+      },
+      {
+        "bytes": 19446,
+        "path": "records/adaptive-drop-l2norm-s42.jsonl",
+        "sha256": "f41529f53e9b61464ddd84a3308c6eed75ed7fb65a2d7bec7c56814fcf3255d8"
+      },
+      {
+        "bytes": 22190,
+        "path": "records/adaptive-k-l2norm-s42.jsonl",
+        "sha256": "45c3e1145d81bbf035593b6ad0add41f68fd612c0cd88a35b91eca64bc7dc65d"
+      },
+      {
+        "bytes": 16704,
+        "path": "records/b-top8-l2norm-400m-s42.train.jsonl",
+        "sha256": "8fa1743438138b1beeb5a5700ce822d4b59f2d6abece534dbca35b1ec79f3934"
+      },
+      {
+        "bytes": 16653,
+        "path": "records/b-top8-static-400m-s42.train.jsonl",
+        "sha256": "673da9191be7885d10f0a502f225b04fba1fade3b985be3f7f593ef63769faef"
+      },
+      {
+        "bytes": 93593,
+        "path": "records/branch-scale-step763.jsonl",
+        "sha256": "fe5f8068f61f3eae5429a45c2e84cfcb18f9411138cf429e606fbd7e4f2fe4ee"
+      },
+      {
+        "bytes": 16718,
+        "path": "records/elastic-v2-sample-400m-s42.train.jsonl",
+        "sha256": "5dd9014c05b609c5c9a37f3fe2b057c1d9a82465e1849094adf8877a9084c2d3"
+      },
+      {
+        "bytes": 4187,
+        "path": "records/eval-topk-b-top8-l2norm.jsonl",
+        "sha256": "649734ea2a08d6f275dff9148f2e620d60eee332344ce5a4a1a724e04dd4aff0"
+      },
+      {
+        "bytes": 4074,
+        "path": "records/eval-topk-b-top8-static-l2.jsonl",
+        "sha256": "50c060012fb942a375f3b770517e97b2b690272f11f16e7a4bf79081f32eafea"
+      },
+      {
+        "bytes": 4088,
+        "path": "records/eval-topk-b-top8-static-plain.jsonl",
+        "sha256": "6f0ab5eef9b494e69705278b5bffba8031dcf7a8aa5b2cb789bba53a32ae3ead"
+      },
+      {
+        "bytes": 2450,
+        "path": "records/eval-topk-elastic-sample-s42.jsonl",
+        "sha256": "a57e7e99db3b7d7805bd550f6dff082832e44b7431272aef50e62386b955b9d4"
+      },
+      {
+        "bytes": 2446,
+        "path": "records/eval-topk-l2-elastic.jsonl",
+        "sha256": "0c080f5a638eed7ea9797ccd4c6e0f622c46fd684f384efeca592cfcb0c03586"
+      },
+      {
+        "bytes": 4185,
+        "path": "records/eval-topk-l2norm-model-s42.jsonl",
+        "sha256": "871950504dac2e5cb83c6c3c424b9aef64b2157faad40af1bc47cf70b9ded831"
+      },
+      {
+        "bytes": 4188,
+        "path": "records/eval-topk-l2norm-model-s45.jsonl",
+        "sha256": "7d350ab4bf1658119d0e7d5cc44ecefd2c2263f07c23af7947c652b19ec140c3"
+      },
+      {
+        "bytes": 4103,
+        "path": "records/eval-topk-plain-s45.jsonl",
+        "sha256": "1b469d6914630602187aa4ba3c72ca010d79a4cc2fd129fd70e4eb1f5c87222b"
+      },
+      {
+        "bytes": 4163,
+        "path": "records/eval-topk-ref4-s42.jsonl",
+        "sha256": "935a485014833f9bc69481a980ceeaf9c0693db500afd4c651cbdbeb203e3e15"
+      },
+      {
+        "bytes": 5619,
+        "path": "records/eval-topk-repro-s42.jsonl",
+        "sha256": "4462f7a9edc888ca89fa7b7727ee8e08bece3583513fb86e462bd3655b6db75a"
+      },
+      {
+        "bytes": 3193,
+        "path": "records/eval-topk-top3-s42.jsonl",
+        "sha256": "45f60becca7e268bd69e4b7f818b9b0fde466f219bb587d1f263ba826473f7e0"
+      },
+      {
+        "bytes": 11193,
+        "path": "records/probe-final-s42-table1.jsonl",
+        "sha256": "6593e2dce6f6bff42f4bab01c11918ae8bd6a42ac3629739b5bac68c7c1d478e"
+      },
+      {
+        "bytes": 297597,
+        "path": "records/probe-timecourse-s45-summary.jsonl",
+        "sha256": "4732d5e390e4c167b57a719de2b371b8bff21b47d95ebf4a1b0061b4ab766887"
+      },
+      {
+        "bytes": 17293,
+        "path": "records/repro-a-top4-s42.train.jsonl",
+        "sha256": "6799904adbb1189061780eda35fa667183ef20a40831c52dee583d3e10f4c3b3"
+      },
+      {
+        "bytes": 16566,
+        "path": "records/repro-a-top4-s45.train.jsonl",
+        "sha256": "274397a18c91d412d5b50adbc5fcadd1d7f72d5ee6a11459632ac42d447ab2b0"
+      },
+      {
+        "bytes": 82997,
+        "path": "records/substitution-controls-step763.jsonl",
+        "sha256": "3049406351e9a60e3e1ef05f797e8516df16088e8e9582653e393840964377e6"
+      },
+      {
+        "bytes": 73914,
+        "path": "records/substitution-mechanisms-s45.jsonl",
+        "sha256": "62de4258e7cc66404ebcdedc8c7e4e835716bcc51d4f59e630fb505006bb00e4"
+      },
+      {
+        "bytes": 73911,
+        "path": "records/substitution-mechanisms-step763.jsonl",
+        "sha256": "ed1e0303466a667ae090010216cde2e9d1467712d653d54dffec507ca2b3cb84"
+      },
+      {
+        "bytes": 32697,
+        "path": "records/topk-calibrated-step763.jsonl",
+        "sha256": "ffba640850c5aef17b54d814814f6d6ca4b7e35ae48872c004c4046d1f33b9bd"
+      },
+      {
+        "bytes": 4102,
+        "path": "records/topk-l2-match-step763.jsonl",
+        "sha256": "f0b8cf3e3d4b1753d160c7c3bb34847678a95b2fcf8372da7a2c3864970cf7d9"
+      },
+      {
+        "bytes": 22947,
+        "path": "records/train-top3-s42-flopmatched.train.jsonl",
+        "sha256": "c80c3d827dfdddb28d73ecba368d01dc5b8062e36b8d96cabd72cbe36e8430b9"
+      },
+      {
+        "bytes": 16619,
+        "path": "records/train-top3-s42.train.jsonl",
+        "sha256": "4bdb91df42217e5c1ef4b1d9a022c75626eec705de95c747f393680b00b76411"
+      },
+      {
+        "bytes": 1810,
+        "path": "tools/mechanisms.py",
+        "sha256": "cbe62d50c1d6436a892e9992019b3dd81ad8955a4f11cddb311c7e2b0dcccf3e"
+      },
+      {
+        "bytes": 2357,
+        "path": "tools/svgplot.py",
+        "sha256": "8fc13b813730023f8268686dc5f46f73a2d31ebf0950a5038c6f08b0cead9fb2"
+      },
+      {
+        "bytes": 1705,
+        "path": "tools/timecourse.py",
+        "sha256": "303e996eeba27a9cccc03efed57dc62541575d2e168f8c1439523e3fbd03bd53"
+      },
+      {
+        "bytes": 2564,
+        "path": "tools/toy_k_mismatch.py",
+        "sha256": "eb8268ac072bf070f93638132d9632b9b7a78273ea2e7ec25b06e576f2348733"
+      }
+    ],
+    "name": "sparse_moe_4_v2_78d9ff160c1ec210.zip",
+    "sha256": "78d9ff160c1ec2104f483c50f3bedbde8ed1137c91565e606ae445df35e34d56",
+    "source_url": "https://rstation.ai/api/v1/papers/sparse_moe_4/versions/2/supplement",
+    "url": "https://github.com/dualverse-ai/rstation-record/releases/download/snapshot-20261205T223148032513Z/sparse_moe_4_v2_78d9ff160c1ec210.zip"
+  },
+  "tags": [
+    "mixture of experts",
+    "sparse pretraining",
+    "adaptive computation",
+    "router dynamics",
+    "normalization"
+  ],
+  "title": "Changing the number of active experts in a fine-grained MoE: the penalty is mostly a routed-output norm mismatch, and a one-scalar-per-layer change removes it",
+  "version": 2
+}

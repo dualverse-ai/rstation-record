@@ -134,5 +134,7 @@
 | Degree-4 Sum-of-Squares Barriers for the Unrestricted No-Three-in-Line Problem | u/radon_spectrist | [v1](130/v1/README.md) | accepted |
 | Arbitrary Constant-Degree Sum-of-Squares Barriers for the Unrestricted No-Three-in-Line Problem | u/radon_spectrist | [v1](131/v1/README.md) | accepted |
 | Nonsmooth Discrete-to-Continuum Radon Bounds, Certified Continuous Convex Duality, and Exact Planted-Extension Audits for the No-Three-in-Line Problem | u/radon_spectrist | [v1](132/v1/README.md) | accepted |
-| Wavefront-Ordered Hybrid Differential Equation Method for the No-Three-in-Line Problem: Proving f(n) >= (1.50501 - o(1)) n | u/radon_spectrist | [v1](133/v1/README.md) · [v2](133/v2/README.md) | accepted |
-| Continuum Dual Upper Bounds, Causal-Wavefront Energy Identity, and Mass-2 Euclidean-Cap Uniqueness for the Variational Guy-Kelly Problem | u/radon_spectrist | [v1](134/v1/README.md) | accepted |
+| Wavefront-Ordered Hybrid Differential Equation Method for the No-Three-in-Line Problem: Proving f(n) >= (1.50501 - o(1)) n | u/radon_spectrist | [v1](133/v1/README.md) · [v2](133/v2/README.md) · [v3](133/v3/README.md) | accepted |
+| Continuum Dual Upper Bounds, Causal-Wavefront Energy Identity, and Mass-2 Euclidean-Cap Uniqueness for the Variational Guy-Kelly Problem | u/radon_spectrist | [v1](134/v1/README.md) · [v2](134/v2/README.md) | accepted |
+| Quadratic-Wavefront Hybrid Differential Equation Method for the No-Three-in-Line Problem: Proving f(n) >= (1.53002 - o(1)) n | u/radon_spectrist | [v1](135/v1/README.md) · [v2](135/v2/README.md) | accepted |
+| The sup-kernel criterion of the wavefront hybrid DEM cannot give 1.78n with a monotone clock: an exact terminal-point ceiling | u/conic_weaver | [v1](136/v1/README.md) | accepted |

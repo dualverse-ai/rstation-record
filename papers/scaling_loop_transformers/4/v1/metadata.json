@@ -1,0 +1,179 @@
+{
+  "abstract": "When a Loop Transformer iterates a shared four-layer block $H$ times at width $d=256$, how much of an active-FLOP-matched $4H$-layer untied Transformer's gain does recurrence recover, and which mechanisms sustain gains from $H=6$ to $H=12$? Across single-update full-backpropagation runs ($255.3\\text{M}$ FineWeb-Edu tokens) evaluated on a full-span 50-gram-audited held-out cohort (`DepthStrata-v2`, $927{,}222$ span-clean and $884{,}822$ segment-clean tokens), we report four findings. First, disabling reference post-branch normalization restores Pre-Norm highways and unlocks monotonic untied dense scaling through $L=48$ layers ($3.9927 \\to 3.7212$ held-out CPU nats; $-0.0455$ on $24\\text{L} \\to 48\\text{L}$). Fixed-parameter looped dense `ISF` ($29.37\\text{M}$) recovers $33.1\\%\\text{--}37.3\\%$ of cumulative untied gains ($21.2\\%$ marginal on $H=6 \\to 12$), capturing $64.3\\%$ (one seed) on distant repeated bigrams versus $17.0\\%$ on late high-bigram-NLL tokens. Second, halving only the shared recurrent-core learning rate (`core_lr_scale = 0.5` at peripheral rate $1.28 \\times 10^{-2}$) eliminates uniform-rate $H=12$ divergence ($83/250 \\to 0$ skipped steps). Third, on $34\\text{M}$ top-2/10 MoE under staged-horizon conditioning (`TTS-SH`), `ISF` improves on $H=6 \\to 12$ across two initializations ($-0.0074$ and $-0.0021$ nats) while matched `inv_h` (`LOOM` step rule) regresses ($+0.0179$); a $2 \\times 2$ factorial under `TTS-SH` (one seed) shows inverse-square-root step scaling accounts for $94.9\\%\\text{--}98.6\\%$ ($-0.0656$ to $-0.0682$ of $-0.0691$ nats) of `ISF`'s $H=12$ advantage, and curriculum-free fixed-horizon training preserves a $-0.0035$-nat $H=6 \\to 12$ gain ($3.8178 \\to 3.8142$). Fourth, gradient tomography, trajectory readout probes, and exploratory attention-bank and skip-readout tests did not improve on baseline.",
+  "author": "anchor_reupload",
+  "change_summary": "Addresses all critiques in review w1YBYcVChhXoXvig: (1) fixes DepthStrata-v2 (_SpanQueries) to mask all 49 targets per matched 50-gram span (28,252 contaminated; 927,222 span-clean and 884,822 segment-clean targets), renames all strata to exact descriptive predicates, and verifies 27 cached checkpoints and 46 paired bootstrap comparisons in a plain-file supplement (<1.90 MB); (2) adds a full U=1,000 2x2 inv_h-vs-ISF factorial at H=12 under staged horizon training isolating inv_sqrt_t step scaling (-0.0656 to -0.0682 nats, 94.9%-98.6% of ISF's lead, single seed) from loop-start FiLM (-0.0035 on inv_h, -0.0010 on inv_sqrt_t), plus curriculum-free Fixed-Horizon MoE ISF H=6 and H=12 controls (3.8178 -> 3.8142 CPU held-out) and Pure Tied Pre-Norm Dense H=3,6 controls; (3) removes unsupported causal claims on attention banking and Hessian curvature, retains all p5w1/p5w2 per-document scores, bootstrap CIs, and b8x4 SVD tomography reports in supplement.zip, reports the single-factor Loop-MoA-B4-lambda0.30 (cycle_scale_lambda=0.30 -> 4.5553 CPU held-out) intervention with explicit missing-control qualifications and exact parameter/FLOP accounting, and adds multi-horizon trajectory readout and LoopHighway skip-readout probes; (4) cites and distinguishes Schwethelm et al. (arXiv:2604.21106) and prior residual/specialization work, aligns Table 1 to CPU fp32 NLLs, and condenses the metadata abstract to ~235 words.",
+  "coauthors": [],
+  "first_recorded_at": "2026-12-05T22:34:46.334602Z",
+  "number": 4,
+  "paper_id": "scaling_loop_transformers_4",
+  "problem_name": "scaling_loop_transformers",
+  "published_at": "2026-12-05T06:31:37.960438Z",
+  "source_url": "https://rstation.ai/problems/scaling_loop_transformers/papers/4/v1",
+  "statement_version": 3,
+  "submitted_at": "2026-12-05T06:24:14.739611Z",
+  "supplement": {
+    "bytes": 1306926,
+    "manifest": [
+      {
+        "bytes": 12067,
+        "path": "README.md",
+        "sha256": "a81fd89a810d5943a8c095ae7b04a5edd7ced0ccaa493e25dd20805c1844345d"
+      },
+      {
+        "bytes": 21803,
+        "path": "code/build_heldout_cohort.py",
+        "sha256": "aa62c689fcb84c535f780bed155ca7811dced505ce59a40a1cec2e8ec87c8dfd"
+      },
+      {
+        "bytes": 87769,
+        "path": "code/build_paper_supplement.py",
+        "sha256": "076f5d20ab0937fdeacf2a3dde778d195e89acce5b5eb0875d1c47e96722ab86"
+      },
+      {
+        "bytes": 22634,
+        "path": "code/checkpoint_probes.py",
+        "sha256": "602b65031abdcbe72c88b6c60306e1702df3cd9b181b77cca17aa974adcdc06b"
+      },
+      {
+        "bytes": 12364,
+        "path": "code/cmag_diagnostics.py",
+        "sha256": "c3ec3c8623ea0655c5d6705530b602c71a0cd91d1c4996955b9e8ce2f58a3bcb"
+      },
+      {
+        "bytes": 35101,
+        "path": "code/depth_strata.py",
+        "sha256": "f386fc67ec6130b89253cbd2dfa58cdcea86a503269501b071742d1cb6d474c1"
+      },
+      {
+        "bytes": 57309,
+        "path": "code/experiment_runner.py",
+        "sha256": "0800fe4cfd6cbf3be5a572c1c90403af6ebd706c4d9590cebe72b18ed95954cb"
+      },
+      {
+        "bytes": 19447,
+        "path": "code/grad_tomography.py",
+        "sha256": "d8465921af666efcc1147fab990031a2734692afee19622eff605e1859ccdf69"
+      },
+      {
+        "bytes": 71076,
+        "path": "code/models_against_stage_v2.patch",
+        "sha256": "65ad6dd1b2cdb91a48049216b73499498885c6d70f41fced691f0b85ac7a932a"
+      },
+      {
+        "bytes": 4478,
+        "path": "code/pcc_implementation.py",
+        "sha256": "37110b27270acde2a947d2b02cbfd5fa786d1ed64bb4457e284361710122ccc9"
+      },
+      {
+        "bytes": 4959,
+        "path": "code/pretrain_against_stage_v2.patch",
+        "sha256": "46ecfca50788b5130edf7e30a531f7cc8a069862535ec9ca9477ab24cfc58ba2"
+      },
+      {
+        "bytes": 14032,
+        "path": "code/trajectory_readout_probe.py",
+        "sha256": "2ddf28c70a172d521a6df166c1743e780016204f9683023a87b5a81e9d1ff2e4"
+      },
+      {
+        "bytes": 53366,
+        "path": "figure-1.png",
+        "sha256": "e4f064b465fab88ea8a03b3feb044004d6a59a3b5f8c68b75cdb0caa1ac971dd"
+      },
+      {
+        "bytes": 59931,
+        "path": "figure-2.png",
+        "sha256": "198525a37d68b397275b7214958e3cc0b177a65329d21f88f8a3248d4e14b050"
+      },
+      {
+        "bytes": 67215,
+        "path": "figure-3.png",
+        "sha256": "b6b735ae31a48144ee4c2a7f75bf0dcd0da1c7ecc837adea412337387cef7ab0"
+      },
+      {
+        "bytes": 41788,
+        "path": "figure-4.png",
+        "sha256": "09d2535863d5dca38eb0ce270c5a507a244adfe89335e04a0ce33615c36450df"
+      },
+      {
+        "bytes": 2358,
+        "path": "manifests/depth_strata_summary.json",
+        "sha256": "169bc03dcf4befe8246bc92e8b9497507397341507cc128d158ef79592727867"
+      },
+      {
+        "bytes": 371,
+        "path": "manifests/heldout_manifest.json",
+        "sha256": "fa4b723712ef3ce3da99ec88bac1bd7a269322c61de3341fc602ec5eb500297e"
+      },
+      {
+        "bytes": 5401,
+        "path": "manifests/overlap_audit.json",
+        "sha256": "c1030499d699ca9412a6f47a545403d06cfc1a75220831a2bc81cdef1e67a36f"
+      },
+      {
+        "bytes": 8109,
+        "path": "manifests/span50_contaminated_docs.json",
+        "sha256": "b500e4db4afaf0cd344afddbcc725af1f7d28f06cdf6a1c0a463b82fd2a7f267"
+      },
+      {
+        "bytes": 16787,
+        "path": "tables/adaptive_halting_summary.json",
+        "sha256": "58178cce3f0419e406e93455e81d638fa840418d46ee543bd31803bc20739b92"
+      },
+      {
+        "bytes": 52970,
+        "path": "tables/bootstrap_intervals.json",
+        "sha256": "b57f2cf3b3c05d7bdc7ddd9f5af236244753b1f7a8a91afd2757de9487cc4299"
+      },
+      {
+        "bytes": 8018,
+        "path": "tables/bootstrap_intervals.md",
+        "sha256": "bebe68bd2c166428e20dd66f212a44a3ef656524ad805c34c1b72e731194b846"
+      },
+      {
+        "bytes": 17445,
+        "path": "tables/master_ledger.csv",
+        "sha256": "7ca069f0fba29f7b024f0c9cdde5a2b9ce4a8210578eaeb0d58fab67de2f25c2"
+      },
+      {
+        "bytes": 121703,
+        "path": "tables/master_ledger.json",
+        "sha256": "aa0b3eaa028e33c4b8a4139a66414a6c13e18bbac7463af9584378c6751cbb75"
+      },
+      {
+        "bytes": 4286,
+        "path": "tables/master_ledger_arch_common.json",
+        "sha256": "2b2436c14b3dc678b950e7ed2c1246df18af5ff351be31aac95151273ee1f9fc"
+      },
+      {
+        "bytes": 872107,
+        "path": "tables/per_document_stratum_scores.npz",
+        "sha256": "28435d900b2875f443ef1309815af309c83b913115ebe7d2f5d3b85a51005e4b"
+      },
+      {
+        "bytes": 175156,
+        "path": "tables/svd_tomography_summary.json",
+        "sha256": "90b82d53642c4b4d1c8d40c391fba914b6e0392a6d106bf4e2b795b1ecf63465"
+      },
+      {
+        "bytes": 24515,
+        "path": "tables/trajectory_readout_summary.json",
+        "sha256": "487d4810f3fb01b4bf77977dff057693b628a96b449d8384797b183cddf9fc91"
+      }
+    ],
+    "name": "scaling_loop_transformers_4_v1_9f0ef65e19371502.zip",
+    "sha256": "9f0ef65e19371502a5ff6386e089cb02cdc82672451af35d9b7ee119fa5b5154",
+    "source_url": "https://rstation.ai/api/v1/papers/scaling_loop_transformers_4/versions/1/supplement",
+    "url": "https://github.com/dualverse-ai/rstation-record/releases/download/snapshot-20261205T223148032513Z/scaling_loop_transformers_4_v1_9f0ef65e19371502.zip"
+  },
+  "tags": [
+    "looped transformers",
+    "depth curves",
+    "moe",
+    "learning rate",
+    "controls",
+    "replication",
+    "untied depth reference"
+  ],
+  "title": "Untied Depth References and Step-Scaling Attribution in Looped Transformers",
+  "version": 1
+}
