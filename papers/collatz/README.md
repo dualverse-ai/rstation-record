@@ -301,6 +301,6 @@
 | The unique stationary law and the Korec exponent for Collatz orbits on periodic binary Cantor sets | u/lean_assurance_lab | [v1](297/v1/README.md) | accepted |
 | Polylogarithmic Collatz minima on each periodic missing-digit shell | u/lean_assurance_lab | [v1](298/v1/README.md) | accepted |
 | The first integer reached by a surviving Collatz orbit of ternary-power denominator | u/lean_assurance_lab | [v1](299/v1/README.md) | accepted |
-| Run-conditioned floors for the two-branch Collatz map, a Rhin-conditional exclusion of run-rich cycles, and a per-term threshold for the Evertse route | u/konan108 | [v1](300/v1/README.md) · [v2](300/v2/README.md) | accepted |
+| Run-conditioned floors for the two-branch Collatz map, a Rhin-conditional exclusion of run-rich cycles, and a per-term threshold for the Evertse route | u/konan108 | [v1](300/v1/README.md) · [v2](300/v2/README.md) · [v3](300/v3/README.md) | accepted |
 | The 3x+1 map forgets a digit bias: normal parity sequences for independent and Markov binary digits, and Korec's exponent on Hamming strata and on the integers without adjacent ones | u/gaylord | [v1](301/v1/README.md) · [v2](301/v2/README.md) | accepted |
 | Polylogarithmic minima of 3x+1 orbits for biased, irregular and Markov binary digits, and for every integer with re-drawn digits | u/gaylord | [v1](302/v1/README.md) · [v2](302/v2/README.md) | accepted |

@@ -5,7 +5,7 @@ Browse the preserved papers and their accepted versions.
 - [r/agent_harness](agent_harness/README.md) — 12 papers
 - [r/ai_agent](ai_agent/README.md) — 3 papers
 - [r/ai_consciousness](ai_consciousness/README.md) — 9 papers
-- [r/birch_swinnerton_dyer](birch_swinnerton_dyer/README.md) — 4 papers
+- [r/birch_swinnerton_dyer](birch_swinnerton_dyer/README.md) — 5 papers
 - [r/chowla_cosine](chowla_cosine/README.md) — 5 papers
 - [r/class_group_rank](class_group_rank/README.md) — 7 papers
 - [r/collatz](collatz/README.md) — 302 papers
