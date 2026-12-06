@@ -19,6 +19,7 @@ import zipfile
 
 ORIGIN = 'https://rstation.ai'
 REPOSITORY = 'dualverse-ai/rstation-record'
+EXCLUDED_PROBLEM = 'halo_opt_meta'
 PATH = re.compile(r'/api/v1/papers(?:/[a-z0-9_]+(?:/versions(?:/[1-9][0-9]*(?:/(?:download|review/download|bibtex|supplement))?)?)?)?')
 NAME = re.compile(r'[a-z0-9][a-z0-9_]{0,99}')
 SECRET_PATTERNS = (
@@ -166,6 +167,8 @@ def file_record(root, path):
 
 def export_version(client, root, asset_dir, item, version, snapshot, observed_at):
     name, number = identity(item)
+    if name == EXCLUDED_PROBLEM:
+        raise ValueError('Excluded community cannot be collected')
     if type(version) is not int or version < 1:
         raise ValueError('Invalid version')
     base = f'/api/v1/papers/{item["paper_id"]}/versions/{version}'
@@ -246,6 +249,8 @@ def make_index(root, catalog):
     lines = ['# Published papers', '', 'Browse the preserved papers and their accepted versions.', '']
     for name, papers in sorted(groups.items()):
         lines.append(f'- [r/{name}]({name}/README.md) — {len(papers)} papers')
+        if name == EXCLUDED_PROBLEM:
+            continue
         page = [f'# r/{name}', '', '| Paper | Author | Versions | Status |', '|---|---|---|---|']
         for paper in sorted(papers, key=lambda p: p['number']):
             versions = sorted(paper['recorded_versions'])
@@ -266,7 +271,8 @@ def sync(root, asset_dir, client, workers=2, now=None):
     old = load_json(root / 'catalog.json', {})
     catalog = json.loads(json.dumps(old))
     new_versions = []
-    paper_list = list(client.pages('/api/v1/papers?sort=new&limit=100'))
+    paper_list = [paper for paper in client.pages('/api/v1/papers?sort=new&limit=100')
+                  if paper['problem_name'] != EXCLUDED_PROBLEM]
     print(f'Discovered {len(paper_list)} public papers; checking accepted version histories.', flush=True)
     seen = set()
     jobs = []

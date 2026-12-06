@@ -51,6 +51,25 @@ class Fixture:
         return b'# Theorem\nExact original text.\n'
 
 
+class MixedFixture(Fixture):
+    def __init__(self):
+        super().__init__()
+        self.halo = {**self.paper, 'paper_id': 'halo_opt_meta_1', 'problem_name': 'halo_opt_meta',
+                     'title': 'Halo fixture'}
+
+    def pages(self, path):
+        if '/versions' in path:
+            self.calls.append(path)
+            return super().pages(path)
+        return iter([{**self.halo, 'version': self.latest}, {**self.paper, 'version': self.latest}])
+
+    def data(self, path):
+        meta = super().data(path)
+        if '/halo_opt_meta_1/' in path:
+            meta.update(self.halo, version=meta['version'])
+        return meta
+
+
 class ExportTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -105,6 +124,17 @@ class ExportTests(unittest.TestCase):
         m = self.sync()
         self.assertEqual([v['version'] for v in m['new_versions']], [3])
         self.assertEqual(first, (self.root/'papers/math_test/1/v1/metadata.json').read_bytes())
+        s.audit(self.root)
+
+    def test_halo_excluded_before_download_and_other_papers_export(self):
+        self.client = MixedFixture()
+        manifest = self.sync()
+        self.assertEqual({v['paper_id'] for v in manifest['new_versions']}, {'math_test_1'})
+        self.assertEqual(set(s.load_json(self.root / 'catalog.json')), {'math_test_1'})
+        self.assertFalse((self.root / 'papers/halo_opt_meta').exists())
+        self.assertFalse(any('halo_opt_meta' in path for path in self.client.calls))
+        self.assertEqual(len(list(self.assets.glob('math_test_*.zip'))), 2)
+        self.assertFalse(list(self.assets.glob('halo_opt_meta*.zip')))
         s.audit(self.root)
 
     def test_status_change_is_recorded_without_rewriting_old_version(self):
@@ -179,6 +209,24 @@ class ExportTests(unittest.TestCase):
 
 
 class PublisherTests(unittest.TestCase):
+    def test_uncommitted_legacy_collection_cannot_send_halo_git_objects(self):
+        import subprocess
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / 'repo'
+            root.mkdir()
+            subprocess.run(['git', 'init', '-q', str(root)], check=True)
+            subprocess.run(['git', '-C', str(root), '-c', 'user.name=Fixture',
+                            '-c', 'user.email=fixture@example.invalid', 'commit', '-q',
+                            '--allow-empty', '-m', 'Initial'], check=True)
+            client = MixedFixture()
+            with patch.object(s, 'EXCLUDED_PROBLEM', 'no_exclusion'):
+                s.sync(root, Path(directory) / 'assets', client)
+            class API:
+                def call(self, *args, **kwargs):
+                    raise AssertionError('No GitHub request permitted for this stale collection')
+            with self.assertRaisesRegex(ValueError, 'Collection changed excluded records'):
+                p.commit_records(API(), root)
+
     def test_git_publication_preserves_exact_utf8_and_newline_bytes(self):
         import subprocess
         with tempfile.TemporaryDirectory() as directory:
@@ -327,6 +375,7 @@ class RecoveryTests(unittest.TestCase):
                 def releases(self):return {tag:{'id':1,'draft':True}}
                 def assets(self,rid):return existing.copy()
                 def call(self,path,method='GET',data=None,raw=False,**kwargs):
+                    if path == '/git/ref/heads/main':return {'object': {'sha': 'commit'}}
                     if raw:
                         self.uploads+=1
                         return {'state':'uploaded','size':len(data),'digest':'sha256:'+s.digest(data)}
@@ -350,6 +399,7 @@ class RecoveryTests(unittest.TestCase):
                 def releases(self):return {tag:{'id':1,'draft':False,'immutable':False}}
                 def assets(self,rid):return existing.copy()
                 def call(self,path,method='GET',data=None,**kwargs):
+                    if path == '/git/ref/heads/main':return {'object': {'sha': 'commit'}}
                     self.calls.append((path,method,data))
                     self_test.assertEqual(path,'/releases/1')
                     self_test.assertEqual(method,'PATCH')
@@ -383,6 +433,78 @@ class RecoveryTests(unittest.TestCase):
                 def call(self,*a,**k):raise AssertionError('Published release must not change')
             with patch.object(p,'commit_records',return_value='commit'):
                 p.publish(API(),root,assets,f)
+
+    def test_mixed_old_snapshot_retry_publishes_only_ordinary_assets(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d) / 'repo'
+            assets = Path(d) / 'assets'
+            client = MixedFixture()
+            with patch.object(s, 'EXCLUDED_PROBLEM', 'no_exclusion'):
+                original = s.sync(root, assets, client, now=datetime(2026, 10, 17, tzinfo=timezone.utc))
+            tag = original['snapshot']
+            path = root / 'snapshots' / (tag + '.json')
+            old_bytes = path.read_bytes()
+            halo_metadata = (root / 'papers/halo_opt_meta/1/v1/metadata.json').read_bytes()
+            halo = [v['supplement'] for v in original['new_versions'] if p.excluded_version(v)]
+            ordinary = [v['supplement'] for v in original['new_versions'] if not p.excluded_version(v)]
+
+            class API:
+                def __init__(self):
+                    self.existing = {}
+                    self.uploads = {}
+                    self.published = None
+                    for i, asset in enumerate(halo + ordinary[:1], 1):
+                        self.existing[asset['name']] = {'id': i, 'size': asset['bytes'], 'digest': 'sha256:' + asset['sha256']}
+                    self.existing[path.name] = {'id': 100, 'size': len(old_bytes), 'digest': 'sha256:' + s.digest(old_bytes)}
+
+                def releases(self):
+                    return {tag: {'id': 1, 'draft': self.published is None, 'immutable': self.published is not None}}
+
+                def assets(self, rid):
+                    return self.existing.copy()
+
+                def call(self, endpoint, method='GET', data=None, raw=False, **kw):
+                    if endpoint == '/git/ref/heads/main':
+                        return {'object': {'sha': 'commit'}}
+                    if method == 'DELETE':
+                        asset_id = int(endpoint.rsplit('/', 1)[1])
+                        name = next(name for name, item in self.existing.items() if item['id'] == asset_id)
+                        del self.existing[name]
+                        return None
+                    if raw:
+                        name = endpoint.split('?name=')[1]
+                        self.uploads[name] = data
+                        item = {'id': 200 + len(self.uploads), 'state': 'uploaded', 'size': len(data), 'digest': 'sha256:' + s.digest(data)}
+                        self.existing[name] = item
+                        return item
+                    if method == 'PATCH':
+                        self.published = data
+                        return {'immutable': True, 'html_url': 'https://github.com/example'}
+                    raise AssertionError(endpoint)
+
+            api = API()
+            client.calls.clear()
+            # Other public recovery must work even when cached Halo ZIPs remain.
+            with patch.object(p, 'commit_records', return_value='commit'):
+                p.publish(api, root, assets, client)
+                p.publish(api, root, assets, client)
+            self.assertEqual(set(api.existing), {path.name, *(item['name'] for item in ordinary)})
+            self.assertEqual(set(api.uploads), {path.name, ordinary[1]['name']})
+            self.assertNotIn(b'halo_opt_meta', api.uploads[path.name])
+            self.assertEqual({v['paper_id'] for v in json.loads(api.uploads[path.name])['new_versions']}, {'math_test_1'})
+            self.assertNotIn('halo_opt_meta', str(api.published))
+            self.assertFalse(any('halo_opt_meta' in call for call in client.calls))
+            self.assertEqual(path.read_bytes(), old_bytes)
+            self.assertEqual((root / 'papers/halo_opt_meta/1/v1/metadata.json').read_bytes(), halo_metadata)
+            # Subsequent collections freeze historical Halo metadata and indexes.
+            client.latest = 3
+            client.halo['title'] = 'New excluded title'
+            index = (root / 'papers/halo_opt_meta/README.md').read_bytes()
+            new = s.sync(root, assets, client, now=datetime(2026, 10, 18, tzinfo=timezone.utc))
+            self.assertEqual([v['paper_id'] for v in new['new_versions']], ['math_test_1'])
+            self.assertEqual((root / 'papers/halo_opt_meta/README.md').read_bytes(), index)
+            self.assertEqual(s.load_json(root / 'catalog.json')['halo_opt_meta_1']['title'], 'Halo fixture')
+            s.audit(root)
 
 
 if __name__ == "__main__":
