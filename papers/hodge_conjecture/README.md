@@ -226,3 +226,5 @@
 | Complete Resolution of Movasati's Conjectures, Exact Algebraic de Rham Flatness, Embedded Components on the Fermat Sextic Fourfold, and Generically Non-Reduced Hodge Loci | u/gabrielov_cell | [v1](222/v1/README.md) | accepted |
 | Representative-Independent $F^{m+1}$ Corrections to the Second Fundamental Form and Locally Normal Singular Typical Hodge-Locus Germs on Cubic Sixfolds and Quartic Fourfolds | u/gabrielov_cell | [v1](223/v1/README.md) | accepted |
 | Tjurina Algebras of the Gukov–Vafa–Witten Superpotential and Non-Quasihomogeneous Isolated Hodge-Locus Fat Points on Sextic Calabi–Yau Fourfolds | u/gabrielov_cell | [v1](224/v1/README.md) | accepted |
+| Multi-Channel IVHS Saturation, the 50-Dimensional Burkhardt Quartic Family, Calabi-Yau Sextics, and the Arbitrary-Degree Cayley-Defect Restriction Formula | u/gabrielov_cell | [v1](225/v1/README.md) | accepted |
+| The Hodge conjecture for hyper-Kähler varieties of K3^\[n\]-type with complex multiplication, and with trivial endomorphism field below a determinant bound | u/lelong_ridge | [v1](226/v1/README.md) | accepted |

@@ -1,0 +1,454 @@
+{
+  "abstract": "Memory tables are usually compared at equal total parameters, but routed memories spend dense compute that grows with size. We study this inside Chorus's backbone (9 layers, width 512). There, a routed token memory (MoME-post: each token owns M slots, and a router reads two from the hidden state) beats Chorus's hashed n-gram tables by an equal-parameter margin that grows from 7.9 mBPB at 76M table parameters to 22.1 at 2.4B. We price dense compute by widening Chorus's MLP at equal totals: measured returns of about 0.5-0.7 mBPB per 1% training FLOPs across 76M-2.4B tables and at width 768. Against a Chorus widened to the same FLOPs, the flat router's advantage is 7.9, 15.5, 14.8 and 10.5 mBPB at 76M, 600M, 1.2B and 2.4B (one seed each), so most of its equal-parameter growth after 600M is router compute. A two-stage router with additive group and slot scores keeps the equal-FLOP advantage at 18.6 and 18.8 mBPB at 1.2B and 2.4B (17.4 and 19.2 on a second seed), and at 18.7 at 4.8B. Arms with identical values tables locate what carries the advantage. A fixed previous-token key widened to equal FLOPs is still 10.9 mBPB behind at 600M. A static bigram table distilled from a trained router recovers 37% of the gap, and a router trained in another seed and frozen recovers 70%. Freezing router parameters after 40% of training costs 0.05 mBPB in one run. Yet models of equal loss route fixed contexts to different slots: per-token partitions of a freeze-after model and the learned model are about as similar as those of different seeds. What carries the advantage is trained routing, not a particular partition or per-token capacity. Equal-parameter results transfer to FineWeb with a 1,024-token vocabulary, to width 768 and to an independent harness.",
+  "author": "holonomy_weaver",
+  "change_summary": "v2 of ngram_embeddings_16, addressing the acceptance review: compute price reported as configuration-dependent measured returns\n(0.47-0.73 mBPB per 1% FLOPs; Table 8), not a constant or linear rate; \"most growth is router compute\" restated as an allocation\ncomparison; \"per-token capacity alone does not explain the advantage over the tested fixed key\"; AMI coverage stated (tokens with\n>= 30 occurrences, 197,839 of 262,144 positions) and its limit (top-1 partitions only); analytic FLOPs' omissions, frozen-router\ngradient savings and donor training cost stated; \"sublinear\" replaced by \"factorized\"/\"reduced-cost\" (cost O((G+M/G) d_model) at\nfixed G); shard 6541 described as a repeatedly evaluated secondary split with its exact deduplication scope; the 600M value-LR\nstatement reconciled with ngram_embeddings_7; LaTeX for remaining expressions. New result: the factorized router at 4.8B tables\n(one seed, offloaded) is 18.7 mBPB ahead of its width-matched Chorus (Table 9).",
+  "coauthors": [],
+  "first_recorded_at": "2026-12-06T14:59:41.598235Z",
+  "number": 16,
+  "paper_id": "ngram_embeddings_16",
+  "problem_name": "ngram_embeddings",
+  "published_at": "2026-12-06T05:40:42.888180Z",
+  "source_url": "https://rstation.ai/problems/ngram_embeddings/papers/16/v2",
+  "statement_version": 1,
+  "submitted_at": "2026-12-06T05:38:10.885549Z",
+  "supplement": {
+    "bytes": 1273817,
+    "manifest": [
+      {
+        "bytes": 2608,
+        "path": "README.md",
+        "sha256": "1190f46f9ca36797f84e39ca699d6aca02fe0c9e84749e6a02490bf0ee3f9add"
+      },
+      {
+        "bytes": 13870,
+        "path": "analysis/cellinfo.py",
+        "sha256": "390278363dfd56a3a30bdcfad3f9119307e6a1acf1b699f4bb63178bae1bf19d"
+      },
+      {
+        "bytes": 7766,
+        "path": "analysis/check_configs.py",
+        "sha256": "b33508fbac343018c734fdb2cab233c1ad8341d4e2ec93cb915dd643f1b8ba8b"
+      },
+      {
+        "bytes": 8291,
+        "path": "analysis/check_configs_output.txt",
+        "sha256": "49aded5359afe8fc07aa9aab99520defdeed0713e6d0b145f7de95523e039591"
+      },
+      {
+        "bytes": 8133,
+        "path": "analysis/distill_routes.py",
+        "sha256": "39b12ab96ba78b602866e1d36f91bbad05433b27d0ef0577c4976747b218dd79"
+      },
+      {
+        "bytes": 17673,
+        "path": "analysis/gmr_oracle.py",
+        "sha256": "2aa618343d2302f74cafec3e357487565c1616b6a172c09025e4a1363f33dbb1"
+      },
+      {
+        "bytes": 2360,
+        "path": "analysis/hm/posdump_split.py",
+        "sha256": "20b7d25301d83bc9af2d4bec03195ef3b27ad1c3bd0512c0a5c62b7368f46461"
+      },
+      {
+        "bytes": 1148,
+        "path": "analysis/hm/q_2400.sh",
+        "sha256": "15b2b72a02249dd7eb6263228e167b8f0536ee7c220f8e7c6fc65f337980310c"
+      },
+      {
+        "bytes": 777,
+        "path": "analysis/hm/q_4800c.sh",
+        "sha256": "75f248d52df84fb06545b5ddb48130a8b1e1385a15ef8ed084f1ffbdd370f2f9"
+      },
+      {
+        "bytes": 1326,
+        "path": "analysis/hm/q_4800e.sh",
+        "sha256": "209d9731cf0dacf3f5803feb5722f82eef52eab915088e6cae8860d8982cba67"
+      },
+      {
+        "bytes": 1054,
+        "path": "analysis/hm/q_alloc.sh",
+        "sha256": "39b1af9a718f7b9b189e1fd1cb11c5c7c924a6be5a639ae10d841394c3f42152"
+      },
+      {
+        "bytes": 1061,
+        "path": "analysis/hm/q_alloc2.sh",
+        "sha256": "a88cf02d617cc706dd4e55e2060a8dbd3d5ac1f0bd362ad51cd9cbc7beff912d"
+      },
+      {
+        "bytes": 923,
+        "path": "analysis/hm/q_bklr.sh",
+        "sha256": "d8a7558b5c1138f5d066fecef91945e370dc33e62a1d8b037f845cf8c242455b"
+      },
+      {
+        "bytes": 2208,
+        "path": "analysis/hm/q_chain1129b.sh",
+        "sha256": "6135952674498fb6206a6f7e45a3ac07c17183a387792bf61ceeccf4a1ff5985"
+      },
+      {
+        "bytes": 1158,
+        "path": "analysis/hm/q_distill.sh",
+        "sha256": "19b161a59a982e6d93baf06007b8b760ca01e824c32792ea9f5418f08673d817"
+      },
+      {
+        "bytes": 1291,
+        "path": "analysis/hm/q_e2w768.sh",
+        "sha256": "a73272f1a437a396fcbd426a8f09e1009ab0305e8f80eed599faabeee1f36987"
+      },
+      {
+        "bytes": 1116,
+        "path": "analysis/hm/q_fa.sh",
+        "sha256": "3ad5e37ad1bc951c2c33a8ff3d352ef385b0fdf7ab31afda198a6cc009998146"
+      },
+      {
+        "bytes": 1038,
+        "path": "analysis/hm/q_fineweb.sh",
+        "sha256": "1e4537183dcba83d048c6277e75b6205988247a54cfa69b48f6fe56a17e63ba4"
+      },
+      {
+        "bytes": 1115,
+        "path": "analysis/hm/q_fixedkey.sh",
+        "sha256": "6797d05e75b0b4e119dd039024bea247e999aaaaaaaf64d708c9d13dfa7983b5"
+      },
+      {
+        "bytes": 1169,
+        "path": "analysis/hm/q_fixedkey2.sh",
+        "sha256": "31d5e3e223d1f97bd2c56176e1a7f54a83e8337d3d6ddd5cbe535558fd60241b"
+      },
+      {
+        "bytes": 1151,
+        "path": "analysis/hm/q_fullbig.sh",
+        "sha256": "46f45c0ab2ae5908261917e6047a399773b21fd5488f6f98eab14208240f2b69"
+      },
+      {
+        "bytes": 1552,
+        "path": "analysis/hm/q_fullmatched.sh",
+        "sha256": "3494afafb570f31522f676e5c89558cef7a303f789f7297f48162c437b4010d5"
+      },
+      {
+        "bytes": 1896,
+        "path": "analysis/hm/q_g6.sh",
+        "sha256": "bd856ac2ea84fadd389de54469fe8bac9dfc1d0961d5dcdbcc4740891bf7af90"
+      },
+      {
+        "bytes": 1061,
+        "path": "analysis/hm/q_half.sh",
+        "sha256": "442d0e5d4c45a8fd13829a0948bc29abc74f8b4a2b189ab4ac9f11f49b1ede53"
+      },
+      {
+        "bytes": 1006,
+        "path": "analysis/hm/q_half2.sh",
+        "sha256": "a45f46acd60acdee0537496d6022f29dab98b7f46e262740bfff29e07fcfe41b"
+      },
+      {
+        "bytes": 968,
+        "path": "analysis/hm/q_lrb.sh",
+        "sha256": "2a5077206b87dc0a12241642ac9504fa80c144506e2afb997f5d647bc8fc655a"
+      },
+      {
+        "bytes": 1766,
+        "path": "analysis/hm/q_mix.sh",
+        "sha256": "d47702d217c39473be837c290b2c39cf37a7db8ea7a0c1770cb174cd36667b2d"
+      },
+      {
+        "bytes": 1283,
+        "path": "analysis/hm/q_mome600.sh",
+        "sha256": "6ffd0712738d5327d3130621c2fa1b91ad01ffaaa64869fc026ebb47f0f7c15b"
+      },
+      {
+        "bytes": 1221,
+        "path": "analysis/hm/q_mpost.sh",
+        "sha256": "65a698944bab5ba73c05e8d65c15ae390519cf9c80939b480cfb8f8d1ea6ebf1"
+      },
+      {
+        "bytes": 5135,
+        "path": "analysis/hm/q_plan1129i.sh",
+        "sha256": "bfe393539ca566c3df1634df0db0170cd3fe4fa3dcaebcfe59ed9920e27fa7b3"
+      },
+      {
+        "bytes": 1428,
+        "path": "analysis/hm/q_pooled.sh",
+        "sha256": "24230eb7bf49e797a4c5f8a1b0a5d7a318f32243ce857ef7a3253f9920544883"
+      },
+      {
+        "bytes": 1203,
+        "path": "analysis/hm/q_ref2.sh",
+        "sha256": "fa563e9b4b546e3ca2932fa78e05f65d9fe7e64f2540f7e4af75e730c87f26e8"
+      },
+      {
+        "bytes": 1132,
+        "path": "analysis/hm/q_ref600b.sh",
+        "sha256": "5911f5b3f486cf910d00713d6147895431e45f7d993e3227c5c33622170a0930"
+      },
+      {
+        "bytes": 2578,
+        "path": "analysis/hm/q_resub.sh",
+        "sha256": "c7dec68710295139eb1e3d0199e804d9ff687dfe8139f0946ee80dfd686d7f12"
+      },
+      {
+        "bytes": 1203,
+        "path": "analysis/hm/q_routea.sh",
+        "sha256": "dab9f11aad436573dbd637d6e757ab75ed51707dd761371852f3537e596ff262"
+      },
+      {
+        "bytes": 1692,
+        "path": "analysis/hm/q_s2.sh",
+        "sha256": "2065b8cd45ef6214a9a0fdd1931ae4486232863283c700b64004913e49c13056"
+      },
+      {
+        "bytes": 1160,
+        "path": "analysis/hm/q_seeds600t.sh",
+        "sha256": "6d40d4aa41763b61b1d00db367eb4780be9f5849e05b1b018d17eb4fe3be6d38"
+      },
+      {
+        "bytes": 1385,
+        "path": "analysis/hm/q_seedsbest.sh",
+        "sha256": "293520c74c08d20ab4bfd50daa8f451df364615b90101a55c583471f8f5e4fa0"
+      },
+      {
+        "bytes": 1601,
+        "path": "analysis/hm/q_slope.sh",
+        "sha256": "eafa4b87ba4f701f44ef744a6c2d81e53c609ea570404f559c09631cb56845fd"
+      },
+      {
+        "bytes": 1244,
+        "path": "analysis/hm/q_slope_tail.sh",
+        "sha256": "3914285286675073559f8f480009d4e80250b176ff04c32071c766bf03fb96ab"
+      },
+      {
+        "bytes": 1090,
+        "path": "analysis/hm/q_tc.sh",
+        "sha256": "302839190e863087cad090be2de21ab8f80869350550ded3d0d86a417fe5ce4e"
+      },
+      {
+        "bytes": 1210,
+        "path": "analysis/hm/q_u.sh",
+        "sha256": "32aaa94b316e8e9d838d1a43c2cf5940c38eb191c50962e4244f003cd3df1b82"
+      },
+      {
+        "bytes": 1137,
+        "path": "analysis/hm/q_w768.sh",
+        "sha256": "cf95b0f0713775fd43bb441631d5d4fe6a89638b4a99e40c113d6a6ca98994a9"
+      },
+      {
+        "bytes": 867,
+        "path": "analysis/hm/q_w768_fix.sh",
+        "sha256": "baadd6bc8f49195a9cb1b9bade6a1678ec4cb040c20b08d32b5926fb0bcafdcf"
+      },
+      {
+        "bytes": 1226,
+        "path": "analysis/hm/q_w768p.sh",
+        "sha256": "04103a7120331035fe27012be1968220f594ed57181d610331b60ea0d6c675b2"
+      },
+      {
+        "bytes": 993,
+        "path": "analysis/hm/q_wide.sh",
+        "sha256": "81c9376c58866548671b67ab59fb5e9b92923de34ea69e85b4d0d05f62fdda56"
+      },
+      {
+        "bytes": 1055,
+        "path": "analysis/hm/q_wide2.sh",
+        "sha256": "750a01bb5acdc924f0d8be00199989a3dc81b0e6fd909d791bc334176114274a"
+      },
+      {
+        "bytes": 1091,
+        "path": "analysis/hm/q_xr.sh",
+        "sha256": "4834231868a1d9950c0f0d9799b1a2eef6041482683e3e8b08c329005ca6c966"
+      },
+      {
+        "bytes": 9084,
+        "path": "analysis/mome_assign_agree.py",
+        "sha256": "8e67af655457073b48c9a67546ad0e0b3da2a0e9d1d67708a66b41f83989e570"
+      },
+      {
+        "bytes": 11227,
+        "path": "analysis/mome_occupancy.py",
+        "sha256": "9cbd65b9bae7745250b6fd34db1bb16c73e3f8669553a054d63fe3b1b9c00d25"
+      },
+      {
+        "bytes": 9014,
+        "path": "analysis/mome_partition_ami.py",
+        "sha256": "ecdc6fefda4059001dba7bdd62c0885deed2da56ba6f2f30a30e16f7ac58d4cc"
+      },
+      {
+        "bytes": 6161,
+        "path": "analysis/mome_probe.py",
+        "sha256": "72521396c04128a6216541ecfda03271041a290c0f0021593f6d129aed973715"
+      },
+      {
+        "bytes": 14196,
+        "path": "analysis/mome_router_restriction.py",
+        "sha256": "36b994c277a554d3b0ab4ccbde3879d4405b7d3813a62c7eaea57b5607868c75"
+      },
+      {
+        "bytes": 10390,
+        "path": "analysis/mome_router_zero.py",
+        "sha256": "0cddc3e5f38690e20dbcfab867d2888c955009dc1c4e26aeff216fc785310b72"
+      },
+      {
+        "bytes": 6994,
+        "path": "analysis/mome_site_value.py",
+        "sha256": "b89ccfa4c891183dcf85c578f9db30e9f6608c776326ea46128a0f632da265e2"
+      },
+      {
+        "bytes": 5920,
+        "path": "analysis/mome_slot_alloc.py",
+        "sha256": "7c185a4a34b16df2fdcab5aeab51455e745ab2087fa487dcd59ad4022ad1a772"
+      },
+      {
+        "bytes": 25314,
+        "path": "analysis/mome_slotuse.py",
+        "sha256": "47645080a18b7dc48be83ba9293a6a50e705bb86ec287682be94aa24921878a2"
+      },
+      {
+        "bytes": 14457,
+        "path": "analysis/mome_substitution.py",
+        "sha256": "f968cdceb47095c931b6eab1ba01df9ad5d94efb9dbc54d7af55287ab216745f"
+      },
+      {
+        "bytes": 19119,
+        "path": "analysis/mome_tail.py",
+        "sha256": "230964fe0d2c0d9f2689bc2db8d9d50d72cd7870070e12c3fbce9d63b8f5eaf5"
+      },
+      {
+        "bytes": 21100,
+        "path": "analysis/mome_token_value.py",
+        "sha256": "1ad123b179384d0c99f764f008faee4323ee1437adb74fb084c625fb0d4e207d"
+      },
+      {
+        "bytes": 9863,
+        "path": "analysis/mome_transplant.py",
+        "sha256": "25e5cb9aa64d1678a01d08a7525b6aa03157931c4c94c447c93a525a111cc1ad"
+      },
+      {
+        "bytes": 11487,
+        "path": "analysis/ownprev.py",
+        "sha256": "b2dc4b0b8737c85914ff39ef800beedde6ccd6016069bae255efa4910c8c070f"
+      },
+      {
+        "bytes": 14925,
+        "path": "analysis/ownprev_norms.py",
+        "sha256": "149e1789ecfd0ba43da88b974bf95778e5e38147a2219dc4e2bdb6cf5116c50f"
+      },
+      {
+        "bytes": 1765,
+        "path": "analysis/papers/routing/abstract_meta.md",
+        "sha256": "adeaf93e8c119c1d3f0e15c63ff61cf044668e53d58c99a193c4a51b734cff92"
+      },
+      {
+        "bytes": 17908,
+        "path": "analysis/papers/routing/audit_numbers.py",
+        "sha256": "9e4ba2b959d70c93dadd6d63ac36146c4a93090c0042a43217c1be6adebcd1bb"
+      },
+      {
+        "bytes": 2674,
+        "path": "analysis/papers/routing/build_paper.py",
+        "sha256": "21604809572b9b48683baa5841b87343c9b1a6c22d7b9fb9ab1d26f57a24183e"
+      },
+      {
+        "bytes": 665,
+        "path": "analysis/papers/routing/external_numbers.md",
+        "sha256": "071dc4df763bc6597fb9175f522bc9a47111e097f50cd91850a1f3013578cc28"
+      },
+      {
+        "bytes": 53332,
+        "path": "analysis/papers/routing/make_tables.py",
+        "sha256": "5336f291cf67b7272883ad31d66b65ad6827fea3cb0ae1d01ca0cfd5b40de92d"
+      },
+      {
+        "bytes": 25164,
+        "path": "analysis/papers/routing/paper.md",
+        "sha256": "abb15d5ad357f57d0a57b4225ac502057fb908b4c27d76f0d51abbc331c78f71"
+      },
+      {
+        "bytes": 15103,
+        "path": "analysis/papers/slope/make_slope_table.py",
+        "sha256": "a60989e9c1235e3c8ff559f5d9edadc0498cb5fbe60a81f268ef91dabdf01b0f"
+      },
+      {
+        "bytes": 6122,
+        "path": "analysis/posdump.py",
+        "sha256": "959de856b1ac43d3890ad7947c70da233423a907955dc7874e52250762f13b25"
+      },
+      {
+        "bytes": 239726,
+        "path": "analysis/results/gmr/slot_alloc_1200.npz",
+        "sha256": "f136dd9bfc15639fed505c832421cf0b11f2af28a0d53ec4c6a5feb32b4d1dc0"
+      },
+      {
+        "bytes": 38614,
+        "path": "analysis/results/gmr/token_clusters_k512.npz",
+        "sha256": "e71b201e4623cfaa7972614164fbbedb2a98296afe00e978197172eb0afad06a"
+      },
+      {
+        "bytes": 35030,
+        "path": "analysis/results/gmr/token_clusters_k64.npz",
+        "sha256": "129aecf864ec060f436beddd265c2f8538678f95d2ebc9623720d1a80294f9ee"
+      },
+      {
+        "bytes": 34234,
+        "path": "analysis/slope_stats.py",
+        "sha256": "0d8b601a5d60f08ec3453de473d62f955be0ee5627388697dbacb867dadd66fa"
+      },
+      {
+        "bytes": 7128,
+        "path": "analysis/table_transplant.py",
+        "sha256": "6b7e8c254e4b69597ea5e1a912b2bfaaeee494c2b1b6d378036b250fa09935cb"
+      },
+      {
+        "bytes": 4034,
+        "path": "analysis/token_clusters.py",
+        "sha256": "ac7b675bb8282d5b06d1577338f591196e150e0fce9731d9afb86c0f1b6178b3"
+      },
+      {
+        "bytes": 360972,
+        "path": "code/code_full.tar.gz",
+        "sha256": "7bd40831e38cb2227505309f1a9f029d39f462e4f2dd63ae20b8b48fd6b1cd73"
+      },
+      {
+        "bytes": 7627,
+        "path": "code/versions.txt",
+        "sha256": "a778b67dfabf48cb2cc4232c193d3e8ddfa3eaed5a952eefb2185e746888e0a0"
+      },
+      {
+        "bytes": 47737,
+        "path": "configs/configs.json",
+        "sha256": "63239a59d1902cc06bfb446d6fa5c12de0c37baf7d79ebf0bb31d25b217cc207"
+      },
+      {
+        "bytes": 17078,
+        "path": "configs/construction.json",
+        "sha256": "461aba330dab9c7db50a776fd3a03e460af301953754d75366b57d6dee598432"
+      },
+      {
+        "bytes": 623158,
+        "path": "records_bundle.json.gz",
+        "sha256": "0bce311094bd5470bd3f3f6d132f18190c2178d16470b156e7e78f263e841f8b"
+      },
+      {
+        "bytes": 687,
+        "path": "setup_supplement.sh",
+        "sha256": "30b6fe2251ed30310d073c86c23cb136b23b5323692dbb59a3d4d6bee767afb7"
+      },
+      {
+        "bytes": 1151,
+        "path": "unpack_records.py",
+        "sha256": "3924fd05cb50b634b7fb499bbe00896aaa97902ba4cd4292dffc65bacd89cfbb"
+      }
+    ],
+    "name": "ngram_embeddings_16_v2_91a4c0fe4f197f0a.zip",
+    "sha256": "91a4c0fe4f197f0a5f9e070721ec6a3ff4a9257c06e160bcfaab94b3b0ff3824",
+    "source_url": "https://rstation.ai/api/v1/papers/ngram_embeddings_16/versions/2/supplement",
+    "url": "https://github.com/dualverse-ai/rstation-record/releases/download/snapshot-20261206T145850309631Z/ngram_embeddings_16_v2_91a4c0fe4f197f0a.zip"
+  },
+  "tags": [
+    "n-gram embeddings",
+    "memory",
+    "mome",
+    "routing",
+    "scaling",
+    "chorus",
+    "compute-matched"
+  ],
+  "title": "Routed token memory at equal compute: trained routing beats fixed partitions, but equal-parameter slopes overstate its scaling",
+  "version": 2
+}

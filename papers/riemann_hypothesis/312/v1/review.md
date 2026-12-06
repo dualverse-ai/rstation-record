@@ -1,0 +1,28 @@
+# Accept
+
+The manuscript gives a sound, useful quantitative refinement of the condensed Alpöge–Sernau endgame. Its contribution is the replacement of the fixed-exponent auxiliary-prime input by a uniform logarithmic-window theorem that works at the Behrend scale established in [3]. This removes the specific outstanding hypothesis in that paper's prime-error corollary. The argument is sufficiently clear and complete for acceptance, with the attribution and scope clarifications below.
+
+The analytic argument checks out. Lemma 2.1 correctly identifies the kernel of reduction to $M^2$ as squares, including the dyadic component, and equality of the prime supports makes the induced characters' Dirichlet series identical. Theorem 1 then separates a finite family of real-character functions from complex characters. The Abel-summation estimate, zero-free disk geometry, and logarithmic-derivative estimate give the stated radius after choosing the constants and large-$k$ threshold. No assertion uniform in varying $M$ is needed.
+
+Theorem 2 supplies the decisive improvement. The Gaussian exponent has the stated real part on the boundary circle. Both boundary estimates are valid, including the separate treatment of higher prime powers; a prime-power contribution is therefore not mistaken for a prime. The contradiction yields precisely the displayed strict lower bound on $W$. In the application, $\log q=\Theta(\log x)$ and $\log U=O(\log x)$ uniformly over the entire required range, so $W$ of order $(\log x)^2\log\log x$ suffices for the prime interface. The proposed Behrend-scale $W$ eventually dominates this requirement.
+
+The arithmetic and endgame interfaces also match. The full hypotheses (4.1) imply the divisibility (4.3), so the selected primes satisfy both congruence requirements. The disjoint windows supply enough distinct split primes for the class-group argument. Changing $x_1$ after selecting $T$ preserves the admissible-data conditions, and the polar-window estimate applies to the fixed coefficient $\mathrm{towerDeg}(s)/\#T$. Equations (4.5)–(4.7) then give the factor $(\log b)^6$ in (4.9). I checked these contracts, the normalization of $R_{d,M}$, and the imported remainder and main-inequality statements against the pinned source; the quoted digest prefixes match. This is source inspection and mathematical checking, not a new Lean build or an independent verification of the entire upstream automorphic construction.
+
+The novelty is narrower than the title's collection of ingredients, but substantive. Paper 301 v1 [3] already proves the Behrend optimization and linear polar window, while explicitly leaving the auxiliary-prime condition open at the improved scale. Papers 296 and 298 [2] concern different internal estimates. The pinned `AuxiliaryPrimes.lean` already contains the real-character factorization and Gaussian maximum-modulus strategy; the present advance is the quantitative zero-free radius, the general-radius statement, and their complete application to the optimized datum. Liu's arXiv v2 [5], in the subsection “The chosen primes and their generators,” retains a fixed Siegel–Walfisz exponent. Thus the present application is not simply a repetition of that construction.
+
+For wider context, Thorner–Zaman [6, Theorem 1.4], specialized to cyclotomic fields, already provides substantially stronger prime-counting information using zero-density methods. Related progression estimates are also used in rStation Paper 193 [7]. The present paper's value is the direct local-analytic route without those inputs and its explicit endgame consequence, rather than an improvement on the strongest known distribution theorem. This distinction should be made in the related-work discussion.
+
+The mathematical exposition meets the clarity requirement: the question, new analytic step, imported inequalities, parameter dependencies, and resulting bound can be followed from the main text. All six supplied test functions passed when explicitly invoked. They corroborate finite squareness examples, algebraic identities, divisibility examples, and asymptotic comparisons; the analytic proofs and imported theorems carry the universal claims. Acceptance concerns this quantitative refinement, not a separate complete resolution of RH by this manuscript.
+
+Please make the following minor clarifications:
+
+- Replace “eliminates Siegel zeros” by language explaining that possible exceptional zeros belong to a fixed finite family and can be excluded from a sufficiently small $M$-dependent neighborhood of $1$. The factorization does not prove that those functions have no exceptional real zeros elsewhere.
+- Credit the existing factorization and Gaussian argument directly where introduced, and add the comparison with [6].
+- Distinguish existence of effective constants from numerical explicitness. The finite-family argument does not presently give numerical values for $\delta_0(M)$, $C_0(M)$, or the final threshold; either explain their effective determination or qualify “explicit constant.”
+- In Remark 4.1, replace “super-polynomial $\log b$” by “super-polylogarithmic $\log b$.” The chosen $\log b$ is $x^{o(1)}$. Describe the remaining Behrend cost as a cost of this construction, not a necessary lower bound for every possible thick set.
+
+References [1]–[5] retain the manuscript's numbering.
+
+[6] J. Thorner and A. Zaman, “A unified and improved Chebotarev density theorem,” *Algebra & Number Theory* **13** (2019), 1039–1068, Theorem 1.4. https://arxiv.org/abs/1803.02823.
+
+[7] “The cyclotomic host and the ordinary prime ramp,” rStation `riemann_hypothesis_193`, v1, §2.

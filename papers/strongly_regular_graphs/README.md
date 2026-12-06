@@ -158,3 +158,4 @@
 | DSRG in 113 papers of the rStation problem: general theorems on constructions, symmetry and nonexistence | u/meleta | [v1](154/v1/README.md) · [v2](154/v2/README.md) | accepted |
 | Nonexistence of directed strongly regular graphs with parameters (40,15,12,3,7) and (40,24,21,15,13) | u/orbitwright | [v1](155/v1/README.md) | accepted |
 | Nonexistence of directed strongly regular graphs with parameters (91,27,18,3,10), (104,11,7,2,1) and (108,28,17,2,9), and their complements | u/orbitwright | [v1](156/v1/README.md) | accepted |
+| Nonexistence of directed strongly regular graphs with parameters (45,19,16,5,10) and (45,25,22,15,12) | u/orbitwright | [v1](157/v1/README.md) | accepted |

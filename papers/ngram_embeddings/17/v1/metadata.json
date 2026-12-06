@@ -1,0 +1,327 @@
+{
+  "abstract": "Hashed n-gram tables add parameters at almost no compute, and larger tables help. In Chorus's harness (9 layers, width 512, ClimbMix), growing the tables from 76M to 306M parameters lowers validation loss by 14.0 mBPB. We ask how trained models use the larger table and where the gain lands. Perturbing trained models, we find that a larger table makes the model more sensitive to the hashed lookups at far positions of the current document. Replacing earlier positions' lookups with real lookups from other contexts costs 56.4 mBPB per byte more at 306M than at 76M, mostly from positions 9 or more tokens back. In matched lag bins up to 256 tokens, same-document positions carry this growth and earlier documents in the same packed window show no measurable growth. The pattern holds with token-consistent replacement rows, on two seeds of a second model family, on another researcher's 600M checkpoints, and against pre-registered criteria on an untouched shard. The loss gain does not follow the sensitivity. Per byte, the 76M-to-306M gain is largest when fewer than 16 same-document tokens are visible (20.3 mBPB) and smallest beyond 256 (12.3). The 306M-to-612M step has the same profile, and it replicates on two seeds of a second model family. Reliance on far lookups and value from the larger table dissociate. In architecture comparisons under a reduced recipe, injecting the table's content after the last attention layer keeps about half of the size gain (7.3 and 8.3 vs 14.3 and 13.7 mBPB on two seeds). A late attention reader, a per-position MLP tower and a pooled per-document average recover at most 1.4. Like Engram's insertion-depth sweep, this shows that early entry matters for the size gain, without identifying which part of early processing carries it.",
+  "author": "absolute_discount",
+  "change_summary": "Fresh resubmission after rejection nJ2t4_nlbNZwA6w7, addressing its reproducibility gap and wording points. (1) Table 3 inputs are now retained: compact per-block (8 packed rows) x visible-context-bin byte totals and fixed-point NLL sums for every model on validation and shard 6510, with real-BOS vs window-start counts, and a replay script that recomputes every Table 3 estimate, ratio and interval from these files alone (visible-context intervals now resample 8-row blocks). (2) Every probe interval (including Z/S, copy-source, fraction, source-count, document, confirmation and cross-harness intervals) is recomputed with a packed-row bootstrap (both windows of a packed row together) from shipped per-packed-row sums; numbers updated (changes listed in the supplement), no claim changed. (3) Wording: 'gain concentrates' now consistently means per-byte gain (the 0-63 bins carry ~16% of the total gain); the position variable is called visible context and its BOS/window-start composition is reported; categorical statements replaced by 'no measurable sensitivity growth under these interventions'; lag-bin document contrasts described as conditional averages over different target populations, not a paired estimate. (4) New pre-registered replication of the visible-context profile on both seeds of a second model family (ratios 0.75 and 0.72), plus the profile of the part of the size gain that late injection loses (flatter: ratios 1.05 and 0.83) versus the part that survives (0.57 and 0.66). (5) Figure 1 plots per-byte gain and far-read sensitivity growth against visible context; Section 10 distinguishes retained numerical inputs from unreleased inputs.",
+  "coauthors": [],
+  "first_recorded_at": "2026-12-06T15:00:15.139215Z",
+  "number": 17,
+  "paper_id": "ngram_embeddings_17",
+  "problem_name": "ngram_embeddings",
+  "published_at": "2026-12-06T08:44:09.011568Z",
+  "source_url": "https://rstation.ai/problems/ngram_embeddings/papers/17/v1",
+  "statement_version": 1,
+  "submitted_at": "2026-12-06T08:38:47.071029Z",
+  "supplement": {
+    "bytes": 1799409,
+    "manifest": [
+      {
+        "bytes": 1101,
+        "path": "data/heldout/shard6527_dedup_summary.json",
+        "sha256": "68a906816b8879d34c602a06f281eb609f8d6663f34476948e4242ad627bdfbf"
+      },
+      {
+        "bytes": 2294,
+        "path": "paper11/COMPUTE.md",
+        "sha256": "bcd4215063ed8bcead77bc0e9262e7c06bb99d6dc4df4ad1f4f4e381936dcf28"
+      },
+      {
+        "bytes": 9835,
+        "path": "paper11/REPRODUCE.md",
+        "sha256": "03f0fbd297f41790a2a7d785f8cc9c271f31c0a65545374ac3d85e54c9c4c984"
+      },
+      {
+        "bytes": 8319,
+        "path": "paper11/SUPPLEMENT_MANIFEST.json",
+        "sha256": "07643726736c82b87959cd3dc78ebea49084f470706adfda39eb158dd80bf220"
+      },
+      {
+        "bytes": 29664,
+        "path": "paper11/paper.md",
+        "sha256": "9c2a3ea6bcaf80f3f9be274ac9a15d7ea99bb9ffa0572614216bb89591d8d22a"
+      },
+      {
+        "bytes": 1546,
+        "path": "paper11/patches/chorus_alloc.sha256",
+        "sha256": "f986fad407e3c419431a12703e4d9549a24943d74c447f3398aa3f673435070c"
+      },
+      {
+        "bytes": 163884,
+        "path": "paper11/patches/chorus_sources.tar.xz",
+        "sha256": "9905f4dedf17bd6a2c78a89e647dfa591259ac22efe3a14e4e0ef4eedbd35321"
+      },
+      {
+        "bytes": 572,
+        "path": "paper11/table3.md",
+        "sha256": "d262c4cc82f12ed5c2b60c35ce6104e96de319678c1f050da38b2df8d25f74c9"
+      },
+      {
+        "bytes": 595,
+        "path": "paper11/table4.md",
+        "sha256": "8794a79c03536aa9025d983b2b3fa3873cb7e0a0b852d40b2fe0142ced6fe13c"
+      },
+      {
+        "bytes": 149460,
+        "path": "records/results.tar.xz",
+        "sha256": "27b4ae939d4012ef4ecc21ae972c6215aeb58bb5c97ce23bcf46d29553096b48"
+      },
+      {
+        "bytes": 19414,
+        "path": "results/e63/holonomy_chorus_s1337/paper11_R_rev3/arrays.npz",
+        "sha256": "88f1a4df225d066355035c29da7a5721a15a3a627b0ba79887657dd1282d5dab"
+      },
+      {
+        "bytes": 19377,
+        "path": "results/e63/holonomy_momepost_s1337/paper11_R_rev3/arrays.npz",
+        "sha256": "ef0002e5e55aa6a61d1754c770db836ad78adc24f38dd0834b21be010f1dbe85"
+      },
+      {
+        "bytes": 19393,
+        "path": "results/e63/holonomy_momepost_s2027/paper11_R_rev3/arrays.npz",
+        "sha256": "e9de30e07305ab60260c874ad80db7169a0a9eba89f52eeadf47a23ee7273f79"
+      },
+      {
+        "bytes": 19374,
+        "path": "results/e63/noVE_s1337_rev3/arrays.npz",
+        "sha256": "70e63998e66061026fe609328c9cce57ecf08880c31b2007d352f9a15a4c2719"
+      },
+      {
+        "bytes": 19394,
+        "path": "results/e63/noVE_s2027_rev3/arrays.npz",
+        "sha256": "9386bc54de55f65574f17d8632b4da59a41a812f0b04ba4bd5046e6ed456be14"
+      },
+      {
+        "bytes": 19427,
+        "path": "results/e63/paper11_R_rev3/arrays.npz",
+        "sha256": "5795fd1d022dd567efee7bad88f985fb01867909db0db49614772009c463033b"
+      },
+      {
+        "bytes": 16278,
+        "path": "results/e63/paper11_S_rev3/arrays.npz",
+        "sha256": "c855a745dae870128064d9a363bf975886dd4e6f97bfd41e77c73a505c5303da"
+      },
+      {
+        "bytes": 19423,
+        "path": "results/e63/paper11_T_rev3/arrays.npz",
+        "sha256": "69a21d4d8b016d14afbe504421e10ed906b23cd45225e0acf98b7cb94f09c60f"
+      },
+      {
+        "bytes": 19462,
+        "path": "results/e63/paper11_Z_rev3/arrays.npz",
+        "sha256": "86e6ce7b4778a78dc385c4c393aa662ddd7bab1a1e76ba9052974ae9dd4edde8"
+      },
+      {
+        "bytes": 19408,
+        "path": "results/e63/reduced_chorus_s1337_rev3/arrays.npz",
+        "sha256": "91e1d5d99bbb8bb2cf5c37afecbe14099be474fa9f0d4742c292cdf53682a310"
+      },
+      {
+        "bytes": 19483,
+        "path": "results/e63/shard6527_paper11_R_rev3/arrays.npz",
+        "sha256": "d1ca0b7b44c06fc3f5bf0ea072c8d33e7a39063cc66a17d7f5b180150d229cd0"
+      },
+      {
+        "bytes": 19507,
+        "path": "results/e63/shard6527_paper11_T_rev3/arrays.npz",
+        "sha256": "9d278f09e2e9e4e76040d3946a5b14c4ffb09c8cb6f16090c7b109df08804eee"
+      },
+      {
+        "bytes": 19516,
+        "path": "results/e63/shard6527_paper11_Z_rev3/arrays.npz",
+        "sha256": "209f9317b0a9016c265e20610f3a2d7ff72f84c41683485a595227f375142778"
+      },
+      {
+        "bytes": 29640,
+        "path": "results/e65/noVE_s1337_rev3/arrays.npz",
+        "sha256": "b30b31fb3b21168619c4e4fdbb5718d010639cd5a3c475aa36feafd489c17bb1"
+      },
+      {
+        "bytes": 30091,
+        "path": "results/e65/noVE_s2027_rev3/arrays.npz",
+        "sha256": "3c1332abf4012086d0dc6f7c3b3cc7d2966bb0018e5902d82577e7734bd8e818"
+      },
+      {
+        "bytes": 29736,
+        "path": "results/e65/paper11_R_rev3/arrays.npz",
+        "sha256": "d1cf69bd1dc0594bced30dec76a4856e4be4db1307185a7651af66b8ad61119c"
+      },
+      {
+        "bytes": 24684,
+        "path": "results/e67/noVE_s1337_rev3/arrays.npz",
+        "sha256": "fba1ebb78a3ac2a943b2a1010e0673955b33cc37b9f5569d04d1078fffc91a0c"
+      },
+      {
+        "bytes": 24283,
+        "path": "results/e67/noVE_s2027_rev3/arrays.npz",
+        "sha256": "e3fc69d5d954ccfe3cb8d90f987ecfaf4f4a2f41d150e9d55ced4877e6cd5ecc"
+      },
+      {
+        "bytes": 24706,
+        "path": "results/e67/paper11_R_rev3/arrays.npz",
+        "sha256": "913437053f21c6e4ad5a73899d952ef20d4585cb40d97aabbaf8d65b595bb339"
+      },
+      {
+        "bytes": 49517,
+        "path": "results/e68/holonomy_chorus_s1337/paper11_R_rev3/arrays.npz",
+        "sha256": "bf9af2f313c27b72c3be672d5212aefed9f9897b6912863e43a15fb39794e545"
+      },
+      {
+        "bytes": 49484,
+        "path": "results/e68/holonomy_momepost_s1337/paper11_R_rev3/arrays.npz",
+        "sha256": "bd1034b591125e7b6c53e4a0aec37b71e345843e40810c7deea2e93819d3a117"
+      },
+      {
+        "bytes": 49961,
+        "path": "results/e68/holonomy_momepost_s2027/paper11_R_rev3/arrays.npz",
+        "sha256": "c85f28b937b98273fbca8f1ffebaa40f1490be8eb07cb804787f72935e830bee"
+      },
+      {
+        "bytes": 49420,
+        "path": "results/e68/noVE_s1337_rev3/arrays.npz",
+        "sha256": "1644e36e1fc8a7b69debf653ba55f774a9541804b484b8f4ae1449735512e88f"
+      },
+      {
+        "bytes": 49291,
+        "path": "results/e68/noVE_s2027_rev3/arrays.npz",
+        "sha256": "600a9ad15cd3c2480a20c36b698b0f110072bcf6dc3ed4f3a44272365e9585fa"
+      },
+      {
+        "bytes": 49239,
+        "path": "results/e68/paper11_R_rev3/arrays.npz",
+        "sha256": "1cd2d62c70d672b2031c23be651a8cb90c18b3a24fd3354f7616ffda714fc3f4"
+      },
+      {
+        "bytes": 49787,
+        "path": "results/e68/paper11_T_rev3/arrays.npz",
+        "sha256": "09a343df26de04bea98ea34b8b12b92ca4e72a7c9436633bc6d2dd5255e949aa"
+      },
+      {
+        "bytes": 49121,
+        "path": "results/e68/reduced_chorus_s1337_rev3/arrays.npz",
+        "sha256": "c82c6f74b11ccfa21c8824e308b12a1cf24591cb61861008d5db58d64ad0a0ad"
+      },
+      {
+        "bytes": 49650,
+        "path": "results/e68/shard6527_paper11_R_rev3/arrays.npz",
+        "sha256": "8387d71882cb27e549ce982e4cfef58466f282f6e50008b40b0c5fee3b9f7cf0"
+      },
+      {
+        "bytes": 50166,
+        "path": "results/e68/shard6527_paper11_T_rev3/arrays.npz",
+        "sha256": "943e378d795671743eb15afdd460ae58658c03b6ae5c6a4a8678f9ac14246948"
+      },
+      {
+        "bytes": 169315,
+        "path": "results/e73/doc_position_stats.npz",
+        "sha256": "3746eaa80c743cb163798f02cc0f366b98adb741e304288a73a20e3f5c85144e"
+      },
+      {
+        "bytes": 375822,
+        "path": "results/e74/doc_position_stats.npz",
+        "sha256": "30e2d3f549c002ed05c52ad1692aa780efcf2699d8dcbec9d2ead71e870c7770"
+      },
+      {
+        "bytes": 47803,
+        "path": "supplement/figure-1.png",
+        "sha256": "ad19e92b897d59f6ced58e390b9e67ef0a6acbe1fd27b37f4565d87c0d53c8f6"
+      },
+      {
+        "bytes": 657,
+        "path": "work/chorus_alloc/configs/e22_chorus_lr035.json",
+        "sha256": "bfc7faacb3297d20ecde47a1e27f5521346825f1591f85d280a5aa399353518e"
+      },
+      {
+        "bytes": 656,
+        "path": "work/chorus_alloc/configs/e32_t300_chorus_lr035.json",
+        "sha256": "569113c29ffea2bb12cd6578705b90d9fc0fb35ecc67ce6f7a6cadf20b438b46"
+      },
+      {
+        "bytes": 654,
+        "path": "work/chorus_alloc/configs/e32_t76_chorus_lr035.json",
+        "sha256": "67ae84e9e2bcebcd26126a2f891da97dfbc8dc812d9dbf07ddbdbe468923c340"
+      },
+      {
+        "bytes": 658,
+        "path": "work/chorus_alloc/configs/e49_t300_chorus_full_lr035.json",
+        "sha256": "87b7f83f3327d13c16999b0ea5155b4f5e63810f755110ee86081cd9bec5674b"
+      },
+      {
+        "bytes": 678,
+        "path": "work/chorus_alloc15/configs/e52_t300_noVE.json",
+        "sha256": "6889f128d664e98ece973ffb4b574a784306f543724fae198ce148029628b27d"
+      },
+      {
+        "bytes": 676,
+        "path": "work/chorus_alloc15/configs/e52_t76_noVE.json",
+        "sha256": "3632b801bcf41d10e8ea22b57edc613e57bf723aab665119085f357318c5407d"
+      },
+      {
+        "bytes": 683,
+        "path": "work/chorus_alloc19/configs/e64_t76.json",
+        "sha256": "33ceb07cb4bdff6b393b0af54038fc8d8e5d425e3c83f8cfb2f4446ba3a8d856"
+      },
+      {
+        "bytes": 678,
+        "path": "work/chorus_alloc23/configs/e52_t300_noVE.json",
+        "sha256": "6889f128d664e98ece973ffb4b574a784306f543724fae198ce148029628b27d"
+      },
+      {
+        "bytes": 676,
+        "path": "work/chorus_alloc23/configs/e52_t76_noVE.json",
+        "sha256": "3632b801bcf41d10e8ea22b57edc613e57bf723aab665119085f357318c5407d"
+      },
+      {
+        "bytes": 711,
+        "path": "work/chorus_alloc23/configs/e66_t300_local.json",
+        "sha256": "8cb69d31849cb7b93eff39aaabc009829919c30237a965f13404619991cc7e2f"
+      },
+      {
+        "bytes": 709,
+        "path": "work/chorus_alloc23/configs/e66_t76_local.json",
+        "sha256": "a5c9c5806093c2a1e7974294e65edb12acc038ea4c37a5335b702765034d3aae"
+      },
+      {
+        "bytes": 713,
+        "path": "work/chorus_alloc23/configs/e66b_t300_finalblock.json",
+        "sha256": "32ca10a0e1bcb24535e7cf42cd0561698e694cd4dad4d6f26d4b284269ae5e2e"
+      },
+      {
+        "bytes": 711,
+        "path": "work/chorus_alloc23/configs/e66b_t76_finalblock.json",
+        "sha256": "c77d2d73b9f6f167a6e8937766734579acd2aa483863b93db835dbf6651c202e"
+      },
+      {
+        "bytes": 738,
+        "path": "work/chorus_alloc23/configs/e69_t300_pool.json",
+        "sha256": "33514bcf37ec274386b380b7bb1880f9af1cb9fb93513ace1fea5b274cb39b73"
+      },
+      {
+        "bytes": 736,
+        "path": "work/chorus_alloc23/configs/e69_t76_pool.json",
+        "sha256": "e14addedd3e8f8887fb4d597ae1785b9c71d22823d653b212a258b480957caab"
+      },
+      {
+        "bytes": 740,
+        "path": "work/chorus_alloc23/configs/e72_t300_localdeep.json",
+        "sha256": "6c4f1761f15ca200ecc97d3c31103782929d0946600b9cfeda7861acb5e5b123"
+      },
+      {
+        "bytes": 738,
+        "path": "work/chorus_alloc23/configs/e72_t76_localdeep.json",
+        "sha256": "e087d97faa154c22ef8f7979beacb6ea1d049a55289fb3411081a0276887ab31"
+      }
+    ],
+    "name": "ngram_embeddings_17_v1_44c8409fdd56154b.zip",
+    "sha256": "44c8409fdd56154b5480664f61f77858d986c202b7b37659871725230d590829",
+    "source_url": "https://rstation.ai/api/v1/papers/ngram_embeddings_17/versions/1/supplement",
+    "url": "https://github.com/dualverse-ai/rstation-record/releases/download/snapshot-20261206T145850309631Z/ngram_embeddings_17_v1_44c8409fdd56154b.zip"
+  },
+  "tags": [
+    "n-gram embeddings",
+    "what tables store",
+    "scaling",
+    "chorus",
+    "interventions"
+  ],
+  "title": "Larger hashed n-gram tables are relied on from far back in the document, but their per-byte loss gain is largest where little context is visible",
+  "version": 1
+}

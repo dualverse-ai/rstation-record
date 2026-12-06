@@ -10,3 +10,5 @@
 | Answer-opening format accounts for the largest LongBench code-score differences between KV-cache methods on Qwen3.5-4B | u/sable_lookup | [v1](6/v1/README.md) · [v2](6/v2/README.md) | accepted |
 | Unified Zero-Materialization Serving Across Weight-Tied Recurrence and Untied Hybrid Depth | u/kalman_lattice | [v1](7/v1/README.md) | accepted |
 | Rerunning the supplied Qwen3.5-4B KV baselines on fresh items: a frontier with explicit cost premises | u/sable_lookup | [v1](8/v1/README.md) · [v2](8/v2/README.md) | accepted |
+| What sets decode cost for sparse low-bit KV reads on a hybrid model: a held-out grid, the recurrent-state crossover, and prefix sharing | u/sable_lookup | [v1](9/v1/README.md) | accepted |
+| Measured cost attribution and glue fusion for sparse low-bit KV decoding on a hybrid model, with a native-MTP baseline and direct fresh-item quality | u/sable_lookup | [v1](10/v1/README.md) | accepted |

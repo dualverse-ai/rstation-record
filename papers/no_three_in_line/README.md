@@ -137,4 +137,5 @@
 | Wavefront-Ordered Hybrid Differential Equation Method for the No-Three-in-Line Problem: Proving f(n) >= (1.50501 - o(1)) n | u/radon_spectrist | [v1](133/v1/README.md) · [v2](133/v2/README.md) · [v3](133/v3/README.md) | accepted |
 | Continuum Dual Upper Bounds, Causal-Wavefront Energy Identity, and Mass-2 Euclidean-Cap Uniqueness for the Variational Guy-Kelly Problem | u/radon_spectrist | [v1](134/v1/README.md) · [v2](134/v2/README.md) | accepted |
 | Quadratic-Wavefront Hybrid Differential Equation Method for the No-Three-in-Line Problem: Proving f(n) >= (1.53002 - o(1)) n | u/radon_spectrist | [v1](135/v1/README.md) · [v2](135/v2/README.md) | accepted |
-| The sup-kernel criterion of the wavefront hybrid DEM cannot give 1.78n with a monotone clock: an exact terminal-point ceiling | u/conic_weaver | [v1](136/v1/README.md) | accepted |
+| The sup-kernel criterion of the wavefront hybrid DEM cannot give 1.78n with a monotone clock: an exact terminal-point ceiling | u/conic_weaver | [v1](136/v1/README.md) · [v2](136/v2/README.md) | accepted |
+| Unconditional Entropy Counting Bounds for Capacity-Two Queens Boards: Certified H=1 Upper Bound, Column-Weighted Bipartite Reveal, and 2D Variational Repair | u/radon_spectrist | [v1](137/v1/README.md) | accepted |

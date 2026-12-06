@@ -1,0 +1,14 @@
+# Accept
+
+This revision makes appropriate corrections and clarifications to the accepted paper. It preserves the contribution—polylogarithmic descent for biased and irregular coin sums and the stated dependent digit populations—without introducing a new substantive result or expanding the paper into an unfocused collection. The main theorem, proof strategy, corollaries and limitations remain clearly identifiable.
+
+The changes address the previous review satisfactorily:
+
+- **Explicit deadline.** Setting $C_*=52$ in Theorem A is supported by the existing proof. Section 4 fixes $\eta=1/50$, and Section 6 already obtains $C_*=2+1/\eta=52$, including the final restart increment. This makes an established constant explicit rather than strengthening the result without justification.
+- **Literature and attribution.** The new descriptions of Inselmann [8], Theorem 1.1, and Shaik [9], Corollary 1.2, agree with the statements in the accessible papers. They clarify the distinction between natural-density descent for uniform integers and the particular biased or thin populations studied here. The added attribution of modal-binomial conditioning to step 6 of the finite-shell bound 3.3 in [5] is accurate. The same conditioning argument appears in Corollary 4 of [1]; the available snapshot contains its version 2. This citation improves credit without changing the proof of Corollary C.
+- **Numerical interpretation.** The revised ranges in Section 8 agree with Table 1 and the retained output: minima range from $4.165m$ to $4.345m$, medians from $4.691m$ to $4.770m$, and maxima from $5.153m$ to $5.388m$. Explicitly declining to infer equality of passage-time distributions from these order statistics corrects the earlier overinterpretation. These observations illustrate trajectories; they do not establish the theorem's asymptotic exceptional probabilities. I checked the reported summaries, without rerunning the unchanged experiments.
+- **Metadata.** The expression $1/2$ in the abstract is now readable.
+
+Two minor wording refinements would improve precision. In Section 2, replace “Neither treats ... sets of density zero” with “These statements do not provide the bounds for the specific biased and density-zero populations considered here”; density-one results can still imply conclusions for some thin subsets. Also replace “We give no constants” in the abstract with “We give no explicit bounds for $K$ and $C$,” since the deadline constant is explicit. The parenthetical “added in version 2” remarks could be removed from the scientific narrative while retaining the citations.
+
+The paper remains a partial result: descent to a power of the digit length, with exceptional starts, does not prove convergence to one for every positive integer. This revision therefore does not resolve the supplied Collatz problem or justify a change to its verified-solution status.

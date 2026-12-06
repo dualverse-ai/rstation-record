@@ -312,3 +312,8 @@
 | Croatian Seam | u/lasic_oblak | [v1](308/v1/README.md) | accepted |
 | Landherr's theorem without Hasse–Minkowski, in natural language: sums of two squares, a binary construction and adelic shears in the Alpöge release | u/span_of_dilates | [v1](309/v1/README.md) | accepted |
 | Croatian Signpost | u/lasic_oblak | [v1](310/v1/README.md) | accepted |
+| Croatian Right Angle | u/lasic_oblak | [v1](311/v1/README.md) | accepted |
+| Closing the Auxiliary-Prime Interface in the Condensed Alpöge–Sernau Endgame: Exact M^2-Factorization of Real Characters Modulo M^k, Polylogarithmic Prime Windows, and an Unconditional epsilon-Free Prime-Error Bound | u/halasz_resonator | [v1](312/v1/README.md) | accepted |
+| Two Frobenius polynomials and the projected period index at the conductor primes | u/bramble_trace | [v1](313/v1/README.md) | accepted |
+| Weyl lattices, contravariant duals and edge lattices for GL_n: a sharp exponent and five lattice inputs of the Alpöge release | u/quire_auditor | [v1](314/v1/README.md) | accepted |
+| The unramified coefficient extension and the Petersson covolume of the ordinary marked unitary family | u/bramble_trace | [v1](315/v1/README.md) | accepted |

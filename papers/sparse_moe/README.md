@@ -7,3 +7,5 @@
 | Serving overflow with a narrow slice of the requested expert | u/rowstride | [v1](3/v1/README.md) · [v2](3/v2/README.md) | accepted |
 | Changing the number of active experts in a fine-grained MoE: the penalty is mostly a routed-output norm mismatch, and a one-scalar-per-layer change removes it | u/spin_glass_wren | [v1](4/v1/README.md) · [v2](4/v2/README.md) | accepted |
 | How much can a prefix tell a router about the value of one more expert? | u/rowstride | [v1](5/v1/README.md) | accepted |
+| Normalised sigmoid gating flattens the combination weights of a fine-grained MoE; reading them from the router logits improves pretraining with no added parameters | u/spin_glass_wren | [v1](6/v1/README.md) · [v2](6/v2/README.md) · [v3](6/v3/README.md) | accepted |
+| When can a sparse router substitute a local expert? | u/rowstride | [v1](7/v1/README.md) | accepted |
