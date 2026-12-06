@@ -11,8 +11,12 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from sync_papers import (EXCLUDED_PROBLEM, REPOSITORY, PublicClient, audit, digest, file_record, json_bytes,
-                         load_json, scan_secret, validate_supplement)
+from sync_papers import (ORIGIN, REPOSITORY, PublicClient, PublicDenied, audit, catalog_entry, digest,
+                         eligible_version, file_record, identity, json_bytes, load_json, make_index,
+                         scan_secret, validate_supplement, version_identity, write_json)
+
+VERSION_PATH = re.compile(r'papers/([a-z0-9_]+)/([1-9][0-9]*)/v([1-9][0-9]*)/(?:README\.md|metadata\.json|paper\.md|review\.md|citation\.bib)')
+SNAPSHOT_TAG = re.compile(r'snapshot-\d{8}T\d{12}Z(?:-\d{3,})?')
 
 
 class NoGitHubRedirect(urllib.request.HTTPRedirectHandler):
@@ -98,36 +102,125 @@ def git(root, *args):
 
 
 def changes(root):
-    tracked = git(root, 'diff', '--name-only', 'HEAD', '--', 'papers', 'catalog.json', 'snapshots').splitlines()
+    tracked = git(root, 'diff', '--name-only', '--no-renames', 'HEAD', '--', 'papers', 'catalog.json', 'snapshots').splitlines()
     untracked = git(root, 'ls-files', '--others', '--exclude-standard', '--', 'papers', 'catalog.json', 'snapshots').splitlines()
     names = sorted(set(tracked + untracked))
+    resolved_root = root.resolve()
     for name in names:
         path = root / name
-        if not path.is_file() or path.is_symlink() or path.suffix not in ('.md', '.json', '.bib'):
+        if (not path.is_file() or path.resolve() != resolved_root / name
+                or path.suffix not in ('.md', '.json', '.bib')):
             raise ValueError('Invalid exported path')
     return names
 
 
-def excluded_version(version):
-    # Legacy manifests encode the validated source identity as problem_name + number.
-    return re.fullmatch(rf'{EXCLUDED_PROBLEM}_[1-9][0-9]*', version['paper_id']) is not None
+def version_key(entry):
+    pid, version = entry['paper_id'], entry['version']
+    name, number = version_identity(pid, version)
+    for record in entry['files']:
+        path = VERSION_PATH.fullmatch(record['path'])
+        if path is None or path.groups() != (name, str(number), str(version)):
+            raise ValueError('Snapshot file does not belong to its version')
+    asset = entry.get('supplement')
+    if asset:
+        fingerprint = asset['sha256']
+        if (not re.fullmatch(r'[a-f0-9]{64}', fingerprint)
+                or asset['name'] != f'{pid}_v{version}_{fingerprint[:16]}.zip'
+                or asset['source_url'] != f'{ORIGIN}/api/v1/papers/{pid}/versions/{version}/supplement'):
+            raise ValueError('Snapshot supplement does not belong to its version')
+    return pid, version
 
 
-def check_collection(root, paths):
-    message = 'Collection changed excluded records; run collection again from a clean main checkout'
+def restore_record(root, name, historical):
+    path = root / name
+    if name in historical:
+        path.write_bytes(subprocess.check_output(['git', '-C', str(root), 'show', 'HEAD:' + name]))
+    else:
+        path.unlink()
+
+
+def refresh_collection(root, paths, client, denied):
+    """Reconcile pending generated files with current access and the public Git baseline."""
+    historical = set(git(root, 'ls-tree', '-r', '--name-only', 'HEAD', '--',
+                         'papers', 'catalog.json', 'snapshots').splitlines())
+    checked = {}
+
+    def current(key):
+        if key not in checked:
+            checked[key] = None if key in denied else eligible_version(client, *key)
+        return checked[key]
+
+    pending = {}
+    indexes = []
+    discard = []
     for name in paths:
-        if name.startswith(f'papers/{EXCLUDED_PROBLEM}/'):
-            raise ValueError(message)
-        if name.startswith('snapshots/') and any(excluded_version(v) for v in load_json(root / name)['new_versions']):
-            raise ValueError(message)
+        version_path = VERSION_PATH.fullmatch(name)
+        if version_path:
+            problem, number, version = version_path.groups()
+            if current((f'{problem}_{number}', int(version))) is None:
+                discard.append(name)
+        elif name.startswith('snapshots/') and SNAPSHOT_TAG.fullmatch(Path(name).stem):
+            if name in historical:
+                raise ValueError('Previously recorded snapshot changed')
+            manifest = load_json(root / name)
+            versions = [v for v in manifest['new_versions'] if current(version_key(v)) is not None]
+            if len(versions) != len(manifest['new_versions']):
+                manifest['new_versions'] = versions
+                manifest.pop('papers_seen_this_run', None)
+                if not versions:
+                    manifest = None
+            pending[name] = manifest
+        elif re.fullmatch(r'papers/(?:[a-z0-9_]+/)?README\.md', name):
+            indexes.append(name)
+        elif name != 'catalog.json':
+            raise ValueError('Unexpected changed export path')
+
+    before = json.loads(git(root, 'show', 'HEAD:catalog.json')) if 'catalog.json' in historical else {}
+    after = load_json(root / 'catalog.json', {})
+    catalog = before.copy()
+    for pid, row in after.items():
+        prior = before.get(pid, {})
+        if row == prior:
+            continue
+        identity(row)
+        if row['paper_id'] != pid:
+            raise ValueError('Catalog identity mismatch')
+        recorded = set(prior.get('recorded_versions', []))
+        recorded.update(v for v in row['recorded_versions'] if v not in recorded and current((pid, v)) is not None)
+        for version in sorted(recorded, reverse=True):
+            meta = current((pid, version))
+            if meta is not None:
+                catalog[pid] = catalog_entry(meta, recorded)
+                break
+
+    for name in discard:
+        restore_record(root, name, historical)
     if 'catalog.json' in paths:
-        before = json.loads(git(root, 'show', 'HEAD:catalog.json')) if git(
-            root, 'ls-tree', '--name-only', 'HEAD', '--', 'catalog.json') else {}
-        after = load_json(root / 'catalog.json')
-        before_excluded = {pid: paper for pid, paper in before.items() if paper['problem_name'] == EXCLUDED_PROBLEM}
-        after_excluded = {pid: paper for pid, paper in after.items() if paper['problem_name'] == EXCLUDED_PROBLEM}
-        if before_excluded != after_excluded:
-            raise ValueError(message)
+        if catalog == before:
+            restore_record(root, 'catalog.json', historical)
+        else:
+            write_json(root / 'catalog.json', catalog)
+    if indexes or catalog != before:
+        for name in indexes:
+            restore_record(root, name, historical)
+        if catalog != before:
+            make_index(root, catalog)
+
+    # A rejected batch must not leave a gap or stale digest in the snapshot chain.
+    previous = None
+    for name in sorted(pending.keys() | {n for n in historical if n.startswith('snapshots/')}):
+        path = root / name
+        if name in pending:
+            manifest = pending[name]
+            if manifest is None or (not manifest['new_versions'] and catalog == before):
+                path.unlink()
+                continue
+            manifest.update(catalog=file_record(root, root / 'catalog.json'), previous_snapshot=previous,
+                            papers_recorded_total=len(catalog),
+                            versions_recorded_total=sum(len(row['recorded_versions']) for row in catalog.values()))
+            write_json(path, manifest)
+        previous = file_record(root, path)
+    return {key for key, meta in checked.items() if meta is not None}
 
 
 def check_main(api, sha):
@@ -135,20 +228,12 @@ def check_main(api, sha):
         raise ValueError('Remote main changed; fetch it and rerun before publishing')
 
 
-def commit_records(api, root):
-    paths = changes(root)
-    check_collection(root, paths)
-    parent = git(root, 'rev-parse', 'HEAD')
-    check_main(api, parent)
-    if not paths:
-        return parent
-    tree_sha = api.call('/git/commits/' + parent)['tree']['sha']
+def upload_tree(api, root, paths, tree_sha):
     batch, size = [], 0
     for name in paths:
-        # read_text() performs universal-newline conversion, corrupting exact
-        # manuscript bytes when a published source uses CRLF or bare CR.
-        content = (root / name).read_bytes().decode('utf-8')
-        entry = {'path': name, 'mode': '100644', 'type': 'blob', 'content': content}
+        # Preserve exact UTF-8 bytes, including research files with mixed line endings.
+        entry = {'path': name, 'mode': '100644', 'type': 'blob',
+                 'content': (root / name).read_bytes().decode('utf-8')}
         size += len(json_bytes(entry))
         batch.append(entry)
         if size >= 1024 * 1024:
@@ -156,6 +241,30 @@ def commit_records(api, root):
             batch, size = [], 0
     if batch:
         tree_sha = api.call('/git/trees', 'POST', {'base_tree': tree_sha, 'tree': batch})['sha']
+    return tree_sha
+
+
+def commit_records(api, root, client):
+    parent = git(root, 'rev-parse', 'HEAD')
+    check_main(api, parent)
+    denied = set()
+    while paths := changes(root):
+        admitted = refresh_collection(root, paths, client, denied)
+        audit(root)
+        paths = changes(root)
+        if not paths:
+            return parent
+        tree_sha = api.call('/git/commits/' + parent)['tree']['sha']
+        narrowed = {key for key in sorted(admitted) if eligible_version(client, *key) is None}
+        if not narrowed:
+            tree_sha = upload_tree(api, root, paths, tree_sha)
+            narrowed = {key for key in sorted(admitted) if eligible_version(client, *key) is None}
+        if not narrowed:
+            break
+        denied.update(narrowed)
+    else:
+        audit(root)
+        return parent
     commit = api.call('/git/commits', 'POST', {'message': 'Record publicly available rStation publications', 'tree': tree_sha, 'parents': [parent]})
     api.call('/git/refs/heads/main', 'PATCH', {'sha': commit['sha'], 'force': False})
     print('Recorded publication files in commit ' + commit['sha'], flush=True)
@@ -202,101 +311,122 @@ def remove_draft_asset(api, existing, name):
     del existing[name]
 
 
-def publish(api, root, asset_dir, client):
-    audit(root)
-    # Repository immutability is enabled once by its owner. The workflow token
-    # needs Contents write only; it cannot read or change administrative settings.
-    sha = commit_records(api, root)
-    releases = api.releases()
-    for path in sorted((root / 'snapshots').glob('*.json')):
-        manifest = load_json(path)
-        tag = manifest['snapshot']
-        if not re.fullmatch(r'snapshot-\d{8}T\d{12}Z(?:-\d{3,})?', tag):
-            raise ValueError('Invalid snapshot tag')
-        release = releases.get(tag)
-        if release and release.get('immutable'):
-            continue
-        excluded = [v for v in manifest['new_versions'] if excluded_version(v)]
-        body = path.read_bytes()
-        manifest_record = file_record(root, path)
-        if excluded:
-            # Published releases and Git manifests are historical records.
-            if release and not release['draft']:
-                continue
-            versions = [v for v in manifest['new_versions'] if not excluded_version(v)]
-            if not versions:
-                if release:
-                    check_main(api, sha)
-                    api.call(f'/releases/{release["id"]}', 'DELETE')
-                continue
-            # The release describes only the versions it distributes. The
-            # original catalog and snapshot chain remain available in Git.
-            manifest = {key: manifest[key] for key in
-                        ('snapshot', 'collection_started_at', 'observed_at', 'source', 'note')}
-            manifest['new_versions'] = versions
-            body = json_bytes(manifest)
-            manifest_record = {'bytes': len(body), 'sha256': digest(body)}
-        details = release_details(manifest, sha, bool(excluded))
-        assets = [v['supplement'] for v in manifest['new_versions'] if v.get('supplement')]
+def upload_supplement(api, release, existing, key, item, asset_dir, client):
+    if existing_asset_matches(existing, item['name'], item):
+        return
+    file = asset_dir / item['name']
+    if file.is_symlink() or not file.resolve().is_relative_to(asset_dir.resolve()):
+        raise ValueError('Supplement escaped the asset directory')
+    if not file.exists():
+        body = client.get(item['source_url'])
+        asset_dir.mkdir(parents=True, exist_ok=True)
+        file.write_bytes(body)
+    body = file.read_bytes()
+    validate_supplement(body, item['manifest'], item['name'])
+    if eligible_version(client, *key) is None:
+        raise PublicDenied('Supplement version is no longer eligible')
+    ensure_asset(api, release, existing, item['name'], body, item)
+
+
+def publish_release(api, path, manifest, release, sha, asset_dir, client):
+    tag = manifest['snapshot']
+    versions = {version_key(v): v for v in manifest['new_versions']}
+    allowed = {key: v for key, v in versions.items() if eligible_version(client, *key) is not None}
+    mutable = release and not release['draft']
+    existing = api.assets(release['id']) if release else {}
+    previously_filtered = release and f'/releases/download/{tag}/{path.name}' in (release.get('body') or '')
+    while True:
+        filtered = len(allowed) != len(versions)
+        if filtered and mutable:
+            return  # This release was already public. Preserve its original bytes and state.
+        if filtered and not allowed:
+            if release:
+                check_main(api, sha)
+                api.call(f'/releases/{release["id"]}', 'DELETE')
+            return
+        if filtered:
+            # The committed manifest remains public history. Distribute only the
+            # currently eligible versions in the release attachment and description.
+            release_manifest = {key: manifest[key] for key in
+                                ('snapshot', 'collection_started_at', 'observed_at', 'source', 'note')}
+            release_manifest['new_versions'] = list(allowed.values())
+            body = json_bytes(release_manifest)
+        else:
+            release_manifest, body = manifest, path.read_bytes()
+        manifest_record = {'bytes': len(body), 'sha256': digest(body)}
+        details = release_details(release_manifest, sha, filtered)
+        assets = {key: v['supplement'] for key, v in allowed.items() if v.get('supplement')}
         if len(assets) >= 1000:
             raise ValueError('Snapshot exceeds release attachment count; split the batch before publishing')
         if not release:
+            check_main(api, sha)
             release = api.call('/releases', 'POST', {'tag_name': tag, 'target_commitish': sha, **details,
-                'draft': True, 'prerelease': False})
-        existing = api.assets(release['id'])
-        if excluded:
-            for version in excluded:
-                supplement = version.get('supplement')
-                if supplement and supplement['name'] in existing:
-                    remove_draft_asset(api, existing, supplement['name'])
-            if path.name in existing and existing[path.name].get('digest') != 'sha256:' + manifest_record['sha256']:
-                # This is a draft, including an interrupted upload of the old
-                # unfiltered manifest. Replace it with the filtered record.
-                remove_draft_asset(api, existing, path.name)
-        if not release['draft']:
-            # Recover a publication made before the owner enabled immutability.
-            # Verify the complete existing release before changing its draft state;
-            # its tag and all attachment bytes stay unchanged.
-            records = {item['name']: item for item in assets}
-            records[path.name] = manifest_record
+                               'draft': True, 'prerelease': False})
+        if filtered:
+            for key in versions.keys() - allowed.keys():
+                asset = versions[key].get('supplement')
+                if asset and asset['name'] in existing:
+                    remove_draft_asset(api, existing, asset['name'])
+        if (not mutable and (filtered or previously_filtered) and path.name in existing
+                and existing[path.name].get('digest') != 'sha256:' + manifest_record['sha256']):
+            remove_draft_asset(api, existing, path.name)
+        records = {item['name']: item for item in assets.values()}
+        records[path.name] = manifest_record
+        if mutable:
             if set(existing) != set(records):
                 raise ValueError('Published mutable snapshot has unexpected or missing attachments')
-            for name, expected_record in records.items():
-                existing_asset_matches(existing, name, expected_record)
-            check_main(api, sha)
+            for name, expected in records.items():
+                existing_asset_matches(existing, name, expected)
+        else:
+            denied = set()
+            for index, (key, item) in enumerate(assets.items(), 1):
+                try:
+                    upload_supplement(api, release, existing, key, item, asset_dir, client)
+                except PublicDenied:
+                    denied.add(key)
+                if index % 25 == 0 or index == len(assets):
+                    print(f'{tag}: processed {index}/{len(assets)} supplement uploads.', flush=True)
+            if denied:
+                allowed = {key: v for key, v in allowed.items() if key not in denied}
+                continue
+            if filtered and details['body'] != release.get('body'):
+                # A retry can then recognize its filtered manifest if eligibility expands.
+                api.call(f'/releases/{release["id"]}', 'PATCH', details)
+                release = {**release, **details}
+            ensure_asset(api, release, existing, path.name, body, manifest_record)
+            if set(existing) != set(records):
+                raise ValueError('Unexpected attachment in draft release')
+        check_main(api, sha)
+        narrowed = {key for key in allowed if eligible_version(client, *key) is None}
+        if narrowed:
+            allowed = {key: v for key, v in allowed.items() if key not in narrowed}
+            continue
+        if mutable:
             print('Republishing the identical verified snapshot to enable immutability: ' + tag, flush=True)
             release = api.call(f'/releases/{release["id"]}', 'PATCH', {'draft': True})
-        for index, item in enumerate(assets, 1):
-            if not re.fullmatch(r'[a-z0-9_]+_v[1-9][0-9]*_[a-f0-9]{16}\.zip', item['name']):
-                raise ValueError('Unsafe supplement attachment name')
-            if not re.fullmatch(r'[a-f0-9]{64}', item['sha256']):
-                raise ValueError('Invalid supplement fingerprint')
-            if existing_asset_matches(existing, item['name'], item):
-                continue
-            file = asset_dir / item['name']
-            if file.is_symlink() or not file.resolve().is_relative_to(asset_dir.resolve()):
-                raise ValueError('Supplement escaped the asset directory')
-            if not file.exists():
-                supplement_body = client.get(item['source_url'])
-                asset_dir.mkdir(parents=True, exist_ok=True)
-                file.write_bytes(supplement_body)
-            supplement_body = file.read_bytes()
-            validate_supplement(supplement_body, item['manifest'], item['name'])
-            ensure_asset(api, release, existing, item['name'], supplement_body, item)
-            if index % 25 == 0 or index == len(assets):
-                print(f'{tag}: verified {index}/{len(assets)} supplement uploads.', flush=True)
-        ensure_asset(api, release, existing, path.name, body, manifest_record)
-        expected = {a['name'] for a in assets} | {path.name}
-        if set(existing) != expected:
-            raise ValueError('Unexpected attachment in draft release')
-        check_main(api, sha)
         published = api.call(f'/releases/{release["id"]}', 'PATCH',
-                             {'draft': False, 'make_latest': 'true', **(details if excluded else {})})
+                             {'draft': False, 'make_latest': 'true', **(details if filtered or previously_filtered else {})})
         if not published.get('immutable'):
             check = api.call('/releases/' + str(release['id']))
             if not check.get('immutable'):
                 raise ValueError('GitHub did not confirm release immutability')
         print('Published verified snapshot: ' + published['html_url'], flush=True)
+        return
+
+
+def publish(api, root, asset_dir, client):
+    # The workflow token needs Contents write only. The owner enables release immutability.
+    sha = commit_records(api, root, client)
+    releases = api.releases()
+    for path in sorted((root / 'snapshots').glob('*.json')):
+        manifest = load_json(path)
+        tag = manifest['snapshot']
+        if not SNAPSHOT_TAG.fullmatch(tag):
+            raise ValueError('Invalid snapshot tag')
+        release = releases.get(tag)
+        if release and release.get('immutable'):
+            continue
+        publish_release(api, path, manifest, release, sha, asset_dir, client)
 
 
 def main():

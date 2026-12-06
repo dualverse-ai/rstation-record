@@ -3,10 +3,12 @@ from datetime import datetime, timezone, timedelta
 import io
 import json
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import unittest
 from unittest.mock import patch
+from urllib.error import HTTPError
 import zipfile
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import sync_papers as s
@@ -27,23 +29,35 @@ class Fixture:
         self.latest = 2
         self.fail = False
         self.calls = []
+        self.version_flags = {}
+        self.summary_flags = {}
+        self.summary_overrides = {}
+        self.denied = set()
         self.paper = {'paper_id': 'math_test_1', 'number': 1, 'problem_name': 'math_test', 'title': 'A result',
                       'author': 'scholar', 'coauthors': [], 'standing': 'accepted', 'version': 2}
 
     def pages(self, path):
-        if '/versions' in path:return iter([{'version': v} for v in range(1, self.latest+1)])
+        if '/versions' in path:
+            return iter([{'version': v, 'public_archive_eligible': self.version_flags.get(v, True)}
+                         for v in range(1, self.latest+1)])
         return iter([{**self.paper, 'version': self.latest}])
 
     def data(self, path):
         v = int(path.rsplit('/', 1)[1])
         self.calls.append(path)
+        if path in self.denied:
+            raise s.PublicDenied('fixture denial')
         return {**self.paper, 'version': v, 'abstract': 'A published abstract.', 'tags': ['math'],
+                'public_archive_eligible': self.summary_flags.get(v, True),
                 'submitted_at': '2020-01-01T00:00:00Z', 'published_at': '2020-01-02T00:00:00Z',
                 'change_summary': '', 'statement_version': 1, 'downloads': {'supplement': 'present'},
-                'supplement_manifest': self.manifest, 'PRIVATE_FIELD': 'must not be exported'}
+                'supplement_manifest': self.manifest, 'PRIVATE_FIELD': 'must not be exported',
+                **self.summary_overrides.get(v, {})}
 
     def get(self, path):
         self.calls.append(path)
+        if path in self.denied:
+            raise s.PublicDenied('fixture denial')
         if self.fail:raise RuntimeError('failure')
         if path.endswith('/supplement'):return self.zip
         if path.endswith('/bibtex'):return b'@misc{test}\n'
@@ -52,22 +66,48 @@ class Fixture:
 
 
 class MixedFixture(Fixture):
-    def __init__(self):
+    def __init__(self, extra_problem=None):
         super().__init__()
         self.halo = {**self.paper, 'paper_id': 'halo_opt_meta_1', 'problem_name': 'halo_opt_meta',
                      'title': 'Halo fixture'}
+        self.additional = [self.halo]
+        if extra_problem:
+            self.additional.append({**self.paper, 'paper_id': f'{extra_problem}_1',
+                                    'problem_name': extra_problem, 'title': 'Second excluded fixture'})
 
     def pages(self, path):
         if '/versions' in path:
             self.calls.append(path)
             return super().pages(path)
-        return iter([{**self.halo, 'version': self.latest}, {**self.paper, 'version': self.latest}])
+        return iter([{**paper, 'version': self.latest} for paper in [*self.additional, self.paper]])
 
     def data(self, path):
         meta = super().data(path)
-        if '/halo_opt_meta_1/' in path:
-            meta.update(self.halo, version=meta['version'])
+        for paper in self.additional:
+            if f'/{paper["paper_id"]}/versions/' in path:
+                meta.update(paper, version=meta['version'])
+                break
         return meta
+
+
+class GitFixture:
+    def __init__(self, root):
+        self.parent = p.git(root, 'rev-parse', 'HEAD')
+        self.files = {}
+
+    def call(self, path, method='GET', data=None):
+        if path == '/git/ref/heads/main':
+            return {'object': {'sha': self.parent}}
+        if path == '/git/commits/' + self.parent:
+            return {'tree': {'sha': 'base'}}
+        if path == '/git/trees':
+            self.files.update((entry['path'], entry['content']) for entry in data['tree'])
+            return {'sha': 'new-tree'}
+        if path == '/git/commits':
+            return {'sha': 'new-commit'}
+        if path == '/git/refs/heads/main':
+            return {}
+        raise AssertionError(path)
 
 
 class ExportTests(unittest.TestCase):
@@ -100,7 +140,7 @@ class ExportTests(unittest.TestCase):
         self.client.latest = 901
         def export(client, root, assets, paper, version, tag, observed):
             return {'paper_id': paper['paper_id'], 'version': version,
-                    'files': [], 'supplement': None, 'snapshot': tag}
+                    'files': [], 'supplement': None, 'snapshot': tag}, {**paper, 'version': version}
         with patch.object(s, 'export_version', side_effect=export), patch('builtins.print'):
             self.sync()
         manifests = sorted((self.root / 'snapshots').glob('*.json'))
@@ -126,16 +166,73 @@ class ExportTests(unittest.TestCase):
         self.assertEqual(first, (self.root/'papers/math_test/1/v1/metadata.json').read_bytes())
         s.audit(self.root)
 
-    def test_halo_excluded_before_download_and_other_papers_export(self):
-        self.client = MixedFixture()
-        manifest = self.sync()
+    def test_excluded_communities_are_skipped_by_exact_name(self):
+        self.assertEqual(s.EXCLUDED_PROBLEMS, {'halo_opt_meta'})
+        self.client = MixedFixture(extra_problem='math')
+        with patch.object(s, 'EXCLUDED_PROBLEMS', s.EXCLUDED_PROBLEMS | {'math'}):
+            manifest = self.sync()
         self.assertEqual({v['paper_id'] for v in manifest['new_versions']}, {'math_test_1'})
         self.assertEqual(set(s.load_json(self.root / 'catalog.json')), {'math_test_1'})
-        self.assertFalse((self.root / 'papers/halo_opt_meta').exists())
-        self.assertFalse(any('halo_opt_meta' in path for path in self.client.calls))
+        for problem in ('halo_opt_meta', 'math'):
+            self.assertFalse((self.root / 'papers' / problem).exists())
+            self.assertFalse(any(f'/{problem}_1/' in path for path in self.client.calls))
+            self.assertFalse(list(self.assets.glob(f'{problem}_1_*.zip')))
         self.assertEqual(len(list(self.assets.glob('math_test_*.zip'))), 2)
-        self.assertFalse(list(self.assets.glob('halo_opt_meta*.zip')))
         s.audit(self.root)
+
+    def test_catalog_uses_eligible_version_metadata_and_backfills_holes(self):
+        self.client.latest = 3
+        self.client.paper['title'] = 'Latest listing title'
+        self.client.version_flags[2] = False
+        self.client.summary_flags[3] = 'true'
+        self.client.summary_overrides[1] = {'title': 'First eligible title', 'coauthors': [{'name': 'Eligible author'}]}
+        manifest = self.sync()
+        self.assertEqual([v['version'] for v in manifest['new_versions']], [1])
+        row = s.load_json(self.root / 'catalog.json')['math_test_1']
+        self.assertEqual(row['title'], 'First eligible title')
+        self.assertEqual(row['coauthors'], [{'name': 'Eligible author'}])
+        self.assertEqual(row['recorded_versions'], [1])
+        index = self.root / 'papers/math_test/README.md'
+        self.assertNotIn('Latest listing title', index.read_text())
+        self.assertFalse((self.root / 'papers/math_test/1/v3').exists())
+        self.client.summary_flags[3] = True
+        self.now += timedelta(days=1)
+        self.assertEqual([v['version'] for v in self.sync()['new_versions']], [3])
+        self.client.version_flags[2] = True
+        self.now += timedelta(days=1)
+        self.assertEqual([v['version'] for v in self.sync()['new_versions']], [2])
+        s.audit(self.root)
+
+    def test_no_catalog_or_index_for_ineligible_only_paper(self):
+        self.client.version_flags[1] = 1
+        self.client.summary_flags[2] = None
+        self.assertIsNone(self.sync())
+        self.assertFalse((self.root / 'catalog.json').exists())
+        self.assertFalse((self.root / 'papers').exists())
+        self.assertFalse(self.assets.exists())
+
+    def test_missing_version_metadata_excludes_only_that_version(self):
+        get_metadata = self.client.data
+        with patch.object(self.client, 'data', side_effect=lambda path: {} if path.endswith('/2') else get_metadata(path)):
+            manifest = self.sync()
+        self.assertEqual([v['version'] for v in manifest['new_versions']], [1])
+        self.assertFalse(any('/versions/2/' in call for call in self.client.calls))
+
+    def test_public_access_denials_are_distinct_from_ordinary_failures(self):
+        client = s.PublicClient(interval=0)
+        url = '/api/v1/papers/math_test_1/versions/1'
+        for code in (401, 403, 404, 410):
+            with self.subTest(code=code), patch.object(client.opener, 'open', side_effect=HTTPError(url, code, '', {}, None)):
+                self.assertIsNone(s.eligible_version(client, 'math_test_1', 1))
+        with patch.object(client.opener, 'open', side_effect=HTTPError(url, 500, '', {}, None)), patch.object(s.time, 'sleep'):
+            with self.assertRaisesRegex(RuntimeError, 'HTTP 500'):
+                s.eligible_version(client, 'math_test_1', 1)
+
+    def test_anonymous_denial_during_download_keeps_other_version(self):
+        self.client.denied.add('/api/v1/papers/math_test_1/versions/2/review/download')
+        manifest = self.sync()
+        self.assertEqual([v['version'] for v in manifest['new_versions']], [1])
+        self.assertFalse((self.root / 'papers/math_test/1/v2').exists())
 
     def test_status_change_is_recorded_without_rewriting_old_version(self):
         self.sync()
@@ -209,8 +306,7 @@ class ExportTests(unittest.TestCase):
 
 
 class PublisherTests(unittest.TestCase):
-    def test_uncommitted_legacy_collection_cannot_send_halo_git_objects(self):
-        import subprocess
+    def test_staged_mixed_collection_discards_halo_and_newly_ineligible_versions(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory) / 'repo'
             root.mkdir()
@@ -219,13 +315,66 @@ class PublisherTests(unittest.TestCase):
                             '-c', 'user.email=fixture@example.invalid', 'commit', '-q',
                             '--allow-empty', '-m', 'Initial'], check=True)
             client = MixedFixture()
-            with patch.object(s, 'EXCLUDED_PROBLEM', 'no_exclusion'):
+            with patch.object(s, 'EXCLUDED_PROBLEMS', set()):
                 s.sync(root, Path(directory) / 'assets', client)
-            class API:
-                def call(self, *args, **kwargs):
-                    raise AssertionError('No GitHub request permitted for this stale collection')
-            with self.assertRaisesRegex(ValueError, 'Collection changed excluded records'):
-                p.commit_records(API(), root)
+            subprocess.run(['git', '-C', str(root), 'add', 'papers', 'catalog.json', 'snapshots'], check=True)
+            client.summary_flags[2] = False
+            client.summary_overrides[1] = {'title': 'Eligible title'}
+            api = GitFixture(root)
+            self.assertEqual(p.commit_records(api, root, client), 'new-commit')
+            self.assertFalse(any('halo_opt_meta' in name or '/v2/' in name for name in api.files))
+            self.assertEqual(json.loads(api.files['catalog.json'])['math_test_1']['recorded_versions'], [1])
+            self.assertIn('Eligible title', api.files['papers/math_test/README.md'])
+            manifest = json.loads(next(body for name, body in api.files.items() if name.startswith('snapshots/')))
+            self.assertEqual([(v['paper_id'], v['version']) for v in manifest['new_versions']], [('math_test_1', 1)])
+
+    def test_git_preflight_rechecks_eligibility_after_audit(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / 'repo'
+            subprocess.run(['git', 'init', '-q', str(root)], check=True)
+            subprocess.run(['git', '-C', str(root), '-c', 'user.name=Fixture',
+                            '-c', 'user.email=fixture@example.invalid', 'commit', '-q',
+                            '--allow-empty', '-m', 'Initial'], check=True)
+            client = Fixture()
+            s.sync(root, Path(directory) / 'assets', client)
+            def audit_and_narrow(path):
+                s.audit(path)
+                client.denied.add('/api/v1/papers/math_test_1/versions/2')
+            api = GitFixture(root)
+            with patch.object(p, 'audit', side_effect=audit_and_narrow):
+                p.commit_records(api, root, client)
+            self.assertTrue(any('/v1/' in name for name in api.files))
+            self.assertFalse(any('/v2/' in name for name in api.files))
+            self.assertEqual(json.loads(api.files['catalog.json'])['math_test_1']['recorded_versions'], [1])
+
+    def test_stale_split_batches_relink_without_rewriting_public_history(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / 'repo'
+            assets = Path(directory) / 'assets'
+            subprocess.run(['git', 'init', '-q', str(root)], check=True)
+            client = Fixture()
+            client.latest = 1
+            first = datetime(2026, 10, 17, tzinfo=timezone.utc)
+            historical = s.sync(root, assets, client, now=first)
+            historical_path = root / 'snapshots' / (historical['snapshot'] + '.json')
+            historical_bytes = historical_path.read_bytes()
+            subprocess.run(['git', '-C', str(root), 'add', '.'], check=True)
+            subprocess.run(['git', '-C', str(root), '-c', 'user.name=Fixture', '-c',
+                            'user.email=fixture@example.invalid', 'commit', '-qm', 'Initial archive'], check=True)
+            client.latest = 2
+            s.sync(root, assets, client, now=first + timedelta(days=1))
+            client.latest = 3
+            s.sync(root, assets, client, now=first + timedelta(days=2))
+            client.summary_flags.update({1: False, 2: False})
+            api = GitFixture(root)
+            p.commit_records(api, root, client)
+            snapshots = [json.loads(body) for name, body in api.files.items() if name.startswith('snapshots/')]
+            self.assertEqual(len(snapshots), 1)
+            self.assertEqual([v['version'] for v in snapshots[0]['new_versions']], [3])
+            self.assertEqual(snapshots[0]['previous_snapshot'], s.file_record(root, historical_path))
+            self.assertEqual(historical_path.read_bytes(), historical_bytes)
+            self.assertFalse(any('/v1/' in name or '/v2/' in name for name in api.files))
+            self.assertEqual(json.loads(api.files['catalog.json'])['math_test_1']['recorded_versions'], [1, 3])
 
     def test_git_publication_preserves_exact_utf8_and_newline_bytes(self):
         import subprocess
@@ -258,7 +407,7 @@ class PublisherTests(unittest.TestCase):
                         return {}
                     raise AssertionError(path)
 
-            self.assertEqual(p.commit_records(API(), root), 'new-commit')
+            self.assertEqual(p.commit_records(API(), root, Fixture()), 'new-commit')
             self.assertEqual(received[manuscript.relative_to(root).as_posix()], original)
 
     def test_checkout_preserves_research_line_endings(self):
@@ -438,22 +587,24 @@ class RecoveryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d) / 'repo'
             assets = Path(d) / 'assets'
-            client = MixedFixture()
-            with patch.object(s, 'EXCLUDED_PROBLEM', 'no_exclusion'):
+            client = MixedFixture(extra_problem='math')
+            excluded_problems = s.EXCLUDED_PROBLEMS | {'math'}
+            with patch.object(s, 'EXCLUDED_PROBLEMS', set()):
                 original = s.sync(root, assets, client, now=datetime(2026, 10, 17, tzinfo=timezone.utc))
             tag = original['snapshot']
             path = root / 'snapshots' / (tag + '.json')
             old_bytes = path.read_bytes()
             halo_metadata = (root / 'papers/halo_opt_meta/1/v1/metadata.json').read_bytes()
-            halo = [v['supplement'] for v in original['new_versions'] if p.excluded_version(v)]
-            ordinary = [v['supplement'] for v in original['new_versions'] if not p.excluded_version(v)]
+            excluded_ids = {f'{name}_1' for name in excluded_problems}
+            excluded = [v['supplement'] for v in original['new_versions'] if v['paper_id'] in excluded_ids]
+            ordinary = [v['supplement'] for v in original['new_versions'] if v['paper_id'] == 'math_test_1']
 
             class API:
                 def __init__(self):
                     self.existing = {}
                     self.uploads = {}
                     self.published = None
-                    for i, asset in enumerate(halo + ordinary[:1], 1):
+                    for i, asset in enumerate(excluded + ordinary[:1], 1):
                         self.existing[asset['name']] = {'id': i, 'size': asset['bytes'], 'digest': 'sha256:' + asset['sha256']}
                     self.existing[path.name] = {'id': 100, 'size': len(old_bytes), 'digest': 'sha256:' + s.digest(old_bytes)}
 
@@ -478,33 +629,93 @@ class RecoveryTests(unittest.TestCase):
                         self.existing[name] = item
                         return item
                     if method == 'PATCH':
+                        if data.get('draft') is not False:
+                            return {}
                         self.published = data
                         return {'immutable': True, 'html_url': 'https://github.com/example'}
                     raise AssertionError(endpoint)
 
             api = API()
             client.calls.clear()
-            # Other public recovery must work even when cached Halo ZIPs remain.
-            with patch.object(p, 'commit_records', return_value='commit'):
+            # Both excluded communities have cached and already uploaded ZIPs.
+            with patch.object(p, 'commit_records', return_value='commit'), patch.object(
+                    s, 'EXCLUDED_PROBLEMS', excluded_problems):
                 p.publish(api, root, assets, client)
                 p.publish(api, root, assets, client)
             self.assertEqual(set(api.existing), {path.name, *(item['name'] for item in ordinary)})
             self.assertEqual(set(api.uploads), {path.name, ordinary[1]['name']})
-            self.assertNotIn(b'halo_opt_meta', api.uploads[path.name])
             self.assertEqual({v['paper_id'] for v in json.loads(api.uploads[path.name])['new_versions']}, {'math_test_1'})
-            self.assertNotIn('halo_opt_meta', str(api.published))
-            self.assertFalse(any('halo_opt_meta' in call for call in client.calls))
+            for pid in excluded_ids:
+                self.assertNotIn(pid.encode(), api.uploads[path.name])
+                self.assertNotIn(pid, str(api.published))
+                self.assertFalse(any(f'/{pid}/' in call for call in client.calls))
             self.assertEqual(path.read_bytes(), old_bytes)
             self.assertEqual((root / 'papers/halo_opt_meta/1/v1/metadata.json').read_bytes(), halo_metadata)
-            # Subsequent collections freeze historical Halo metadata and indexes.
+            # Subsequent collections freeze historical excluded metadata and indexes.
             client.latest = 3
             client.halo['title'] = 'New excluded title'
             index = (root / 'papers/halo_opt_meta/README.md').read_bytes()
-            new = s.sync(root, assets, client, now=datetime(2026, 10, 18, tzinfo=timezone.utc))
+            with patch.object(s, 'EXCLUDED_PROBLEMS', excluded_problems):
+                new = s.sync(root, assets, client, now=datetime(2026, 10, 18, tzinfo=timezone.utc))
             self.assertEqual([v['paper_id'] for v in new['new_versions']], ['math_test_1'])
             self.assertEqual((root / 'papers/halo_opt_meta/README.md').read_bytes(), index)
             self.assertEqual(s.load_json(root / 'catalog.json')['halo_opt_meta_1']['title'], 'Halo fixture')
             s.audit(root)
+
+    def test_draft_finalization_rechecks_preuploaded_and_cached_versions(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / 'repo'
+            assets = Path(directory) / 'assets'
+            client = Fixture()
+            client.latest = 3
+            manifest = s.sync(root, assets, client)
+            tag = manifest['snapshot']
+            path = root / 'snapshots' / (tag + '.json')
+            original = path.read_bytes()
+            eligible, preuploaded, cached_only = [v['supplement'] for v in manifest['new_versions']]
+            client.denied.add('/api/v1/papers/math_test_1/versions/3')
+
+            class API:
+                def __init__(self):
+                    self.attachments = {preuploaded['name']: {'id': 1, 'size': preuploaded['bytes'],
+                                                            'digest': 'sha256:' + preuploaded['sha256']}}
+                    self.uploaded = []
+                    self.final = None
+
+                def assets(self, release_id):
+                    return self.attachments.copy()
+
+                def call(self, endpoint, method='GET', data=None, raw=False):
+                    if endpoint == '/git/ref/heads/main':
+                        return {'object': {'sha': 'commit'}}
+                    if raw:
+                        name = endpoint.split('?name=')[1]
+                        self.uploaded.append(name)
+                        item = {'id': len(self.uploaded) + 1, 'size': len(data), 'state': 'uploaded',
+                                'digest': 'sha256:' + s.digest(data)}
+                        self.attachments[name] = item
+                        if name == path.name:
+                            self.final = json.loads(data)
+                            client.denied.add('/api/v1/papers/math_test_1/versions/2')
+                        return item
+                    if method == 'DELETE':
+                        asset_id = int(endpoint.rsplit('/', 1)[1])
+                        name = next(name for name, item in self.attachments.items() if item['id'] == asset_id)
+                        del self.attachments[name]
+                        return None
+                    if method == 'PATCH' and data.get('draft') is False:
+                        return {'immutable': True, 'html_url': 'https://github.com/example'}
+                    if method == 'PATCH':
+                        return {}
+                    raise AssertionError(endpoint)
+
+            api = API()
+            p.publish_release(api, path, manifest, {'id': 10, 'draft': True}, 'commit', assets, client)
+            self.assertEqual(set(api.attachments), {path.name, eligible['name']})
+            self.assertNotIn(cached_only['name'], api.uploaded)
+            self.assertNotIn(preuploaded['name'], api.uploaded)
+            self.assertEqual([v['version'] for v in api.final['new_versions']], [1])
+            self.assertEqual(path.read_bytes(), original)
 
 
 if __name__ == "__main__":

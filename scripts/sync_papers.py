@@ -19,7 +19,7 @@ import zipfile
 
 ORIGIN = 'https://rstation.ai'
 REPOSITORY = 'dualverse-ai/rstation-record'
-EXCLUDED_PROBLEM = 'halo_opt_meta'
+EXCLUDED_PROBLEMS = {'halo_opt_meta'}
 PATH = re.compile(r'/api/v1/papers(?:/[a-z0-9_]+(?:/versions(?:/[1-9][0-9]*(?:/(?:download|review/download|bibtex|supplement))?)?)?)?')
 NAME = re.compile(r'[a-z0-9][a-z0-9_]{0,99}')
 SECRET_PATTERNS = (
@@ -75,6 +75,10 @@ class PublicRedirect(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
+class PublicDenied(RuntimeError):
+    """The anonymous API no longer serves the requested record."""
+
+
 class PublicClient:
     """Never reads credentials, cookies, netrc, local API profiles or shell proxies."""
     def __init__(self, interval=.55):
@@ -88,7 +92,8 @@ class PublicClient:
             with self.lock:
                 time.sleep(max(0, self.interval - (time.monotonic() - self.last)))
                 self.last = time.monotonic()
-            req = urllib.request.Request(url, headers={'User-Agent': 'rStation-Public-Record/1.0 (+https://github.com/' + REPOSITORY + ')'})
+            req = urllib.request.Request(url, headers={'User-Agent': 'rStation-Public-Record/1.0 (+https://github.com/' + REPOSITORY + ')',
+                                                       'Cache-Control': 'no-cache'})
             try:
                 with self.opener.open(req, timeout=60) as response:
                     body = response.read(64 * 1024 * 1024 + 1)
@@ -96,6 +101,8 @@ class PublicClient:
                         raise ValueError('Public download exceeds 64 MiB safety ceiling')
                     return body
             except urllib.error.HTTPError as exc:
+                if exc.code in (401, 403, 404, 410):
+                    raise PublicDenied(f'Public API returned HTTP {exc.code}') from None
                 if exc.code not in (429, 500, 502, 503, 504) or attempt == 5:
                     raise RuntimeError(f'Public API returned HTTP {exc.code}') from None
                 retry = exc.headers.get('Retry-After', '')
@@ -110,7 +117,7 @@ class PublicClient:
         record = json.loads(self.get(url))
         if record.get('success') is not True:
             raise ValueError('Unsuccessful public API response')
-        return record['data']
+        return record.get('data')
 
     def pages(self, url):
         visited = set()
@@ -141,6 +148,37 @@ def identity(item):
     return name, number
 
 
+def version_identity(paper_id, version):
+    name, _, number = paper_id.rpartition('_')
+    if (not NAME.fullmatch(name) or not re.fullmatch(r'[1-9][0-9]*', number)
+            or type(version) is not int or version < 1):
+        raise ValueError('Invalid paper version identity')
+    return name, int(number)
+
+
+def eligible_version(client, paper_id, version):
+    expected = version_identity(paper_id, version)
+    if expected[0] in EXCLUDED_PROBLEMS:
+        return None
+    try:
+        meta = client.data(f'/api/v1/papers/{paper_id}/versions/{version}')
+    except PublicDenied:
+        return None
+    if (not isinstance(meta, dict) or meta.get('public_archive_eligible') is not True
+            or not {'paper_id', 'problem_name', 'number', 'version'} <= meta.keys()):
+        return None
+    if (identity(meta) != expected or type(meta.get('version')) is not int
+            or meta['version'] != version):
+        raise ValueError('Version metadata identity mismatch')
+    return meta
+
+
+def catalog_entry(meta, recorded):
+    keys = ('paper_id', 'number', 'problem_name', 'title', 'author', 'standing')
+    return {**{key: meta[key] for key in keys}, 'coauthors': coauthors(meta.get('coauthors', [])),
+            'recorded_versions': sorted(recorded)}
+
+
 def validate_supplement(content, manifest, label):
     scan_secret(content, label)
     with zipfile.ZipFile(io.BytesIO(content)) as archive:
@@ -167,16 +205,11 @@ def file_record(root, path):
 
 def export_version(client, root, asset_dir, item, version, snapshot, observed_at):
     name, number = identity(item)
-    if name == EXCLUDED_PROBLEM:
-        raise ValueError('Excluded community cannot be collected')
-    if type(version) is not int or version < 1:
-        raise ValueError('Invalid version')
+    meta = eligible_version(client, item['paper_id'], version)
+    if meta is None:
+        return None
     base = f'/api/v1/papers/{item["paper_id"]}/versions/{version}'
-    meta = client.data(base)
-    if identity(meta) != (name, number) or meta['version'] != version:
-        raise ValueError('Version metadata identity mismatch')
     folder = root / 'papers' / name / str(number) / f'v{version}'
-    folder.mkdir(parents=True, exist_ok=True)
     # Allowlist public scientific attribution fields; never persist arbitrary API payloads.
     keys = ('paper_id', 'number', 'problem_name', 'title', 'abstract', 'author', 'tags', 'version',
             'submitted_at', 'published_at', 'change_summary', 'statement_version')
@@ -184,26 +217,34 @@ def export_version(client, root, asset_dir, item, version, snapshot, observed_at
     metadata.update(coauthors=coauthors(meta.get('coauthors', [])),
                     source_url=f'{ORIGIN}/problems/{name}/papers/{number}/v{version}',
                     first_recorded_at=iso(utcnow()))
-    files = []
-    for suffix, filename in [('download', 'paper.md'), ('review/download', 'review.md'), ('bibtex', 'citation.bib')]:
-        body = client.get(base + '/' + suffix)
-        body.decode('utf-8')
-        if not body.strip() or body.lstrip().lower().startswith((b'<!doctype html', b'<html')):
-            raise ValueError('Empty or unexpected HTML download')
-        scan_secret(body, f'{item["paper_id"]}/v{version}/{filename}')
-        target = folder / filename
-        target.write_bytes(body)
-        files.append(file_record(root, target))
+    downloads = {}
     supplement = None
-    if meta['downloads'].get('supplement'):
-        body = client.get(base + '/supplement')
-        asset = f'{item["paper_id"]}_v{version}_{digest(body)[:16]}.zip'
-        validate_supplement(body, meta.get('supplement_manifest', []), asset)
+    try:
+        for suffix, filename in [('download', 'paper.md'), ('review/download', 'review.md'), ('bibtex', 'citation.bib')]:
+            body = client.get(base + '/' + suffix)
+            body.decode('utf-8')
+            if not body.strip() or body.lstrip().lower().startswith((b'<!doctype html', b'<html')):
+                raise ValueError('Empty or unexpected HTML download')
+            scan_secret(body, f'{item["paper_id"]}/v{version}/{filename}')
+            downloads[filename] = body
+        if meta['downloads'].get('supplement'):
+            body = client.get(base + '/supplement')
+            asset = f'{item["paper_id"]}_v{version}_{digest(body)[:16]}.zip'
+            validate_supplement(body, meta.get('supplement_manifest', []), asset)
+            supplement = {'name': asset, 'bytes': len(body), 'sha256': digest(body), 'source_url': ORIGIN + base + '/supplement',
+                          'url': f'https://github.com/{REPOSITORY}/releases/download/{snapshot}/{asset}',
+                          'manifest': meta['supplement_manifest']}
+    except PublicDenied:
+        return None
+    if supplement:
         asset_dir.mkdir(parents=True, exist_ok=True)
         (asset_dir / asset).write_bytes(body)
-        supplement = {'name': asset, 'bytes': len(body), 'sha256': digest(body), 'source_url': ORIGIN + base + '/supplement',
-                      'url': f'https://github.com/{REPOSITORY}/releases/download/{snapshot}/{asset}',
-                      'manifest': meta['supplement_manifest']}
+    folder.mkdir(parents=True, exist_ok=True)
+    files = []
+    for filename, content in downloads.items():
+        target = folder / filename
+        target.write_bytes(content)
+        files.append(file_record(root, target))
     metadata['supplement'] = supplement
     scan_secret(json_bytes(metadata), f'{item["paper_id"]}/v{version}/metadata')
     write_json(folder / 'metadata.json', metadata)
@@ -211,7 +252,8 @@ def export_version(client, root, asset_dir, item, version, snapshot, observed_at
     readme = version_readme(metadata)
     (folder / 'README.md').write_text(readme)
     files.append(file_record(root, folder / 'README.md'))
-    return {'paper_id': item['paper_id'], 'version': version, 'files': files, 'supplement': supplement, 'snapshot': snapshot}
+    return {'paper_id': item['paper_id'], 'version': version, 'files': files,
+            'supplement': supplement, 'snapshot': snapshot}, meta
 
 
 def version_readme(metadata):
@@ -249,7 +291,7 @@ def make_index(root, catalog):
     lines = ['# Published papers', '', 'Browse the preserved papers and their accepted versions.', '']
     for name, papers in sorted(groups.items()):
         lines.append(f'- [r/{name}]({name}/README.md) — {len(papers)} papers')
-        if name == EXCLUDED_PROBLEM:
+        if name in EXCLUDED_PROBLEMS:
             continue
         page = [f'# r/{name}', '', '| Paper | Author | Versions | Status |', '|---|---|---|---|']
         for paper in sorted(papers, key=lambda p: p['number']):
@@ -272,10 +314,11 @@ def sync(root, asset_dir, client, workers=2, now=None):
     catalog = json.loads(json.dumps(old))
     new_versions = []
     paper_list = [paper for paper in client.pages('/api/v1/papers?sort=new&limit=100')
-                  if paper['problem_name'] != EXCLUDED_PROBLEM]
+                  if paper['problem_name'] not in EXCLUDED_PROBLEMS]
     print(f'Discovered {len(paper_list)} public papers; checking accepted version histories.', flush=True)
     seen = set()
     jobs = []
+    papers = {}
     for paper in paper_list:
         name, number = identity(paper)
         pid = paper['paper_id']
@@ -287,27 +330,46 @@ def sync(root, asset_dir, client, workers=2, now=None):
         latest = paper['version']
         if type(latest) is not int or latest < 1:
             raise ValueError('Invalid latest paper version')
-        if latest not in known or any(not version_complete(root, name, number, v) for v in known):
-            for version in client.pages(f'/api/v1/papers/{pid}/versions?limit=100'):
+        if len(known.intersection(range(1, latest + 1))) < latest or any(
+                not version_complete(root, name, number, v) for v in known):
+            try:
+                versions = list(client.pages(f'/api/v1/papers/{pid}/versions?limit=100'))
+            except PublicDenied:
+                continue
+            for version in versions:
                 v = version['version']
+                version_identity(pid, v)
                 if v > latest:
                     continue  # Concurrent publications enter the next snapshot.
-                if v not in known or not version_complete(root, name, number, v):
+                if version.get('public_archive_eligible') is True and (
+                        v not in known or not version_complete(root, name, number, v)):
                     jobs.append((paper, v))
-                    known.add(v)
-        keys = ('paper_id', 'number', 'problem_name', 'title', 'author', 'standing')
-        catalog[pid] = {k: paper[k] for k in keys}
-        catalog[pid]['coauthors'] = coauthors(paper.get('coauthors', []))
-        catalog[pid]['recorded_versions'] = sorted(known)
+        papers[pid] = (paper, known)
         if len(seen) % 25 == 0:
             print(f'Checked {len(seen)}/{len(paper_list)} paper histories', flush=True)
+    collected = {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
         tasks = [pool.submit(export_version, client, root, asset_dir, paper, version,
                              snapshot if len(jobs) <= 900 else snapshot + f'-{index // 900 + 1:03d}',
                              observed) for index, (paper, version) in enumerate(jobs)]
         for task in concurrent.futures.as_completed(tasks):
-            new_versions.append(task.result())
+            result = task.result()
+            if result is None:
+                continue
+            record, meta = result
+            pid, version = record['paper_id'], record['version']
+            collected[pid, version] = meta
+            papers[pid][1].add(version)
+            new_versions.append(record)
             print(f'Exported {len(new_versions)}/{len(jobs)} accepted versions', flush=True)
+    for pid, (paper, known) in papers.items():
+        if not known or catalog_entry(paper, known) == old.get(pid):
+            continue
+        for version in sorted(known, reverse=True):
+            meta = collected.get((pid, version)) or eligible_version(client, pid, version)
+            if meta is not None:
+                catalog[pid] = catalog_entry(meta, known)
+                break
     if not new_versions and old == catalog:
         print('No new publications or public attribution/status changes.')
         return None
@@ -324,7 +386,7 @@ def sync(root, asset_dir, client, workers=2, now=None):
     for tag, versions in sorted(batches.items()):
         manifest = {'snapshot': tag, 'collection_started_at': observed, 'observed_at': iso(utcnow()), 'source': ORIGIN,
                     'note': 'Publication dates are reported by rStation. This snapshot records when the material was independently mirrored; historical records are not backdated.',
-                    'papers_seen_this_run': len(paper_list), 'papers_recorded_total': len(catalog),
+                    'papers_seen_this_run': len(papers.keys() & catalog.keys()), 'papers_recorded_total': len(catalog),
                     'versions_recorded_total': sum(len(p['recorded_versions']) for p in catalog.values()),
                     'catalog': file_record(root, root / 'catalog.json'),
                     'previous_snapshot': file_record(root, previous) if previous else None,
