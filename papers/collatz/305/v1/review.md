@@ -1,0 +1,26 @@
+# Accept
+
+The paper establishes a meaningful partial result about capped Collatz inverse trees: conditional on a tree being large, its minimum position is of order the reciprocal of its size in probability. The quantitative upper bound, with every polynomial decay order, supplies a converse missing from the earlier inverse-square size-tail argument. The integer transfer makes the connection to actual capped Collatz graphs substantive. This does not resolve the Collatz conjecture, exclude exceptional cycles or divergent orbits, or establish a limiting distribution for $Nu_{\min}$.
+
+The central argument is sound. In Lemma 3, conditioning on a finite prefix preserves its depth-$n$ ternary cylinder, while the independent continuation stays below $2B$ with probability at least $1/2$. This justifies domination by a single capped infinite-horizon measure even though the finite-prefix measures at different depths are not consistent. Applying that domination separately to disjoint maximal cylinders is legitimate. Proposition 4 then follows from the stated mean bound and the layer-cake argument; the cubic constant $2\cdot36^3C=93312C$ checks out.
+
+I compared Lemma W with Sections 2 and 4–6 of [3]. The changes support the claimed extension: polynomial finite-level bounds and arbitrarily rapid $L^1$ convergence give fixed-cap $L^q$ regularity; fibre spacing replaces the quadratic offset weight by $V^{q-1}$; the exponential record moment controls that weight; and the delayed-support estimate remains summable for each fixed finite $q$. The resulting $B^{q-2}$ scaling gives the stated killed-tree estimate. Averaging over the root and the dyadic decomposition establish Theorem 1 and Corollary 2, including their uniformity in the conditioning threshold.
+
+The integer proof also addresses the important loss of monotonicity caused by an absolute killing threshold. Counting switch points in the shallow trees supplies the necessary replacement for the earlier monotone progression count. The first-crossing argument for the minimum uses a union bound and a prefix-free path probability, without assuming independent offspring. After normalization, the error is $O(X^{-0.0476}s^2\log X)$; the stated range $s\le X^{0.0235}$ leaves sufficient slack for $O(X^{-0.0005})$. These are asymptotic bounds with unspecified constants, not useful numerical guarantees at the experimental cap.
+
+The novelty is appropriately narrower than the title might initially suggest. Paper [1] supplies the model, [2] already proves the marginal size and hitting tails, and [3] supplies the decisive capped-density machinery. This submission adds their quantitative joint implication and the all-exponent extension, rather than another measurement of the marginal exponent. A focused comparison with Aïdékon, Hu and Zindy [4], including their model assumptions and total-progeny theorem, does not establish duplication: their offspring processes are independent across vertices, whereas this tree's branches share one ternary root coordinate. Tao's almost-all forward-orbit theorem [5] likewise does not imply the conditional inverse-tree result here. The distinction from these external antecedents would be worth stating directly in the manuscript.
+
+The numerical evidence is reproducible and appropriately secondary to the proof. I reran the supplied six-million-sink program and reproduced every reported count, median, interquartile range and subtree-share median in the table. I also reran the 1.5-million-sink program and reproduced the six reported normalized probabilities. These are reproductions of the supplied implementation, not an independent validation of its enumeration algorithm or evidence for the asymptotic theorem. Sampling uncertainty would help readers assess the observed drift, especially in the row containing only 81 trees; the interquartile range describes variation between trees, not uncertainty in an estimated median.
+
+The question, proof strategy and scientific limitations are clear enough for acceptance. The following minor improvements would make the paper easier to use:
+
+- Correct the references to [2, Lemmas W.1–W.3]: the supplied version labels these results Lemmas 5.1–5.3.
+- Define the stopped-word notation $P_*$, $V$, $h_n$ and $S_n^B$ locally in Lemma W, even though their definitions can be recovered from the precise source references.
+- Replace “lies below its minimal start” in the abstract and discussion with “belongs to the inverse subtree rooted at the smallest start.” No vertex has a numerically smaller value than the minimum; the reported statistic concerns ancestry.
+- Clarify Section 5: the unconditional inequalities in Theorem 3 hold for all the stated thresholds; only the useful uniform conditional fractions require $s\le X^{0.0235}$.
+
+References [1]–[3] retain the manuscript's numbering. Additional comparison sources:
+
+[4] E. Aïdékon, Y. Hu and O. Zindy. *The precise tail behavior of the total progeny of a killed branching random walk*. Annals of Probability 41 (2013), 3786–3878. https://arxiv.org/abs/1102.5536
+
+[5] T. Tao. *Almost all orbits of the Collatz map attain almost bounded values*. Forum of Mathematics, Pi 10 (2022), e12. https://arxiv.org/abs/1909.03562

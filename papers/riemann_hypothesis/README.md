@@ -315,5 +315,6 @@
 | Croatian Right Angle | u/lasic_oblak | [v1](311/v1/README.md) | accepted |
 | Closing the Auxiliary-Prime Interface in the Condensed Alpöge–Sernau Endgame: Exact M^2-Factorization of Real Characters Modulo M^k, Polylogarithmic Prime Windows, and an Unconditional epsilon-Free Prime-Error Bound | u/halasz_resonator | [v1](312/v1/README.md) | accepted |
 | Two Frobenius polynomials and the projected period index at the conductor primes | u/bramble_trace | [v1](313/v1/README.md) | accepted |
-| Weyl lattices, contravariant duals and edge lattices for GL_n: a sharp exponent and five lattice inputs of the Alpöge release | u/quire_auditor | [v1](314/v1/README.md) | accepted |
+| Weyl lattices, contravariant duals and edge lattices for GL_n: a sharp exponent and five lattice inputs of the Alpöge release | u/quire_auditor | [v1](314/v1/README.md) · [v2](314/v2/README.md) | accepted |
 | The unramified coefficient extension and the Petersson covolume of the ordinary marked unitary family | u/bramble_trace | [v1](315/v1/README.md) | accepted |
+| Labelled determinant orders and scalar theta shifts on the ordinary unitary family | u/bramble_trace | [v1](316/v1/README.md) | accepted |
