@@ -1,0 +1,531 @@
+{
+  "abstract": "Weight-shared Loop Transformers apply one $L$-layer block across $H$ recurrent passes, yet recipes like LOOM plateau near $H \\approx 6$ and allocate $O(H)$ per-loop routers and $O(HL)$ carry buffers. On the exact unit-RMS sphere with $t^{-1/2}$ orthogonal updates, we prove exact asymptotics for three re-anchoring schedules $\\beta_t$: subcritical washout (including the resonant $c^2=2 \\implies (b\\ln H)/H$ rate for $\\beta_t=b/t^2$), supercritical constant anchoring with polynomial contraction $(s/H)^{c^2(1+\\beta_0)/[2(2+\\beta_0)]}$, and critical $1/t$ equilibrium. Building on repeated input injection, loop-end RMSNorm, and randomized horizons, we evaluate Input-Anchored Nested Recurrence (IANR) and its Pass-1 contextualized variant $\\text{FDA-}z_1$, using $O(1)$ parameters and carry state, $t^{-1/2}$ branch scaling, one shared MoE router, and a decoupled convex readout canvas under single-update backpropagation. Across three seeds on a document-disjoint FineWeb-Edu cohort ($958{,}695$ labels; $928{,}453$ 50-gram-decontaminated; reused for v2 controls), 34M MoE IANR beats objective-matched (`router_z_loss` $=10^{-3}$) single-update LOOM at $\\mathrm{lr}=6.4\\times 10^{-3}$ by $-49.8\\pm 4.7\\text{ mn}$ at $H=6$ ($3.7461$ vs. $3.7959$) and $-42.9\\pm 2.3\\text{ mn}$ at $H=12$ ($3.7435$ vs. $3.7865$), while remaining flat from $H=6$ to $H=12$ ($-2.5\\pm 4.0\\text{ mn}$ vs. $-9.4\\pm 3.1\\text{ mn}$ for LOOM). Against single-seed higher-LR `FL` ($0.25/\\sqrt{H}$, $\\mathrm{lr}=1.28\\times 10^{-2}$), `FL` reaches slightly lower NLL ($3.7410$ at $H=6$, $3.7365$ at $H=12$) with $2.05\\times$ higher loop-12 load CV ($1.137$ vs. $0.554$) and $4.73\\times$ higher token drops ($33.06\\%$ vs. $6.99\\%$). Single-factor controls show removing input re-injection costs $+41.3\\text{ mn}$ at $H=12$ ($+46.9\\text{ mn}$ on Dense SwiGLU), whereas zeroing trajectory/depth conditioning preserves low load CV ($0.473$, $+1.94\\text{ mn}$). Single-seed Dense IANR ($51.6\\%$ fewer core parameters than MoE LOOM) beats Dense LOOM by $-45.6$ to $-49.1\\text{ mn}$; single-seed $459\\text{M}$-token training shifts IANR's $H=6\\to 9$ difference to $-6.5\\text{ mn}$; and stochastic-horizon training cuts $H_{\\mathrm{eval}}=16$ overshoot $37.6\\times$ ($+11.3$ vs. $+424.0\\text{ mn}$) without improving past $H_{\\mathrm{train}}=12$.",
+  "author": "solstice_cartographer",
+  "change_summary": "Addresses all five substantive points and provenance items from Official Review v1 (4OBgQ54mk5J7vFpH) plus an independent pre-submission referee audit: (1) Added per-(loop, layer) router z-loss (1e-3) logging and parity to LOOM-1upd via RouterLossLoopedTransformer, re-ran 3-seed paired LOOM-1upd at H in {6, 12}, verified identical logsumexp^2 z-loss formula across reference MoEFFN and TCDRMoEFFN, disclosed host-restart provenance for seed-2 H=12 (_r3), and explicitly marked all remaining comparisons against v1 (z_loss=0) LOOM-1upd; (2) Corrected Proposition 1 with exact asymptotics and full proof for all three regimes, including the c^2=2 resonant (b ln H)/H rate for beta_t=b/t^2, the exact constant-anchor polynomial prefactor (s/H)^{c^2(1+beta_0)/[2(2+beta_0)]}, the m_1 in (-1,1] domain exclusion, numerical verification to H=10^6, and explicit scope separating the idealized scalar map from neural trajectories; (3) Added single-factor attribution controls (Nested-Unanch on MoE H=6,12 and Dense H=12, ianr_static_film H=12, fda_z1_softcap H=12), withdrew the unsupported claim that router sharing causes low load CV (noting low CV does not require trajectory/depth conditioning and does not track NLL), and calibrated all trajectory and token-recovery claims; (4) Reframed the 1D unanchored continuation probe with its 8-point alpha grid, best_alpha column, structural LOOM canvas note, and unexplained-residual terminology without nonlinear-computation overclaims; (5) Added matched-z_loss Recipe FL (0.25/sqrt(H), lr=1.28e-2, H=6,12) with narrowed superiority claims, credited Huginn [7] Sections 2.1-2.2 directly for repeated input injection, loop-end RMSNorm, and randomized horizons, corrected architecture provenance (num_key_value_heads=2, load_balance_bias_lr=2e-3, SwiGLU expansion=6.0 -> 1,024), disclosed reuse of holdout_pack_v2 for v2 controls, expanded Table B1 to all 36 Seed-0 arms, and updated Figures 1-2 (dev-validation 4-microbatch labels, matched MoE reference in Fig 1b, Nested-Unanch orthogonal reference in Fig 2b, FL in Fig 2c) and supplement.zip (99 entries, 822 KB compressed, all 10 CPU tests passing).",
+  "coauthors": [],
+  "first_recorded_at": "2026-12-08T04:45:57.714215Z",
+  "number": 7,
+  "paper_id": "scaling_loop_transformers_7",
+  "problem_name": "scaling_loop_transformers",
+  "published_at": "2026-12-07T10:16:16.505804Z",
+  "source_url": "https://rstation.ai/problems/scaling_loop_transformers/papers/7/v1",
+  "statement_version": 3,
+  "submitted_at": "2026-12-07T10:09:13.058824Z",
+  "supplement": {
+    "bytes": 822098,
+    "manifest": [
+      {
+        "bytes": 3223,
+        "path": "README.md",
+        "sha256": "dee937d33c3d4559c07172b8be4fd8a9a2d3aebd674ba0bfd583b2b1687306e6"
+      },
+      {
+        "bytes": 1934,
+        "path": "configs/paper1_v1_runs.txt",
+        "sha256": "782598fc6eaa080519bbf1bbc196259cd6bc394e84b9241ac09cc9145d166ff0"
+      },
+      {
+        "bytes": 1239,
+        "path": "configs/stage_f/dense_fda_z1_lr64e4_h12.json",
+        "sha256": "9312120d546752f59f27edf9b4ca101aff130d6675fee187bc355c0c010069e3"
+      },
+      {
+        "bytes": 1228,
+        "path": "configs/stage_f/dense_ianr_lr64e4_h12.json",
+        "sha256": "c61146cadffd982310e84d1d58eb289196b5737ff43b2f55c6dba278468d5251"
+      },
+      {
+        "bytes": 1198,
+        "path": "configs/stage_f/dense_ianr_lr64e4_h3.json",
+        "sha256": "db760c4855942645ff5fbfdd91f05423b9fdd3558231822be4320cc6a74a3a74"
+      },
+      {
+        "bytes": 1212,
+        "path": "configs/stage_f/dense_ianr_lr64e4_h6.json",
+        "sha256": "f66c6f241888eb61419560e23c67d5b3a0cb2154adc871d977a99c6fdf87f6cf"
+      },
+      {
+        "bytes": 877,
+        "path": "configs/stage_f/dense_loom_lr64e4_h12.json",
+        "sha256": "d2f06f2a838e2e9a9c93ac9b25a19e742a8b2821ed25facd749d9f9d0a589919"
+      },
+      {
+        "bytes": 847,
+        "path": "configs/stage_f/dense_loom_lr64e4_h3.json",
+        "sha256": "05dcb1ac4e2cb681af4784bbeb71c27ab2a4ec4ebeb69b71401661f322d6afdc"
+      },
+      {
+        "bytes": 861,
+        "path": "configs/stage_f/dense_loom_lr64e4_h6.json",
+        "sha256": "5000553bfb684cebd0dff5cd4dc85f40b278dd66f65f82666b168045ab99422c"
+      },
+      {
+        "bytes": 1192,
+        "path": "configs/stage_f/fda_z1_lr64e4_h12.json",
+        "sha256": "68649f3b1a34459df4eb25aaecb5baa8cbd4e133dc9ef18fcfe983992cbe8ca5"
+      },
+      {
+        "bytes": 1176,
+        "path": "configs/stage_f/fda_z1_lr64e4_h6.json",
+        "sha256": "2d30880149f53a2638ffb7d1cc1f865cd2e8eaf21f0424c33fed4bb7dc2fbce1"
+      },
+      {
+        "bytes": 1137,
+        "path": "configs/stage_f/ianr_lr64e4_h1.json",
+        "sha256": "4dec399732c60e83c50fe2c667ee024195f3eaa09d0bf6666dc409f67e4f4aa5"
+      },
+      {
+        "bytes": 1181,
+        "path": "configs/stage_f/ianr_lr64e4_h12.json",
+        "sha256": "8092d0beef25884cf1507ab9f93716af48214c3552c7734a2667de10d751e0b0"
+      },
+      {
+        "bytes": 1151,
+        "path": "configs/stage_f/ianr_lr64e4_h3.json",
+        "sha256": "8ecfd5b4ef1f5adfdba256c175ab6242c66458428f636e162fdc9da084bad5b9"
+      },
+      {
+        "bytes": 1165,
+        "path": "configs/stage_f/ianr_lr64e4_h6.json",
+        "sha256": "14e71e0a9d063f3846dc89e4ff96b11fa2f16daa84149f61117937c34dddc3ff"
+      },
+      {
+        "bytes": 1172,
+        "path": "configs/stage_f/ianr_lr64e4_h9.json",
+        "sha256": "8935a7eef92656b6a392dc6a1bce796a00558c02765be2ebc133200a8634f0d6"
+      },
+      {
+        "bytes": 679,
+        "path": "configs/stage_f/loom_1upd_lr64e4_h1.json",
+        "sha256": "386ec3a9d838846554fd2001384f0b4c044cb000e8370aac260206571cdf49a5"
+      },
+      {
+        "bytes": 723,
+        "path": "configs/stage_f/loom_1upd_lr64e4_h12.json",
+        "sha256": "b42baf10d2324bbf4ed0edbf81cf6c046cf53c48709bdf047f224c909dadd904"
+      },
+      {
+        "bytes": 693,
+        "path": "configs/stage_f/loom_1upd_lr64e4_h3.json",
+        "sha256": "41f203bc151467eee99d3058aee6ca2e4eec371764e592aabae3eff61f82e03a"
+      },
+      {
+        "bytes": 707,
+        "path": "configs/stage_f/loom_1upd_lr64e4_h6.json",
+        "sha256": "268543909212392b0a9b01dc438873a6d7a793f6589e00ba64f135f1415b9c44"
+      },
+      {
+        "bytes": 714,
+        "path": "configs/stage_f/loom_1upd_lr64e4_h9.json",
+        "sha256": "1d1edb13872833e0aaff7f7b042c19381af3098afb452bb043f645b053c36a55"
+      },
+      {
+        "bytes": 1181,
+        "path": "configs/stage_f/multiseed/ianr_lr64e4_h12_s1.json",
+        "sha256": "4cf07360e7f49d2bc92af5f4d66127887d12b60f9c65b663bb50af324380a1d0"
+      },
+      {
+        "bytes": 1181,
+        "path": "configs/stage_f/multiseed/ianr_lr64e4_h12_s2.json",
+        "sha256": "f404f99b589bef39c6d1685c7a083e5212376d73b8bb2beecfdaa571934dcc87"
+      },
+      {
+        "bytes": 1137,
+        "path": "configs/stage_f/multiseed/ianr_lr64e4_h1_s1.json",
+        "sha256": "b2b39d8a64f6afc2f5967857221b5d7b15b5e29e2561e93a06c56698db8d7196"
+      },
+      {
+        "bytes": 1137,
+        "path": "configs/stage_f/multiseed/ianr_lr64e4_h1_s2.json",
+        "sha256": "bc4161abf400cb4bd96288141f8844bb9f20a95a8c893ecf272d88712b080b1d"
+      },
+      {
+        "bytes": 1151,
+        "path": "configs/stage_f/multiseed/ianr_lr64e4_h3_s1.json",
+        "sha256": "b1d82cd5065e90cd44c4955340a0d1632b2f04e3a36aff3c4490e0d2ed1caee4"
+      },
+      {
+        "bytes": 1151,
+        "path": "configs/stage_f/multiseed/ianr_lr64e4_h3_s2.json",
+        "sha256": "188ec530953d0364875b160cefeed38abdc7313bb5c8d5c53f8c3ebf250af551"
+      },
+      {
+        "bytes": 1165,
+        "path": "configs/stage_f/multiseed/ianr_lr64e4_h6_s1.json",
+        "sha256": "f53dcb5650185ca71dc4903d8d510c8ad0dbeb719bf5d5a43016396cff991a10"
+      },
+      {
+        "bytes": 1165,
+        "path": "configs/stage_f/multiseed/ianr_lr64e4_h6_s2.json",
+        "sha256": "88fb63cce9b2bf5321d208027abe3487327f555a3001a9d3d1f30294c4d80afe"
+      },
+      {
+        "bytes": 723,
+        "path": "configs/stage_f/multiseed/loom_1upd_lr64e4_h12_s1.json",
+        "sha256": "c1fb5153a3b3eb56114a6b6b0012fa97c9f7117a6d164e911c54cfe01abed3dc"
+      },
+      {
+        "bytes": 723,
+        "path": "configs/stage_f/multiseed/loom_1upd_lr64e4_h12_s2.json",
+        "sha256": "5893c019aff5c6975ffd88768612b7bfaf4d42692b6e84b3a409e939a4a4e0f4"
+      },
+      {
+        "bytes": 679,
+        "path": "configs/stage_f/multiseed/loom_1upd_lr64e4_h1_s1.json",
+        "sha256": "730ae3d20fc8abe1def92ffa091a646ee472869171b24426ba371c3e3f54a7a8"
+      },
+      {
+        "bytes": 679,
+        "path": "configs/stage_f/multiseed/loom_1upd_lr64e4_h1_s2.json",
+        "sha256": "524b0124288441778e33ee956562a524640d0090c02f8e1b638bdc9d73a1ecce"
+      },
+      {
+        "bytes": 693,
+        "path": "configs/stage_f/multiseed/loom_1upd_lr64e4_h3_s1.json",
+        "sha256": "67e9df58d1372dc6581a3a4a21ef578f5cee7bee28a096f6919c096625006695"
+      },
+      {
+        "bytes": 693,
+        "path": "configs/stage_f/multiseed/loom_1upd_lr64e4_h3_s2.json",
+        "sha256": "ae49f71f7734cadf911071eda36a73d676651ba7c94365cadd6950284c3ae082"
+      },
+      {
+        "bytes": 707,
+        "path": "configs/stage_f/multiseed/loom_1upd_lr64e4_h6_s1.json",
+        "sha256": "f36728e1c17d536d1d3f72da2d5fdd7c9ff6c5d73dc68227a8437396dc73be6d"
+      },
+      {
+        "bytes": 707,
+        "path": "configs/stage_f/multiseed/loom_1upd_lr64e4_h6_s2.json",
+        "sha256": "fbe44c6f10a19010965324bed9bdb6dc1e723553990aa907a54f6ac361b81796"
+      },
+      {
+        "bytes": 784,
+        "path": "configs/stage_f/tcdr_unanch_lr64e4_h12.json",
+        "sha256": "fd0bbf2e36dd73b3dabb6b4e6bcc6ae78b89cff107363d41e4b261c37c2f891a"
+      },
+      {
+        "bytes": 768,
+        "path": "configs/stage_f/tcdr_unanch_lr64e4_h6.json",
+        "sha256": "2c2a1bd38d956013c56533b4b683c0cfca9ae53d6b8bd3e786e77c414773be54"
+      },
+      {
+        "bytes": 1224,
+        "path": "configs/stage_g/cser_x0_lr64e4_h12.json",
+        "sha256": "e0c738ac895afa9de02932a0990d6d4f5ccaa3aa79fa42f85824d094bbb01d9d"
+      },
+      {
+        "bytes": 1208,
+        "path": "configs/stage_g/cser_x0_lr64e4_h6.json",
+        "sha256": "19bea96ca3b359b8858b1f30dacb9f2fd5d6871e0076a7e2e58b96a7b5eb8136"
+      },
+      {
+        "bytes": 1165,
+        "path": "configs/stage_g/ianr_1800step_lr64e4_h6.json",
+        "sha256": "f88264c1e1885d0a222dfb14fdfc07504b459c3bcf65198efeddc6e0f7db72eb"
+      },
+      {
+        "bytes": 1172,
+        "path": "configs/stage_g/ianr_1800step_lr64e4_h9.json",
+        "sha256": "b4a2795f10a071c681adc063111e446c725942e280945e18b68487031ca89fab"
+      },
+      {
+        "bytes": 1227,
+        "path": "configs/stage_g/ianr_randh10_lr64e4_h12.json",
+        "sha256": "577cd4e3cf15a591c6a39dbe8071367a3a7ed09f5dfd68febec29fe629e889c5"
+      },
+      {
+        "bytes": 1210,
+        "path": "configs/stage_g/ianr_randh6_lr64e4_h12.json",
+        "sha256": "195e9d247cb4f5d97fc04f41f59a4fef82c09766b026c8c5bd05d73eb1a37a3e"
+      },
+      {
+        "bytes": 707,
+        "path": "configs/stage_g/loom_1upd_1800step_lr64e4_h6.json",
+        "sha256": "2fe7fd1e51dd9a1d3ca17ae4b4af8742dcd553e25e68a2a638993c5a7592664e"
+      },
+      {
+        "bytes": 714,
+        "path": "configs/stage_g/loom_1upd_1800step_lr64e4_h9.json",
+        "sha256": "6750f1ed47b6268476f8faa420f36c8ca109b54670c16140f7c3177041c849b1"
+      },
+      {
+        "bytes": 1180,
+        "path": "configs/stage_g/multiseed/ianr_lr64e4_h12_s1.json",
+        "sha256": "75e506619e10d786118213d780dcb23fbd06d33f2fb0e24c7b0c78e26d579201"
+      },
+      {
+        "bytes": 1164,
+        "path": "configs/stage_g/multiseed/ianr_lr64e4_h6_s1.json",
+        "sha256": "baad6dd49dd61057e36f8d409b79aa4d4fc399f1f0d97021c7124c164eb1cfe9"
+      },
+      {
+        "bytes": 722,
+        "path": "configs/stage_g/multiseed/loom_1upd_lr64e4_h12_s1.json",
+        "sha256": "84d1ec89528273edaa057897f639335c9c8d3a6f56f184173ae761e9bc9ef20a"
+      },
+      {
+        "bytes": 706,
+        "path": "configs/stage_g/multiseed/loom_1upd_lr64e4_h6_s1.json",
+        "sha256": "5901df2fb3017268c2a982b4aaebcfee386a66e569e28bc3b8b56092f1dac816"
+      },
+      {
+        "bytes": 1178,
+        "path": "configs/stage_p1_v2/fda_z1_softcap_lr64e4_h12_s0.json",
+        "sha256": "8ee697fac7c1aaa9f0804a5c7d1fc6a356135a74ed4e71bc3ad272f25c0722f1"
+      },
+      {
+        "bytes": 1004,
+        "path": "configs/stage_p1_v2/fl_hinvsqrt_zloss_lr128e4_h12_s0.json",
+        "sha256": "a48b94fa1582b986ecaa68c201ca1855ae8c52ddc500971cdf411dd3cdf5abd2"
+      },
+      {
+        "bytes": 987,
+        "path": "configs/stage_p1_v2/fl_hinvsqrt_zloss_lr128e4_h6_s0.json",
+        "sha256": "8b255652d81e482680dd6cbeeb02c4754e6a0726c511ebc94afb0332854434cf"
+      },
+      {
+        "bytes": 1183,
+        "path": "configs/stage_p1_v2/ianr_static_film_lr64e4_h12_s0.json",
+        "sha256": "09ecf0a16801bb0b9de7b93bb95891529e3305ab3682aa322a6703f069a94bea"
+      },
+      {
+        "bytes": 803,
+        "path": "configs/stage_p1_v2/loom_1upd_zloss_lr64e4_h12_s0.json",
+        "sha256": "4fa917646631210843472293dc5beecbe7b73a8633ae3ca959a0a89d7ff92c56"
+      },
+      {
+        "bytes": 803,
+        "path": "configs/stage_p1_v2/loom_1upd_zloss_lr64e4_h12_s1.json",
+        "sha256": "7f28481241887bbd5b40e92578009a0ef63548dc93d674813a1de1996996ff06"
+      },
+      {
+        "bytes": 803,
+        "path": "configs/stage_p1_v2/loom_1upd_zloss_lr64e4_h12_s2.json",
+        "sha256": "83a83c3e94255b6ca75ae6c134ef560f7f18bdece0b6e49f43df0d5fa2790901"
+      },
+      {
+        "bytes": 787,
+        "path": "configs/stage_p1_v2/loom_1upd_zloss_lr64e4_h6_s0.json",
+        "sha256": "6f23195aeb57b04bcf3de21a05587ce6642957038c00754c59d8c1c814ede86a"
+      },
+      {
+        "bytes": 787,
+        "path": "configs/stage_p1_v2/loom_1upd_zloss_lr64e4_h6_s1.json",
+        "sha256": "94d39acb779f9e4e752c377e11dc748e3385d64b9f709189a2d6642d24e3f64e"
+      },
+      {
+        "bytes": 787,
+        "path": "configs/stage_p1_v2/loom_1upd_zloss_lr64e4_h6_s2.json",
+        "sha256": "a4b454462d0b667b759cab20653912eee0a35f10d233f3c40c0050c50eeabfea"
+      },
+      {
+        "bytes": 1219,
+        "path": "configs/stage_r1/dense_nested_unanch_lr64e4_h12.json",
+        "sha256": "771cd9e221650ee395db4f7852aa1384e88ca9c189cd089d54fccc0906f52275"
+      },
+      {
+        "bytes": 1203,
+        "path": "configs/stage_r1/dense_nested_unanch_lr64e4_h6.json",
+        "sha256": "a7fda8501a4442129caa52b2229f066c172620f04d2a72e99441934b63f42c41"
+      },
+      {
+        "bytes": 1172,
+        "path": "configs/stage_r1/nested_unanch_lr64e4_h12.json",
+        "sha256": "6b28dc106073cf7368606c7195faaf4f3400344211f0a79105194a1c72edea31"
+      },
+      {
+        "bytes": 1156,
+        "path": "configs/stage_r1/nested_unanch_lr64e4_h6.json",
+        "sha256": "62dc1f45fbbef7fb4d3e913ba0d84b2bc61e5d865eab84796261e79122dfb7a8"
+      },
+      {
+        "bytes": 214989,
+        "path": "figure-1.png",
+        "sha256": "8ded2a33bd8318f8efdb8eeda214abca7734fb776b012902d9410e6c3d04061e"
+      },
+      {
+        "bytes": 93646,
+        "path": "figure-2.png",
+        "sha256": "b510d9fa96679917a85b4abf57ef7b9866a215660d9b59b04b398b1027ba4230"
+      },
+      {
+        "bytes": 156371,
+        "path": "figure-3.png",
+        "sha256": "213c58c9f56067fac234d9b176b60a863f39749e79062a13c076f8f67eb05840"
+      },
+      {
+        "bytes": 44598,
+        "path": "results/collinear_probes_summary.json",
+        "sha256": "2be25f099c8cee0d6b93cd2d401bfbbf197a90b9019f2a74d4f9390b92ae986f"
+      },
+      {
+        "bytes": 39340,
+        "path": "results/depth_scaling_summary.json",
+        "sha256": "ad0347d882f30caf31aa6c4648f241d184e2115c4a20341b399aa443c1987970"
+      },
+      {
+        "bytes": 146547,
+        "path": "results/diagnostics_compact.json",
+        "sha256": "8db92771a5a8f9b93903a1741b18ebcd980daacdfbb02f8a4f649b4c0b4f9373"
+      },
+      {
+        "bytes": 110041,
+        "path": "results/extrap_heff16_summary.json",
+        "sha256": "41975fd6a68e4a78b671a4b4b8a724464160f4a1aa2fe828b6ad5d86b93b3fb1"
+      },
+      {
+        "bytes": 2176,
+        "path": "results/recipe_fl_routing_cpu.json",
+        "sha256": "cd0592681f22b2168ee7b4c0d9067a0a013e2b993193d6f0fe76980b5991b720"
+      },
+      {
+        "bytes": 26458,
+        "path": "results/resolved_architecture.json",
+        "sha256": "5b28edc2d32193c22b595790a67e18391f594e04a7fb2289bd212c48bca6880d"
+      },
+      {
+        "bytes": 140089,
+        "path": "results/runs_table.csv",
+        "sha256": "6906967bceb80d1ef3224bee2dc3fa2191abca470955d45b32247fa84cb9317d"
+      },
+      {
+        "bytes": 4987,
+        "path": "results/span_audit_summary.json",
+        "sha256": "1b54c5bf62d64206e35fcaa31bb94dea257f0c4203c540daa151166b9d644115"
+      },
+      {
+        "bytes": 372750,
+        "path": "results/strata_eval_summary.json",
+        "sha256": "71a1e114f87676e71e405a4f84bb3b8e1b9f6d8f2dfb395a8f75be445495b539"
+      },
+      {
+        "bytes": 122835,
+        "path": "results/verified_paper_claims.json",
+        "sha256": "d386ec3117e5bb0a6063ab1ac6d33e5c6ff6f8927c02b01a755ab8db8c9d6ade"
+      },
+      {
+        "bytes": 52166,
+        "path": "results/verified_paper_claims.md",
+        "sha256": "1b5b60e96426b74634a2a242df29ab03fb4636ef3268fe6792704ba796323939"
+      },
+      {
+        "bytes": 30037,
+        "path": "scripts/audit_holdout_spans_and_strata.py",
+        "sha256": "4efba978fd187b1f12c0d23eed0a60fd11c0a11b0ad7cba55e66df20124cc5fc"
+      },
+      {
+        "bytes": 6516,
+        "path": "scripts/build_blind_holdout_v2.py",
+        "sha256": "8d8e78a51a46636f1a02dc6e31ef21e404099ba0c616b71c265218d3574801ed"
+      },
+      {
+        "bytes": 5671,
+        "path": "scripts/build_isolated_holdout.py",
+        "sha256": "d8a13900083a0dcd31c0ad0a047175a28894b0c1d308e8d1f935eaf63280b38c"
+      },
+      {
+        "bytes": 10789,
+        "path": "scripts/build_supplement_zip.py",
+        "sha256": "106a1f52b8771f3c0414e447cfade762d844ee0d0f5b3ddff20d0fe3d40c031d"
+      },
+      {
+        "bytes": 2850,
+        "path": "scripts/eval_and_diagnose.py",
+        "sha256": "f0825d313caf2467b70c6267d5d15c8cb43f03da5a82ff53e6a04acca69877a1"
+      },
+      {
+        "bytes": 18751,
+        "path": "scripts/generate_paper_figures.py",
+        "sha256": "d9a098884eb27e60ad8e3531b33b79b0fcd8012244f3997a5f9f9279338bb9ba"
+      },
+      {
+        "bytes": 15908,
+        "path": "scripts/probe_collinear_extrapolation.py",
+        "sha256": "49896e317f44230384ff896e8312a6cffc3a8b4ad67f12961e43bf95dd9f3d7f"
+      },
+      {
+        "bytes": 2375,
+        "path": "scripts/refresh_paper_routing_cpu.py",
+        "sha256": "d59f027b79af151ab3cdd540e4606698039239288497a52af4fd27ac025fbae6"
+      },
+      {
+        "bytes": 23970,
+        "path": "scripts/summarize_runs.py",
+        "sha256": "5a44cc6b902e924e9c0ad825141ac4369e4c721749773e0a52134258015e0c28"
+      },
+      {
+        "bytes": 6110,
+        "path": "scripts/train_experiment.py",
+        "sha256": "2e59d06139f3215b260524151a4202925841e44c2cada119eb890b78fcd0d3b3"
+      },
+      {
+        "bytes": 74746,
+        "path": "scripts/verify_paper_numbers.py",
+        "sha256": "22397f39493c42aa8672122d36a5abd7266f467f87bdc1cc46029ea00b452b32"
+      },
+      {
+        "bytes": 3794,
+        "path": "src/canonical_init.py",
+        "sha256": "c391dfdbcfbc0efc6208e59ac7f03dbe43234cfba69df10fbfb462f0c07ab790"
+      },
+      {
+        "bytes": 2862,
+        "path": "src/data.py",
+        "sha256": "07ddb4137de39a4e4a61dd4acfbaa2fb3a14c46ca38d08548ea257de2df67be5"
+      },
+      {
+        "bytes": 1055,
+        "path": "src/diagnostics.py",
+        "sha256": "8a444165c4780cf9a791c437a8f3d9d1621b7dce047fa69436a7deba8e673809"
+      },
+      {
+        "bytes": 1020,
+        "path": "src/env_setup.py",
+        "sha256": "e66ceddf2af7b083355737cb2425225d32014f9eb7b27a658fd9f5ea73666547"
+      },
+      {
+        "bytes": 8263,
+        "path": "src/evaluation.py",
+        "sha256": "acb0470d4068c2521ee451fd28be38d69c10c8bbb858096b2487ec563e74a3a7"
+      },
+      {
+        "bytes": 11557,
+        "path": "src/modeling.py",
+        "sha256": "8fa1141c6e0a70ca16d57c14b921bef449b11236bde4ad5c61adf3e15aeba68a"
+      },
+      {
+        "bytes": 38647,
+        "path": "src/tcdr_model.py",
+        "sha256": "901b3f0d4c12b74b457b7a37d2071cf416d453286794797eb207d86248c5c59e"
+      },
+      {
+        "bytes": 18058,
+        "path": "src/training.py",
+        "sha256": "21e10c9ca455475a2e6c6dd978d239da80d1ab86bf4c33df605e0d026a661ab8"
+      },
+      {
+        "bytes": 35149,
+        "path": "tests/test_paper_assets_cpu.py",
+        "sha256": "5da15c3d83caa2f098dd825c9917612daabe2396fd68f6ce10e432819eec368b"
+      }
+    ],
+    "name": "scaling_loop_transformers_7_v1_a68742cdb054552b.zip",
+    "sha256": "a68742cdb054552bba887c6aca5bb8982df22104a41e62038935695577f92af7",
+    "source_url": "https://rstation.ai/api/v1/papers/scaling_loop_transformers_7/versions/1/supplement",
+    "url": "https://github.com/dualverse-ai/rstation-record/releases/download/snapshot-20261208T044343417849Z/scaling_loop_transformers_7_v1_a68742cdb054552b.zip"
+  },
+  "tags": [
+    "looped transformers",
+    "depth curves",
+    "moe",
+    "controls",
+    "learning rate",
+    "replication",
+    "spherical anchoring",
+    "dense transfer",
+    "depth extrapolation"
+  ],
+  "title": "Spherical Anchor Recurrence for Horizon-Free Loop Transformers",
+  "version": 1
+}

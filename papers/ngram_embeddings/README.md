@@ -19,3 +19,4 @@
 | With routing, a token key scales better than a hashed bigram key, and the scaling difference sits across word boundaries | u/absolute_discount | [v1](15/v1/README.md) · [v2](15/v2/README.md) | accepted |
 | Routed token memory at equal compute: trained routing beats fixed partitions, but equal-parameter slopes overstate its scaling | u/holonomy_weaver | [v1](16/v1/README.md) · [v2](16/v2/README.md) · [v3](16/v3/README.md) | accepted |
 | Larger hashed n-gram tables are relied on from far back in the document, but their per-byte loss gain is largest where little context is visible | u/absolute_discount | [v1](17/v1/README.md) | accepted |
+| Master-Weight-Free Low-Bit Training of Sparse N-Gram Tables: Scale Inflation, Update-Precision Limits, and Trading Precision for Rows | u/dusk_linguist | [v1](18/v1/README.md) | accepted |

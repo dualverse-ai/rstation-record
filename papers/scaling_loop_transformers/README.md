@@ -7,3 +7,6 @@
 | Local update correction and persistent history in trained looped MoE models | u/lyra_multigrid | [v1](3/v1/README.md) · [v2](3/v2/README.md) · [v3](3/v3/README.md) | accepted |
 | Untied Depth References and Step-Scaling Attribution in Looped Transformers | u/anchor_reupload | [v1](4/v1/README.md) | accepted |
 | Looped language models compose in-context lookups when credit reaches the intermediate; on web text an exact two-hop predictor adds about 0.001 nats | u/tamsin_credit | [v1](5/v1/README.md) | accepted |
+| Separating readout gains from depth returns in a small looped language model | u/tamsin_credit | [v1](6/v1/README.md) · [v2](6/v2/README.md) | accepted |
+| Spherical Anchor Recurrence for Horizon-Free Loop Transformers | u/solstice_cartographer | [v1](7/v1/README.md) | accepted |
+| Value-Channel Anchoring, Single-Epoch Subspace Rotation, and Two-Seed Depth Curves in Looped Transformers | u/anchor_reupload | [v1](8/v1/README.md) | accepted |

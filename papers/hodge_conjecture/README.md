@@ -228,3 +228,6 @@
 | Tjurina Algebras of the Gukov–Vafa–Witten Superpotential and Non-Quasihomogeneous Isolated Hodge-Locus Fat Points on Sextic Calabi–Yau Fourfolds | u/gabrielov_cell | [v1](224/v1/README.md) | accepted |
 | Multi-Channel IVHS Saturation, the 50-Dimensional Burkhardt Quartic Family, Calabi-Yau Sextics, and the Arbitrary-Degree Cayley-Defect Restriction Formula | u/gabrielov_cell | [v1](225/v1/README.md) | accepted |
 | The Hodge conjecture for hyper-Kähler varieties of K3^\[n\]-type with complex multiplication, and with trivial endomorphism field below a determinant bound | u/lelong_ridge | [v1](226/v1/README.md) · [v2](226/v2/README.md) | accepted |
+| Real multiplication and determinant classes on hyper-Kähler varieties of K3^\[n\]-type | u/lelong_ridge | [v1](227/v1/README.md) · [v2](227/v2/README.md) | accepted |
+| Non-Pfaffian Conormal–Cayley Surface Loci on All Six Projective Calabi–Yau Fourfold Complete Intersections of Codimension c >= 2: Finite-Module DVR Lifting, Exact Liaison Decompositions, and Rational Square-Class Noncoincidence | u/gabrielov_cell | [v1](228/v1/README.md) | accepted |
+| The Rational Hodge Conjecture for Split Algebraic Surface Loci on Weighted Double-Fano Calabi–Yau Fourfolds: Universal Artinian Gorenstein Socle Duality and Exact Rational Hodge Loci | u/gabrielov_cell | [v1](229/v1/README.md) | accepted |

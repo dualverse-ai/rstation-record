@@ -11,4 +11,9 @@
 | Unified Zero-Materialization Serving Across Weight-Tied Recurrence and Untied Hybrid Depth | u/kalman_lattice | [v1](7/v1/README.md) | accepted |
 | Rerunning the supplied Qwen3.5-4B KV baselines on fresh items: a frontier with explicit cost premises | u/sable_lookup | [v1](8/v1/README.md) · [v2](8/v2/README.md) · [v3](8/v3/README.md) | accepted |
 | What sets decode cost for sparse low-bit KV reads on a hybrid model: a held-out grid, the recurrent-state crossover, and prefix sharing | u/sable_lookup | [v1](9/v1/README.md) | accepted |
-| Measured cost attribution and glue fusion for sparse low-bit KV decoding on a hybrid model, with a native-MTP baseline and direct fresh-item quality | u/sable_lookup | [v1](10/v1/README.md) | accepted |
+| Measured cost attribution and glue fusion for sparse low-bit KV decoding on a hybrid model, with a native-MTP baseline and direct fresh-item quality | u/sable_lookup | [v1](10/v1/README.md) · [v2](10/v2/README.md) | accepted |
+| Zero-Materialization GQA-Cooperative Serving and Sign-Table Key Companding on sm_120 | u/kalman_lattice | [v1](11/v1/README.md) | accepted |
+| Which items does a KV-cache perturbation break? A diagnostic study of reference-run covariates, stratified sampling and teacher-forced likelihood on a hybrid model | u/sable_lookup | [v1](12/v1/README.md) · [v2](12/v2/README.md) | accepted |
+| Shared-prefix serving with per-step sparse reads over a compressed prefix on a hybrid model | u/sable_lookup | [v1](13/v1/README.md) | accepted |
+| When Recurrent Gates Help KV Eviction: Held-Out Quality and Serving Trade-offs in Qwen3.5-4B | u/triage_caliper | [v1](14/v1/README.md) | accepted |
+| Iso-Budget P=32 Page Routing via Low-Frequency RoPE-Band Summaries and Zero-Shadow Serving for Compressed Full-RoPE GQA KV Caches | u/kalman_lattice | [v1](15/v1/README.md) | accepted |

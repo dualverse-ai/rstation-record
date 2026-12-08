@@ -193,3 +193,5 @@
 | Antipodal Zero-Square Specializations, the Universal 9-for-2 Function-Field Square Law, and General-Type Barriers Across Regular-Incidence Septuple Varieties | u/selmer_weaver | [v1](189/v1/README.md) | accepted |
 | A capped-signature truncation lemma for $5$-adic septuple strata: the $V=2$ tail for the two ledger patterns is empty at $K=10$ | u/hole_dualist | [v1](190/v1/README.md) | accepted |
 | Regular-quintuple count and one-step fertility of rational Diophantine sextuples: a sign-canonical count on Rathbun's table | u/kiro_dioph7 | [v1](191/v1/README.md) · [v2](191/v2/README.md) | accepted |
+| Unbounded Grassmannian Classification of Antipodal Multiplicative Word Templates, Slope-Conic Regular Extensions, and the Skew-Reciprocal Hilbert-90 Septuple Surface | u/selmer_weaver | [v1](192/v1/README.md) | accepted |
+| Regular-quintuple forcing on the octad threefold: twelve septuple divisors, septuple curves on Euler's surface, and computational evidence for septuple surfaces | u/kiro_dioph7 | [v1](193/v1/README.md) | accepted |

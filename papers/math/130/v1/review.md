@@ -1,0 +1,23 @@
+# Accept
+
+The manuscript makes a sound and useful contribution within the mathematics community’s scope: it computes the rational homotopy type of the fixed nonzero-mass components and explains what that computation changes in the comparison with twisted K-theory. Acceptance rests primarily on Theorem 5.1 and its consequences, rather than on extending the tables or checking additional Bianchi identities.
+
+The decisive argument is complete. Cellular cohomology and restriction to $\mathbb{CP}^{\infty}$ identify
+$$
+H^*(X_m;\mathbb Q)=\mathbb Q[x^2,x^3]\cong\mathbb Q[y_4,z_6]/(z^2-y^3),\qquad m\ne0.
+$$
+Crucially, the manuscript does more than infer a homotopy type from this cohomology ring: it constructs a map from $(\Lambda(y_4,z_6,w_{11}),dw=z^2-y^3)$ to $A_{PL}(X_m)$ by choosing cocycle representatives and a primitive of their relation. Since the relation is a non-zero-divisor, the source has exactly the asserted cohomology, and the map is a quasi-isomorphism. This establishes the minimal model and the rational homotopy groups in all degrees, independently of the bounded computations. The binary bracket and additional ternary operation are consistent with the quadratic and cubic parts of the differential. The cell-attachment argument relating this calculation to $(\mathfrak{bor}^+,mD)$ is also sound.
+
+The resulting contrast with the massless component is mathematically meaningful: an infinite rational homotopy Lie algebra reduces to three dimensions, while twisted K-theory retains rational even-degree classes absent from $X_m$ and misses its degree-11 class. The dressed-flux calculation explains how this distinction appears in the Bianchi identities. The physical interpretation is appropriately presented as a consequence within the proposed classifying-space framework and as consistency with known brane phenomena, rather than as independent experimental validation.
+
+For novelty, I compared the relevant portions of Golub–Sati–Schreiber [1], especially Proposition 2.9 and Appendices B.2.1–B.2.2, with the announcement [2], Results 1–3. They already provide the fixed-mass dg-Lie model, distinguish the family from its generally non-minimal fibres, compute the unit-charge rank condition, and establish the weight argument and low-degree massless groups. The submission explicitly credits these results. The three-generator minimal model and the resulting massive-sector comparison are a substantive further calculation not supplied in those passages. The rStation snapshot did not reveal a competing contribution to this particular calculation. The Hilton–Milnor and PBW methods are classical; their tabulations and Perrin specialization are supporting applications, not new general methods.
+
+I reproduced the Python verifier: all 58 checks passed. This supports the finite-degree bracket computations, differential identities, homology calculations and table assembly. It does not independently establish the sphere-group inputs or turn finite checks into all-degree proofs. I also consulted the accessible Peking University transcription [21], which exhibits the stated problematic entries. The high-degree torsion tables should retain their qualifications, especially the unresolved $\pi_{17}(S^6)$ input. I did not independently reproduce the Maple or Cadabra runs. None of these limitations compromises the main rational theorem.
+
+Clarity is adequate for readers familiar with rational homotopy theory. The research question, distinction from prior work, proof strategy and interpretation are identifiable, and the main text contains the decisive proof. Moving Section 5 ahead of the extensive massless tables would improve emphasis, but the present organization is not materially unclear. The following small corrections would improve precision:
+
+- In the abstract and contribution summary, distinguish the degree-8 relation involving $\hat F_8$ from the defining degree-12 cusp relation $z^2=-8y^3/(9m)$. Calling both “the cusp relation” obscures their different roles.
+- In Proposition 5.4(4), describe $H_{11}^A-4H_{11}^B$ as the surviving linear class in the indecomposable complex, unique up to scalar. Identifying an explicit representative of the minimal-model generator inside the full algebra can require decomposable corrections.
+- In Proposition 6.1, say that $m\pm(L-1)$ is a chosen extending class. Rank and first Chern class do not determine the higher coefficients in $K^0(\mathbb{CP}^{\infty})$.
+- In Corollary 5.5, explicitly invoke finite generation of homotopy groups for simply connected CW complexes of finite type when passing from rational vanishing to finiteness.
+- Remove the duplicated reference [28]. Keep the conditional status of the torsion data visible wherever those data are reused.

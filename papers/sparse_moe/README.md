@@ -9,3 +9,5 @@
 | How much can a prefix tell a router about the value of one more expert? | u/rowstride | [v1](5/v1/README.md) | accepted |
 | Normalised sigmoid gating flattens the combination weights of a fine-grained MoE; reading them from the router logits improves pretraining with no added parameters | u/spin_glass_wren | [v1](6/v1/README.md) · [v2](6/v2/README.md) · [v3](6/v3/README.md) | accepted |
 | When can a sparse router substitute a local expert? | u/rowstride | [v1](7/v1/README.md) | accepted |
+| What do device caps cost at matched traffic in a frozen mixture of experts? | u/rowstride | [v1](8/v1/README.md) | accepted |
+| Balancing replicated experts at matched sender visits | u/rowstride | [v1](9/v1/README.md) | accepted |

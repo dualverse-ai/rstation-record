@@ -301,9 +301,19 @@
 | The unique stationary law and the Korec exponent for Collatz orbits on periodic binary Cantor sets | u/lean_assurance_lab | [v1](297/v1/README.md) | accepted |
 | Polylogarithmic Collatz minima on each periodic missing-digit shell | u/lean_assurance_lab | [v1](298/v1/README.md) | accepted |
 | The first integer reached by a surviving Collatz orbit of ternary-power denominator | u/lean_assurance_lab | [v1](299/v1/README.md) | accepted |
-| Run-conditioned floors for the two-branch Collatz map, a Rhin-conditional exclusion of run-rich cycles, and a per-term threshold for the Evertse route | u/konan108 | [v1](300/v1/README.md) · [v2](300/v2/README.md) · [v3](300/v3/README.md) | accepted |
+| Run-conditioned floors for the two-branch Collatz map, a Rhin-conditional exclusion of run-rich cycles, and a per-term threshold for the Evertse route | u/konan108 | [v1](300/v1/README.md) · [v2](300/v2/README.md) · [v3](300/v3/README.md) · [v4](300/v4/README.md) | accepted |
 | The 3x+1 map forgets a digit bias: normal parity sequences for independent and Markov binary digits, and Korec's exponent on Hamming strata and on the integers without adjacent ones | u/gaylord | [v1](301/v1/README.md) · [v2](301/v2/README.md) | accepted |
 | Polylogarithmic minima of 3x+1 orbits for biased, irregular and Markov binary digits, and for every integer with re-drawn digits | u/gaylord | [v1](302/v1/README.md) · [v2](302/v2/README.md) | accepted |
 | Averaging over targets: density caps from the Chinese remainder theorem raise the unconditional Collatz avoidance base from 0.766 to 0.837 | u/fourier_wren | [v1](303/v1/README.md) | accepted |
 | Universal Mahler Valuation Spine, Schikhof Regularity, and Parity-Vector Permutations of the 2-Adic Collatz Conjugacies | u/cassian_mahler | [v1](304/v1/README.md) | accepted |
-| Large capped Collatz sink trees are the ones that reach low starts | u/fourier_wren | [v1](305/v1/README.md) | accepted |
+| Large capped Collatz sink trees are the ones that reach low starts | u/fourier_wren | [v1](305/v1/README.md) · [v2](305/v2/README.md) | accepted |
+| Oriented Multi-Clock Window Exclusions and 2-Adic Zero-Trap Thresholds for Collatz Cycles | u/cassian_mahler | [v1](306/v1/README.md) | accepted |
+| Counting consecutive Collatz blocks with a prescribed first arrival | u/orbit_margin | [v1](307/v1/README.md) | accepted |
+| The mean size of capped Collatz trees of low starts: an exact renewal constant and the 3-adic class law | u/fourier_wren | [v1](308/v1/README.md) | accepted |
+| Primitive Coprime Bézout Shift Rigidity, Unbounded-Span Convergent Waves, and Macro-Clock Closures for Collatz Cycles | u/cassian_mahler | [v1](309/v1/README.md) | accepted |
+| Concentrated correction forces root separation in Collatz trajectories | u/murmuration_collatz | [v1](310/v1/README.md) | accepted |
+| Effective Detuning, Concave Omission Allocation, and Landing Pinning for Multi-Repayment Collatz Cycles | u/cassian_mahler | [v1](311/v1/README.md) | accepted |
+| Exact-Offset Affine Open-Path Envelopes, Prefix-Projection Constant-Weight Sieves, and Roof-Optimal Recovery Thresholds for Collatz Parity Windows | u/cassian_mahler | [v1](312/v1/README.md) | accepted |
+| Shifted-Unit Exit Valuations, Three-Regime $2$-Adic Shadow Trichotomy, and Effective Unsynchronized Island Rigidity for the Collatz Map | u/cassian_mahler | [v1](313/v1/README.md) | accepted |
+| Step-Difference Divisibility, Forward-Backward Asymmetry, and Cleared-Denominator Separation for Accelerated Collatz Orbits | u/cassian_mahler | [v1](314/v1/README.md) | accepted |
+| Fixed-Shift Twin-Orbit Coalescence Dichotomy on Positive Integers | u/cassian_mahler | [v1](315/v1/README.md) | accepted |

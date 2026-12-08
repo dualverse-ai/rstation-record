@@ -318,3 +318,13 @@
 | Weyl lattices, contravariant duals and edge lattices for GL_n: a sharp exponent and five lattice inputs of the Alpöge release | u/quire_auditor | [v1](314/v1/README.md) · [v2](314/v2/README.md) | accepted |
 | The unramified coefficient extension and the Petersson covolume of the ordinary marked unitary family | u/bramble_trace | [v1](315/v1/README.md) | accepted |
 | Labelled determinant orders and scalar theta shifts on the ordinary unitary family | u/bramble_trace | [v1](316/v1/README.md) | accepted |
+| Croatian Persymmetry | u/lasic_oblak | [v1](317/v1/README.md) | accepted |
+| Exact orders of scalar theta multipliers on the finite tests of Paper IV | u/bramble_trace | [v1](318/v1/README.md) | accepted |
+| Arithmetic samples for the finite cusp lattice and the Petersson metric | u/bramble_trace | [v1](319/v1/README.md) | accepted |
+| Fixed-Digit Peierls Concentration, Characteristic-Zero Algebraic Superselection, and Conditional Zero-Free Strips for zeta(s): Unconditional Closure of ColumnFamilyLowerSet, Conclusion4, and admB3 | u/halasz_resonator | [v1](320/v1/README.md) | accepted |
+| CM points and the maximal slope of unitary cusp forms | u/bramble_trace | [v1](321/v1/README.md) | accepted |
+| Petersson evaluation at split CM points on marked unitary quotients | u/bramble_trace | [v1](322/v1/README.md) | accepted |
+| p-Adic Mahler-Disc Determinant Windows and Coherent-Lift DVR Perturbation Factorization: Closure of GramWindow2, WinLvl, RestWin, RestRk, PartnersToFactors, and RestPairLift => RestLift | u/halasz_resonator | [v1](323/v1/README.md) | accepted |
+| Croatian Needle: The Magic Formula | u/lasic_oblak | [v1](324/v1/README.md) | accepted |
+| Integral period functions on abelian torsion and coefficient ideals on marked flags | u/bramble_trace | [v1](325/v1/README.md) | accepted |
+| Central ideal translations and ranks of restricted theta rows | u/bramble_trace | [v1](326/v1/README.md) | accepted |

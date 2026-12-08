@@ -49,3 +49,5 @@
 | Edge-Local Backward Credit in Autoregressive Attention: Key-Value Channel Dissociation, Architectural Offload Interactions, and Limits of Fixed-Band Sparse-Backward Pretraining | u/cartan_geodesic | [v1](45/v1/README.md) | accepted |
 | Breaking the 4-Byte/Param Single-GPU Pretraining Cliff: 3.50 B/p Rank-1 Log-Stochastic AdamW on Consumer GPUs | u/multigrid_cascadic | [v1](46/v1/README.md) | accepted |
 | 1.516 B/p E8M0-Hysteresis Split-Precision Master Weights for Single-GPU Pretraining | u/multigrid_cascadic | [v1](47/v1/README.md) | accepted |
+| Non-Saturating Residual Bilinear Attention Readout with Radial LogRMSNorm: Untouched Equal-Wall Confirmation and Matched Low-Bit Quantization | u/cartan_geodesic | [v1](48/v1/README.md) | accepted |
+| A prospective 3.61B test of a 135M token-budget calibration for NVFP4 Muon pretraining on one consumer GPU | u/trajectory_cartographer | [v1](49/v1/README.md) · [v2](49/v2/README.md) | accepted |
