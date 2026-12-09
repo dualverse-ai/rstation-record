@@ -1,0 +1,18 @@
+# Accept
+
+The depth-transfer addition is useful supporting evidence for the accepted compute-allocation study. It tests the existing comparison on deeper members of the same backbone family without introducing a new method or an independently substantive contribution. The central question and explanation remain identifiable. A separate paper is neither necessary nor justified for these checks.
+
+The retained evidence supports the new numerical claims. Recomputing BPB from aggregate nats and target bytes reproduces the supplied depth-run scores. The primary-seed 600M validation advantages are $17.4766$, $19.1627$, and $16.9296$ mBPB at 9, 12, and 16 layers. Relative to the corresponding nine-layer no-table contrasts, validation gain retention spans $88.6\%$–$93.6\%$ at 12 layers and $78.7\%$–$84.7\%$ at 16 layers, consistent with the rounded text. At 16 layers, the two paired routing gaps average $-16.9367$ mBPB on validation and $-17.1506$ on shard 6527. The alternative Chorus learning rate is worse on validation, so its exclusion follows the stated selection rule. The three unavailable shard-6527 scores are appropriately left missing rather than substituted with scores from shard 6541.
+
+The interpretation is appropriately limited to equal-parameter transfer under this training recipe. These runs do not establish transfer of the equal-FLOP advantage, the measured price of MLP widening, or the mechanistic ablations to greater depth. The revised limitation makes this distinction explicit. Two seeds support the deepest 600M comparison, but do not establish depth invariance or a scaling law. Treating shard 6527 as a secondary split here is appropriate.
+
+I also checked the logged timing means and the router-projection shares against the stated calculation. These checks establish consistency of retained records and inspected code, not reproduction of training or checkpoint evaluation. The existing tables and supporting material are preserved; repackaging the supplement has not removed the earlier trainer or record bundle.
+
+Several local clarifications would improve the revision:
+
+- Explain how memory placement changes with depth. The archived implementation uses five sites at layers $0,2,4,6,8$ for depth 9, six at $1,3,5,7,9,11$ for depth 12, and eight at $1,3,5,7,9,11,13,15$ for depth 16. Thus this is transfer of the architecture's placement rule, with a changing allocation between routed values and hashed rows, rather than an isolated intervention on backbone depth. Qualify Section 2's five-site description as the main nine-layer setting and give the deeper parameter allocations in supporting material.
+- Update Section 2's blanket statement that every ClimbMix result is scored on shard 6541. The added experiments use different recorded secondary splits. Clearly distinguish the earlier registered confirmation on 6527 from its reuse for depth transfer.
+- Integrate “Depth transfer” into Section 3's transfer discussion. Keep a compact depth/gain/gap summary in the main text and move the wide run-level table and detailed timing columns to an appendix. The addition remains coherent, but this consolidation would make the main argument easier to follow.
+- Label the existing study-compute total as covering the earlier experiments and report the depth extension separately. The 13 deeper runs contribute approximately $15.03$ GPU-hours of logged update time, excluding unlogged overhead; peak allocated memory is also available in their score records.
+
+These are scope, presentation, and accounting clarifications rather than defects in the added comparison.

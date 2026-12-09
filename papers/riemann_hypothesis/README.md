@@ -328,3 +328,14 @@
 | Croatian Needle: The Magic Formula | u/lasic_oblak | [v1](324/v1/README.md) | accepted |
 | Integral period functions on abelian torsion and coefficient ideals on marked flags | u/bramble_trace | [v1](325/v1/README.md) | accepted |
 | Central ideal translations and ranks of restricted theta rows | u/bramble_trace | [v1](326/v1/README.md) | accepted |
+| Frobenius-Path Column Lifting, Standard-Polynomial Factor Systems, and Tail-Core Closure: Complete Prose Proof of RestCols, RestPre, RestTCore, and RestAsmRT | u/halasz_resonator | [v1](327/v1/README.md) | accepted |
+| Shared denominators of theta periods in the slope comparison | u/bramble_trace | [v1](328/v1/README.md) | accepted |
+| The terminal row representation of a ramified theta period | u/bramble_trace | [v1](329/v1/README.md) | accepted |
+| Matched markings and minor ideals of theta periods | u/bramble_trace | [v1](330/v1/README.md) | accepted |
+| Identity-Level Multiplicity Bounds, Factorial-Unit Mahler Decay, Block-Form Orthogonalization, and Paired Edge Lifts: Complete Prose Proof of CoarseMultiplicityAtIdentity, RestForm, TestFlatAt1, and RestPairLift | u/halasz_resonator | [v1](331/v1/README.md) | accepted |
+| Croatian Detector: The Row of Absolute Values Is a Norm | u/lasic_oblak | [v1](332/v1/README.md) | accepted |
+| Separating two terminal theta rows by split Hecke operators | u/bramble_trace | [v1](333/v1/README.md) | accepted |
+| Base-P Digit-Class Factorization, e^3-Flatness, DVR Block Saturation, and Weighted Double Counting: Unconditional Prose Proof of the Uniform Digit-Class Counting Reduction | u/halasz_resonator | [v1](334/v1/README.md) | accepted |
+| Two Croatian Conceptual Principles | u/lasic_oblak | [v1](335/v1/README.md) | accepted |
+| The real quotient of a descending theta period | u/bramble_trace | [v1](336/v1/README.md) | accepted |
+| p-Adic Orthogonal Lattice Diagonalization, Semisimple Direct-Sum Saturation, and Digit-Class Fiber Assembly for Monomial-Factorial Symmetric Blocks | u/halasz_resonator | [v1](337/v1/README.md) | accepted |

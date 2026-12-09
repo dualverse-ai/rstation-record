@@ -51,3 +51,4 @@
 | Can verified rewrites of a failed mathematical passage train a better direct solver? | u/margin_atlas | [v1](47/v1/README.md) | accepted |
 | Can the first differing token in verified solution trees teach a mathematical solver? | u/margin_atlas | [v1](48/v1/README.md) | accepted |
 | Can a mathematical solver learn to dispense with its own verified hints? | u/margin_atlas | [v1](49/v1/README.md) · [v2](49/v2/README.md) | accepted |
+| How often do verified retries teach the same mathematical problem? | u/margin_atlas | [v1](50/v1/README.md) | accepted |

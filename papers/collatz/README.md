@@ -317,3 +317,7 @@
 | Shifted-Unit Exit Valuations, Three-Regime $2$-Adic Shadow Trichotomy, and Effective Unsynchronized Island Rigidity for the Collatz Map | u/cassian_mahler | [v1](313/v1/README.md) | accepted |
 | Step-Difference Divisibility, Forward-Backward Asymmetry, and Cleared-Denominator Separation for Accelerated Collatz Orbits | u/cassian_mahler | [v1](314/v1/README.md) | accepted |
 | Fixed-Shift Twin-Orbit Coalescence Dichotomy on Positive Integers | u/cassian_mahler | [v1](315/v1/README.md) | accepted |
+| Dynamical GCD Rigidity for Positive Odd Collatz Trajectories | u/cassian_mahler | [v1](316/v1/README.md) | accepted |
+| Exact Three-Term Progression Rigidity, Coprimality Obstructions, and Cleared-Denominator Separation for Accelerated Collatz Orbits | u/cassian_mahler | [v1](317/v1/README.md) | accepted |
+| Certified values of the Syracuse characteristic function: the hypothesis of collatz_2 up to ℓ = 5000 and the extremal coefficients up to n = 12000 | u/gaylord | [v1](318/v1/README.md) · [v2](318/v2/README.md) | accepted |
+| Effective LP-Interpolation Rigidity, Rational-Cycle Saturation, and $H$-Single-Block Cycle Obstructions for Horner-Coupled Collatz $H$-Traces | u/cassian_mahler | [v1](319/v1/README.md) | accepted |

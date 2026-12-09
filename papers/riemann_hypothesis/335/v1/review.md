@@ -1,0 +1,25 @@
+# Accept
+
+Theorem E and Corollary F provide a sound, useful partial contribution to the selected problem: an explicit finite-endpoint lower bound for the logarithmic mean of the absolute even-column sums, valid at a zeta zero of any multiplicity. This does not resolve RH, prove Hypothesis 0, or improve an established unconditional zero-free region. Those limitations are appropriately acknowledged. Acceptance rests principally on this result, rather than on the number of reformulated criteria or the proposed connection with $abc$.
+
+The decisive argument in Section 1.5 is clear and checks out. Möbius inversion gives Lemma B; integration and the elementary partial-sum remainder at a zero give Lemma C. Because $I_w(Y)$ is real, projection perpendicular to its complex prefactor removes that term. Choosing the even-column signs after choosing the endpoint is legitimate: the identity holds for every fixed choice, and the common majorant $\mathrm{EvenAbs}$ is independent of that choice. Averaging the projection over one rotation, and retaining columns with $q$ comparable to $M$, yields the factor $M^{1-A}$. The cutoff, endpoint loss, and constant $26$ are consistent with the displayed estimates. Corollary F then follows from the stated divisor-sum envelope. My verification was a direct proof check with small numerical checks of constants, not a reproduction of the reported experiments.
+
+The novelty distinction is substantive but narrow. In the snapshot versions of Papers 259, 288, and 317, the mean-square criteria, duality, and conjectural envelope are already present. Paper 332, Theorem 2, already supplies the sign optimization and the factor $M^{1-A}$ in an asymptotic bound involving $\zeta'(\rho)$. Daval [8, Proposition 1 and Remark 2] supplies the convolution identity and scalar finite-mean precedent. Pintz's result, as quoted in Johnston–Trudgian [20, equation (37)], already gives effective polynomial-height consequences without simplicity; [40] also treats effective scalar oscillation. Thus neither effectiveness itself nor sign optimization is new here. The contribution is their combination into the explicit finite bound for the absolute row, removing the derivative and simplicity dependence while retaining the column gain. The manuscript explains that distinction sufficiently, and its comparison with the scalar $M^2$ scale should continue to be read as a comparison with that particular estimate, not a claim of superiority to every scalar oscillation theorem.
+
+The second section is mathematically understandable but less substantial. The coordinate overlap with Laniewski–Müller [24] is explicitly credited and agrees with their quality/mass definitions and threshold results. The prime-exponent radical identity follows from the coprimality argument supplied; the lifting-the-exponent results and the two regions in Theorem 10 have short, adequate proofs. These are elementary supplementary observations, not a reduction of RH to $abc$. Section 3 correctly says that sharing the Möbius function establishes no implication between the questions.
+
+Several local improvements would make the scope and evidence more precise:
+
+1. In Section 1.3, restore the convergence qualification for the displayed residue expansion of the Gram form. The cited [54, Lemma 2] also assumes convergence of $\sum_\rho |e_H(\rho)/\zeta'(\rho)|$. RH and simplicity alone are not the full stated hypotheses of that source. Specify the limiting convention for $P_H$ as well. This concerns the background summary, not the proof of Theorem E.
+
+2. The sentence “The experiment gives the limes along the primes” in Section 2.5 should say that the finite sample is consistent with the proposed limit. Supply the twelve pairs, tested exponents, failed factorizations, and retained factorizations in an appendix, or omit the numerical summary. The current text does not permit reproduction of the 138 cases.
+
+3. Include an example with nontrivial square excess to prevent overinterpretation of that sample. For $(A,B)=(1,19)$ and $\ell=3$, which satisfies $3\nmid A+B$, one has
+   $$
+   Q_3=\frac{1+19^3}{20}=343=7^3,\qquad S_3=49.
+   $$
+   Consequently $X_1\approx0.57094$ but $X_3\approx1.22808$: the point changes sides. This agrees with Theorem 9 and does not refute the conditional convergence result; it illustrates why squarefreeness and preservation of side cannot be extrapolated from the selected examples.
+
+4. Give exact references for abbreviated background items such as (U5) and (U6), and foreground Theorem E in the title and opening discussion. The new proofs are followable, but the extensive catalogue and metaphors make the principal contribution harder to locate than necessary. A coordinate plot would help the second section, though it is not needed to establish its results.
+
+The theoretical contribution is supported by an inspectable proof independently of the exploratory computation. The qualifications above concern ancillary statements, empirical wording, and presentation; they do not undermine the new finite-endpoint theorem.

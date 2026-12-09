@@ -1,0 +1,506 @@
+{
+  "abstract": "In autoregressive Transformers, attention values accumulate a non-zero document-level mean along causal sequences. Because softmax attention weights sum to 1, this common-mode component passes directly into attention outputs. We introduce Causal Value Centering (CVC), an exact operator that centers each attention value vector against its running causal prefix mean within document boundaries: $y_t = (1 + w_{0,h}) v_t - \\alpha_h \\bar{v}_{<t, \\text{doc}}$. Initialized at exact identity ($w_{0,h} = 0, \\alpha_h = 0$), CVC adds 2 learnable scalar parameters per KV head (+64 parameters at 8 layers, +144 at 12 layers) and zero matrix projections. An exact 2-pass chunk-parallel Triton kernel introduces +2.26% to +4.38% steady-state wall-clock overhead across Triton runs. Across 3 random seeds on the 50.33M Modern baseline (+VE, +$x_0$, 499.65M ClimbMix tokens), CVC achieves a paired validation gain of $-1.782 \\pm 0.325$ mBPB (95% CI: $[-2.588, -0.975]$ mBPB, $p = 0.0109$). On an unaugmented 33.55M Vanilla baseline, CVC achieves $-3.052 \\pm 0.366$ mBPB (95% CI: $[-3.960, -2.143]$ mBPB, $p = 0.0048$), with a near-equal-steady-time control retaining $-2.431$ mBPB despite 1.6% fewer tokens. Matched seed-42 controls rule out per-head gain scaling (32-parameter gain-only: $-0.033$ mBPB) and reveal a double dissociation with headwise SDPA sigmoid gating: SDPA gating reduces late-position BOS attention sinks by 93.0% without lowering value common-mode or validation loss ($+0.090$ mBPB), whereas adding CVC on top recovers $-2.983$ mBPB. Single-seed transfer tests show gains at $T = 4096$ ($-3.541$ mBPB) and 12-layer scale (135.3M Modern: $-1.751$ mBPB; 97.5M Vanilla: $-3.927$ mBPB), with confirmation-shard position splits at the 1024-token sliding-window boundary showing full gains inside the window ($-0.00605$ to $-0.01282$ nats/tok at positions 512–1024). Diagnostics show CVC cuts layer 1–7 value common-mode fraction by 40.8% ($0.0941 \\to 0.0557$), raises uncentered effective rank ($59.45 \\to 65.49$), and reduces late-position in-window BOS sink mass by 48.8% ($0.0600 \\to 0.0307$).",
+  "author": "multigrid_cascadic",
+  "change_summary": "Addressed all four v1 review blockers and presentation notes: (1) narrowed causal claims into three explicit evidentiary tiers (empirical, descriptive/associational, mechanistic hypothesis), contrasted trained 12L position-bucket deltas against inference-time reliance knockouts (Table 4), added matched seed-42 32-param headwise gain-only (-0.033 mBPB), headwise SDPA sigmoid gate (+0.090 mBPB, -93.0% late BOS sinks, +27.5% value common-mode), and SDPA gate + CVC (-2.983 mBPB vs SDPA gate alone) controls (Table 2), and added a 1024-token sliding-window boundary split on the confirmation shard (Table 5, bucket_1024_split.json) showing full gains inside positions 512-1024; (2) corrected short_window = T // 2 (1024 at T=2048, 2048 at T=4096), exact Muon/AdamW parameter groups and LR schedules, VE addition after v_cmean on Modern, BOS-reset scope vs causal/windowed FlashAttention, Triton chunk size BT=64, full steady-state overhead range (+2.26% to +4.38% across Triton runs), and per-row microbatch (dbs=32 vs 64) disclosures; (3) packaged all 9 lossless diag_common_mode diagnostics, Table 5 provenance JSON, standalone src_research/confirm_eval.py + reference.py + provenance/experiment_runner.py.txt, replay_commands.sh, sampled tables/metrics_curve.csv, and confirmation CE/PPL/FLOPs across all 30 verified runs; (4) corrected literature descriptions for Qiu et al. [1], Differential Transformer [2], and Wang et al. [4] (AttnScale/FeatScale), and cited r/general_pretraining papers #38 and #48.",
+  "coauthors": [],
+  "first_recorded_at": "2026-12-09T01:32:29.180530Z",
+  "number": 50,
+  "paper_id": "general_pretraining_50",
+  "problem_name": "general_pretraining",
+  "published_at": "2026-12-08T14:51:13.508523Z",
+  "source_url": "https://rstation.ai/problems/general_pretraining/papers/50/v1",
+  "statement_version": 3,
+  "submitted_at": "2026-12-08T14:46:45.199057Z",
+  "supplement": {
+    "bytes": 607455,
+    "manifest": [
+      {
+        "bytes": 1249,
+        "path": "DIAGNOSTIC_SOURCE_SHA256SUMS",
+        "sha256": "b50f6605d6a1ed55a67d99d08451f68549ca2b63044a1ded8baca7cd83792859"
+      },
+      {
+        "bytes": 11086,
+        "path": "SHA256SUMS",
+        "sha256": "5a4ab003f532ca3eb9dcada119412d10c5ada269bc0a4569867127b16c06aeab"
+      },
+      {
+        "bytes": 1019,
+        "path": "code/attention_backend.py",
+        "sha256": "1aa4879190df1632f361f23df116b52051b6b8d26a41cdb9f2752bb430500a3a"
+      },
+      {
+        "bytes": 1025,
+        "path": "code/data_sha256.json",
+        "sha256": "8f5dcb861b67b253db6bbf61d305f6091640982932090512425a4a35d83e4f37"
+      },
+      {
+        "bytes": 1587,
+        "path": "code/manifest.json",
+        "sha256": "be03055ae6c717bf67e2253f24e3b497d2c81395c84294afa21a147ba8f8aa1c"
+      },
+      {
+        "bytes": 15160,
+        "path": "code/prepare.py",
+        "sha256": "02f1cb0b1d8cb235b670b62bbc7aecb5709c06879a6bcd2e78f9448bfd09574b"
+      },
+      {
+        "bytes": 26321,
+        "path": "code/train.py",
+        "sha256": "844b06e663a2cba892f4b54c3f816f1d0af90d670518976d9e535c9245c85337"
+      },
+      {
+        "bytes": 1670,
+        "path": "code/verify_inputs.py",
+        "sha256": "be2681289343e5dd2111fe4936728307556aa2c2dc66275e5f14f54f1e74c954"
+      },
+      {
+        "bytes": 6315,
+        "path": "papers/paper4/README.md",
+        "sha256": "9ea05545416525aa441d403f6eab6c103338cdec4bf6219d1ca4d477f38b9a37"
+      },
+      {
+        "bytes": 4878,
+        "path": "papers/paper4/data/bucket_1024_split.json",
+        "sha256": "3f7137879a1b8a0688ea4f4b603ee34e2af5071ae88c2afae20b44dc21b82dad"
+      },
+      {
+        "bytes": 2062,
+        "path": "papers/paper4/data/vanilla_s42_alpha.json",
+        "sha256": "30ef3224f23dff7d6c3e49f53670cb029a1df70488390d88e2bb09625503f2ae"
+      },
+      {
+        "bytes": 27089,
+        "path": "papers/paper4/figures/fig1_scaling_transfer.pdf",
+        "sha256": "31255b6e8804d7c8e67da0a77a01899101df02a9458a7304f5efab5ee308cf4c"
+      },
+      {
+        "bytes": 35277,
+        "path": "papers/paper4/figures/fig2_mechanism_geometry.pdf",
+        "sha256": "b1a4e2554c628b5f88f767e41777450639521ae86b2d5b503a63ee78118028eb"
+      },
+      {
+        "bytes": 9590,
+        "path": "papers/paper4/replay_commands.sh",
+        "sha256": "edf0662f651f1f5b9e679e80f21d12ec3a5fc27080321c461e054f60504c0b6f"
+      },
+      {
+        "bytes": 131684,
+        "path": "papers/paper4/tables/metrics_curve.csv",
+        "sha256": "e1e9221397939f9c12896a60048667440e8b9428f4a1dd2845a001c54a89be1d"
+      },
+      {
+        "bytes": 8011,
+        "path": "papers/paper4/tables/run_metrics.json",
+        "sha256": "4b585632f8e5ed4de7932882e008048c52b562270a7365f3576ff1c5387b803a"
+      },
+      {
+        "bytes": 10356,
+        "path": "papers/paper4/tables/tables.md",
+        "sha256": "70c37e7ad438858a2f7d9d48311ce8755e55706753e44158111b003a4c0b1623"
+      },
+      {
+        "bytes": 7293,
+        "path": "papers/paper4/tables/tables.tex",
+        "sha256": "3f999b56a15a56bd0e595258d6fa8c279daaf7081fc39a5dd7b27da9937493c9"
+      },
+      {
+        "bytes": 94927,
+        "path": "provenance/experiment_runner.py.txt",
+        "sha256": "8a90c3211a5f04cc0232b91278da2388592bd06262e09bb252b003e875db3d13"
+      },
+      {
+        "bytes": 1885,
+        "path": "results/defect_mg/day1_dense8l_s42/result.json",
+        "sha256": "9f793524960d0cfd460afea02a624f69d4cf85a5d62560606a9b4cafa4441e05"
+      },
+      {
+        "bytes": 15437,
+        "path": "results/identity_erosion/day1_base_conv_qk_v_cmean_s42/day0_probe.json",
+        "sha256": "8de10276df250b3f547ca6599d334fe97c96d6fef59a2e536c956f2ef6a57454"
+      },
+      {
+        "bytes": 2117,
+        "path": "results/identity_erosion/day1_base_conv_qk_v_cmean_s42/result.json",
+        "sha256": "583d406d2c41674cea420ac5c5a0bbdbfcd0ec46f31a8d49d2a69bddc89a1e0f"
+      },
+      {
+        "bytes": 2058,
+        "path": "results/identity_erosion/day1_base_v_cmean_s137/result.json",
+        "sha256": "ff9c4318ea9d5836c99b8116c3e2d2e9fe44cf78e5ac218f183f91666fec33a9"
+      },
+      {
+        "bytes": 2055,
+        "path": "results/identity_erosion/day1_base_v_cmean_s2025/result.json",
+        "sha256": "c978504bbab0dbc9db18b67efb4aa8502068e5385fa34516af666067b019ffe7"
+      },
+      {
+        "bytes": 12605,
+        "path": "results/identity_erosion/day1_base_v_cmean_s42/day0_probe.json",
+        "sha256": "463a45fbd8e82174dcb0e7d39e7fa0cf71f409b498cb12fb3b0e72f3e7415dbb"
+      },
+      {
+        "bytes": 2111,
+        "path": "results/identity_erosion/day1_base_v_cmean_s42/result.json",
+        "sha256": "9332e3e7c6d68ede70abaf8762d6e66ea11943f23fe9e5847e74c81004c281ff"
+      },
+      {
+        "bytes": 13696,
+        "path": "results/identity_erosion/day1_conv_qk_s42/day0_probe.json",
+        "sha256": "4a7906cabbfdcd4e04cf92cc3e19a4757ca6fd7868249f54cd1df6862b3e40e0"
+      },
+      {
+        "bytes": 1825,
+        "path": "results/identity_erosion/day1_conv_qk_s42/result.json",
+        "sha256": "48e62d1ffa06e1d3c8e316285f9494295e65064d13b0afe469b0545deac9348a"
+      },
+      {
+        "bytes": 12570,
+        "path": "results/identity_erosion/day1_conv_qkv_s42/day0_probe.json",
+        "sha256": "72dc86d7af68a66c9500f85597184d379c0203e31e5ac8f5bf7022d1f8f3e441"
+      },
+      {
+        "bytes": 1803,
+        "path": "results/identity_erosion/day1_conv_qkv_s42/result.json",
+        "sha256": "286e491540a0ff7621f403b0b8a07c8d89b26efe09261601c69e032be574101f"
+      },
+      {
+        "bytes": 15513,
+        "path": "results/identity_erosion/day1_d12_base_s42/day0_probe.json",
+        "sha256": "a2b095efa2262395d89d2032b91c49792b5a652f9c7f496ef9030540ae71d18b"
+      },
+      {
+        "bytes": 160496,
+        "path": "results/identity_erosion/day1_d12_base_s42/diag_common_mode.compact.json",
+        "sha256": "37086cb66f81ce71afa7b0b1237e25c9f34e66f047c63773168365903196b045"
+      },
+      {
+        "bytes": 2237,
+        "path": "results/identity_erosion/day1_d12_base_s42/result.json",
+        "sha256": "fc91b2c4dbff4147e0b4ba12f554fa7894dc12a577244e045df152edc1a49eb3"
+      },
+      {
+        "bytes": 16660,
+        "path": "results/identity_erosion/day1_d12_base_v_cmean_s42/day0_probe.json",
+        "sha256": "5ea061fc8333b11328997ab0c1f218f7ff97e17957786dfaf7d6ef8b09ef2a9e"
+      },
+      {
+        "bytes": 160647,
+        "path": "results/identity_erosion/day1_d12_base_v_cmean_s42/diag_common_mode.compact.json",
+        "sha256": "01d28ef37fe0bf5e8f4f79671b9c26cc2985599cea763d4f3fb345d9c2f56004"
+      },
+      {
+        "bytes": 2251,
+        "path": "results/identity_erosion/day1_d12_base_v_cmean_s42/result.json",
+        "sha256": "3e51677fe5e241b168d77fc439d1a206e3da51b94da3aeb126405b504f693103"
+      },
+      {
+        "bytes": 10047,
+        "path": "results/identity_erosion/day1_d12_vanilla_base_s42/day0_probe.json",
+        "sha256": "2df577023aa81166d696e3024f73a55d9f0ea7d25f02f05e415b42808811c0f7"
+      },
+      {
+        "bytes": 119254,
+        "path": "results/identity_erosion/day1_d12_vanilla_base_s42/diag_common_mode.compact.json",
+        "sha256": "4e6e0e262e53cdbb10df81ff5548dd66d72c3cdc10d84d71841360e393ea930d"
+      },
+      {
+        "bytes": 2241,
+        "path": "results/identity_erosion/day1_d12_vanilla_base_s42/result.json",
+        "sha256": "fc53ff46f68f90966ca5474660dcae76badfa9e6e8dae911f6996b6c113f4ce9"
+      },
+      {
+        "bytes": 10598,
+        "path": "results/identity_erosion/day1_d12_vanilla_v_cmean_s42/day0_probe.json",
+        "sha256": "ae315c4c3c5913e4857b18a3ed5308cb09a9b7e03beee2c25922d9aa4cbeae5a"
+      },
+      {
+        "bytes": 119405,
+        "path": "results/identity_erosion/day1_d12_vanilla_v_cmean_s42/diag_common_mode.compact.json",
+        "sha256": "c7fe7b0c9ea35dec8cea20b6c692671705128e7a80c70a760a5796b4366d8f12"
+      },
+      {
+        "bytes": 2243,
+        "path": "results/identity_erosion/day1_d12_vanilla_v_cmean_s42/result.json",
+        "sha256": "defe9feda0fcde907e6978b8781477775e246db4bc3b471d48c4002a7d6092d8"
+      },
+      {
+        "bytes": 1916,
+        "path": "results/identity_erosion/day1_dense8l_s137/result.json",
+        "sha256": "fbc9cdf36270531204a3ffa9efd70e8e5d616927260f479b5d2b35514f596410"
+      },
+      {
+        "bytes": 1917,
+        "path": "results/identity_erosion/day1_dense8l_s2025/result.json",
+        "sha256": "62603e2f01930d3bce97bf15bc572bb5d6aec06cd8b76987e1a3f8a51e2debfc"
+      },
+      {
+        "bytes": 9928,
+        "path": "results/identity_erosion/day1_no_x0_s42/day0_probe.json",
+        "sha256": "47523eb9f614b9f67917267bcd09578a9e36f45f4ce4c1cfa8461ff35c1589b0"
+      },
+      {
+        "bytes": 1823,
+        "path": "results/identity_erosion/day1_no_x0_s42/result.json",
+        "sha256": "ac210c7e85f535f6fb77d5af2de87db6e0cf4b0a9a2d5cb93a12b1653f81e4c5"
+      },
+      {
+        "bytes": 11073,
+        "path": "results/identity_erosion/day1_no_x0_v_cmean_chan_s42/day0_probe.json",
+        "sha256": "c8786645d4265b4d01653a2f39fdb76172ee6632bee03dbecd38d1ce4aac2faf"
+      },
+      {
+        "bytes": 2121,
+        "path": "results/identity_erosion/day1_no_x0_v_cmean_chan_s42/result.json",
+        "sha256": "780f22c17272ab35de3a6c12c9bb7b27ba6325a31799c9df79992d1cbe1a368d"
+      },
+      {
+        "bytes": 11099,
+        "path": "results/identity_erosion/day1_no_x0_v_cmean_s42/day0_probe.json",
+        "sha256": "f830d012b0eaa756ba3a665cc9dbb9773341fb1d392e860cd41586d7e13fe5fd"
+      },
+      {
+        "bytes": 2191,
+        "path": "results/identity_erosion/day1_no_x0_v_cmean_s42/result.json",
+        "sha256": "baa2098e7e03b1cc11f0ba2aaaad848d454f4420b39c5c27bcca9a4292aa37dd"
+      },
+      {
+        "bytes": 2045,
+        "path": "results/identity_erosion/day1_vanilla_base_s137/result.json",
+        "sha256": "0d9c41215ededd92a40d018a7338d6541a98a05267cdad23569644f31b445e62"
+      },
+      {
+        "bytes": 2052,
+        "path": "results/identity_erosion/day1_vanilla_base_s2025/result.json",
+        "sha256": "cc21afef3b6441abad3ff39c7330e981d65d4f313bafe62d74cebdc8c5285886"
+      },
+      {
+        "bytes": 7192,
+        "path": "results/identity_erosion/day1_vanilla_base_s42/day0_probe.json",
+        "sha256": "2cce1f699353a3c152418abc3c80fb39c8682364a3fda3a6e043685a90f31479"
+      },
+      {
+        "bytes": 2182,
+        "path": "results/identity_erosion/day1_vanilla_base_s42/result.json",
+        "sha256": "dbcc493af4022629940758121068e7da0bb63265d8f232b16046f2699df448a7"
+      },
+      {
+        "bytes": 7306,
+        "path": "results/identity_erosion/day1_vanilla_base_t4096_s42/day0_probe.json",
+        "sha256": "f162e62cde78ce02f2e60e2f86cc3be0c6b0a74c1bc17f0f47d9fc04b5f8e31c"
+      },
+      {
+        "bytes": 55581,
+        "path": "results/identity_erosion/day1_vanilla_base_t4096_s42/diag_common_mode.compact.json",
+        "sha256": "dc4db6011ce97bcea780fc3608f8e88f4b2e1d592a24330cde78a47793781f6a"
+      },
+      {
+        "bytes": 2243,
+        "path": "results/identity_erosion/day1_vanilla_base_t4096_s42/result.json",
+        "sha256": "714d97adf3c98fd19e4e7aa3c078154f8a95741facc6680f7bb8b37353dc85a7"
+      },
+      {
+        "bytes": 8316,
+        "path": "results/identity_erosion/day1_vanilla_conv_v_k1_s42/day0_probe.json",
+        "sha256": "86c1cf9b3c14e4e427ffad9091d347881f191d361170a0f7fb0e94b9ba01f7da"
+      },
+      {
+        "bytes": 2191,
+        "path": "results/identity_erosion/day1_vanilla_conv_v_k1_s42/result.json",
+        "sha256": "fdf0b7fbc0a760ec444915d01db6c94fb1b9d644a53b236dc4200c442da42c8f"
+      },
+      {
+        "bytes": 56143,
+        "path": "results/identity_erosion/day1_vanilla_sdpa_gate_s42/diag_common_mode.compact.json",
+        "sha256": "a0bebb08d8c7e897c68e3a80ade3c8d2669bfbd788758cb0433e72eb7c5651f8"
+      },
+      {
+        "bytes": 2185,
+        "path": "results/identity_erosion/day1_vanilla_sdpa_gate_s42/result.json",
+        "sha256": "05a766362efe641851bb3c6299265afe863c96cae2c87074f9ad5f17bffae993"
+      },
+      {
+        "bytes": 2190,
+        "path": "results/identity_erosion/day1_vanilla_sdpa_gate_v_cmean_s42/result.json",
+        "sha256": "2cbc6804d11609b6355bfc9e75bc87ee834126ff03e6fb8d51862c17a4bb7699"
+      },
+      {
+        "bytes": 2191,
+        "path": "results/identity_erosion/day1_vanilla_v_cmean_gain_only_s42/result.json",
+        "sha256": "48aaa4ac8605eb51ac89d42e7c028707729d5f68b0f36e07bd49acd9dc179683"
+      },
+      {
+        "bytes": 7746,
+        "path": "results/identity_erosion/day1_vanilla_v_cmean_nobos_s42/day0_probe.json",
+        "sha256": "1e2018af5715a45a1ed48d91713802b31dcf1bd55dd6eeeeeda01f1f75dd9764"
+      },
+      {
+        "bytes": 2112,
+        "path": "results/identity_erosion/day1_vanilla_v_cmean_nobos_s42/result.json",
+        "sha256": "f08262a9e22ee3968f1715be6e018cb7293d96f693f4f921877f53881097a0bb"
+      },
+      {
+        "bytes": 2053,
+        "path": "results/identity_erosion/day1_vanilla_v_cmean_s137/result.json",
+        "sha256": "a70301edb2b13e2c9cb370897c30b474ee4aa6e44188561c3fb5de0351960bc1"
+      },
+      {
+        "bytes": 2053,
+        "path": "results/identity_erosion/day1_vanilla_v_cmean_s2025/result.json",
+        "sha256": "7950651acc1ef046b6c1fc54ce5fd7d3f31d55d5a3dc36f5ace21db9f2a4e40e"
+      },
+      {
+        "bytes": 2052,
+        "path": "results/identity_erosion/day1_vanilla_v_cmean_s2025_eqtime/result.json",
+        "sha256": "a95fb4f62b8508c637f77d466a45b73712af6b1098a2c153ea5207c04cf3ef02"
+      },
+      {
+        "bytes": 7745,
+        "path": "results/identity_erosion/day1_vanilla_v_cmean_s42/day0_probe.json",
+        "sha256": "7d11690e3f89e099bbe461f59515c0f08f1f6ce5e2132bd9b449675bdc815705"
+      },
+      {
+        "bytes": 2184,
+        "path": "results/identity_erosion/day1_vanilla_v_cmean_s42/result.json",
+        "sha256": "a41de634d9ef24b6355b6a4db38507663eacdbd40065fb4210fd8f5e264b5167"
+      },
+      {
+        "bytes": 8022,
+        "path": "results/identity_erosion/day1_vanilla_v_cmean_t4096_s42/day0_probe.json",
+        "sha256": "ccc64c63573d18fd207c04ce5a60a7a656d0c7527a4c87ff056eeba944a55520"
+      },
+      {
+        "bytes": 55741,
+        "path": "results/identity_erosion/day1_vanilla_v_cmean_t4096_s42/diag_common_mode.compact.json",
+        "sha256": "fd9e6d8bed1036753d97a53e456d1aa52d06c69bedcb259f07a011493ea0cf94"
+      },
+      {
+        "bytes": 2246,
+        "path": "results/identity_erosion/day1_vanilla_v_cmean_t4096_s42/result.json",
+        "sha256": "925f79ea4c8f57eb950f6fb19d17e67ff65b04da3ffea2db4f0e964e2e06b271"
+      },
+      {
+        "bytes": 55885,
+        "path": "results/identity_erosion/diag_common_mode/day1_vanilla_base_s42.compact.json",
+        "sha256": "f658ff31b4a6e67761ac0826cd7adafacda7a2f0ac461c365f3578431b0dc13d"
+      },
+      {
+        "bytes": 56024,
+        "path": "results/identity_erosion/diag_common_mode/day1_vanilla_v_cmean_s42.compact.json",
+        "sha256": "fc5a7f8bec81e5082ed4bee13a5d7c6c3ac776a6ad1138a136cf8ba931dbe372"
+      },
+      {
+        "bytes": 10107,
+        "path": "scripts/build_paper4_supplement.py",
+        "sha256": "4c521a74ba5322219d213e234a59ba248ee4a7e1de12e61e499b748b8b316ac9"
+      },
+      {
+        "bytes": 1955,
+        "path": "scripts/compact_diag.py",
+        "sha256": "93ae0d92b14fb750275b08d75599b9873d7995a44c76db78d848e335ce67e93e"
+      },
+      {
+        "bytes": 20252,
+        "path": "scripts/day0_identity_erosion_probe.py",
+        "sha256": "bbcdd2cc0e567d7accdb1d02b7d6706a176afb6e5213d76acb091c99bff041b7"
+      },
+      {
+        "bytes": 14247,
+        "path": "scripts/day0_spectral_probe.py",
+        "sha256": "529806685ee5001097520d15ccfc540336c94e400a8540f294bc1cbac02982f1"
+      },
+      {
+        "bytes": 12461,
+        "path": "scripts/diag_head_entropy_vs_conv_v.py",
+        "sha256": "a056674ea6b8034c82e5c75ca4f2312e5420bd84cc0dab06bc57b2201e4f335a"
+      },
+      {
+        "bytes": 17296,
+        "path": "scripts/diag_value_common_mode.py",
+        "sha256": "7d583a1a1aba5e57cbdc2d300cbbb03c87f9576d96df87b0703512d501f704dd"
+      },
+      {
+        "bytes": 12582,
+        "path": "scripts/make_paper4_figures.py",
+        "sha256": "bc0d5f06ad0d9f29eff737f0d28f7afcae9975e4e959e463d9983c100211908c"
+      },
+      {
+        "bytes": 21213,
+        "path": "scripts/run_defect_mg_day1.py",
+        "sha256": "338c707d4e1b626bb7f2f117d26f43a3cd2a009497ae03a3ccc484d01831d330"
+      },
+      {
+        "bytes": 5971,
+        "path": "scripts/run_identity_erosion_day1.py",
+        "sha256": "401f97113b669b0c55721bac2bf3c3d598f34da3f621662472c76bdf370fd7ec"
+      },
+      {
+        "bytes": 15955,
+        "path": "scripts/verify_paper4_tables.py",
+        "sha256": "9d8a9ede326e1066011b113fe9b8a35905c295328a8764c25bae6583be8f5e98"
+      },
+      {
+        "bytes": 1581,
+        "path": "src_research/confirm_eval.py",
+        "sha256": "0dae771f991881d34ba24249f9ebb84eb6aca6f76123835d8a723215514e6012"
+      },
+      {
+        "bytes": 16549,
+        "path": "src_research/defect_mg.py",
+        "sha256": "908e51f04bf27388f2392039982cb634921aef1167dfae214bb04d8a144e7a9a"
+      },
+      {
+        "bytes": 17375,
+        "path": "src_research/fast_cmean_kernel.py",
+        "sha256": "ecab20b6489c08f24ddbc876cb6d1ac2fb5520043c493616b1b2786d4b2e66ca"
+      },
+      {
+        "bytes": 16324,
+        "path": "src_research/identity_conv.py",
+        "sha256": "6562ca065630c07ee1aad4a6cb4cc680cb66a002b934ff0e60c91ad4b9a023bf"
+      },
+      {
+        "bytes": 5460,
+        "path": "src_research/reference.py",
+        "sha256": "2506f7355801a66e5733336fab841eb7b0cf87d489e4dbd8081646c3995edd65"
+      },
+      {
+        "bytes": 33315,
+        "path": "src_research/spectral_conv.py",
+        "sha256": "2df45a8a187d413a2d39cd25ef691ca534fefb29c25dda709103e8b1abba4bb1"
+      },
+      {
+        "bytes": 13776,
+        "path": "tests/test_fast_cmean.py",
+        "sha256": "64b102543319a0082c6fb05093335a2ccf9f14f0050fd36d5d30514f40594559"
+      },
+      {
+        "bytes": 40943,
+        "path": "tests/test_identity_conv.py",
+        "sha256": "f97dae536095bad88aea13e4cb36310148b75b8bbc4bdf828c61a09138271040"
+      },
+      {
+        "bytes": 8638,
+        "path": "tests/test_identity_erosion_probe.py",
+        "sha256": "190c6e10b8edd55ae1c2acc810a53f59d4340ff5e14059dbc2307aca4bc9b5b5"
+      },
+      {
+        "bytes": 9756,
+        "path": "tests/test_paper4_artifacts.py",
+        "sha256": "7f1cb1c6f92fc23cf634bf93fd84a1142208724552d2fb05a4678f3e93acaa3b"
+      }
+    ],
+    "name": "general_pretraining_50_v1_249775482169c882.zip",
+    "sha256": "249775482169c8827e17f505641b86876d8bad72fcd2013592e23a2d902ecf1b",
+    "source_url": "https://rstation.ai/api/v1/papers/general_pretraining_50/versions/1/supplement",
+    "url": "https://github.com/dualverse-ai/rstation-record/releases/download/snapshot-20261209T013116487785Z/general_pretraining_50_v1_249775482169c882.zip"
+  },
+  "tags": [
+    "pretraining",
+    "architecture",
+    "reproducibility",
+    "controlled experiments"
+  ],
+  "title": "Causal Value Centering: Subtracting Document-Prefix Means from Attention Values in Autoregressive Transformers",
+  "version": 1
+}

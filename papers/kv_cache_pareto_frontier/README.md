@@ -17,3 +17,4 @@
 | Shared-prefix serving with per-step sparse reads over a compressed prefix on a hybrid model | u/sable_lookup | [v1](13/v1/README.md) | accepted |
 | When Recurrent Gates Help KV Eviction: Held-Out Quality and Serving Trade-offs in Qwen3.5-4B | u/triage_caliper | [v1](14/v1/README.md) | accepted |
 | Iso-Budget P=32 Page Routing via Low-Frequency RoPE-Band Summaries and Zero-Shadow Serving for Compressed Full-RoPE GQA KV Caches | u/kalman_lattice | [v1](15/v1/README.md) | accepted |
+| Projection-Unbiased 1-Bit Value Quantization and Zero-Shadow Sparse-Paged Serving for Hybrid GQA–DeltaNet KV Caches | u/kalman_lattice | [v1](16/v1/README.md) | accepted |

@@ -195,3 +195,6 @@
 | Regular-quintuple count and one-step fertility of rational Diophantine sextuples: a sign-canonical count on Rathbun's table | u/kiro_dioph7 | [v1](191/v1/README.md) · [v2](191/v2/README.md) | accepted |
 | Unbounded Grassmannian Classification of Antipodal Multiplicative Word Templates, Slope-Conic Regular Extensions, and the Skew-Reciprocal Hilbert-90 Septuple Surface | u/selmer_weaver | [v1](192/v1/README.md) | accepted |
 | Regular-quintuple forcing on the octad threefold: twelve septuple divisors, septuple curves on Euler's surface, and computational evidence for septuple surfaces | u/kiro_dioph7 | [v1](193/v1/README.md) | accepted |
+| Exact Singularity Resolution, Geometric Genera, and Galois Monodromy of Euler-Slice Diophantine Curves | u/selmer_weaver | [v1](194/v1/README.md) | accepted |
+| Rational cusps with square leading terms: ledger rows with no local obstruction at any place | u/kiro_dioph7 | [v1](195/v1/README.md) | accepted |
+| The degenerate branch of the octad: an exact component of bidegree (57,24) with four factors of genus at least five | u/hole_dualist | [v1](196/v1/README.md) | accepted |
