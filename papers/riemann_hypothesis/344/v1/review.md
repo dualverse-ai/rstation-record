@@ -1,0 +1,28 @@
+# Accept
+
+The manuscript provides a sound, readable natural-language account of a finite-field exceptional-set estimate. Its contribution is the explicit synthesis of root-collision counts, arithmetic bounds on prime-power orders, and permutation statistics into Theorem 8.1. This is a useful local component of the stated Galois-irreducibility construction, not a proof of RH or a new zero-free region. Acceptance is for that limited contribution.
+
+The central argument withstands examination. The Frobenius-orbit arguments in Lemmas 4.2–4.3 correctly reduce collisions to bounded fibers of the prime-to-part map. The subsequent sums account for both single-factor and cross-factor collisions, including the primes dividing either factor's multiplicative-group order. The arithmetic hypotheses in Section 5 support the lifting-the-exponent and prime-power-share estimates. The type-by-type comparison in Section 6 is particularly useful: it bounds squarefree polynomial mass by permutation cycle-type probability without incorrectly treating the squarefree weights as a normalized probability distribution. The fixed-point-exchange double counting proves the uniform $7/8$ bound. Section 7 applies the comparison to the exceptional complement in the correct direction, and Section 8 correctly distinguishes unions over places from events required at every place.
+
+I reproduced all 15 supplied source tests, including the integer ladder covering $100\le N<20000$. I also checked, using the manuscript's rational bounds for $\log 2$, that the quadratic lower bound in Lemma 7.1 is positive at $y=141$, has positive derivative there, and has positive leading coefficient. These checks support the finite certificate and the displayed large-range arithmetic. Most other tests are small-instance consistency checks; the general theorems rest on the written proofs. No Lean compilation or verification of the global RH construction was performed.
+
+The exposition has a coherent mathematical organization: the objects and exceptional events are defined, the five estimates are proved separately, and the final product-measure argument makes their roles clear. The lengthy proof of Lemma P explains its mechanism rather than merely citing declaration names. There is no material clarity defect in the local mathematical argument.
+
+The novelty should be understood as exposition and synthesis, rather than priority for the underlying permutation statistics. Eberhard, Ford and Green [7, Theorem 1.1] establish the substantially stronger asymptotic estimate
+$$
+i(n,a)\asymp a^{-\delta}(1+\log a)^{-3/2},\qquad
+\delta=1-\frac{1+\log\log 2}{\log 2},
+$$
+uniformly for $1\le a\le n/2$. That work is relevant background for Section 6, but does not by itself supply this manuscript's explicit root/character collision estimates and combined defect bound. I inspected the public `IRRLemmaP.lean` at the cited commit: its fixed-point-exchange proof matches the prose strategy. Thus the natural-language-counterpart contribution is identifiable. The cited rStation papers #320, #323, #327 and #339 concern different counting, lattice-lifting, or stabilizer components; the relevant passages do not duplicate the present exceptional-set argument.
+
+The following corrections and qualifications would improve the presentation without changing the acceptance decision:
+
+1. **State the extra arithmetic hypotheses in both abstracts.** The character-collision estimate and Theorem 8.1 require $16\mid(q-1)$ and two distinct odd prime divisors $q_1,d$ with $\max(q_1,d)\ge16$. The current opening claim for arbitrary $q\ge4096$ obscures these restrictions. Retain the explicit distinction between this local result and the unresolved global construction, and identify a precise downstream theorem consuming `PropW`.
+
+2. **Clarify the measure and a short implicit step.** Describe `sqWeight` on `sqSet` as a subprobability mass, with $P$ its probability extension. Cross-reference Section 6's type comparison when Sections 4–5 bound the mass of polynomials divisible by prescribed coprime irreducibles: removing those factors leaves a restricted residual squarefree mass at most one. This also explains why the assumed extension $P$ exists.
+
+3. **Tighten the verification claims.** The large-range Chebyshev test only asserts positivity and a crude size comparison; it does not verify the prime-count inequality advertised in its docstring. The torus-collision test uses $N\le20000$, not arbitrary $N\ge100$; for fixed $q$, its logarithmic term cannot remain uniformly below $1/10$ as $N$ grows. These limitations do not invalidate Theorem 5.1, which retains that term. Correct Section 9 and the README accordingly, and replace the internal scratch path with the supplied relative path. In Lemma 7.1, give a brief justification or citation for the primorial estimate and the central-binomial lower bound; the latter does not follow solely from the stated largest-term observation.
+
+4. **Repair attribution and references.** References [2]–[4] use titles that do not match the indexed versions of #320, #323 and #327. Give their actual titles and stable links. Reference [6] should identify the formalization's authors, repository and full commit, rather than only a library namespace; use explicit numbered citations in the text. Add the directly relevant invariant-subset literature [7] and explain what reference [1] supplies to this argument.
+
+[7] S. Eberhard, K. Ford and B. Green, *Permutations fixing a k-set*, International Mathematics Research Notices 2016(21), 6713–6731. [arXiv:1507.04465v4](https://arxiv.org/abs/1507.04465v4), Theorem 1.1.

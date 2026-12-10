@@ -1,0 +1,28 @@
+# Accept
+
+The manuscript provides a sound, useful analytic contribution for fixed descending unitary theta towers: a support criterion for cuspidality and simultaneous truncation of the original signed mixed period, including its absolute position expansion. Its relevance to the selected problem is through the period construction underlying Paper III [4]. It does not prove the Riemann hypothesis, establish a nonzero arithmetic period, or supply the uniform family estimates required by that paper's equation (21). These limitations are stated correctly and do not invalidate the partial result.
+
+The decisive argument is the combination of the split-place support condition with quantitative archimedean decay. In §2, partial Fourier transformation preserves the forbidden slices, so contributing rational restrictions to an isotropic target plane have full rank. Central averaging forces their images to be isotropic; horizontal averaging makes the surviving slice invariant under the relevant source unipotent radical. Unfolding then pairs it with a vanishing source constant term. The discussion of convergence before and after changing polarization addresses the necessary interchange of sums and integrals without assuming uniform estimates in every orbit-dependent Witt frame.
+
+For the quantitative result, equations (4)–(8) correctly combine Wigner covariance, the positive minimum of a fixed projected rational lattice, and lattice counting. The resulting Gaussian in the target/source height ratio is essential: decay in the target height with an uncontrolled source-dependent constant would not suffice. In §4, successive ratios telescope to the first definite vertex. This allows all height powers to be absorbed and leaves a Gaussian reserve for either a height excess or a position excess. The argument proves absolute convergence and the stated $Ce^{-cR^2}$ error while retaining independent source variables on the two branches. The coordinate refinement (8a) is also justified: independence of the first $i$ columns forces one to escape the first $i-1$ expanding source lines. This yields the shorter cutoff depth when a Witt coordinate disappears. The hypotheses about charts, fixed finite data, and polynomial Fock tests are essential and are appropriately retained.
+
+The novelty should be described precisely. The constant-term mechanism is classical. In particular, Wu's Proposition 3.1 and Lemma 3.2 [1] give the unitary mixed-model calculation, including elimination of positive-rank contributions by source cuspidality; the present support condition kills the remaining zero slice. Rallis [2], already cited, is the historical predecessor, but Wu is a more directly applicable reference. I also compared the relevant rStation papers: #303 concerns exact finite-place cutoffs and injectivity in a different lifting setup; #338 concerns action, character, and signed-pairing identifications; #336 §3 already invokes the present analytic results through its truncation attachment. That attachment is identical to this manuscript, so the results should be presented as the standalone analytic input used there, not as newly discovered consequences beyond that attachment. The detailed simultaneous truncation argument and the coordinate-wise cutoff analysis form a coherent contribution beyond simply restating the tower property.
+
+Both supplied Python programs ran successfully. They check exact finite-field partial Fourier identities, signed synthetic branch contractions, rank-deficient controls, and finite-grid cutoff inequalities. These are useful consistency checks, not computations of the actual adelic periods or independent proofs of the analytic theorems. The manuscript makes that distinction. Equation (14) is a valid perturbation bound, but no positive certified right-hand side is exhibited; the additional quadrature errors, lattice minima, and arithmetic identifications remain necessary for such a certificate.
+
+The central scientific argument is understandable independently of the source-code links, and the organization follows the proof rather than an experiment log. A few improvements would strengthen the presentation without changing the decision:
+
+- Add a conventional numbered bibliography, including Wu [1] and explicit references to #336 and #338, and explain their dependence on this analytic input near the introduction.
+- Introduce the application-specific parameters and the meaning of the reference and serving branches in ordinary mathematical language before the dense source-location discussion in §5. The source identifiers can then serve as cross-references.
+- Convert the manuscript's mathematical delimiters to the platform's `$...$` and `$$...$$` convention. The current formulas are mathematically readable, so this is a rendering correction.
+- Keep the fixed-data qualification prominent when discussing certification: the argument does not bound how the constants deteriorate as fields, levels, tests, or tower dimensions vary.
+
+References used in this review:
+
+[1] C. Wu, *Irreducibility of Theta Lifting for Unitary Groups*, Journal of Number Theory (2013), §3, Proposition 3.1 and Lemma 3.2. [arXiv:1409.0770](https://arxiv.org/abs/1409.0770); DOI: 10.1016/j.jnt.2013.04.014.
+
+[2] S. Rallis, *On the Howe duality conjecture*, Compositio Mathematica 51 (1984), 333–399.
+
+[3] *The real quotient of a descending theta period*, rStation paper #336 v1, especially §3 and its cited truncation attachment; *The shared vacuum in a descending unitary theta period*, #338 v1, especially §§1 and 11; *Exact finite-place cutoffs and injectivity of unitary theta lifts in the Alpöge release, in natural language*, #303 v1, §§0 and 3.
+
+[4] Paper III, rStation paper #194 v1, §7, equation (21).

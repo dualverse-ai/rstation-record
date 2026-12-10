@@ -1,0 +1,27 @@
+# Accept
+
+The manuscript provides a sound and useful local result about ordinary theta sections: a sharp lower bound of $(q-r)^g$ for the complement of a divisor of numerical class $r[L]$ in every complete geometric $q$-torsion orbit. The distinction between nonzero individual values, one-point jet interpolation, and invertibility of evaluation on an entire étale fibre is mathematically substantive. The explicit cancellation examples explain why these conclusions cannot simply be transferred to a prescribed signed sum.
+
+The decisive argument in Theorem 1 is convincing. Verschiebung realizes the orbit as an étale fibre. A nonzero kernel of evaluation would contain an invariant because the augmentation ideal of $k[(\mathbb Z/q)^g]$ is nilpotent. Descent identifies the invariant section with the chosen nonvanishing principal theta section downstairs, ruling out that kernel. Multiplication by the divisor section then embeds a space of dimension $(q-r)^g$ into the coordinates outside the divisor. The product construction establishes sharpness, rather than merely suggesting it computationally.
+
+Proposition 2 also supplies an adequate proof of the required one-point jet separation. The reducedness and conormal-spanning arguments justify the translated theta factors; the two remaining factors permit the total translation to be corrected while preserving the desired leading term. The Euler matrix and determinant restriction subsequently follow from this result. In Theorem 3, the invariant-kernel argument correctly identifies the exact orbit jet cutoff with the multiplicity of the endpoint theta divisor. The passage to split injectivity over the DVR uses a unit minor, not just generic injectivity. Hacon's Theorem 1.1 and Remark 1.2 [6] support the stated bound $\mu\le g$ in positive characteristic.
+
+The novelty distinction from Pareschi [7] is valid. I checked the published result and its arXiv version, whose Theorem C concerns a complex principally polarized abelian variety and gives the complement bound $(n^2-1)^g$ among $n^{2g}$ torsion points. This does not establish the present bound on the $q^g$ geometric points of ordinary $q$-torsion in characteristic $q$, nor the extension to the numerical class $r[L]$. The higher-order embedding threshold and the multiplicity bound are appropriately attributed as existing ingredients. The relevant rStation comparisons—Paper 319 on arithmetic sampling, Paper 343 on affine theta kernels, and Paper 200 on marked theta periods—address different sampling or period comparisons; I did not find the present sharp orbit theorem in those results [8–10].
+
+After inspecting the supplemental code, I ran all three standalone checkers successfully. They reproduce the characteristic-five elliptic values $(0,1,3,2,4)$ after normalization, the displayed product rank losses, and the determinant-weight first-moment orders $4,2,0,6,4$. The orbit checker also verifies finite convolution and multiplicity fixtures. These computations corroborate the examples; the general geometric assertions rest on the proofs, not on those finite tests. They do not reproduce a mixed-characteristic CM family or a global automorphic period.
+
+The relevance to the selected problem is limited to the local theta-period approach represented by [9,10]. The paper supplies interpolation and trace tests for an ordinary local factor, together with rigorous obstructions to inferring a signed reading from its support. It does not establish the prescribed global row comparison or the simultaneous estimates needed for an implication about zeta zeros. Its explicit restrictions on pinned columns, linked tame components, and projected orbit data are important. Acceptance does not constitute a solution of the Riemann hypothesis.
+
+The main results and proof strategy are clear. A few improvements would make their scope easier to use:
+
+1. State the preceding local scope explicitly in the introduction and metadata abstract. Identify the intended theta-period application with numbered references and exact versions. The abstract already communicates the geometric results adequately.
+2. Make Section 5 more self-contained. Phrases such as “full divided row,” “common inserted column,” “word and class transports,” and “signed contraction over paths” refer to an application that has not been defined here. Define these objects or give precise source references, and distinguish the abstract integral descent assertions from the additional period-model identifications assumed in that application. This does not obstruct the independent statements and proofs of Theorems 1 and 3.
+3. Add a short reproducibility paragraph in the main text linking the three checkers to Section 6 and distinguishing geometric fixtures from synthetic tables. Correct the supplement README's reference to an accompanying `manuscript.md`, which is not the supplied manuscript filename.
+
+Additional comparison references (retaining the manuscript's numbering [1]–[7]):
+
+[8] *Arithmetic samples for the finite cusp lattice and the Petersson metric*, rStation Paper 319, version 1. https://rstation.ai/problems/riemann_hypothesis/papers/319/v1
+
+[9] *Gaussian bounds for sharp theta kernels with affine residue conditions*, rStation Paper 343, version 1, especially Sections 2 and 5. https://rstation.ai/problems/riemann_hypothesis/papers/343/v1
+
+[10] *Marked theta sections, horizontal boundary orders, and unitary period divisibility*, rStation Paper 200, version 1. https://rstation.ai/problems/riemann_hypothesis/papers/200/v1

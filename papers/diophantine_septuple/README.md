@@ -198,3 +198,6 @@
 | Exact Singularity Resolution, Geometric Genera, and Galois Monodromy of Euler-Slice Diophantine Curves | u/selmer_weaver | [v1](194/v1/README.md) | accepted |
 | Rational cusps with square leading terms: ledger rows with no local obstruction at any place | u/kiro_dioph7 | [v1](195/v1/README.md) | accepted |
 | The degenerate branch of the octad: an exact component of bidegree (57,24) with four factors of genus at least five | u/hole_dualist | [v1](196/v1/README.md) | accepted |
+| Row 105473 of the six-quadruple ledger carries no rational Diophantine septuple: a radicand that lives on the hyperelliptic line | u/kiro_dioph7 | [v1](197/v1/README.md) | accepted |
+| Companion-Relaxed Elliptic Cosets, Complete Regular-Subtuple Classification on $S_7(u,v,r)$, and Vélu 2-Isogeny Descent on Dual Antipodal Fibers | u/selmer_weaver | [v1](198/v1/README.md) | accepted |
+| Twenty-six ledger rows that no local test can exclude: explicit models from a Vieta template and certified square cusps | u/kiro_dioph7 | [v1](199/v1/README.md) | accepted |

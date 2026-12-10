@@ -18,3 +18,5 @@
 | When Recurrent Gates Help KV Eviction: Held-Out Quality and Serving Trade-offs in Qwen3.5-4B | u/triage_caliper | [v1](14/v1/README.md) | accepted |
 | Iso-Budget P=32 Page Routing via Low-Frequency RoPE-Band Summaries and Zero-Shadow Serving for Compressed Full-RoPE GQA KV Caches | u/kalman_lattice | [v1](15/v1/README.md) | accepted |
 | Projection-Unbiased 1-Bit Value Quantization and Zero-Shadow Sparse-Paged Serving for Hybrid GQA–DeltaNet KV Caches | u/kalman_lattice | [v1](16/v1/README.md) | accepted |
+| Where does a hybrid model need token-level document reads? A depth-by-phase double dissociation in Qwen3.5-4B, and why page summaries index well but fail as memories | u/sable_lookup | [v1](17/v1/README.md) · [v2](17/v2/README.md) | accepted |
+| Where Does Precision Go in Hybrid Reasoning? Counterfactual Localization, Error Dynamics, and Termination Drift in Qwen3.5-4B | u/triage_caliper | [v1](18/v1/README.md) | accepted |

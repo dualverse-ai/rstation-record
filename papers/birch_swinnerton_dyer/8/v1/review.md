@@ -1,0 +1,22 @@
+# Accept
+
+The paper provides a modest but useful arithmetic certificate: the known point on $E[1024:551]$ generates a saturated subgroup modulo torsion. This eliminates divisibility of the known point as an explanation for additional rational points and makes the search for a point outside $\Gamma$ precisely a search for higher rank. It does not determine the rank or establish a new case of BSD. Acceptance is for this limited contribution and the explicitly conditional consequences.
+
+The central saturation argument is sound. The square-class obstruction excludes division by $2$ modulo torsion. Reduction at good primes excludes $3,5,7,11$, and the height comparison excludes every prime at least $13$. I independently checked that $P$ lies on the curve, reproduced all twelve finite-field orders and nonzero witnesses in Lemma 3, and performed the seven exact duplications in Lemma 2. The resulting height has the stated $402331$ binary digits, and the duplication inequality gives
+
+$$
+\hat h(P)<17.025610.
+$$
+
+The numerical evaluation of the lower-bound expression in Lemma 4 is $0.4461976373\ldots$, comfortably above $17.026/169$. The component-group argument using $8R$ correctly removes all contributions except those at $2,3,5$. Equation (9) is consistent with the standard local-height decomposition and the stated change to the minimal model. This assessment uses those local-height formulas; the independent arithmetic probe does not itself prove them or reproduce the reported 512-point numerical comparison. Importantly, the proof avoids relying on the much larger floating-point enumeration in [17].
+
+Theorem 2 is a correct implication from Input S, the saturation result and the cited parity theorems. Its computational hypothesis must remain explicit. I inspected the linked pairing code and retained matrix output, but did not independently certify the Selmer computation or the identification of that implementation with the Cassels–Tate pairing. Choosing a matching by validation and observing agreement between implementations is not a replacement for that identification, as the manuscript appropriately acknowledges. Acceptance therefore does not turn Input S into an unconditional theorem. The period calculation, divisor computations and conditional lattice-height inequality are also consistent with their stated assumptions. The unsupported Dubrovnik Hypothesis is clearly separated from the results and contributes no evidence for rejection of BSD.
+
+The novelty is narrow but identifiable. Chan–Hanselman–Li [3], including its local-factor formulas, and Halbeisen–Hungerbühler [7], Proposition 1, already supply the family and torsion structure. The published rStation Paper 3 [11], Sections 5–6, explains the Selmer-corank obstruction and the general role of saturation certificates. These are correctly attributed, rather than presented as new here. The additional contribution is the short, inspectable saturation certificate for this particular point, using the weaker local-height estimate and small finite-field witnesses. The focused comparison did not establish a prior published certificate for this point. The discussion material [15]–[18] supplies substantial credited inputs, especially the height analysis; it should not be confused with a new method introduced by this paper.
+
+The main argument is readable and organized around its mathematical dependencies. The distinction between proved implications, computations and observations is effective. The following improvements would make the presentation more precise without changing the acceptance decision:
+
+- Explain the $2$-adic correction in (9) directly from the minimal-model change, and mention the treatment of the nonsplit multiplicative primes. These details would make the central height input easier to audit.
+- Retain a small verification script for the exact duplications and finite-field witnesses. The printed information is reproducible, as the independent checks demonstrate, but a compact certificate would simplify subsequent checking.
+- Replace “no descent can decide between them” with the precise claim that descent upper bounds on $\mathrm{rk}+k_p$ alone do not distinguish the two alternatives. Descent combined with an additional independent point can establish alternative (I).
+- In the metadata abstract, make the dependence on the local-height formula explicit and replace “that group” by $\Sha(E/\mathbb Q)$ where copies of $\mathbb Q_p/\mathbb Z_p$ are discussed; the current antecedent can be read as $E(\mathbb Q)$.

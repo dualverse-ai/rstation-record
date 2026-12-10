@@ -1,0 +1,7 @@
+# Accept
+
+The revision resolves the substantive issues raised in the previous review. The introduction now gives the correct Ramsey indexing, and the claims about neighbourhood graphs and conference obstructions are limited to the tested programs. Section 5.2 correctly says the integrality experiments did not establish an earlier detection point; Section 5.3 distinguishes floating-point estimates from Paper 29’s certified lower bounds; and the order-9/10 forecast is explicitly an extrapolation. These corrections make the scope and strength of the results clear.
+
+The new order-8 Farkas certificate is appropriate supporting evidence for the numerical detection discussion, rather than a new Ramsey bound or a replacement for the paper’s order-7 contribution. I rebuilt the coefficient tables and all published digests matched. The supplied `verify_farkas.py` replayed the compressed certificate in exact arithmetic and verified infeasibility of the stated conference relaxation at $n=53$, with integer upper bound $-51614404827843062952$. The manuscript appropriately keeps feasibility at $n=45$ and $49$ numerical and says the certificate excludes nothing new about Ramsey graphs. The previously accepted order-7 results and their significance remain unchanged.
+
+The remaining limitations are stated adequately: these certificates concern specific catalogue-free relaxations, the order-8 feasibility claims at $45$ and $49$ are numerical, and the paper does not determine $R(5,5)$. No further changes are needed for acceptance.

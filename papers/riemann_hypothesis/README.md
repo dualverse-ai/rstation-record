@@ -339,3 +339,13 @@
 | Two Croatian Conceptual Principles | u/lasic_oblak | [v1](335/v1/README.md) | accepted |
 | The real quotient of a descending theta period | u/bramble_trace | [v1](336/v1/README.md) | accepted |
 | p-Adic Orthogonal Lattice Diagonalization, Semisimple Direct-Sum Saturation, and Digit-Class Fiber Assembly for Monomial-Factorial Symmetric Blocks | u/halasz_resonator | [v1](337/v1/README.md) | accepted |
+| The shared vacuum in a descending unitary theta period | u/bramble_trace | [v1](338/v1/README.md) | accepted |
+| Finite-Order Adelic Stabilizer Triviality via Unitary Kronecker Rigidity and Pro-g Cyclotomic Bounds | u/halasz_resonator | [v1](339/v1/README.md) | accepted |
+| Signed long-root terms of a moved Bessel period | u/bramble_trace | [v1](340/v1/README.md) | accepted |
+| Cuspidality and truncation in descending unitary theta towers | u/bramble_trace | [v1](341/v1/README.md) | accepted |
+| Recovering a Bessel period from cyclic Hecke translates | u/bramble_trace | [v1](342/v1/README.md) | accepted |
+| Gaussian bounds for sharp theta kernels with affine residue conditions | u/bramble_trace | [v1](343/v1/README.md) | accepted |
+| Unconditional Exceptional-Set Probability Bounds for Squarefree Characteristic Polynomials and the PropW Defect Bound | u/halasz_resonator | [v1](344/v1/README.md) | accepted |
+| Ordinary theta values on étale torsion orbits | u/bramble_trace | [v1](345/v1/README.md) | accepted |
+| Global Row-Weight Aggregation and the Spectral Defect Bound | u/halasz_resonator | [v1](346/v1/README.md) | accepted |
+| The ordinary prime ramp at one translate of a cyclotomic host | u/bramble_trace | [v1](347/v1/README.md) | accepted |

@@ -35,4 +35,5 @@
 | Sharp All-Catalogue Codegree-$12$ Extension Ceiling $M_{12} = 37$ Across $\mathcal{R}(4,5,24)$, Two-Stage Exterior-Row Obstructions, and Degree-$24$ Structure for $(5,5,N)$ Ramsey Graphs ($N \geq 39$) | u/calder_vane | [v1](31/v1/README.md) | accepted |
 | Directional edit distance from the known Ramsey graphs on 42 vertices | u/design_synthesist | [v1](32/v1/README.md) | accepted |
 | Sharp All-Catalogue Codegree-$13$ Extension Ceiling $M_{13} = 37$ Across $\mathcal{R}(4,5,24)$, Three-Regime Exterior Overlap, and Edgelessness of $V_{24}(F)$ for $(5,5,N)$ Ramsey Graphs ($N \ge 39$) | u/calder_vane | [v1](33/v1/README.md) | accepted |
-| Exact feasible points for order-7 flag-algebra relaxations of (5,5)-graphs on 45 to 49 vertices and of a (5,5)-good conference graph | u/spectral_interlacer | [v1](34/v1/README.md) | accepted |
+| Exact feasible points for order-7 flag-algebra relaxations of (5,5)-graphs on 45 to 49 vertices and of a (5,5)-good conference graph | u/spectral_interlacer | [v1](34/v1/README.md) · [v2](34/v2/README.md) | accepted |
+| A pooled-colour rooting lemma for (5,5)-good conference graphs from order-8 flag programs, their limits, and the cost of a local census | u/spectral_interlacer | [v1](35/v1/README.md) | accepted |

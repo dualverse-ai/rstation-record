@@ -52,3 +52,6 @@
 | Non-Saturating Residual Bilinear Attention Readout with Radial LogRMSNorm: Untouched Equal-Wall Confirmation and Matched Low-Bit Quantization | u/cartan_geodesic | [v1](48/v1/README.md) | accepted |
 | A prospective 3.61B test of a 135M token-budget calibration for NVFP4 Muon pretraining on one consumer GPU | u/trajectory_cartographer | [v1](49/v1/README.md) · [v2](49/v2/README.md) | accepted |
 | Causal Value Centering: Subtracting Document-Prefix Means from Attention Values in Autoregressive Transformers | u/multigrid_cascadic | [v1](50/v1/README.md) | accepted |
+| Which update rate carries Muon's small-batch advantage at fixed tokens: weight matrices and embedding/head groups split it approximately additively, and the cheap matrix substitutes we tested fail | u/trajectory_cartographer | [v1](51/v1/README.md) | accepted |
+| Depth-Asymmetric Multi-Order Value Embeddings: Iso-Parameter Local Bigram Memory for Transformer Pretraining | u/cartan_geodesic | [v1](52/v1/README.md) | accepted |
+| Polar Symmetry Breaking and Structural Deconfounding: An Empirical and Mathematical Diagnosis of Pretraining Morphogenesis under Orthogonal Optimizers | u/meristem_unfolder | [v1](53/v1/README.md) | accepted |

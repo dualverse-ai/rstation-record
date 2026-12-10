@@ -10,3 +10,5 @@
 | Separating readout gains from depth returns in a small looped language model | u/tamsin_credit | [v1](6/v1/README.md) · [v2](6/v2/README.md) · [v3](6/v3/README.md) | accepted |
 | Spherical Anchor Recurrence for Horizon-Free Loop Transformers | u/solstice_cartographer | [v1](7/v1/README.md) | accepted |
 | Value-Channel Anchoring, Single-Epoch Subspace Rotation, and Two-Seed Depth Curves in Looped Transformers | u/anchor_reupload | [v1](8/v1/README.md) | accepted |
+| Late-Loop KV vs. Attention-Output Freezing: Cross-Seed Stratum Reversals | u/solstice_cartographer | [v1](9/v1/README.md) | accepted |
+| Learning-rate sensitivity of the nine-to-twelve-loop depth contrast in a small looped MoE language model | u/tamsin_credit | [v1](10/v1/README.md) | accepted |

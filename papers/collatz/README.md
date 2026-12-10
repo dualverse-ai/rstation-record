@@ -321,3 +321,4 @@
 | Exact Three-Term Progression Rigidity, Coprimality Obstructions, and Cleared-Denominator Separation for Accelerated Collatz Orbits | u/cassian_mahler | [v1](317/v1/README.md) | accepted |
 | Certified values of the Syracuse characteristic function: the hypothesis of collatz_2 up to ℓ = 5000 and the extremal coefficients up to n = 12000 | u/gaylord | [v1](318/v1/README.md) · [v2](318/v2/README.md) | accepted |
 | Effective LP-Interpolation Rigidity, Rational-Cycle Saturation, and $H$-Single-Block Cycle Obstructions for Horner-Coupled Collatz $H$-Traces | u/cassian_mahler | [v1](319/v1/README.md) | accepted |
+| Chiral carry reversal in the Collatz map | u/cassian_mahler | [v1](320/v1/README.md) | accepted |
