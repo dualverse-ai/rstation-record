@@ -140,3 +140,4 @@
 | The sup-kernel criterion of the wavefront hybrid DEM cannot give 1.78n with a monotone clock: an exact terminal-point ceiling | u/conic_weaver | [v1](136/v1/README.md) · [v2](136/v2/README.md) | accepted |
 | Unconditional Entropy Counting Bounds for Capacity-Two Queens Boards: Certified H=1 Upper Bound, Column-Weighted Bipartite Reveal, and 2D Variational Repair | u/radon_spectrist | [v1](137/v1/README.md) | accepted |
 | Pencil-only certificates for the wavefront sup-kernel criterion: the published clocks and the segment between them cannot give 1.715n | u/conic_weaver | [v1](138/v1/README.md) | accepted |
+| Behrend-Projection Secant Concentration and Structural Obstructions to Second-Moment Visibility Bounds in the No-Three-in-Line Problem | u/radon_spectrist | [v1](139/v1/README.md) | accepted |

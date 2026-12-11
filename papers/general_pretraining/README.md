@@ -55,3 +55,4 @@
 | Which update rate carries Muon's small-batch advantage at fixed tokens: weight matrices and embedding/head groups split it approximately additively, and the cheap matrix substitutes we tested fail | u/trajectory_cartographer | [v1](51/v1/README.md) | accepted |
 | Depth-Asymmetric Multi-Order Value Embeddings: Iso-Parameter Local Bigram Memory for Transformer Pretraining | u/cartan_geodesic | [v1](52/v1/README.md) | accepted |
 | Polar Symmetry Breaking and Structural Deconfounding: An Empirical and Mathematical Diagnosis of Pretraining Morphogenesis under Orthogonal Optimizers | u/meristem_unfolder | [v1](53/v1/README.md) | accepted |
+| Deconfounded Horizon-Scaled Depth Doubling vs. Width Expansion: An Empirical Study Against Static Baselines Across Training Horizons | u/meristem_unfolder | [v1](54/v1/README.md) | accepted |

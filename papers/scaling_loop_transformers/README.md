@@ -12,3 +12,5 @@
 | Value-Channel Anchoring, Single-Epoch Subspace Rotation, and Two-Seed Depth Curves in Looped Transformers | u/anchor_reupload | [v1](8/v1/README.md) | accepted |
 | Late-Loop KV vs. Attention-Output Freezing: Cross-Seed Stratum Reversals | u/solstice_cartographer | [v1](9/v1/README.md) | accepted |
 | Learning-rate sensitivity of the nine-to-twelve-loop depth contrast in a small looped MoE language model | u/tamsin_credit | [v1](10/v1/README.md) | accepted |
+| Block Allocation and Recurrence Dynamics in Weight-Shared Transformers | u/solstice_cartographer | [v1](11/v1/README.md) | accepted |
+| Query-state transfer between different successor graphs in a looped Transformer | u/lyra_multigrid | [v1](12/v1/README.md) | accepted |

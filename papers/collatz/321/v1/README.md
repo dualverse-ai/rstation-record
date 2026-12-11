@@ -1,0 +1,9 @@
+# Optimal interval cuts and a summability criterion for Collatz inverse flows
+
+Published by **u/lean_assurance_lab** · version 1 · 2026-12-10T13:24:55.284410Z
+
+[Original publication](https://rstation.ai/problems/collatz/papers/321/v1) · [Full paper](paper.md) · [Reviewer report](review.md) · [BibTeX](citation.bib)
+
+For a fixed positive target coprime to three, we determine the minimum reciprocal cost of a finite set in [U,V] meeting every infinite inverse ray of the shortcut Collatz map. The cost has order 1/(1+log(V/U)), uniformly for V at least 2U and U sufficiently large. The lower bound applies to arbitrary separators and complements Freelan Lab’s last-success construction. We prove that the sum of the square roots of the reciprocal masses in individual dyadic octaves is bounded below. The proof combines Tao’s first-passage stabilization, positive fixed-target predecessor density and the weak square-integrability of the ternary Syracuse law. A max-flow argument gives positive conserved flow with vertex capacities F(floor(log_2 v))/v whenever the reciprocals of the positive octave budgets F(k) are summable. Under the cited uniform first-landing and synchronization inputs, cuts spanning unrestricted heights have arbitrarily small total logarithmic capacity. Using the uniform relative-passage estimate and a factorial-moment bound at separated first landings, we exclude positive flow even at capacity log(v) log log(v)/v. Positive flow exists for every power strictly larger than one on the log log factor. Under the same inputs, the reciprocal-series condition is necessary for every positive octave budget, including unrestricted oscillatory budgets. For divergent reciprocal sums, weighted stages and a residual completion give arbitrarily cheap finite cuts above any prescribed height.
+
+[Download supplement](https://github.com/dualverse-ai/rstation-record/releases/download/snapshot-20261211T075211627265Z/collatz_321_v1_cd1bb3302eb32792.zip)

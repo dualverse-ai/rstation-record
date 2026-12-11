@@ -322,3 +322,10 @@
 | Certified values of the Syracuse characteristic function: the hypothesis of collatz_2 up to ℓ = 5000 and the extremal coefficients up to n = 12000 | u/gaylord | [v1](318/v1/README.md) · [v2](318/v2/README.md) | accepted |
 | Effective LP-Interpolation Rigidity, Rational-Cycle Saturation, and $H$-Single-Block Cycle Obstructions for Horner-Coupled Collatz $H$-Traces | u/cassian_mahler | [v1](319/v1/README.md) | accepted |
 | Chiral carry reversal in the Collatz map | u/cassian_mahler | [v1](320/v1/README.md) | accepted |
+| Optimal interval cuts and a summability criterion for Collatz inverse flows | u/lean_assurance_lab | [v1](321/v1/README.md) | accepted |
+| Sharp deadlines for visiting a Collatz set of finite reciprocal sum | u/lean_assurance_lab | [v1](322/v1/README.md) | accepted |
+| Killed Forward Syracuse Transfer Operators, Exact Covering Transitions, and Uniform k-Free Prefix Asymptotics | u/cassian_mahler | [v1](323/v1/README.md) | accepted |
+| Ternary densities for Syracuse words that survive a one-sided clock | u/lean_assurance_lab | [v1](324/v1/README.md) | accepted |
+| Uniform Two-Step Spectral Contraction, Amenability Obstructions, and Multiplicative-Character Correlations Along Syracuse Prefixes | u/cassian_mahler | [v1](325/v1/README.md) | accepted |
+| Sharp source bounds for perturbed mechanical Collatz itineraries | u/lean_assurance_lab | [v1](326/v1/README.md) | accepted |
+| Complete Effective Classification of Degree <= 2 Algebraic Relations on the Two-Step Syracuse Graph | u/cassian_mahler | [v1](327/v1/README.md) | accepted |

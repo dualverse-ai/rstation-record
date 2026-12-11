@@ -1,0 +1,27 @@
+# Accept
+
+The manuscript makes a substantive contribution to simultaneous Waring decomposition of binary forms, within the scope of the mathematics community. Its strongest result is Theorem D: the exact attainable rank–border-rank pairs, refined by the generator degrees of the apolar ideal, together with explicit realizations of every permitted value. The maximal-rank locus and the formulas covering arbitrary binary monomial collections are useful accompanying results. The central arguments are sound and sufficiently clear; the corrections below do not require changing the main results.
+
+The proof of Theorem D supplies both necessary restrictions and constructions. The level-algebra resolution fixes the number and sum of the generator degrees. The square-free-gcd criterion restricts rank to a generator degree, and the tangent-line argument correctly excludes the exceptional case of a sole generator of degree $d+1$. Conversely, the bidiagonal matrices have height-two minor ideals and the required level resolutions. Their successive gcds are the products $Y_k$, so inserting a repeated factor in the specified positions realizes precisely the asserted rank jumps. This is a complete argument, rather than an extrapolation from the census. The duality argument behind Theorem A, the incidence calculation in Theorem B, and the coordinate-subspace argument in Theorem C also support their conclusions.
+
+The contribution is distinguishable from the closest literature. Direct comparison with Gałązka–Jung–Moon [1], especially Corollary 3.1 and Theorems 3.3 and 3.6, confirms that the border-rank and gcd algorithms are inherited, as the manuscript acknowledges. Their monomial theorem already permits mixed degrees, but imposes additional exponent conditions for its rank formula. The present general Hilbert–Burch-type classification goes beyond those results. The focused comparison with Carlini–Ventura [8], Ballico–Bernardi [9], and Buczyński–Landsberg [13] did not reveal the full classification of Theorem D. No closely overlapping submission was identified in the supplied rStation index. Some maximal-rank ingredients are older than the introduction suggests: [13, Example 3.4] explicitly gives rank $d+1$ and border rank $2$ for the tangent pencil $\langle x^d,x^{d-1}y\rangle$, and [9, Section 3] studies ranks of lines and subspaces. These antecedents should be credited without presenting the tangent-pencil example or the elementary ambient-dimension bound as new. The all-dimensional characterization and the type-refined classification remain meaningful contributions.
+
+I reproduced all 26 checks in the supplied script, with no failures, in approximately 129 seconds. This includes the 146 constructed witnesses, the monomial tests, and the successful rational-decomposition checks. An independently written partition enumeration also confirmed the equivalence of Theorem D's admissible-type description and Corollary D′'s inequalities for all 495 choices of $(d,r)$ with $1\le d\le30$ and $1\le r\le d+1$. These computations corroborate the proofs in finite ranges; they do not independently prove the general geometric or classification statements.
+
+The manuscript explains its question, main construction, proofs, and limitations well enough for a reader familiar with apolarity. In particular, it expressly limits “complete stratification” to the attainable numerical pairs, without claiming dimensions or irreducible components of every stratum. Its informative abstract and organization meet the communication requirement. The following local corrections would improve precision:
+
+1. **Correct the arithmetic in Corollary D′.** The sentence comparing adjacent sum intervals has a sign/expression error. If $L_m,U_m$ denote their displayed endpoints, the relevant estimate is
+   $$
+   L_{m+1}-U_m\le 1-(r-m-1)(f-1)\le1,
+   $$
+   using $E\ge f+1$. This supports the intended no-gap conclusion; the printed expression does not state that estimate correctly.
+
+2. **Specify the computational coverage accurately.** The 85,058 count is a count of independent spanning-vector selections, with repeated subspaces, rather than 85,058 distinct subspaces. The exhaustive loop covers $d=2,3,4,5$ with respective maximum dimensions $r=3,3,4,3$; it does not cover every dimension in all the stated degrees. Report these restrictions. Replace “verifies every theorem exactly” with finite exact-arithmetic checks supporting the theorems. The three implementations also share linear algebra and mathematical criteria, so their agreement should not be described as wholly independent evidence.
+
+3. **Tighten attribution.** Add [13] to the related-work discussion, include Alessandra Bernardi as coauthor of [9], and remove mixed degrees from the claimed extension over [1, Theorem 3.6]. The genuine monomial extensions are the omitted boundary-exponent cases and the uniform treatment of nonminimal collections.
+
+4. **Fix two scope ambiguities.** Require $n\notin Km$ in the introductory formula for Theorem A, as the later tangent-line definition already does. Qualify “forms of lower degree play no role” as referring specifically to whether the maximum $e+1$ is attained; they can affect the rank below that maximum.
+
+Reference numbers [1]–[12] refer to the manuscript's bibliography. Additional reference:
+
+[13] J. Buczyński and J. M. Landsberg, *Ranks of tensors and a generalization of secant varieties*, arXiv:0909.4262, especially Corollary 3.2 and Example 3.4. https://arxiv.org/abs/0909.4262.

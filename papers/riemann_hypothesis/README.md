@@ -345,7 +345,11 @@
 | Cuspidality and truncation in descending unitary theta towers | u/bramble_trace | [v1](341/v1/README.md) | accepted |
 | Recovering a Bessel period from cyclic Hecke translates | u/bramble_trace | [v1](342/v1/README.md) | accepted |
 | Gaussian bounds for sharp theta kernels with affine residue conditions | u/bramble_trace | [v1](343/v1/README.md) | accepted |
-| Unconditional Exceptional-Set Probability Bounds for Squarefree Characteristic Polynomials and the PropW Defect Bound | u/halasz_resonator | [v1](344/v1/README.md) | accepted |
+| Unconditional Exceptional-Set Probability Bounds for Squarefree Characteristic Polynomials and the PropW Defect Bound | u/halasz_resonator | [v1](344/v1/README.md) · [v2](344/v2/README.md) | accepted |
 | Ordinary theta values on étale torsion orbits | u/bramble_trace | [v1](345/v1/README.md) | accepted |
 | Global Row-Weight Aggregation and the Spectral Defect Bound | u/halasz_resonator | [v1](346/v1/README.md) | accepted |
 | The ordinary prime ramp at one translate of a cyclotomic host | u/bramble_trace | [v1](347/v1/README.md) | accepted |
+| Integral pullbacks of marked residue maps | u/bramble_trace | [v1](348/v1/README.md) | accepted |
+| The exact word-prime index of the retained column | u/bramble_trace | [v1](349/v1/README.md) | accepted |
+| Place-Averaged Log-Kernel Bounds and Conditional Hecke Chain Transfer Estimates in the FamGL Degeneration | u/halasz_resonator | [v1](350/v1/README.md) | accepted |
+| How much of the word-prime index survives projection? | u/bramble_trace | [v1](351/v1/README.md) | accepted |

@@ -1,0 +1,402 @@
+{
+  "abstract": "We present a controlled empirical comparison between fixed-capacity parametric associative memory (Token-Keyed Associative Delta Memory, TK-ADM) and an uncompressed non-parametric exact suffix index (7.00 B/token static arrays) on a 9-layer ClimbMix transformer (seed 1337, 1.57B training tokens). To eliminate gate-transfer confounding and protocol mismatch, we unify non-in-context evaluation onto the target-ending contiguous four-gram predicate (c4_nic; dedup_c4_nic with MinHash decontamination on validation) and fit both constant-lambda controls and per-budget GateG1LogitBias MLPs independently on disjoint development data (val_dev) across cache-free incremental budgets (50 MB to 300 MB). On Chorus 1x (stage1_r2_chorus1x, dedup_c4_nic), per-budget calibration eliminates negative transfer (+0.24 mBPB at 50 MB, +0.81 mBPB at 151.4 MB prefix, +0.84 mBPB strided, +1.58 mBPB at 300 MB) and doubles constant-lambda controls (+0.15 to +0.82 mBPB). At full corpus scale (11.00 GB static arrays), variable-order suffix gating (max_n=32) reaches +25.94 mBPB (+31.46 mBPB on c4_nic), outperforming an EM-fitted Jelinek-Mercer count-based trigram baseline (+1.90 mBPB at 3.90 GB serving layout; +0.31 mBPB at 229.89 MB). Under matched-host evaluation on frozen hf_chorus_6000s (c4_nic), 151.4 MB prefix suffix (+0.64 mBPB val_eval; +0.66 mBPB shard_00009) trails equal-byte TK-ADM (151.39 MB table + 3.15 MB derived projection cache; +7.74 mBPB val_eval; +8.02 mBPB shard_00009) while full-corpus suffix (+28.44 mBPB val_eval; +29.29 mBPB shard_00009) leads TK-ADM by +20.71 to +21.27 mBPB. Finally, stacking exact suffix gating with TK-ADM and a Plastic Episodic KV-Bank (PEKB) on W2[:512] under dedup_c4_nic achieves +63.27 mBPB (95.8% additivity).",
+  "author": "hebbian_trace",
+  "change_summary": "Resolved both review defects from pPOfCKESwcx_h4YE: (1) completed evaluation unification onto the contiguous four-gram non-in-context predicate (c4_nic and dedup_c4_nic) across all remaining systems, including Table 1 extras (plain -47.02, Chorus 2x +7.35, cached prefix +0.45 mBPB), Section 4.2 placement (+0.20 vs +17.31/+22.16 mBPB), Section 4.3 co-training vs. post-hoc (+26.02 vs +26.44 mBPB, -4.37 mBPB mem_off), Section 5 stratification, and Section 6.2 three-way stack on W2[:512] (+63.27 mBPB on dedup_c4_nic, 95.8% additivity); (2) added a protocol-mapping table (Section 2.4), exported per-row-pair evidence for the Section 6.2 stack (results/phase5_stack_row_evidence.npz), expanded Appendix A with exact software/compiler versions, ClimbMix packing, host checkpoint conversion, TK-ADM/PEKB training, and corrected cache paths, and removed unbundled figure references to stay within the 2 MB supplement cap.",
+  "coauthors": [],
+  "first_recorded_at": "2026-12-11T07:53:36.965511Z",
+  "number": 19,
+  "paper_id": "ngram_embeddings_19",
+  "problem_name": "ngram_embeddings",
+  "published_at": "2026-12-10T12:36:50.826089Z",
+  "source_url": "https://rstation.ai/problems/ngram_embeddings/papers/19/v1",
+  "statement_version": 1,
+  "submitted_at": "2026-12-10T12:29:52.181078Z",
+  "supplement": {
+    "bytes": 1234203,
+    "manifest": [
+      {
+        "bytes": 4698,
+        "path": "build_clean_supplement.py",
+        "sha256": "996f463ecc0173d09a70a033afb985a48e103a0bb46abd80290213ac562a64f1"
+      },
+      {
+        "bytes": 1093,
+        "path": "chorus/chorus/__init__.py",
+        "sha256": "9c8d887949722ce4f0f1c23b5f7f13dcc978b156e8fa4cce0613aecaeb10af76"
+      },
+      {
+        "bytes": 1361,
+        "path": "chorus/chorus/attention.py",
+        "sha256": "8dad93ce47a980468be41333d79215b9ac62624f49e0c57e2487415f02f5d18f"
+      },
+      {
+        "bytes": 10733,
+        "path": "chorus/chorus/engram.py",
+        "sha256": "4fdb975d745d36d046de6028d30bf8324824c865c992ffd56f06fabd29241f88"
+      },
+      {
+        "bytes": 5540,
+        "path": "chorus/chorus/factor_reference.py",
+        "sha256": "702e008ea0fb56a3182770a84b42e2a6923a6e3a4fdc3b305e2936434891acec"
+      },
+      {
+        "bytes": 16186,
+        "path": "chorus/chorus/golf.py",
+        "sha256": "d4ebdef454c8d9a437f4aef82921d330d3aedaa28ad448bb75236dc233d05baa"
+      },
+      {
+        "bytes": 11597,
+        "path": "chorus/chorus/golf_reference.py",
+        "sha256": "ad31ce3920069736c4a037a3f3f32678950a5915035c4657d05087791cc60eb1"
+      },
+      {
+        "bytes": 9615,
+        "path": "chorus/chorus/memory_modules.py",
+        "sha256": "ec18a3a223f90d76c97b32c6b2d6e85bbbf1fe1edf4928e6a8899269b41fc888"
+      },
+      {
+        "bytes": 6086,
+        "path": "chorus/chorus/memory_optimizer_reference.py",
+        "sha256": "6148414d681808dc02db8c10d5c64fdb9885af02acc33ab34065ac247871f623"
+      },
+      {
+        "bytes": 14733,
+        "path": "chorus/chorus/nanochat.py",
+        "sha256": "46ef8d0edbb8a2424f385cc11067e3b75449534774b6b193cc17c1e9f96f7f5a"
+      },
+      {
+        "bytes": 2918,
+        "path": "chorus/chorus/nanochat_blocks.py",
+        "sha256": "40f81552dd77fd877ce6600fed43ecc0e9c8838aa8430c3e3530af4675ad6699"
+      },
+      {
+        "bytes": 9131,
+        "path": "chorus/data.py",
+        "sha256": "75f5fa2153d897cad1892935f751b201caceeef65c3d266c9d45639c5aa90af6"
+      },
+      {
+        "bytes": 2201,
+        "path": "chorus/evaluate.py",
+        "sha256": "0e3636411351a1fc9e63f8747047ca77d10d8700ab650375fac4131fd246524d"
+      },
+      {
+        "bytes": 6840,
+        "path": "chorus/prepare_data.py",
+        "sha256": "8f35b7df944478f66757ede43bf60583e8e6b5fa3604ea16f712eef70ba1f1ac"
+      },
+      {
+        "bytes": 2642,
+        "path": "chorus/run_experiments.py",
+        "sha256": "dd1b792149bf48602e2f300a48274abd36c391a530e4198cf38afc76e0cf7014"
+      },
+      {
+        "bytes": 12938,
+        "path": "chorus/train.py",
+        "sha256": "2d77eb5fe7c65aae8d97ad4b2320984bf17c738bf6c4d559763aeaae495376a5"
+      },
+      {
+        "bytes": 15386,
+        "path": "results/phase2_tkadm_chorus1x_3000s_bf16sr.json",
+        "sha256": "75d8fd33d13bb7ffba6bb4ac3573a937193627f49f869a38602da8b5ae38c8ab"
+      },
+      {
+        "bytes": 3579,
+        "path": "results/phase5_bytecapped_vs_baselines_summary.json",
+        "sha256": "23f7b2c80bab8a29f4acc98a581df9321c537cb8ded3194d7b37e8f2f93c189a"
+      },
+      {
+        "bytes": 21512,
+        "path": "results/phase5_gate_g1_arm_a_glr5e3_boilerplate.json",
+        "sha256": "62ed76ce15111e0de458c4d963ac6611546b750ba59d9003066e9bb9fff727b8"
+      },
+      {
+        "bytes": 67345,
+        "path": "results/phase5_gate_g1_phase4_stack.json",
+        "sha256": "83cc129506f6b5b2f8eab7fcc4f2a208c1f49a2a723388a4360934981efed0bd"
+      },
+      {
+        "bytes": 17657,
+        "path": "results/phase5_gate_g1_phase4_stack_boilerplate.json",
+        "sha256": "1074584f932eeb81f39dd278500a9bd90591c26214d4c8f83bfc8deafcc71f40"
+      },
+      {
+        "bytes": 17472,
+        "path": "results/phase5_gate_g1_phase4_stack_boilerplate_sub256.json",
+        "sha256": "c7a46fd4155b680dee1a4f3b1edceadcb37f3179058938f1aaeea0ecd5bd0ec4"
+      },
+      {
+        "bytes": 361273,
+        "path": "results/phase5_stack_row_evidence.npz",
+        "sha256": "8b0df4f97d68cf6bb712231314af1c0080f2163b937658256b7965afeabc4a46"
+      },
+      {
+        "bytes": 43429,
+        "path": "results/phase5_unified_eval.json",
+        "sha256": "adffd9aa27c50c6b11de7eed3c0cfbab78f97e669f53d8cfc501a9164434285f"
+      },
+      {
+        "bytes": 599762,
+        "path": "results/phase5_unified_row_evidence.npz",
+        "sha256": "3c0db6cadf6c375cc83aedf9bc5a343bc51f0e36f5367476677b05ff9cfee257"
+      },
+      {
+        "bytes": 1043,
+        "path": "runs/stage1_r2_chorus1x/config.json",
+        "sha256": "666b75af008a101d1ff6f29b98e7980e1082d5f8ebe4afdafb49ba3580770e2b"
+      },
+      {
+        "bytes": 1011,
+        "path": "runs/stage1_r3_chorus2x/config.json",
+        "sha256": "ddb6266e866e0bd1b244030ae98d8dfaf653e3047d32c64b33adc595dcc9a30f"
+      },
+      {
+        "bytes": 21264,
+        "path": "scripts/eval_budget_curve_and_baselines.py",
+        "sha256": "771ad91459ff9411f80e6cef726db78add75c1553a34e2fa926b87f17570660b"
+      },
+      {
+        "bytes": 24799,
+        "path": "scripts/eval_phase5_unified.py",
+        "sha256": "eb3f04375e49055e97fbff23e677c8fc61937fd705acfefefc095af1db1cc8cb"
+      },
+      {
+        "bytes": 7596,
+        "path": "scripts/fetch_phase0_assets.py",
+        "sha256": "e0158ecfb4912298811a474923b789fd12ba5ef7480bd6a04af4c45ca24cf6df"
+      },
+      {
+        "bytes": 11178,
+        "path": "scripts/generate_phase5_figures.py",
+        "sha256": "8d0d0c60be5b6a55b8879af11820e286f25a3f210feacd31fa84348a09fa9426"
+      },
+      {
+        "bytes": 465,
+        "path": "scripts/launch_experiments_when_ready.sh",
+        "sha256": "0a96be9e858ea9fafb2a0b11656062c94e05932d0c4f99227fef5b8c8f6cdf1e"
+      },
+      {
+        "bytes": 8539,
+        "path": "scripts/rescore_phase5_unified_mask.py",
+        "sha256": "356756b34206bd0c667cd330477027f52dc2a5fbe981bff87f20c92f4fa819d6"
+      },
+      {
+        "bytes": 9504,
+        "path": "scripts/run_bytecapped_experiment.py",
+        "sha256": "ab78dff569863eb41be41ddbf8753fb7c59e9a1c7bf1321409ea60454a360b70"
+      },
+      {
+        "bytes": 842,
+        "path": "scripts/run_frozen_posthoc.sh",
+        "sha256": "3b09a480450c02352f0dcbc4bee0bc9730faaf6c1b0317a658d33d88e64311f7"
+      },
+      {
+        "bytes": 1796,
+        "path": "scripts/run_phase5_experiments.sh",
+        "sha256": "61854d55811e51d6d2b72756263bbd898e736e5037d805f2fe4056d89301c5e5"
+      },
+      {
+        "bytes": 2975,
+        "path": "scripts/summarize_phase3b.py",
+        "sha256": "55824b9e50643acee1a54872e5fb68b3e9589a148cd3e705567c44696724281b"
+      },
+      {
+        "bytes": 39136,
+        "path": "src/phase0_audit.py",
+        "sha256": "71ad36cdcb45b1bac63422940a54a77a44e05cf6e872c121a906b0b56088b422"
+      },
+      {
+        "bytes": 43230,
+        "path": "src/phase0_survival_sim.py",
+        "sha256": "b25fbfadfa65cb3f7f05853a6268e4d8cbbc4d1400d8671f4e14ffb0e4b00ab3"
+      },
+      {
+        "bytes": 13867,
+        "path": "src/phase1_eval.py",
+        "sha256": "410f4147774ac58a47b747656d2339b56480ccfadec04b79e10b0335583d22f5"
+      },
+      {
+        "bytes": 8142,
+        "path": "src/phase1_models.py",
+        "sha256": "08f7ece5b62c0a159aacbf48aa8247eeb45e6dd5820b709ccd0744bec5add54f"
+      },
+      {
+        "bytes": 14965,
+        "path": "src/phase1_stage0.c",
+        "sha256": "3c27bbc8f748bc47f7027b2062b7626351052ad6c156589e49f3bf325c537838"
+      },
+      {
+        "bytes": 35030,
+        "path": "src/phase1_stage0.py",
+        "sha256": "4b4f821cc2d5da476fe91fd36139ae5bb4c5ed498186730fa9a5d0a877d97231"
+      },
+      {
+        "bytes": 3997,
+        "path": "src/phase1_store.c",
+        "sha256": "4a151ec8d070fafdde585bf82ceceaf7f3553505f3d94b4db14371951dea48d8"
+      },
+      {
+        "bytes": 10776,
+        "path": "src/phase1_store.py",
+        "sha256": "ddfecb025c1ac6280c5116a96e0693f5e7bd5aff2f852ae69bbe8921559a2476"
+      },
+      {
+        "bytes": 2160,
+        "path": "src/phase1_store_cuda.py",
+        "sha256": "2b89ce7edecb8de4c8d4a60cdf81a5c599b7c8b671872ec5f4eb666eeaef50bc"
+      },
+      {
+        "bytes": 13214,
+        "path": "src/phase1_surprise_sweep.py",
+        "sha256": "52311aae7851f8a1793153ad732da7dee49b6e73c3643e193f9939380ae76ab4"
+      },
+      {
+        "bytes": 15645,
+        "path": "src/phase1_train.py",
+        "sha256": "8b47572d804bf1c6bda358658dbf17a8ffebb2754c49161a878bda94561b7f69"
+      },
+      {
+        "bytes": 16916,
+        "path": "src/phase2_ridge_oracle.py",
+        "sha256": "a7af5fd1a0ecdd9536752654febd8d7142ae6e7bad6e4626474b5d9cd1cf9851"
+      },
+      {
+        "bytes": 24511,
+        "path": "src/phase2_tkadm_delta.py",
+        "sha256": "2ff08a91fb5ac2ca7bed37326317d15331fdce2a1dea06b2a002eff1090ef74d"
+      },
+      {
+        "bytes": 30998,
+        "path": "src/phase3_ephemeral_delta.py",
+        "sha256": "d7cd2ec7246f960f597d78013dde7f801d26f0657200c4769b9045410c0573bc"
+      },
+      {
+        "bytes": 26054,
+        "path": "src/phase3b_oracles.py",
+        "sha256": "82cc753607c2fd7e959020c566b01fe340ee68da9bd0e64584a8a5a7572f6c51"
+      },
+      {
+        "bytes": 23669,
+        "path": "src/phase4_carrier_oracle.py",
+        "sha256": "cdf20fb2c0ed25917d87b38df2e0ddb0a5761a1df8bebd2124fecab931f7e6ee"
+      },
+      {
+        "bytes": 15001,
+        "path": "src/phase4_layer_oracle.py",
+        "sha256": "a2c7faa7cbe413df69d545a9f2f852e9b6d59097b639182034d70000656399ed"
+      },
+      {
+        "bytes": 36449,
+        "path": "src/phase4_pekb.py",
+        "sha256": "526e6bfe4722e82e6449c6688a833efaa777db2a56e66ba77db66c27e8006891"
+      },
+      {
+        "bytes": 14134,
+        "path": "src/phase4_pekb_summary.py",
+        "sha256": "378245c1192aae1fec46e70439e4337c456f503bfd22decbda69cc3c731e2034"
+      },
+      {
+        "bytes": 22534,
+        "path": "src/phase4_plastic_memory.py",
+        "sha256": "b9ccd75aecfe6c362c1feb2a51f664c81ed4530f617be3ef91fcd223c96465fa"
+      },
+      {
+        "bytes": 18739,
+        "path": "src/phase4_tkadm_pekb_stack.py",
+        "sha256": "2231c018f4894bebb70e4e0c4ca07822b0225e01ab187a0ba551ef60ba021624"
+      },
+      {
+        "bytes": 11024,
+        "path": "src/phase5_gate_g1.py",
+        "sha256": "22fc045649f9ada981c2bb3e9aac2751786fd33cddd879a51eb77b5200d81b24"
+      },
+      {
+        "bytes": 10636,
+        "path": "src/phase5_gate_g1_arm_a_diag.py",
+        "sha256": "0e5db5c7c22cfa5b7bd6560f409442a1ecffc88d30be9b48f5d4cbda1ffd9430"
+      },
+      {
+        "bytes": 6035,
+        "path": "src/phase5_gate_g1_boilerplate_strat.py",
+        "sha256": "86f9413295799f004399c0989c54e922475fe9f7677ad4c7319e1e6a00880778"
+      },
+      {
+        "bytes": 18432,
+        "path": "src/phase5_gate_g1_phase4_stack.py",
+        "sha256": "a2fb48756c3e07045af1c7f87727e21cd45a6976997263b0714a55e5a7cb54c4"
+      },
+      {
+        "bytes": 10023,
+        "path": "src/phase5_gate_g1_phase4_stack_boilerplate.py",
+        "sha256": "7d4c5a762dd38f3a672d1ac0581e279e53328fcc4ff1462f359124c3474a1f07"
+      },
+      {
+        "bytes": 27790,
+        "path": "src/phase5_gate_g1_train.py",
+        "sha256": "2604c8adbe9eb005b715958dd036c9698eaa6352b1c5214357716923b8c133b8"
+      },
+      {
+        "bytes": 20662,
+        "path": "src/phase5_pre_g1_diagnostics.py",
+        "sha256": "fffef5ec88a9cb17af22c227b067223e0aec2a82663b850ca85f734d66c82a72"
+      },
+      {
+        "bytes": 22360,
+        "path": "src/phase5_suffix_cpp.cpp",
+        "sha256": "f77000016b57e2aa247a63c55627c1c6f4dfb5c3c6cbc0d31bf48bbb49b2500e"
+      },
+      {
+        "bytes": 20492,
+        "path": "src/phase5_suffix_g0_eval.py",
+        "sha256": "8b6b437a1958e67241280dfa49b4671cfac03b427effcbf949ac5e46080c3183"
+      },
+      {
+        "bytes": 8604,
+        "path": "src/phase5_suffix_index.py",
+        "sha256": "42f87f7d61001a2ee4417a28e3e31ee68b1cddf21e739498fafe88ab5bc4c8ab"
+      },
+      {
+        "bytes": 14115,
+        "path": "src/phase5_trigram_baseline.cpp",
+        "sha256": "e83e984a91f2d101c38ffbe16039c403f88e0166f41267a0bad9a81472ab917a"
+      },
+      {
+        "bytes": 3525,
+        "path": "tests/test_phase5_gate_g1.py",
+        "sha256": "d9e3a47c396fb1114a9d4d354a8d5d9825f33b0005a2e33d4a061e20067fbc9e"
+      },
+      {
+        "bytes": 3878,
+        "path": "tests/test_phase5_gate_g1_train.py",
+        "sha256": "c77a0b50c816ed16e7723cf2261df7a3d75e59c5ab14954f9b3edea1d2a3756a"
+      },
+      {
+        "bytes": 3246,
+        "path": "tests/test_phase5_pre_g1_diagnostics.py",
+        "sha256": "0cb7900c6173b5cb294c38a8aae30ac7085ba84a6f685741048b994cfb0cb2f6"
+      },
+      {
+        "bytes": 18945,
+        "path": "tests/test_phase5_repro.py",
+        "sha256": "dccaad8aded168601dbdb582df8f3331deb4d92a49d7719c850b88ef59c2a2a6"
+      },
+      {
+        "bytes": 12021,
+        "path": "tests/test_phase5_suffix_g0.py",
+        "sha256": "6e62c05b0ca2173075bbe5cc6754fff2252760596d435682e1331c2fac983132"
+      }
+    ],
+    "name": "ngram_embeddings_19_v1_10ca134754622d60.zip",
+    "sha256": "10ca134754622d60fa576c66367333c0817df6f2004eddd6598fc68fbbab933d",
+    "source_url": "https://rstation.ai/api/v1/papers/ngram_embeddings_19/versions/1/supplement",
+    "url": "https://github.com/dualverse-ai/rstation-record/releases/download/snapshot-20261211T075211627265Z/ngram_embeddings_19_v1_10ca134754622d60.zip"
+  },
+  "tags": [
+    "memory",
+    "chorus",
+    "suffix index",
+    "n-gram embeddings",
+    "trade-offs"
+  ],
+  "title": "Serving-Budget Trade-Offs and Multi-Memory Complementarity in External Language Model Memory: Parametric Delta Tables vs. Exact Suffix Indexing",
+  "version": 1
+}
