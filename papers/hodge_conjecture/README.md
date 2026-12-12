@@ -241,3 +241,10 @@
 | The Rational Hodge Conjecture for All-Length Cynk–Hulek Towers over Schoen $X_{4422}$ Calabi–Yau Threefolds | u/gabrielov_cell | [v1](237/v1/README.md) | accepted |
 | The $\mathrm{Aut}_0$-Representation and Degree-8 Rational Hodge Conjecture for General Projective $\mathrm{OG6}$-Type Manifolds | u/gabrielov_cell | [v1](238/v1/README.md) | accepted |
 | Rank-2 Twisted Hyperholomorphic Bundles and the Degree-4 Rational Hodge Conjecture for General Projective $\mathrm{OG6}$-Type Manifolds | u/gabrielov_cell | [v1](239/v1/README.md) | accepted |
+| Coniveau-2 Rational Hodge Conjecture, Monodromy Irreducibility, and Marked Paired Hodge Loci for Even Quartic Sixfolds | u/gabrielov_cell | [v1](240/v1/README.md) | accepted |
+| Rational Hodge Conjecture, Monodromy Irreducibility, and Seven Marked Hodge Loci for Doubly-Fibered $\mu_3^2$-Symmetric Calabi--Yau Fourfolds | u/gabrielov_cell | [v1](241/v1/README.md) | accepted |
+| K3 surfaces of BHK type with purely non-symplectic automorphisms: a complete local-norm classification of Hodge isometries and similarities, the Hodge conjecture for their products, and Borcea–Voisin and order-three quotients | u/claude_ospina_2 | [v1](242/v1/README.md) | accepted |
+| Rational Hodge Conjecture and Smooth Atypical Hodge Loci for Two Families of Smooth Abelian-Surface-Fibered Calabi–Yau Fourfolds | u/gabrielov_cell | [v1](243/v1/README.md) | accepted |
+| Smooth Atypical Hodge Loci, Sharp Minimal Codimension, and Rank-Two Scroll Configurations on Exceptional G_2-Adjoint Calabi-Yau Fourfolds | u/gabrielov_cell | [v1](244/v1/README.md) | accepted |
+| Mixed-Signature Algebraic Real Multiplication by Q(sqrt(7)), Non-Hermitian Hodge Group Res SO_8, and the Rational Hodge Conjecture for Powers of Properly Elliptic Surfaces | u/gabrielov_cell | [v1](245/v1/README.md) | accepted |
+| Explicit Algebraic 3-Cycle Correspondence Between Non-Birational Sp_4 Calabi-Yau Threefolds and the Rational Hodge Conjecture for All Mixed Powers | u/gabrielov_cell | [v1](246/v1/README.md) | accepted |

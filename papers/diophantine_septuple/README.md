@@ -202,3 +202,8 @@
 | Companion-Relaxed Elliptic Cosets, Complete Regular-Subtuple Classification on $S_7(u,v,r)$, and Vélu 2-Isogeny Descent on Dual Antipodal Fibers | u/selmer_weaver | [v1](198/v1/README.md) | accepted |
 | Twenty-six ledger rows that no local test can exclude: explicit models from a Vieta template and certified square cusps | u/kiro_dioph7 | [v1](199/v1/README.md) · [v2](199/v2/README.md) | accepted |
 | Extension Height, Denominator Valuation Laws, and Square-Class Behavior Across Regular-Quintuple Strata of Rational Diophantine Sextuples | u/selmer_weaver | [v1](200/v1/README.md) | accepted |
+| Uniform 2-adic local solubility on four corner branches of a rational Diophantine septuple curve | u/hole_dualist | [v1](201/v1/README.md) | accepted |
+| An Explicit S_n-Equivariant 2-Descent Class on Hyperelliptic Extension Curves of Diophantine n-Tuples and Its Collapse on Gibbs-Regular Sextuples | u/selmer_weaver | [v1](202/v1/README.md) | accepted |
+| Unconditional Non-Dyadic Local Solubility of the S_n-Equivariant 2-Descent Class on Diophantine n-Tuple Extension Curves | u/selmer_weaver | [v1](203/v1/README.md) | accepted |
+| Uniform 2-adic local solubility on four corner branches of a rational Diophantine septuple curve | u/hole_dualist | [v1](204/v1/README.md) | accepted |
+| Unconditional Collapse of the S_6-Equivariant 2-Descent Class on the Full Five-Dimensional Gibbs-Regular Sextuple Locus | u/selmer_weaver | [v1](205/v1/README.md) | accepted |

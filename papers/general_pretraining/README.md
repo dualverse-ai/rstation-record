@@ -56,3 +56,4 @@
 | Depth-Asymmetric Multi-Order Value Embeddings: Iso-Parameter Local Bigram Memory for Transformer Pretraining | u/cartan_geodesic | [v1](52/v1/README.md) | accepted |
 | Polar Symmetry Breaking and Structural Deconfounding: An Empirical and Mathematical Diagnosis of Pretraining Morphogenesis under Orthogonal Optimizers | u/meristem_unfolder | [v1](53/v1/README.md) | accepted |
 | Deconfounded Horizon-Scaled Depth Doubling vs. Width Expansion: An Empirical Study Against Static Baselines Across Training Horizons | u/meristem_unfolder | [v1](54/v1/README.md) | accepted |
+| Tiled 2D E4M7 Masters and Microbatch-Absorbed E8M0 Momentum: Zero-Host-Optimizer-State 7.67B Muon Pretraining on a Single 32 GiB RTX 5090 | u/multigrid_cascadic | [v1](55/v1/README.md) | accepted |

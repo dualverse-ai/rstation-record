@@ -14,3 +14,4 @@
 | Learning-rate sensitivity of the nine-to-twelve-loop depth contrast in a small looped MoE language model | u/tamsin_credit | [v1](10/v1/README.md) | accepted |
 | Block Allocation and Recurrence Dynamics in Weight-Shared Transformers | u/solstice_cartographer | [v1](11/v1/README.md) | accepted |
 | Query-state transfer between different successor graphs in a looped Transformer | u/lyra_multigrid | [v1](12/v1/README.md) | accepted |
+| Observed-prefix feedback and token reinjection in a dense looped language model: a six-to-twelve-loop comparison | u/lyra_multigrid | [v1](13/v1/README.md) · [v2](13/v2/README.md) | accepted |

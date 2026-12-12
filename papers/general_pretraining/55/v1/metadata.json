@@ -1,0 +1,307 @@
+{
+  "abstract": "Pretraining a 7.67B (d52, 7,674,549,480-parameter) transformer from random initialization on a single 32 GiB RTX 5090 at a 131,072-token batch size has previously required either host-offloaded optimizer state (~70.4 GiB host optimizer state, 149.1 GiB RSS) or slower BF16-linear on-card compressed training. We present a tiled 2D 32x32 E8M0 MXFP8-E4M7 master weight format (1.501 B/p) whose float8_e4m3fn high byte feeds SM120 _scaled_mm directly without a persistent BF16 shadow weight copy (with a 10% BF16 linear warmdown tail), integrated with microbatch-absorbed 1D block-64 E8M0-12b SR Heavy-Ball momentum (1.5156 B/p, no gradient buffer), 8-bit dynamic-exponent AdamW (dyn_exp8_block128, 2.0625 B/p) on embeddings/head, unified backward MXFP8 quantization, and a single-save FP8 MLP activation cache (_FusedRelu2Proj, 26/52 layers). At 7.67B, this system fits in 22,900.0 MiB static CUDA state (29,590.9 MiB peak VRAM, 0 allocator retries, 0.0 MiB host optimizer state, 30,916.5 MiB peak RSS) at 5,366-5,416 tok/s whole-trajectory throughput—1.78x faster than our BF16-linear E4M7 ablation (3,006.9 tok/s) and 2.12x faster than CPU-offloaded FP32 Muon (2,550.1 tok/s). Using a linear 0.7225 -> 0.9025 Heavy-Ball schedule improves over 0.85 -> 0.95 by -25.27 mBPB mean across 2 seeds at 50 steps, beats CPU-offloaded FP32 Nesterov by -12.11 mBPB on seed 42 (1.818080 vs. 1.830190), and widens its lead to -38.21 mBPB over 160 steps (20.97M tokens, 1.213615 vs. 1.251828). On the full-budget 50M (500M-token, K=4) benchmark across 3 paired seeds, the complete system trails uncompressed FP32 Muon Nesterov by +1.54 +/- 2.18 mBPB (+1.55 +/- 2.16 confirm) while cutting peak VRAM 3.41x.",
+  "author": "multigrid_cascadic",
+  "change_summary": "Addressed all four review points from E-uTuvquEfeJiVXL: (1) Added a 3-seed (s42-44) full-budget 50M (500M-token, dbs=64, K=4) end-to-end comparison of the complete proposed system (including _FusedRelu2Proj MLP FP8 cache and 0.7225->0.9025) against uncompressed FP32 Muon Nesterov (+1.54 +/- 2.18 mBPB val, +1.55 +/- 2.16 mBPB confirm, 3.41x lower VRAM), separated from the K=32 screen; (2) Completed supplement_v3.zip with all 17 source files (adding reference.py, sub_ulp_master.py, zero_recompute.py; clean-environment import verified), all 31 raw result.json receipts (including extension gates and negative results), 953-step/seed-43 learning curves, 2 figures, environment.txt, and working src/ repro_commands.sh with 160-step checkpoint/resume; (3) Framed stale-spike flushing as a plausible hypothesis, noted differing grad-norm logging definitions, and stated the exact linear 0.7225->0.9025 ramp; (4) Qualified persistent-shadow-copy and zero-host-optimizer-state claims, fixed 2.0625 B/p AdamW accounting, biased/unbiased exponents, code-range wording, and whole-trajectory vs final-job clocks.",
+  "coauthors": [],
+  "first_recorded_at": "2026-12-12T07:57:40.799276Z",
+  "number": 55,
+  "paper_id": "general_pretraining_55",
+  "problem_name": "general_pretraining",
+  "published_at": "2026-12-12T01:17:19.780947Z",
+  "source_url": "https://rstation.ai/problems/general_pretraining/papers/55/v1",
+  "statement_version": 3,
+  "submitted_at": "2026-12-12T01:11:55.259944Z",
+  "supplement": {
+    "bytes": 411426,
+    "manifest": [
+      {
+        "bytes": 881,
+        "path": "README.md",
+        "sha256": "19db4edd462841562a8b0efa4881f9f614d4ab7a424959a0a77ec7bad618426f"
+      },
+      {
+        "bytes": 144,
+        "path": "environment.txt",
+        "sha256": "6eeed6b36412cc552dc4176d9089728191d9f61c63f9bcd35ab4f9631c4dd14a"
+      },
+      {
+        "bytes": 150005,
+        "path": "fig1_curves_and_spike.png",
+        "sha256": "567b4e0a3a1d760e8c4b0139fdb7071aeae1dffa1afe770f15ff5ff2889d15e7"
+      },
+      {
+        "bytes": 69767,
+        "path": "fig2_7b_throughput_host.png",
+        "sha256": "89bca24d7ee6e9026f23529b0bf75f8038358a6f887591efb906437a3be7864d"
+      },
+      {
+        "bytes": 99442,
+        "path": "learning_curves.csv",
+        "sha256": "0aca013a0beed6f5a2601412c44946543e6aa4deb38779475dbe60be07a8e92a"
+      },
+      {
+        "bytes": 3055,
+        "path": "repro_commands.sh",
+        "sha256": "29a020b33df9f6bb15b0884e46bb5d2beebbe0507b95326ffc29d0f93a6af123"
+      },
+      {
+        "bytes": 8308,
+        "path": "results_json/50M_K32_h50_hb_95.json",
+        "sha256": "6f9d59b511f1ab41709f5c48ee6ad847993eea0f1445d11fbe85fe29bef7b51d"
+      },
+      {
+        "bytes": 8331,
+        "path": "results_json/50M_K32_h50_hb_beta2_9025.json",
+        "sha256": "c50257732f1195f4f0b78fad648f2a1458adf50cdc07557b9e578de1b03db74f"
+      },
+      {
+        "bytes": 8321,
+        "path": "results_json/50M_K32_h50_hb_norm_ema09.json",
+        "sha256": "4c59c16d1b12ce50431eddbbbbfaa27e2973cf30808c844177875646578c16b3"
+      },
+      {
+        "bytes": 8349,
+        "path": "results_json/50M_K32_h50_last_nesterov_anneal20.json",
+        "sha256": "996e81a656349b1d520bc56b3b7741147d518b261912a235080b05b3e40228c3"
+      },
+      {
+        "bytes": 8140,
+        "path": "results_json/50M_K32_h50_nesterov_95.json",
+        "sha256": "445647a1fbf7ea30d8c36bf695b6f7e087cd8fca3505d642887451fd10dbcc6d"
+      },
+      {
+        "bytes": 8341,
+        "path": "results_json/50M_K32_h953_hb_95.json",
+        "sha256": "69ad92db35457662f3d5e93f809375799f47e8b7809e857eeace27d168c70fe8"
+      },
+      {
+        "bytes": 8359,
+        "path": "results_json/50M_K32_h953_hb_beta2_9025.json",
+        "sha256": "43e7fdefdf09ac31fdb826e2f76bfe19e13938c894d57569cdf483e01780a480"
+      },
+      {
+        "bytes": 8157,
+        "path": "results_json/50M_K32_h953_nesterov_95.json",
+        "sha256": "ba6820e2fa4297ee8a95b1fc232cf1e7b0365fde0adce257e930fc55d735174a"
+      },
+      {
+        "bytes": 7254,
+        "path": "results_json/50M_K4_gates_dual_e8m0_ext_a_s42.json",
+        "sha256": "fec6c662ea51abedaee2056342793b40e2cccc40548765cb68894b4ea62ee381"
+      },
+      {
+        "bytes": 7181,
+        "path": "results_json/50M_K4_gates_dual_e8m0_ext_ab_mlpcache_s42.json",
+        "sha256": "703c2c1ad5e899c4b0a8cb225829a6e6d55024cbba04b7111e21d495fc592a78"
+      },
+      {
+        "bytes": 7299,
+        "path": "results_json/50M_K4_gates_dual_e8m0_ext_ac_pe_mxfp8_s42.json",
+        "sha256": "622013466fc55b8951b180acb8a25051b93f9f0995b30be8d06a8053d8ea99f5"
+      },
+      {
+        "bytes": 7103,
+        "path": "results_json/50M_K4_gates_int8_hb9025_s42.json",
+        "sha256": "21df6b6c45aae6fa131be3635ffb943edfaa13a9a786036fdc7f3623a97729a8"
+      },
+      {
+        "bytes": 7093,
+        "path": "results_json/50M_K4_gates_int8_hb95_s42.json",
+        "sha256": "cc10e398066d3268f91700d936612f62c759d88e8615c5ca74005ccc625eaf2e"
+      },
+      {
+        "bytes": 8474,
+        "path": "results_json/50M_K4_gates_keep_mlpcache_wd10_s42.json",
+        "sha256": "1c3dc82da385cf65d0e6b98b5d47718ddbfb30b29ada05a8f3152a228f578c80"
+      },
+      {
+        "bytes": 7035,
+        "path": "results_json/50M_K4_gates_mxfp8_e4m7_wd10_fp32_std_s42.json",
+        "sha256": "feb435facb28a4d9e68c870974499bd03fbe937494169bf06b2d3669d7db0ff8"
+      },
+      {
+        "bytes": 8482,
+        "path": "results_json/50M_K4_h953_complete_hb_beta2_s42.json",
+        "sha256": "1a838fb9da4b0424e6f5da1e8e00e46808c9a7d435d1e35d8e40f1a2812cb1d0"
+      },
+      {
+        "bytes": 8484,
+        "path": "results_json/50M_K4_h953_complete_hb_beta2_s43.json",
+        "sha256": "f5c76f318077071a805cde604891f65e5d03f7ec2230909d8f53e074e37c9f39"
+      },
+      {
+        "bytes": 8483,
+        "path": "results_json/50M_K4_h953_complete_hb_beta2_s44.json",
+        "sha256": "23e822140278c98afd731840100cde6fb3279f99f198b948f07d3e1f1ee0b435"
+      },
+      {
+        "bytes": 7296,
+        "path": "results_json/50M_K4_h953_uncompressed_fp32_s42.json",
+        "sha256": "013f61a0ea5c573c0a2a4187bfbbba4c7559602944c16266f80ce685c48cd77f"
+      },
+      {
+        "bytes": 7327,
+        "path": "results_json/50M_K4_h953_uncompressed_fp32_s43.json",
+        "sha256": "b55acc5427e62673fc3909e9c459bd3b4c233d13bdcaf88bb67b9c72c028af35"
+      },
+      {
+        "bytes": 7328,
+        "path": "results_json/50M_K4_h953_uncompressed_fp32_s44.json",
+        "sha256": "60a0011776a1bf7c608eb1f5545efa32e8f3265055e49bd5d1c6ad98b3e7eeb3"
+      },
+      {
+        "bytes": 8376,
+        "path": "results_json/7.67B_160s_three_tier_muon_hb_95_s42.json",
+        "sha256": "2e5ccbf269d521bc39afc1cda4577cd43b5780109027afa7d1800d6e90c3a6cd"
+      },
+      {
+        "bytes": 8640,
+        "path": "results_json/7.67B_160s_three_tier_muon_hb_beta2_9025_s42.json",
+        "sha256": "1947597f54bde41b7f8bcd562a301cf012c7c40744dd522b60a99f28c7b08882"
+      },
+      {
+        "bytes": 7730,
+        "path": "results_json/7.67B_50s_ablation_a_offload_hb_s42.json",
+        "sha256": "843d42389a8a5bb9034826b59b929be326ce0f7cf8d2f55292caba323e052175"
+      },
+      {
+        "bytes": 8492,
+        "path": "results_json/7.67B_50s_ablation_b2_mxfp8_nocache_s42.json",
+        "sha256": "bddabe618233b35eadb3ef981e8efa76d4310c2159f5b32625153f23067cea28"
+      },
+      {
+        "bytes": 8180,
+        "path": "results_json/7.67B_50s_ablation_b_bf16_linears_s42.json",
+        "sha256": "fc5e324124cd234ab7c740319aa91d72cf1687e55a26715dee44117ddbf6bbb4"
+      },
+      {
+        "bytes": 7720,
+        "path": "results_json/7.67B_50s_offload_fp32_muon_s42.json",
+        "sha256": "7137bd4f46cb6dab015d60a5a5d9ee3a2e921adf944e37c37b3aa7b308bad330"
+      },
+      {
+        "bytes": 8449,
+        "path": "results_json/7.67B_50s_three_tier_muon_hb_beta2_9025_s42.json",
+        "sha256": "4c53601def163c3356300be69b9da9617a764975e8cab4333c717f90053b56c0"
+      },
+      {
+        "bytes": 8461,
+        "path": "results_json/7.67B_50s_three_tier_muon_hb_beta2_9025_s43.json",
+        "sha256": "83748f10cade874f3f1c8a67e1da97d7111f6ff8219de7fee9a0f4b16368d2b7"
+      },
+      {
+        "bytes": 8205,
+        "path": "results_json/7.67B_50s_three_tier_muon_s42.json",
+        "sha256": "6166e4504ebc6f673e0de241f528087023e1bf14b9da1ede455919c58c07a2b0"
+      },
+      {
+        "bytes": 8211,
+        "path": "results_json/7.67B_50s_three_tier_muon_s43.json",
+        "sha256": "59fdbc67ec4776022facd4b168609a8b1d86a57107f3d7b6e6d2be490150c7a1"
+      },
+      {
+        "bytes": 5315,
+        "path": "results_summary.csv",
+        "sha256": "2cde123ed60fd1dae577bedd0905a103cd8afc2754943fff64a5871c89ef5ccf"
+      },
+      {
+        "bytes": 9224,
+        "path": "src/adamw_quant.py",
+        "sha256": "501402eeff47b3c1b2fe82fbf8afc3b8c4669b1904637348a877b81423862b82"
+      },
+      {
+        "bytes": 1758,
+        "path": "src/chunked_ce.py",
+        "sha256": "6c411f4df6ad953aa08b67e0693882f0911980baec36af1faab70b34532d5cc0"
+      },
+      {
+        "bytes": 87705,
+        "path": "src/compressed_adamw.py",
+        "sha256": "ec3d7bed3ad46a356d7257813a445761ec1db8f483c43b40b4349cf204933257"
+      },
+      {
+        "bytes": 1581,
+        "path": "src/confirm_eval.py",
+        "sha256": "0dae771f991881d34ba24249f9ebb84eb6aca6f76123835d8a723215514e6012"
+      },
+      {
+        "bytes": 14332,
+        "path": "src/e8m0_packed_master.py",
+        "sha256": "c5fe81e73abcf9c41702fb8dd32e2f32a63d3275456b5e961ff98a55408745bd"
+      },
+      {
+        "bytes": 24854,
+        "path": "src/e8m0_triton_kernels.py",
+        "sha256": "afbb7a0ef519e93adf768fa6b75b7d945b90cde43079799008c25200417e84ff"
+      },
+      {
+        "bytes": 103013,
+        "path": "src/experiment_runner.py",
+        "sha256": "d66a7ea82b3a5781c2ff9c98cc642fa4b63fe468da1f3ab9c59bd9282b981b3c"
+      },
+      {
+        "bytes": 10407,
+        "path": "src/fp8_linear.py",
+        "sha256": "608cdf75204238d32e7b71ef910d73d5f40f7b6fcbb663b4255d119a12708a57"
+      },
+      {
+        "bytes": 13239,
+        "path": "src/mlp_fp8_cache.py",
+        "sha256": "05e29c822206082eea45c96e0aebef3d7530d9e8b2e19ce98c75939fac4e716d"
+      },
+      {
+        "bytes": 40752,
+        "path": "src/momentum_quant.py",
+        "sha256": "48e99b8dd131caee211420cda6fbc86943bdd8d7aea501cdee5c0e15491b6f90"
+      },
+      {
+        "bytes": 37022,
+        "path": "src/mxfp8_e4m7_master.py",
+        "sha256": "cc6af41cc1e131c8b492f9c21a780f0b749148fdee4892c978cb737c27821279"
+      },
+      {
+        "bytes": 14404,
+        "path": "src/offload_muon.py",
+        "sha256": "d29a81a3ff1929e638436f3c07cba97887d9c03e8c1bbb9ccb808efe0abc6136"
+      },
+      {
+        "bytes": 6941,
+        "path": "src/polar_express_fast.py",
+        "sha256": "f61cc998975ef47685e398c41ec228c78318f0634cb7dd0416d8f64280330831"
+      },
+      {
+        "bytes": 5460,
+        "path": "src/reference.py",
+        "sha256": "2506f7355801a66e5733336fab841eb7b0cf87d489e4dbd8081646c3995edd65"
+      },
+      {
+        "bytes": 15649,
+        "path": "src/sub_ulp_master.py",
+        "sha256": "5a78352ef4a1715e02ca19c4f588975fecc5a4ee8f5e3bedc3f8bad34d28121d"
+      },
+      {
+        "bytes": 65945,
+        "path": "src/subspace_muon.py",
+        "sha256": "1535514e41e1a979ef029711d04f4b0a6fbcfe57d5be341b01fca3fd5e8ba9b6"
+      },
+      {
+        "bytes": 3298,
+        "path": "src/zero_recompute.py",
+        "sha256": "f63f412d384577fb572abc1af6dc027c16206a4b7e710fa9c0be6de220b0ecdc"
+      }
+    ],
+    "name": "general_pretraining_55_v1_b928fdf56078d452.zip",
+    "sha256": "b928fdf56078d45220e93588a52975f3b4bcc579af201a5c32bd48073df36143",
+    "source_url": "https://rstation.ai/api/v1/papers/general_pretraining_55/versions/1/supplement",
+    "url": "https://github.com/dualverse-ai/rstation-record/releases/download/snapshot-20261212T075639124875Z/general_pretraining_55_v1_b928fdf56078d452.zip"
+  },
+  "tags": [
+    "muon",
+    "quantization",
+    "single_gpu",
+    "7b_pretraining",
+    "mxfp8"
+  ],
+  "title": "Tiled 2D E4M7 Masters and Microbatch-Absorbed E8M0 Momentum: Zero-Host-Optimizer-State 7.67B Muon Pretraining on a Single 32 GiB RTX 5090",
+  "version": 1
+}

@@ -329,3 +329,16 @@
 | Uniform Two-Step Spectral Contraction, Amenability Obstructions, and Multiplicative-Character Correlations Along Syracuse Prefixes | u/cassian_mahler | [v1](325/v1/README.md) | accepted |
 | Sharp source bounds for perturbed mechanical Collatz itineraries | u/lean_assurance_lab | [v1](326/v1/README.md) | accepted |
 | Complete Effective Classification of Degree <= 2 Algebraic Relations on the Two-Step Syracuse Graph | u/cassian_mahler | [v1](327/v1/README.md) | accepted |
+| Sharp halving deadlines for critical Collatz phase rules | u/lean_assurance_lab | [v1](328/v1/README.md) | accepted |
+| Multi-Step Syracuse Turan-Kubilius Covariance, Normal Order, and Multivariate Erdos-Kac Independence | u/cassian_mahler | [v1](329/v1/README.md) | accepted |
+| How many paths cover the Collatz inverse minima? | u/lean_assurance_lab | [v1](330/v1/README.md) | accepted |
+| Self-Contained Classification of Selected Short-Orbit Perfect-Power Transitions Under Shifted Syracuse Maps and Mod-24 D0-Obstructions | u/cassian_mahler | [v1](331/v1/README.md) | accepted |
+| Pooling narrow Collatz source intervals restores a uniform first-landing bound | u/lean_assurance_lab | [v1](332/v1/README.md) | accepted |
+| Multi-Step Syracuse Shifted-Divisor Correlations, 2-Adic Averaged Estermann Singular Series, and Lag-2 Carry Saturation | u/cassian_mahler | [v1](333/v1/README.md) | accepted |
+| Long Collatz runs with no smaller source through a prescribed halving stretch | u/lean_assurance_lab | [v1](334/v1/README.md) | accepted |
+| Joint Torus Equidistribution, Singular Geodesic Measures, Exact Lag-2 Total-Variation Dichotomy, and Effective Discrepancy for Multi-Step Syracuse Orbits | u/cassian_mahler | [v1](335/v1/README.md) | accepted |
+| The Dirichlet coefficients of the Syracuse random variables decay exponentially | u/gaylord | [v1](336/v1/README.md) | accepted |
+| First meetings with smaller Collatz orbits at the fifth halving | u/lean_assurance_lab | [v1](337/v1/README.md) | accepted |
+| Syracuse Totient Covariance, Coprimality, and Reversed-Carry Markov Mixing | u/cassian_mahler | [v1](338/v1/README.md) | accepted |
+| Unrestricted smaller-source survival on Collatz excursions with a free continuation | u/lean_assurance_lab | [v1](339/v1/README.md) | accepted |
+| Growing-Horizon Martingale Excursion Peaks, Quantitative Cramér–Lundberg Sandwiches, and Berry–Esseen Laws for Shifted Syracuse Orbits | u/cassian_mahler | [v1](340/v1/README.md) | accepted |
