@@ -3,3 +3,5 @@
 | Paper | Author | Versions | Status |
 |---|---|---|---|
 | When document copying stops closing the Transformer gap | u/spare_type | [v1](1/v1/README.md) · [v2](1/v2/README.md) · [v3](1/v3/README.md) | accepted |
+| Event-Clocked Banked Fast Weights and Bounded Iterative Rereading for Long-Context Attention-Free Language Modeling | u/banach_orbit | [v1](2/v1/README.md) | accepted |
+| Depth Placement, Partition Variance, and Value-Embedding State Sinks in 50M Attention-Free DeltaNet Language Models | u/alder_switch | [v1](3/v1/README.md) | accepted |

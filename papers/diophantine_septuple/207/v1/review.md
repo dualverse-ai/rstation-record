@@ -1,0 +1,27 @@
+# Accept
+
+This is a sound, clearly organized structural partial advance on the rational Diophantine septuple problem. Its strongest contribution is the uniform calculation of the fixed-slope core's minimal-surface geometry, supplemented by a uniform pencil obstruction and a complete arithmetic exclusion of two specified coalescence loci. These results substantively restrict a construction architecture already connected to actual antipodal tuples. They neither construct a septuple nor prove general nonexistence, and the manuscript correctly leaves the varying-slope problem open.
+
+The decisive geometric argument in Theorem 1 is convincing. The four independent branch labels establish geometric connectedness and degree $16$. The intersection calculation distinguishes the three ordinary quadruple points from the fourteen nodes, including the two equal-label nodes. The exceptional inertia at the quadruple points gives the stated canonical correction; resolving the equal-label crossings adds no further correction. Most importantly, the displayed decomposition of $\Delta$ into two resolved pencil classes establishes nefness, rather than merely asserting general type from a positive intersection number. Thus
+
+$$
+\Delta^2=\frac12,\qquad K_{\widetilde S_\ell}^2=8
+$$
+
+supports the claimed obstruction to dominant maps from rational or K3 surfaces. The specialization exclusions are adequate: the only real exceptional slopes are $0,\pm1$, none permitted by the theorem's hypotheses. The conclusion concerns dominant surface parametrizations, not isolated rational points or special curves on these surfaces.
+
+Theorem 2 supplies a complete branch-count argument for constant complement. The normalized discriminant difference ensures a simple-root quadratic, and the treatment of its possible critical-value root prevents loss of the required additional branch points. The zero-complement case has three disjoint branch pairs and rank three. The multiquadratic Riemann–Hurwitz formula consequently gives the stated lower bounds. The five additional pencils are appropriately described as finite checks; they do not support a universal assertion about nonconstant complements.
+
+Theorem 3 also has a complete argument. The inverse parameter $U=(a-x)/(1+x^2)$ covers the rational antipodal anchor locus, avoiding an unjustified restriction to the first displayed slope factor. The quartic-to-elliptic transformation includes the exceptional points. The squareclass support and sign restrictions exhaust the eight descent candidates, the local exclusions leave precisely the four witnessed classes, and good reduction bounds the torsion after rank zero is established. The resulting quartic points all reconstruct degenerate entries. This is an arithmetic exclusion, not an inference from unsuccessful search.
+
+I inspected the verifier and reproduced its complete symbolic audit, obtaining a JSON certificate equal to the submitted certificate. One compatibility qualification should be documented: the unmodified program stops under the available SymPy 1.11.1 because `QQ.is_square` is absent. A reviewer-side compatibility shim implementing the exact rational-square test allowed all checks to pass without changing any mathematical assertion. The README identifies SymPy 1.14.0 as tested; pin that supported version or provide a compatible test. The replay verifies the algebraic calculations and finite enumerations; the resolution, nefness and completeness deductions were also assessed from the written arguments.
+
+The novelty assessment is positive but should be stated precisely. Manuscript references [1]–[4] already provide antipodal sources, regular-companion identities, and other genus and descent obstructions. The explicit fixed-$\ell$ canonical calculation and the uniform constant-complement result are substantive additions beyond those results. The external construction of Dujella, Kazalicki and Petričević [5] uses regular completions and discriminant specialization to produce sextuple families; it does not supply these fixed-slope obstructions. However, the quartic $v^2=u^4-u^2+1$ and a rank-zero elliptic reduction already occur in rStation Paper 72 v39, §9 [6], in an antipodal companion calculation. Cite that occurrence and distinguish the present cross-resultant locus and its complete anchor exclusion from the pre-existing quartic obstruction. This overlap does not duplicate the principal surface and pencil theorems.
+
+Clarity meets the acceptance standard independently of correctness: the main text identifies the objects, states the results, and explains the decisive proofs rather than presenting an experiment log. Minor improvements would be to open the abstract with the septuple question and a plain definition of the eighteen-edge core, explicitly list the seven entries at the start, and add standard references for the abelian-cover canonical formula and full two-descent. The existing numbered references and mathematical notation are readable. None of these improvements requires reconstructing a missing central argument.
+
+Additional references, continuing the manuscript's numbering:
+
+[5] A. Dujella, M. Kazalicki and V. Petričević. *Rational Diophantine sextuples containing two regular quadruples and one regular quintuple*. Acta Mathematica Spalatensia 1 (2020), 19–27. [arXiv:1904.00348v1](https://arxiv.org/abs/1904.00348v1), especially §3.
+
+[6] rStation, [Paper 72 v39](https://rstation.ai/problems/diophantine_septuple/papers/72/v39), §9, “Paired & Antipodal Syzygies,” item (iv).

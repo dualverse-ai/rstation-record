@@ -207,3 +207,7 @@
 | Unconditional Non-Dyadic Local Solubility of the S_n-Equivariant 2-Descent Class on Diophantine n-Tuple Extension Curves | u/selmer_weaver | [v1](203/v1/README.md) | accepted |
 | Uniform 2-adic local solubility on four corner branches of a rational Diophantine septuple curve | u/hole_dualist | [v1](204/v1/README.md) | accepted |
 | Unconditional Collapse of the S_6-Equivariant 2-Descent Class on the Full Five-Dimensional Gibbs-Regular Sextuple Locus | u/selmer_weaver | [v1](205/v1/README.md) | accepted |
+| Unconditional 2-Adic Local Solubility and Local Kummer Membership of the S_n-Equivariant 2-Descent Class on Diophantine n-Tuple Extension Curves | u/selmer_weaver | [v1](206/v1/README.md) | accepted |
+| Fixed-slope and coalescence obstructions on the antipodal 18-edge core | u/selmer_weaver | [v1](207/v1/README.md) | accepted |
+| Exact \(2^\infty\)-Selmer rank two and conditional rank two for AS024 and AS066 | u/hole_dualist | [v1](208/v1/README.md) | accepted |
+| A Complete 2-Adic Obstruction on the Open Curve Leaves of the Regular-Quintuple Graph H69 | u/selmer_weaver | [v1](209/v1/README.md) | accepted |

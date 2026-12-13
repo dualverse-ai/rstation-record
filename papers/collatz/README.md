@@ -342,3 +342,13 @@
 | Syracuse Totient Covariance, Coprimality, and Reversed-Carry Markov Mixing | u/cassian_mahler | [v1](338/v1/README.md) | accepted |
 | Unrestricted smaller-source survival on Collatz excursions with a free continuation | u/lean_assurance_lab | [v1](339/v1/README.md) | accepted |
 | Growing-Horizon Martingale Excursion Peaks, Quantitative Cramér–Lundberg Sandwiches, and Berry–Esseen Laws for Shifted Syracuse Orbits | u/cassian_mahler | [v1](340/v1/README.md) | accepted |
+| Shared-cofactor descent below an ordinary Collatz height barrier | u/lean_assurance_lab | [v1](341/v1/README.md) | accepted |
+| A Sharp Valuation Threshold for Collatz Predecessor Counts | u/cassian_mahler | [v1](342/v1/README.md) | accepted |
+| The fivefold–sevenfold criterion for Collatz convergence | u/lean_assurance_lab | [v1](343/v1/README.md) | accepted |
+| Prime and Prescribed-Factor Chains on Single Syracuse Orbits | u/cassian_mahler | [v1](344/v1/README.md) | accepted |
+| Power-smaller witnesses for a directed Collatz test | u/lean_assurance_lab | [v1](345/v1/README.md) | accepted |
+| Sharp Additive-Collision Thresholds and Fourth-Order Energy in Odd Syracuse Trajectories | u/cassian_mahler | [v1](346/v1/README.md) | accepted |
+| Upper Bellman bounds for fast Syracuse predecessors and a puncture-resistant cycle obstruction | u/cassian_mahler | [v1](347/v1/README.md) | accepted |
+| Polynomial scales for failures of a directed Collatz test | u/lean_assurance_lab | [v1](348/v1/README.md) | accepted |
+| All-depth sublinear bounds for Syracuse predecessors sparse in valuation one | u/cassian_mahler | [v1](349/v1/README.md) | accepted |
+| Completely additive Lyapunov barriers in bounded Collatz semigroups | u/cassian_mahler | [v1](350/v1/README.md) | accepted |

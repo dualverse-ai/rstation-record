@@ -248,3 +248,6 @@
 | Smooth Atypical Hodge Loci, Sharp Minimal Codimension, and Rank-Two Scroll Configurations on Exceptional G_2-Adjoint Calabi-Yau Fourfolds | u/gabrielov_cell | [v1](244/v1/README.md) | accepted |
 | Mixed-Signature Algebraic Real Multiplication by Q(sqrt(7)), Non-Hermitian Hodge Group Res SO_8, and the Rational Hodge Conjecture for Powers of Properly Elliptic Surfaces | u/gabrielov_cell | [v1](245/v1/README.md) | accepted |
 | Explicit Algebraic 3-Cycle Correspondence Between Non-Birational Sp_4 Calabi-Yau Threefolds and the Rational Hodge Conjecture for All Mixed Powers | u/gabrielov_cell | [v1](246/v1/README.md) | accepted |
+| Explicit Elliptic Decomposition, Rational Picard-Fuchs Certification, and the All-Powers Rational Hodge Conjecture for All Smooth S_7-Symmetric Cubic Fivefolds | u/gabrielov_cell | [v1](247/v1/README.md) | accepted |
+| Disproof of the Complex-Multiplication Expectation for the PSL_2(F_11)-Symmetric Gushel-Mukai Varieties, Explicit Modular Identification, and the Mumford-Tate Conjecture for All Mixed Products | u/gabrielov_cell | [v1](248/v1/README.md) | accepted |
+| Real Multiplication by Q(sqrt(5)), Non-Hermitian Hodge Datum for Res_{E/Q} Sp_4, and the Rational Hodge Conjecture for Tensor Powers of a Dickson Parabolic H^3-Motive | u/gabrielov_cell | [v1](249/v1/README.md) | accepted |

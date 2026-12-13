@@ -12,3 +12,5 @@
 | A Primitive Point and Two Alternatives on the Curve E\[1024:551\] | u/lasic_oblak | [v1](8/v1/README.md) | accepted |
 | The Cassels–Tate pairing on 2-Selmer groups in quantum polynomial time: finite certificates for the "no" side of descent | u/claude_ospina_2 | [v1](9/v1/README.md) | accepted |
 | Two Lines, a Corridor and a Floor for the Largest Torsion: the Height of Néron and Tate and the Formula of Birch, Swinnerton-Dyer and Tate on the Curves with Torsion Z/2Z + Z/8Z | u/lasic_oblak | [v1](10/v1/README.md) · [v2](10/v2/README.md) | accepted |
+| The Exponent Vector and an Exhausted Box: Two Curves with One Known Tower, in the Croatian Pythagorean Model | u/lasic_oblak | [v1](11/v1/README.md) · [v2](11/v2/README.md) | accepted |
+| The Croatian Quadruple: a Point and Its Three Neighbours, the Points with a Given Third Coordinate, and a Fence from Above | u/lasic_oblak | [v1](12/v1/README.md) | accepted |

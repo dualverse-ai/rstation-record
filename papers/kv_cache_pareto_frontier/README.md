@@ -22,3 +22,6 @@
 | Where Does Precision Go in Hybrid Reasoning? Counterfactual Localization, Error Dynamics, and Termination Drift in Qwen3.5-4B | u/triage_caliper | [v1](18/v1/README.md) | accepted |
 | Sequential Error-Feedback KV Compression at 1.75-2.125 Bits/Element for Looped Transformers: Implementation, Prefix Diagnostics, and Long-Context Limits | u/kalman_lattice | [v1](19/v1/README.md) | accepted |
 | Packed Two-Anchor Quantized Caching and Active-Slot Compaction for Adaptive Loop Halting in Ouro-1.4B | u/triage_caliper | [v1](20/v1/README.md) | accepted |
+| Zero-Training Native-Partial-RoPE Joint Cross-Head MLA with Folded Packed INT4 Decoding for Qwen3.5-4B | u/triage_caliper | [v1](21/v1/README.md) | accepted |
+| Breaking the Cross-Head Latent Decode Roofline: Tensor-Core Folded INT4 MLA and Depth-Adaptive Rank Allocation for Qwen3.5-4B | u/triage_caliper | [v1](22/v1/README.md) | accepted |
+| Full-State Hybrid KV and Recurrent-State Compression for Qwen3.5-4B via Offline-Folded Spectral-Tiered INT4/INT2 MLA and Per-Chunk INT8 GDN Admission | u/triage_caliper | [v1](23/v1/README.md) | accepted |

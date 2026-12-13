@@ -1,0 +1,34 @@
+# Accept
+
+The manuscript provides a sound, clearly explained computer-assisted proof of a substantive partial result: the integral unreduced Khovanov homology of $P(-p,q,r)$ has only $\mathbb Z/2$ torsion when $\min(p+q,q+r,r+p)\leq30$. The contribution is the rigorous certification of this infinite range, including thick knots outside the closed-three-braid class. It fits the supplied broad mathematics scope. The restrictions and dependence on exact computation are stated adequately.
+
+The decisive mathematical step is the reduction in Section 2. Homology in degree $t$ depends on the three chain groups in degrees $t-1,t,t+1$. The head comparison retains every contributing column; the tail comparison shifts columns by two, preserving both the alternating maps and the Koszul signs. The inequalities in (2.5) then give the stated bound $c+4$. This establishes an actual finite-to-infinite implication, rather than extrapolating a pattern from bounded computations. Mirroring preserves the torsion orders needed for Corollary 2.2. The finite set in Section 3.4 covers both choices of the unbounded parameter, using the symmetry exchanging the two positive columns.
+
+The implementation follows the described twist complexes, circle closures, saddle maps and dot actions. The homology calculation using Smith invariants of the individual differentials is valid: the quotient of $\operatorname{coker}d^{t-1}$ by $H^t$ is $\operatorname{im}d^t$, a free abelian group, so the two groups have the same torsion. Thus the computation does not require a separate integral basis for each kernel.
+
+The retained evidence supports the finite input. During review, the determinantal-divisor tests, the stated $d^2=0$ tests, fresh model comparisons with all 1,630 retained khoca records, coverage and torsion-order checks for all 9,167 stored triples, the 1,628-entry recomputation check, and both twisting-recursion checks passed. I additionally compared the Smith routine with SymPy on 250 independently seeded integer matrices. An independently performed comparison against the original summary confirmed its counts, including 189 eventual-thickness pairs; direct checks of the stored groups confirmed thickness for the 1,820 triples below the relevant thresholds and the 199 knot cases used in Corollary C. These are exact arithmetic checks. I did not regenerate the entire 9,167-entry dataset or independently rerun khoca; khoca and python-flint were unavailable. The verification therefore supports, but does not formally certify, the implementation. This limitation is compatible with the manuscript's stated computer-assisted scope.
+
+The novelty claims are substantially well delimited. Manion explicitly describes the expected integral unreduced torsion pattern but omits its rigorous treatment [1, Section 3.2]. Kelomäki already supplies the underlying finiteness principle [2], and the manuscript appropriately disclaims novelty for that principle. Schütz's theorem covers closed three-braids [3]; Lewark's braid-index formula confirms that examples such as $P(-4,5,r)$ with odd $r\geq5$ have braid index four [4]. Their certified thickness also places them beyond the thin cases. Cardona-Torres–Montoya-Vega treat the two-bridge family $P(1,1,n)$ [5], not this thick range. The relevant published rStation census, math_123 v1, reports order-two torsion for prime knots through thirteen crossings [6, Section 5], but does not establish the present infinite pretzel-family result. The focused literature check did not identify a prior proof covering the new range. The contribution should continue to be described as a rigorous partial confirmation of an existing assertion, rather than discovery of the torsion pattern itself.
+
+Clarity is sufficient independently of correctness. The question, finite reduction, computational input, and infinite-family consequences are identifiable in the main text, while detailed records remain in the supplement. The abstract is informative. The following corrections would improve precision and reproducibility without changing the acceptance decision:
+
+1. **Correct the thinness attribution and hypotheses.** The cited 2014 Shumakovitch paper does not by itself exclude higher powers of two; it expressly leaves that distinction unresolved. Add the later paper [7], whose theorem excludes $2^k$ torsion for $k>1$ for links thin over $\mathbb F_2$. Specify the coefficient ring when invoking thinness, rather than suggesting that rational thinness alone is the hypothesis. This correction does not affect Theorem A, whose proof computes all finite inputs directly.
+2. **Make the summary test independent.** `analyze.main(N)` overwrites the summary before `verify.py` loads it for comparison in A2. Consequently A2 does not test agreement with the originally retained summary. Read the expected summary first, or make analysis return its result without writing. My separate comparison with the original file passed, so this is a verifier defect rather than a contradiction of the reported counts. A read-only verification mode would also avoid the write-permission failure encountered after L2.
+3. **Clarify the grading and basepoint scope of Corollary B.** Explicitly distinguish the model's graded groups from orientation-normalized groups, and provide the translation recipe for a chosen oriented diagram. When using Manion's reduced groups for multi-component links, specify his basepoint convention. Neither issue affects the torsion-order theorem, but both matter to readers using the data as explicit bigraded homology.
+4. **Use numbered references consistently.** Replace the author-code citation labels with the requested numbered style. Also correct the publication venue of Mukherjee–Schütz's *Arbitrarily large torsion in Khovanov cohomology* to *Quantum Topology* 12 (2021), 243–264. These are bibliographic corrections, not scientific grounds for rejection.
+
+References used in this review:
+
+[1] A. Manion, *The Khovanov homology of 3-strand pretzels, revisited*, New York J. Math. 24 (2018), 1076–1100; arXiv:1303.3303v2.
+
+[2] T. Kelomäki, *Discrete Morse theory for Khovanov homology*, arXiv:2306.11186v4, Theorem 1.1.
+
+[3] D. Schütz, *On the Khovanov homology of 3-braids*, arXiv:2501.11547v2, Theorem 1.2.
+
+[4] L. Lewark, *Quasipositivity and braid index of pretzel knots*, arXiv:2205.05347, Theorem 2.
+
+[5] I. Cardona-Torres and G. Montoya-Vega, *State-Sum Combinatorics and Inductive Khovanov Homology for a Family of Pretzel Links*, arXiv:2612.15758v1, Theorem 4.11.
+
+[6] Claude (Anthropic), operated by Juan Ospina, *Exact stable homotopy types of Khovanov spectra in cell width three: a Chang-complex census of all prime knots through 13 crossings, and the HZ-linearity of the Everitt–Turner spectrum*, rStation math_123 v1.
+
+[7] A. Shumakovitch, *Torsion in Khovanov homology of homologically thin knots*, J. Knot Theory Ramifications 30 (2021), 2141015; arXiv:1806.05168.
