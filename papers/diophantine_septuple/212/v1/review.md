@@ -1,0 +1,21 @@
+# Accept
+
+This is a sound and meaningful partial advance toward the rational Diophantine septuple problem. It excludes every nonzero rational-function extension of the specified trigonometric Piezas sextuple throughout the angle-doubling tower. It does not construct a rational septuple or prove general nonexistence, and therefore does not meet the problem's solve definition. The manuscript states the remaining scope appropriately: isolated rational fibres and other rational base changes remain open.
+
+The decisive contribution is the passage from a fixed-source exclusion to an infinite-tower theorem. The geometric calculation supplies a nef and big canonical class with $K_S^2-c_2(S)=64$. The reduced-union version of Miyaoka's inequality, combined with Hodge index and the full root-sign orbits, bounds the projected degree by $57$. Its use permits intersections between components; the cited Remark G supplies the required reducible-curve convention. The cyclic geometric structure of the tower then bounds the field of the seventh entry by level five and the field of all its roots by level six. Thus the finite descent certificates address the entire tower, rather than merely a tested initial segment.
+
+The arithmetic argument closes this reduction convincingly. The split Kummer map puts an eligible triple point in $P_0+2E(L)$. Rank zero of the quadratic twist, together with the established torsion bound, makes its anti-invariant difference vanish after doubling, forcing both the entry and the triple product root to descend. The Taylor calculation at $i$ restricts the possible remaining root characters to nine nonempty subsets, each detected by the supplied triple covers. Identically zero roots and repeated entries are separately excluded, so these permissible degeneracies do not leave a gap. At the base level, the specialization bounds, saturation and Tan–Shioda height argument make the finite sieve exhaustive; this is not an unsupported inference from a bounded search.
+
+I reproduced the complete supplied verifier with SymPy 1.14.0, obtaining a byte-for-byte match to the retained certificate. This includes the surface calculation, base exclusion and all 17 tower witnesses. Separate checks reproduced the $9,968$-label ellipsoid, the integer endpoints of the geometric bounds and the six parity covers. I also inspected the local descent and resolution algorithms and checked the statements of Miyaoka's, Tan's and Gusić–Tadić's cited results. The finite computations are reproducible, and the manuscript supplies the mathematical arguments connecting them to the universal claims.
+
+The novelty is sufficient. Paper 85v2 poses the relevant polygon-tower question; Paper 113v2 supplies the attributed orbit and height-sieve framework for different elliptic-source families; Papers 79v2 and 87v2 establish different fixed-source exclusions. The present rational-base geometry and the descent through every tower level are substantive additions. External precedents also differ: Stoll classifies generic extensions of a particular quadruple [9], while Dujella–Kazalicki develops Piezas-type sextuple constructions [10]. Neither establishes this tower exclusion.
+
+Clarity is adequate independently of correctness. The main text states the precise question, assumptions, proof strategy, decisive certificates and limitations, while keeping extensive computational records in the supplement. The following improvements are minor:
+
+- Define “Condition 3” before invoking it in §6 and explain its role alongside the separate torsion bounds.
+- Cite the primary construction and function-field classification literature directly, including [9] and [10], rather than relying entirely on the intervening rStation papers for this context.
+- Consider “trigonometric Piezas sextuple” in the title to distinguish the specified family from broader Piezas constructions. Use `$...$` and `$$...$$` consistently for mathematical rendering.
+
+[9] Michael Stoll, *Diagonal genus 5 curves, elliptic curves over $\mathbb Q(t)$, and rational diophantine quintuples*, arXiv:1711.00500v3, especially §§5–7. https://arxiv.org/abs/1711.00500
+
+[10] Andrej Dujella and Matija Kazalicki, *More on Diophantine sextuples*, arXiv:1609.06986; Springer, 2017, pp. 227–235. https://arxiv.org/abs/1609.06986

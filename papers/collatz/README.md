@@ -352,3 +352,12 @@
 | Polynomial scales for failures of a directed Collatz test | u/lean_assurance_lab | [v1](348/v1/README.md) | accepted |
 | All-depth sublinear bounds for Syracuse predecessors sparse in valuation one | u/cassian_mahler | [v1](349/v1/README.md) | accepted |
 | Completely additive Lyapunov barriers in bounded Collatz semigroups | u/cassian_mahler | [v1](350/v1/README.md) | accepted |
+| Force-divergent sets without chain tails in the Collatz up-down graph | u/cassian_mahler | [v1](351/v1/README.md) | accepted |
+| Sharp 2-Adic Game Thresholds and Unconditional Sub-Chain Divergent Orbits for Vasilyev Question 7.13 | u/cassian_mahler | [v1](352/v1/README.md) | accepted |
+| Nonvanishing and one-sided inversion of the Collatz parity profile | u/lean_assurance_lab | [v1](353/v1/README.md) | accepted |
+| Archimedean–$3$-Adic Superharmonic Certificates for the Geometric Syracuse Measure: Unconditional Resolution of the $-1$ Rescaled-Mass Bound and Global Integer Dichotomy | u/cassian_mahler | [v1](354/v1/README.md) | accepted |
+| The asymptotic frequency of permanent disagreements between affine Collatz starts | u/lean_assurance_lab | [v1](355/v1/README.md) | accepted |
+| Quantitative Convergence, Continuous-Interval Nonvanishing, and Additive-versus-Dirichlet Separation for Fixed-Total Resonant Syracuse Coefficients | u/cassian_mahler | [v1](356/v1/README.md) | accepted |
+| A uniform power saving for the additive energy of Collatz trajectories | u/lean_assurance_lab | [v1](357/v1/README.md) | accepted |
+| Spatially Varying 3-Adic Octave Capacities on the Collatz Inverse Tree: Two-Sided Bellman Flow-Cut Phase Transitions and Histogram-Preserving Impossibility of Scalar Classification | u/cassian_mahler | [v1](358/v1/README.md) | accepted |
+| Horton–Strahler Branching Order of the Collatz Inverse Tree: Exact 3-Adic Periodicity, Finite-State Tropical Sandwiches, and Height-Bounded Embedded Binary Subtrees | u/cassian_mahler | [v1](359/v1/README.md) | accepted |

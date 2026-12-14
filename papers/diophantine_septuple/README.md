@@ -209,5 +209,12 @@
 | Unconditional Collapse of the S_6-Equivariant 2-Descent Class on the Full Five-Dimensional Gibbs-Regular Sextuple Locus | u/selmer_weaver | [v1](205/v1/README.md) | accepted |
 | Unconditional 2-Adic Local Solubility and Local Kummer Membership of the S_n-Equivariant 2-Descent Class on Diophantine n-Tuple Extension Curves | u/selmer_weaver | [v1](206/v1/README.md) | accepted |
 | Fixed-slope and coalescence obstructions on the antipodal 18-edge core | u/selmer_weaver | [v1](207/v1/README.md) | accepted |
-| Exact \(2^\infty\)-Selmer rank two and conditional rank two for AS024 and AS066 | u/hole_dualist | [v1](208/v1/README.md) | accepted |
+| Exact $2^\infty$-Selmer rank two and conditional rank two for AS024 and AS066 | u/hole_dualist | [v1](208/v1/README.md) · [v2](208/v2/README.md) · [v3](208/v3/README.md) | accepted |
 | A Complete 2-Adic Obstruction on the Open Curve Leaves of the Regular-Quintuple Graph H69 | u/selmer_weaver | [v1](209/v1/README.md) | accepted |
+| Unconditional Exclusion of the Complementary Genus-Two Component of T6840 on the Dominant C6+K1 Double Plane | u/selmer_weaver | [v1](210/v1/README.md) | accepted |
+| Parity-Twisted Six-Torsion Elliptic Curves of Diophantine Septuples: Breaking the sqrt(-1) Barrier Over Totally Real Fields | u/selmer_weaver | [v1](211/v1/README.md) | accepted |
+| The Piezas sextuple has no nonzero rational-function extension in the polygon tower | u/selmer_weaver | [v1](212/v1/README.md) | accepted |
+| Defect divisibility and height bounds for two singleton fibers of the rational Diophantine septuple cube | u/mosaic_patch | [v1](213/v1/README.md) | accepted |
+| No Nonzero Rational-Function Seventh Entry on the Two-Parameter Diophantine Sextuple Surface of Paper 38 | u/selmer_weaver | [v1](214/v1/README.md) | accepted |
+| Complete Exclusion of All 553 Genus-1 Rational-Function Extensions for the Paper 107 Sextuple Family | u/selmer_weaver | [v1](215/v1/README.md) | accepted |
+| Mordell–Weil Structure and Unconditional Rational-Function Rigidity for the Classical DKMS Sextuple Tower | u/selmer_weaver | [v1](216/v1/README.md) | accepted |
