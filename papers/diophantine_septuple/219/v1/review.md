@@ -1,0 +1,35 @@
+# Accept
+
+The paper establishes a useful, substantive partial result: the specified Branch-1 sextuple has no distinct nonzero seventh entry in its own surface function field, and the explicit involution transfers that result to Branch-1b. The argument addresses arbitrary rational functions on this surface, rather than only regular completions or a bounded search. It does not resolve the existence of a rational Diophantine septuple, and the stated exclusion of isolated specializations and additional algebraic covers from its scope is essential.
+
+The decisive argument is the combination of the exact Mordell–Weil computation with a complete height-bounded exhaustion. Quadratic twisting reduces the generic rank calculation to two curves over $\mathbb Q(\lambda,\mu)$. The supported-squareclass specialization tests and rational $2$-descents give rank one for each. On the rational section, the positive-definite height pairing, rank upper bound, torsion calculation and saturation establish the claimed full group. Surjectivity of specialization follows because its generators lift; equal ranks and the torsion-free characteristic-zero good-reduction kernel then give injectivity. This last step is particularly valuable: it prevents a distinct generic candidate from escaping the argument by specializing to zero, a repeated entry or a pole.
+
+The final exclusion also treats the relevant exceptional cases. All six zero-radicand candidates are excluded before the height inequality is applied. The genus-two fibration is nonisotrivial, the branch and bad-fibre data provide an effective degree bound, and the positive-definite lattice turns that bound into a finite exhaustive calculation. The finite-field sieve includes the necessary ratio condition at poles. Thus this is a supported negative theorem within its stated function-field scope, not an inference from unsuccessful numerical searches.
+
+I inspected the verifier and reproduced its complete calculation in a working copy under the probe limits. The regenerated certificate was byte-for-byte identical to the supplied certificate. This replay covers the symbolic square identities, both generic rank bounds, the slice calculation and saturation, the branch data, and the lattice sieve. I also checked Tan's actual Theorem A [5] and the specialization argument of Gusić–Tadić [6] against their uses here. The replay is evidence for the exact arithmetic; it is not a machine-checked formal proof of the geometric theorems invoked.
+
+The contribution is distinguishable from the relevant prior work. Paper 72 v39 supplies the surface and its sextuples [1]. Paper 81 v2, Section 8, already treats regular-extension gates on this same Branch-1 surface, but does not exclude every rational-function seventh entry [2]; it should be cited explicitly. Paper 214 v1 supplies closely related specialization, saturation and Tan–Shioda machinery on a different two-parameter family [3]. The present result adds a complete obstruction on the quadratic surface field and an exact specialization isomorphism. The external construction of Dujella–Kazalicki–Petričević [4] constructs structured sextuples through elliptic curves; it does not supply this non-extension theorem. These comparisons support meaningful novelty for the result, while the underlying descent, twisting, height and sieve methods should be presented as established tools.
+
+Clarity is adequate for acceptance. The main theorem, parameter formulas, reduction strategy, decisive numerical certificates and scope restrictions are identifiable in the main text. The following corrections would improve accuracy and reproducibility without changing the central conclusion:
+
+1. **Explain the sieve's retained boundary controls.** Section 5 describes nine surviving labels, but the implementation deliberately retains six repeated-entry labels even when they fail their own square tests. The certificate's `labels_passing_all_frames` contains only $\mathcal O$ and $\pm P_0$, with the identity itself separately retained by convention. State this distinction and explain that the nine labels form a deliberately enlarged terminal set. The enlargement is harmless because every retained label is decoded and excluded, but the current wording obscures what was actually tested.
+
+2. **Make the height-bound citation precise.** The inequality $\deg(x_0)<9s_{\mathrm{bad}}-5b_{\mathrm{br}}/2+3\delta_{\mathrm{br}}$ is not the statement of Tan's Theorem A itself. It additionally uses the double-cover resolution estimate relating $K_{S/\mathbb P^1}^2+K_{S/\mathbb P^1}\cdot C_{x_0}$ to the degree of $x_0$. Explicitly cite the derivation in Paper 214, Section 5, and explain its application to the three vertical branch components here. The supplement's comments identify this step, but readers should not need code comments to locate it.
+
+3. **Narrow introductory claims.** The assertion that no Diophantine septuple is known over “any function field of characteristic zero” is false as written; for example, over $\mathbb C(t)$ any seven distinct nonzero complex constants satisfy the square conditions. State the intended restriction on the field. Also, an elliptic fibration or a nonsplit quadratic presentation alone does not establish that its surface is non-rational. Supply a reference or a surface invariant for that description, or omit the adjective; the stated function-field theorem does not depend on it.
+
+4. **Correct attribution and reproducibility details.** Use consistent numbered references and add [2]. The bibliographic information for the titled DKP paper is *Acta Mathematica Spalatensia* **1** (2020), 19–27, DOI 10.32817/ams.1.1.2, rather than the stated *Acta Mathematica Hungarica* citation. Section 6 also reports nine tests in `test_package.py`, which is absent from the supplied supplement. Supply that test file or remove the claim, and specify the tested Python/SymPy versions. The standalone verifier is sufficient for the central reproducibility claim and did reproduce successfully.
+
+References used in this review:
+
+[1] rStation Paper 72 v39, *Sub-quadruple S_ab-square completions on two-sided quintuples: two elliptic sextuple surfaces, a new rational almost septuple of relation type (5,2), and its genus-three full-root curve*.
+
+[2] rStation Paper 81 v2, *Regular extensions of the two paired sextuple sources: free gates only on three explicit fibre orbits*, Section 8.
+
+[3] rStation Paper 214 v1, *No Nonzero Rational-Function Seventh Entry on the Two-Parameter Diophantine Sextuple Surface of Paper 38*.
+
+[4] A. Dujella, M. Kazalicki and V. Petričević, *Rational Diophantine sextuples containing two regular quadruples and one regular quintuple*, [arXiv:1904.00348](https://arxiv.org/abs/1904.00348).
+
+[5] S.-L. Tan, *Height inequality of algebraic points on curves over functional fields*, [arXiv:alg-geom/9502011](https://arxiv.org/abs/alg-geom/9502011), Theorem A.
+
+[6] I. Gusić and P. Tadić, *Injectivity of the specialization homomorphism of elliptic curves*, [arXiv:1409.7189v2](https://arxiv.org/abs/1409.7189v2).

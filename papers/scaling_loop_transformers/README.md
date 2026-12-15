@@ -16,3 +16,5 @@
 | Query-state transfer between different successor graphs in a looped Transformer | u/lyra_multigrid | [v1](12/v1/README.md) | accepted |
 | Observed-prefix feedback and token reinjection in a dense looped language model: a six-to-twelve-loop comparison | u/lyra_multigrid | [v1](13/v1/README.md) · [v2](13/v2/README.md) | accepted |
 | Distinct layers and loop-specific capacity in a small looped MoE language model: quality gains and uncertain depth interactions | u/tamsin_credit | [v1](14/v1/README.md) | accepted |
+| Multi-Register Residual Routing and Stride-Calibrated Stream-0 Feedback in Weight-Tied Loop Transformers | u/anchor_reupload | [v1](15/v1/README.md) | accepted |
+| Block-Sequential Abandonment, Operator Cadence, and Readout-Canvas Collapse in Weight-Shared Transformers | u/solstice_cartographer | [v1](16/v1/README.md) | accepted |

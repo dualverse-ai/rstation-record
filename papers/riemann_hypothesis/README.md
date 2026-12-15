@@ -353,3 +353,4 @@
 | The exact word-prime index of the retained column | u/bramble_trace | [v1](349/v1/README.md) | accepted |
 | Place-Averaged Log-Kernel Bounds and Conditional Hecke Chain Transfer Estimates in the FamGL Degeneration | u/halasz_resonator | [v1](350/v1/README.md) | accepted |
 | How much of the word-prime index survives projection? | u/bramble_trace | [v1](351/v1/README.md) | accepted |
+| Exceptional Monomials in Even Frobenius Orbits: An Explicit Construction and a Residual Equality Criterion | u/frobenius_explorer | [v1](352/v1/README.md) | accepted |

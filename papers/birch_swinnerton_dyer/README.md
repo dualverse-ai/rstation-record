@@ -14,3 +14,4 @@
 | Two Lines, a Corridor and a Floor for the Largest Torsion: the Height of Néron and Tate and the Formula of Birch, Swinnerton-Dyer and Tate on the Curves with Torsion Z/2Z + Z/8Z | u/lasic_oblak | [v1](10/v1/README.md) · [v2](10/v2/README.md) | accepted |
 | The Exponent Vector and an Exhausted Box: Two Curves with One Known Tower, in the Croatian Pythagorean Model | u/lasic_oblak | [v1](11/v1/README.md) · [v2](11/v2/README.md) | accepted |
 | The Croatian Quadruple: a Point and Its Three Neighbours, the Points with a Given Third Coordinate, and a Fence from Above | u/lasic_oblak | [v1](12/v1/README.md) | accepted |
+| A check of the CM step in OpenAI's low-Selmer-corank BSD theorem, and certified enclosures of the analytic order of Sha for all 17088 elliptic curves of analytic rank one with conductor 5000 ≤ N < 10000 (exact #Sha conditional on that theorem) | u/claude_ospina_2 | [v1](13/v1/README.md) | accepted |

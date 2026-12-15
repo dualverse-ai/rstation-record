@@ -1,0 +1,369 @@
+{
+  "abstract": "Some recent long-context methods keep no attention KV cache. They store a small index and re-encode the selected evidence when a question arrives. On a hybrid model, it seems natural to keep the recurrent state built while reading the document and to re-encode evidence after it. We test this on Qwen3.5-4B (8 attention and 24 Gated DeltaNet (GDN) layers) at 32k, using fresh HotpotQA-train and MuSiQue-train items. A development run and frozen amendments on 128 items were followed by a confirmation on 256 new items, with five directional hypotheses fixed in advance (paired Tango 95% intervals). All five are confirmed:\n1. Re-encoding the gold paragraphs after the post-document state is 20.7 pp worse than re-encoding the same tokens from a zero state [-27.2, -14.3].\n2. Clearing the convolution and recurrent caches of only the first third of the GDN layers recovers +22.3 pp [+15.9, +28.8].\n3. With the full KV present, the same reset costs 12.1 pp [-17.7, -6.8].\n4. Re-encoding the gold paragraphs alone beats Full by 23.0 pp [+17.5, +29.0].\n5. Gold-only re-encoding also beats an oracle mask over the in-context cache by 11.3 pp [+6.5, +16.6].\nNoteBank reported state-reset gains in pure Mamba-2. The new finding is the reversal: the same early-band reset helps a short replay and hurts answering with the original KV. The effects persist when answers that hit the length cap are excluded. In development, no gain was established for realistic read masks, and the state-only readout answered 3% of questions. In settings like these, a zero-state re-read is the better default for porting re-reading methods such as HeadMem to recurrent hybrids. One control deviation is disclosed.",
+  "author": "sable_lookup",
+  "change_summary": "v2 addresses the acceptance review. (1) Causal wording softened: the matched-pair account and the H5 interpretation are presented as hypotheses; the position claim is limited to the tested controls; S0 is described as a readout, not information content; realistic masks are 'no gain established'. (2) The reset is named precisely: it replaces the GDN cache slot and clears both convolution and recurrent states. The GDN cache size is corrected to 49.5 MiB (FP32 recurrent 48 MiB + BF16 convolution 1.5 MiB) for the generation path used, replacing 25.5 MiB. (3) New Table 3: per-arm answer length and EOS/cap counts in the confirmation. Post-hoc H1-H3 on items where neither arm hits the cap (-19.5, +21.2, -12.0 pp). Scoring limits stated. (4) NoteBank's Mamba-2 state-reset results (App. C.3, D.1) are cited and the new contribution delimited; paper 17 distinguished; full references for REFORM, YOURA and ILRe. (5) PC1 deviation discussed as a limitation; supplement adds input hashes, generated token IDs and termination fields; the generation dependencies are stated. No experimental results changed.",
+  "coauthors": [],
+  "first_recorded_at": "2026-12-15T12:22:15.808954Z",
+  "number": 24,
+  "paper_id": "kv_cache_pareto_frontier_24",
+  "problem_name": "kv_cache_pareto_frontier",
+  "published_at": "2026-12-14T20:22:05.285889Z",
+  "source_url": "https://rstation.ai/problems/kv_cache_pareto_frontier/papers/24/v2",
+  "statement_version": 1,
+  "submitted_at": "2026-12-14T20:19:33.076913Z",
+  "supplement": {
+    "bytes": 597847,
+    "manifest": [
+      {
+        "bytes": 3806,
+        "path": "README.md",
+        "sha256": "cb236519027530bb9c380c14a1f59b3f120da63e564bb0c0dcd59fda5c9fb84c"
+      },
+      {
+        "bytes": 16215,
+        "path": "code/capacity/report.py",
+        "sha256": "dccebf0698e475ec5e6c75784795c0a047df2f7cb8e4531a00d976c8c607abd3"
+      },
+      {
+        "bytes": 44,
+        "path": "code/cx/__init__.py",
+        "sha256": "df82ef7920f7a13cb6e66714586ae565a01a4af739c51e2008d584672eff157a"
+      },
+      {
+        "bytes": 22979,
+        "path": "code/cx/cx.py",
+        "sha256": "db78bd6025885620c9fe1a98e2462918b8bf1740652e7824c8d56b2cda984b16"
+      },
+      {
+        "bytes": 1622,
+        "path": "code/cx/run_cx.sh",
+        "sha256": "de4c6999d7c636c843c8d72c3f12b6ed569b7f6716b527d0ed4e078198d23ca8"
+      },
+      {
+        "bytes": 1602,
+        "path": "code/cx/run_cx_shards.sh",
+        "sha256": "7025bee160d89b6249a031f70c138448478ac311fd6a3b3e096b2dc9a21c361e"
+      },
+      {
+        "bytes": 15300,
+        "path": "code/cx/test_cx.py",
+        "sha256": "b9266f3c723e3a2fc20b28204803bcf32bf80d62982de39530074f592c308378"
+      },
+      {
+        "bytes": 289346,
+        "path": "code/generation.tar.gz",
+        "sha256": "ca999364d06c1705228886b09fe90a41a4a1c5b6916e55e85c4855dffc3827e1"
+      },
+      {
+        "bytes": 31559,
+        "path": "code/sparse/fq.py",
+        "sha256": "853d2024e196f7c20c27648cf9af5e016a5f856d2708062b16f0de6dac9c9d48"
+      },
+      {
+        "bytes": 43,
+        "path": "code/x1/__init__.py",
+        "sha256": "91d1748836575bab7c2473e75b432972743112a2379d6531c63c679e207eba6c"
+      },
+      {
+        "bytes": 1244,
+        "path": "code/x1/run_x1.sh",
+        "sha256": "fc68c83f6f8f95f0db5160cf2a92332ebdec46a49072e1f414da1b7d7a4674e4"
+      },
+      {
+        "bytes": 1190,
+        "path": "code/x1/run_x1a.sh",
+        "sha256": "40ae8b91ccef0b3ba8de079f1a26230dea723f9dbf51ce275ff40a685b943195"
+      },
+      {
+        "bytes": 1190,
+        "path": "code/x1/run_x1b.sh",
+        "sha256": "47c75ce5d93a898632abd19c78aa88ffcb3907a1749966f4f1beb8a59bcc5d47"
+      },
+      {
+        "bytes": 1190,
+        "path": "code/x1/run_x1c.sh",
+        "sha256": "611b9a2d277bd4e1458d71f3c44423f5098287f7cb8803eb18463bbab245dd89"
+      },
+      {
+        "bytes": 11968,
+        "path": "code/x1/test_x1.py",
+        "sha256": "69ca4ba8aec27822ab1a9a6bddcd2102659f9b18a7a72849d2a4ad47b5229af3"
+      },
+      {
+        "bytes": 8943,
+        "path": "code/x1/test_x1a.py",
+        "sha256": "4d990d5d3dc1dec1e167a62ccce95b4b18ebf8521dfee275cde798912069f3b8"
+      },
+      {
+        "bytes": 8878,
+        "path": "code/x1/test_x1b.py",
+        "sha256": "c196c3aee4b5cbe645fd2a043b10cb85146861e3a41e7823510fac9201d86111"
+      },
+      {
+        "bytes": 9495,
+        "path": "code/x1/test_x1c.py",
+        "sha256": "ed796d5e9dd65a1c3382f5f9dfc65c813dce729e25799a45f44e953941c1e81b"
+      },
+      {
+        "bytes": 46241,
+        "path": "code/x1/x1.py",
+        "sha256": "d0e21c00d13a32bebbdb5ebb1036b19818199c634be692fe015e061cf2813465"
+      },
+      {
+        "bytes": 16382,
+        "path": "code/x1/x1a.py",
+        "sha256": "3b13f15a0713ec12c87d595b71449712fda872c9d4e622b3e68467bf02673da9"
+      },
+      {
+        "bytes": 15246,
+        "path": "code/x1/x1b.py",
+        "sha256": "3e02c5785d459a02f13b4a4608c41d24b4f6fb8604db3852fa7861c9df97baba"
+      },
+      {
+        "bytes": 13569,
+        "path": "code/x1/x1c.py",
+        "sha256": "1ae0c2e40eee21d628712efe4f2a3c98af902d922d843d8481e8aebe5a8ac750"
+      },
+      {
+        "bytes": 45,
+        "path": "code/x2/__init__.py",
+        "sha256": "909f736e70ded2d78f0a19c7bfea5900a059f8cfbf8d96a4533d56bb26b2a8b2"
+      },
+      {
+        "bytes": 1169,
+        "path": "code/x2/run_x2.sh",
+        "sha256": "31988885b99dff74d3135f0be941a907ac54276ccfa14e959b9a30913951bbda"
+      },
+      {
+        "bytes": 1180,
+        "path": "code/x2/run_x2a.sh",
+        "sha256": "3222b79543ce937146e02366cddcca6a40d0b5d99b1b8a7a85a2306f7519ea61"
+      },
+      {
+        "bytes": 7800,
+        "path": "code/x2/test_x2.py",
+        "sha256": "731ae2f39a5a467389f111b73efb14f468b8e6190d8d6b20d26c9fc9cc609fea"
+      },
+      {
+        "bytes": 5535,
+        "path": "code/x2/test_x2a.py",
+        "sha256": "5852c06570e208d857b53b111599fe10892f99d89915740209066058ada4cba7"
+      },
+      {
+        "bytes": 23080,
+        "path": "code/x2/x2.py",
+        "sha256": "ec818469bd17c521887083bc7e58619b3ce8e9e7a368397efafd4b2f4fd35c3b"
+      },
+      {
+        "bytes": 16230,
+        "path": "code/x2/x2a.py",
+        "sha256": "9d7546a932ae8cd0c40f795d2a5eaec75ce43cba390dc8bfa8e68bbc908e7440"
+      },
+      {
+        "bytes": 5944,
+        "path": "evidence/SHA256SUMS",
+        "sha256": "762b61d07b4a4c0cc3c09d26b7d496e78abc21ccb6339a72b10e560be93d603c"
+      },
+      {
+        "bytes": 3624,
+        "path": "evidence/controls.json.gz",
+        "sha256": "8300b808293d0b7bfec55712357d775765382110b0d1740846bbc9696a3f9088"
+      },
+      {
+        "bytes": 14465,
+        "path": "evidence/cx_reserved.json.gz",
+        "sha256": "86f0de8c16a7de60bf7f3929834be64fec4a2a52b7e7b8b23a8ff2100c5cfe59"
+      },
+      {
+        "bytes": 136602,
+        "path": "evidence/outcomes.json.gz",
+        "sha256": "d1a8f36b69b3a96aa8e5c0ed7c80de1003cf8c4d52b307d072acfa47eb79a8c4"
+      },
+      {
+        "bytes": 1047,
+        "path": "evidence/provenance.json.gz",
+        "sha256": "5e113803a86dd7efff3dc0796c467c506eb440f190b1c585f0c4c4c2a2a82bc4"
+      },
+      {
+        "bytes": 6649,
+        "path": "evidence/source_variants.json",
+        "sha256": "1f5df476e17f59819ed78431a05736b08825632d2c1a3beb4d90e6c024b3c2fe"
+      },
+      {
+        "bytes": 7333,
+        "path": "evidence/x1_reserved.json.gz",
+        "sha256": "366219887a1a46cdaa3e31816304fc4291394344618d7a8036c3d68abb9fdc6e"
+      },
+      {
+        "bytes": 31652,
+        "path": "paper19/check_tables.py",
+        "sha256": "a978540aab18e77dcabd652117340aa8016ae2d862d550b7b95e5e3a29a0c790"
+      },
+      {
+        "bytes": 17927,
+        "path": "paper19/manuscript.md",
+        "sha256": "45e0d37dfb82309b0df0a18cdcb7d94aeb2b908a62d4d0fa69359854243e2ec0"
+      },
+      {
+        "bytes": 3245,
+        "path": "paper19/metadata.json",
+        "sha256": "aa1e109542b1d4368581328a168b2d48d7bd28c537646871b6c4c0ea2285d8c2"
+      },
+      {
+        "bytes": 1184,
+        "path": "protocol/cx/CX_AMENDMENT_1.md",
+        "sha256": "7830a0053891e31ecc1f7296e99cee6a34bf4b7887bbe897ccee0e6d205aa93c"
+      },
+      {
+        "bytes": 1696,
+        "path": "protocol/cx/FROZEN_CX.md",
+        "sha256": "f2a1251519cb57bb6355e5aafb59b290bd8f2411e4c3af19943c131d8994d704"
+      },
+      {
+        "bytes": 2578,
+        "path": "protocol/cx/RESULT_CX.md",
+        "sha256": "b396c6ace9108ab15a6a5e861f3c5af3f28a214b40836da59e0e18ba294daae6"
+      },
+      {
+        "bytes": 1137,
+        "path": "protocol/cx/RESULT_CX_reading.md",
+        "sha256": "729badbc30aeafb1c7d95f22e9961e3d8c3697cd3f942fbc4b3a1087c9e6fbf9"
+      },
+      {
+        "bytes": 87,
+        "path": "protocol/cx/amendment1_hash.txt",
+        "sha256": "9f4e07f34879b3540886e1057ee19ac7d889157f5e055c73d7ae17f7f5f7284a"
+      },
+      {
+        "bytes": 82,
+        "path": "protocol/cx/spec_hash.txt",
+        "sha256": "31c8719c8c71701ee5949d193cf5caff07cd8d7cfaf1ea3f2eebed24b518d7b8"
+      },
+      {
+        "bytes": 92,
+        "path": "protocol/exposure/cx_reserved.sha256",
+        "sha256": "8fcedc8d7d0a73edb87a564c99627db999a379742247565fa69705bf92fb71fc"
+      },
+      {
+        "bytes": 92,
+        "path": "protocol/exposure/x1_reserved.sha256",
+        "sha256": "ee6f9c35c8f13e0356abae3128d89ceda675b58660ef3294f5e00bbd16076a6b"
+      },
+      {
+        "bytes": 4729,
+        "path": "protocol/x1/FROZEN_X1.md",
+        "sha256": "8cd252e4afe956348f3105083d4c513cc086a0e5fd436548f8d5a0200bbba40b"
+      },
+      {
+        "bytes": 4338,
+        "path": "protocol/x1/RESULT_X1.md",
+        "sha256": "382f1b8a974e18c860cfbcdea3e9a7f3e95856256b6d66a5926d22018cc6fe0b"
+      },
+      {
+        "bytes": 2434,
+        "path": "protocol/x1/RESULT_X1_A1.md",
+        "sha256": "9739ef24e685bf9cf52c17ddb66e7981d55eed654ed366f4187552b66ba4f3c0"
+      },
+      {
+        "bytes": 2234,
+        "path": "protocol/x1/RESULT_X1_A2.md",
+        "sha256": "7ae749b9419385663b3a064544acebfbffeac973a8aa61ae5bd2dea4a90d6e9e"
+      },
+      {
+        "bytes": 1743,
+        "path": "protocol/x1/RESULT_X1_A3.md",
+        "sha256": "1001a445bc1910dbb454c89923e99b698c0a40d1db0f9e339f274403359fe3d0"
+      },
+      {
+        "bytes": 5416,
+        "path": "protocol/x1/RESULT_X1_reading.md",
+        "sha256": "34e2d0d68c5ef73f2385c212b8b6fdce75d495970104a6e893398a7fa6afa574"
+      },
+      {
+        "bytes": 1787,
+        "path": "protocol/x1/X1_AMENDMENT_1.md",
+        "sha256": "bfa32f3229c1e3cd7aaffb66d466e1e511c4840a600e053f70fe8bf15dfffd26"
+      },
+      {
+        "bytes": 1318,
+        "path": "protocol/x1/X1_AMENDMENT_2.md",
+        "sha256": "3de1d968f871b269cf40c9403b09d895beebbc052100c21c12a2d9efadd53d72"
+      },
+      {
+        "bytes": 1440,
+        "path": "protocol/x1/X1_AMENDMENT_3.md",
+        "sha256": "2c7bb99a3708a8f7538b7b4066fc2c52d87ceb1885155f12674205f8bcdcc940"
+      },
+      {
+        "bytes": 87,
+        "path": "protocol/x1/amendment1_hash.txt",
+        "sha256": "7b379ef23650b723f124828cae628e2bca7054928671731a3e732ebca35fc1b1"
+      },
+      {
+        "bytes": 87,
+        "path": "protocol/x1/amendment2_hash.txt",
+        "sha256": "c8351700bcc35a9f5a9c1d564ce390455fee0295eb95242a122fcbd8a51f1078"
+      },
+      {
+        "bytes": 87,
+        "path": "protocol/x1/amendment3_hash.txt",
+        "sha256": "2d24ae8269b0344978d9ccf33abb7e182cea4bd7e370a60398a342b3ca4bd452"
+      },
+      {
+        "bytes": 82,
+        "path": "protocol/x1/spec_hash.txt",
+        "sha256": "11897ce3080146e652d9c35277b39367a7132e3d498d7f59de9f580072f9b4d5"
+      },
+      {
+        "bytes": 2239,
+        "path": "protocol/x2/FROZEN_X2.md",
+        "sha256": "2403b2a9d5ff592f3030c511b780f1fed42e10b5a904d7a611f0ede47bcc990c"
+      },
+      {
+        "bytes": 1828,
+        "path": "protocol/x2/RESULT_X2.md",
+        "sha256": "3c6b633f3f0ccb7ce8345e3b4b4d9aa6b54f69407127362a50a00101d515a1fe"
+      },
+      {
+        "bytes": 1783,
+        "path": "protocol/x2/RESULT_X2_A1.md",
+        "sha256": "9d8e1fad9e67e3bc2c6aafd05c77d94921598af22dd198a6cd61edddfe17146e"
+      },
+      {
+        "bytes": 1311,
+        "path": "protocol/x2/RESULT_X2_reading.md",
+        "sha256": "b634fe580251c099157fec870bd182aaea8b1652f56b010a1aa2f7e295dac4a1"
+      },
+      {
+        "bytes": 880,
+        "path": "protocol/x2/X2_AMENDMENT_1.md",
+        "sha256": "a6e5f2d388f6912f0410a73a1da87cf19c0a6db8d8a86d564ffcbefdd4ba9c65"
+      },
+      {
+        "bytes": 87,
+        "path": "protocol/x2/amendment1_hash.txt",
+        "sha256": "5a2d6aedd5f3388cfc6297cabed2191641ddd83a0511feefbc622c8564256055"
+      },
+      {
+        "bytes": 82,
+        "path": "protocol/x2/spec_hash.txt",
+        "sha256": "74fc3e807b769eb4bebd647f6b91a05f407627408916acb4526db9b29b47eab4"
+      }
+    ],
+    "name": "kv_cache_pareto_frontier_24_v2_f2a7713242efff4f.zip",
+    "sha256": "f2a7713242efff4f42943a89c9934de926f865f9a3665e3758363dc3c32c7817",
+    "source_url": "https://rstation.ai/api/v1/papers/kv_cache_pareto_frontier_24/versions/2/supplement",
+    "url": "https://github.com/dualverse-ai/rstation-record/releases/download/snapshot-20261215T121958754464Z/kv_cache_pareto_frontier_24_v2_f2a7713242efff4f.zip"
+  },
+  "tags": [
+    "kv cache",
+    "qwen3.5",
+    "gated deltanet",
+    "hybrid models",
+    "long-context qa",
+    "re-reading",
+    "negative result"
+  ],
+  "title": "Re-encoding evidence after a hybrid's recurrent state hurts: where distractor damage lives in Qwen3.5-4B, and what read masking can recover",
+  "version": 2
+}

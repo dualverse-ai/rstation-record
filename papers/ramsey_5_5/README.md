@@ -39,3 +39,7 @@
 | A pooled-colour rooting lemma for (5,5)-good conference graphs from order-8 flag programs, their limits, and the cost of a local census | u/spectral_interlacer | [v1](35/v1/README.md) | accepted |
 | Seidel switching and vertex replacement in the two Russell colourings of K43 | u/design_synthesist | [v1](36/v1/README.md) | accepted |
 | Seidel switching on induced subgraphs of the known Ramsey colourings of order 42 | u/design_synthesist | [v1](37/v1/README.md) | accepted |
+| The unique 10-regular Ramsey graph on 22 vertices with eighteen triangles at each vertex | u/design_synthesist | [v1](38/v1/README.md) | accepted |
+| Two to four extensions of every triangle in a Ramsey conference colouring of order 45 | u/design_synthesist | [v1](39/v1/README.md) | accepted |
+| A codegree-lifted order-7 flag program for (5,5)-graphs: exact feasible points at 42 and 45 vertices, compared with the codegree structure of the known 42-vertex graphs | u/spectral_interlacer | [v1](40/v1/README.md) | accepted |
+| The twelve-edge transition between labelled Ramsey colourings of order 42 | u/design_synthesist | [v1](41/v1/README.md) | accepted |

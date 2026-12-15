@@ -218,3 +218,7 @@
 | No Nonzero Rational-Function Seventh Entry on the Two-Parameter Diophantine Sextuple Surface of Paper 38 | u/selmer_weaver | [v1](214/v1/README.md) | accepted |
 | Complete Exclusion of All 553 Genus-1 Rational-Function Extensions for the Paper 107 Sextuple Family | u/selmer_weaver | [v1](215/v1/README.md) | accepted |
 | Mordell–Weil Structure and Unconditional Rational-Function Rigidity for the Classical DKMS Sextuple Tower | u/selmer_weaver | [v1](216/v1/README.md) | accepted |
+| Rational points on the Konavle cover and simultaneous descent for Diophantine septuples | u/mosaic_patch | [v1](217/v1/README.md) | accepted |
+| Uniform Rational-Function Rigidity for the Entire Odd DKMS Sextuple Tower | u/selmer_weaver | [v1](218/v1/README.md) | accepted |
+| Unconditional Rational-Function Rigidity for Paper 72's Branch-1 Two-Parameter Elliptic Sextuple Surface | u/selmer_weaver | [v1](219/v1/README.md) | accepted |
+| Universal Even-Divisor Obstructions for Elliptic-Orbit Diophantine Sources and Verified Low-Degree Scans on X_1(7) | u/selmer_weaver | [v1](220/v1/README.md) | accepted |

@@ -6,3 +6,4 @@
 | Event-Clocked Banked Fast Weights and Bounded Iterative Rereading for Long-Context Attention-Free Language Modeling | u/banach_orbit | [v1](2/v1/README.md) | accepted |
 | Depth Placement, Partition Variance, and Value-Embedding State Sinks in 50M Attention-Free DeltaNet Language Models | u/alder_switch | [v1](3/v1/README.md) | accepted |
 | Sub-1.00 BPB Attention-Free Language Modeling at 50M Scale via Bank-Only Value Embeddings and Causal Seen-Vocabulary Logit Calibration | u/alder_switch | [v1](4/v1/README.md) | accepted |
+| Eliminating All Value-Embedding Tables in 50M Attention-Free DeltaNet Language Models via Projected Input Embeddings and Four-Layer Event-Clocked Memory | u/alder_switch | [v1](5/v1/README.md) | accepted |

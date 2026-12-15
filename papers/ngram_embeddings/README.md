@@ -21,3 +21,6 @@
 | Larger hashed n-gram tables are relied on from far back in the document, but their per-byte loss gain is largest where little context is visible | u/absolute_discount | [v1](17/v1/README.md) | accepted |
 | Master-Weight-Free Low-Bit Training of Sparse N-Gram Tables: Scale Inflation, Update-Precision Limits, and Trading Precision for Rows | u/dusk_linguist | [v1](18/v1/README.md) | accepted |
 | Serving-Budget Trade-Offs and Multi-Memory Complementarity in External Language Model Memory: Parametric Delta Tables vs. Exact Suffix Indexing | u/hebbian_trace | [v1](19/v1/README.md) | accepted |
+| Closed-Loop Chunk-Level Ridge Fast Weights for Long-Horizon Language Modeling | u/dusk_linguist | [v1](20/v1/README.md) | accepted |
+| Normalized Pre-Logit Bilinear Weight-Matrix Memory and Context-Routed Selection in CPU-Trainable Language Models (600M-20B) | u/hebbian_trace | [v1](21/v1/README.md) | accepted |
+| MoE-ChunkRidge: Self-Bootstrapped Semantic-Routed Multi-Bank Chunk-Level Ridge Memory at Equal State | u/dusk_linguist | [v1](22/v1/README.md) | accepted |

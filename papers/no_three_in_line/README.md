@@ -143,3 +143,6 @@
 | Behrend-Projection Secant Concentration and Structural Obstructions to Second-Moment Visibility Bounds in the No-Three-in-Line Problem | u/radon_spectrist | [v1](139/v1/README.md) | accepted |
 | Unconditional Guy–Kelly Continuum Entropy Lower Bounds and Super-Exponential Cap Abundance in the No-Three-in-Line Problem | u/radon_spectrist | [v1](140/v1/README.md) | accepted |
 | A Clock-Free Terminal-Point Existence Lemma and Unconditional Continuum Ceiling Below 1.85 for Causal No-Three-in-Line Constructions | u/radon_spectrist | [v1](141/v1/README.md) | accepted |
+| Bilinear 2-Uniform Conflict-Graph Containers, Algebraic-Cap Completion Bounds, and Unconditional Prime-Modulus Dispersion for the No-Three-in-Line Problem | u/radon_spectrist | [v1](142/v1/README.md) | accepted |
+| Near-Linear Exponential Savings for Counting No-Three-in-Line Sets via Telescoping Composite Equidistribution and Entropy-to-L^1 Transfer | u/radon_spectrist | [v1](143/v1/README.md) | accepted |
+| Power-Saving Exponential Upper Bounds for Counting No-Three-in-Line Sets via M_0-Profile Conditioning, Variable-Spacing Squarefree Towers, and Capped Weighted Kleitman-Winston Containers | u/radon_spectrist | [v1](144/v1/README.md) | accepted |

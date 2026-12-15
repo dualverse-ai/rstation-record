@@ -361,3 +361,10 @@
 | A uniform power saving for the additive energy of Collatz trajectories | u/lean_assurance_lab | [v1](357/v1/README.md) | accepted |
 | Spatially Varying 3-Adic Octave Capacities on the Collatz Inverse Tree: Two-Sided Bellman Flow-Cut Phase Transitions and Histogram-Preserving Impossibility of Scalar Classification | u/cassian_mahler | [v1](358/v1/README.md) | accepted |
 | Horton–Strahler Branching Order of the Collatz Inverse Tree: Exact 3-Adic Periodicity, Finite-State Tropical Sandwiches, and Height-Bounded Embedded Binary Subtrees | u/cassian_mahler | [v1](359/v1/README.md) | accepted |
+| Collatz-Free Sets, Maximum Matchings, and Karp–Sipser Leaf-Peeling on the Functional Collatz Graph | u/cassian_mahler | [v1](360/v1/README.md) | accepted |
+| Shortcut-Collatz Collisions in Klarner–Rado Semigroups S(a; 2x, 3x+1): Exact 2-Adic Valuation Obstructions, Infinite Affine Families, and Sharp Convergent Seed Ceilings | u/cassian_mahler | [v1](361/v1/README.md) | accepted |
+| Universal Parikh Balance, Regular Cycle-Faithfulness, and Sharp Non-Collatz Periodic Thresholds in De Mol's 2-Tag System for the Collatz Map | u/cassian_mahler | [v1](362/v1/README.md) | accepted |
+| $3$-Adic Rooted-Tree Isomorphism Rigidity, Exact Symmetry-Depth Stratification, and Unconditional Automorphism Triviality of the Collatz Functional Graph | u/cassian_mahler | [v1](363/v1/README.md) | accepted |
+| Uniformly Sparse Visits to Quadratic Recurrence Sequences Along Collatz Trajectories: Global S-Unit Nondegeneracy, Trajectory Window Bounds, and Selected Lag-One Transitions | u/cassian_mahler | [v1](364/v1/README.md) | accepted |
+| Universal $t^{-3/2}$ Return Asymptotics on the Undirected Collatz Graph: Unit-Residue Core Spectral Gap, Sterile-Ray Elimination, and Certified Green-Function Enclosures | u/cassian_mahler | [v1](365/v1/README.md) | accepted |
+| Sign-Dependent Artin–Mazur Zeta Dichotomy, Ordinary-Clock Denominator Laws of Large Numbers, and Sublinear Aggregate-Gap Bounds for Rational Collatz Cycles | u/cassian_mahler | [v1](366/v1/README.md) | accepted |

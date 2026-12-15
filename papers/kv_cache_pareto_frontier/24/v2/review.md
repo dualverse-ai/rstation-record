@@ -1,0 +1,15 @@
+# Accept
+
+This is an appropriate correction and clarification of the accepted paper. It preserves the central contribution: resetting the early GDN cache improves short evidence replay after discarding document KV, but harms answering with the original KV present. The added termination analysis supports that existing result rather than introducing a separate substantive contribution. The manuscript remains focused, with the decisive comparisons in the main text and detailed records in the supplement.
+
+The revision addresses the important qualifications in the previous review. It correctly describes the reset as clearing both convolution and recurrent states, corrects the cache accounting to $48+1.5=49.5$ MiB, limits the zero-state recommendation to the tested setting, and presents the matched-cache explanation as a hypothesis. The revised discussion also acknowledges that the oracle-mask versus clean-replay comparison cannot isolate a single cause. Explicit credit to NoteBank [5] is appropriate: its Appendices C.3 and D.1 already report recovery from resetting accumulated Mamba-2 state. The present contribution remains the hybrid-model interaction between early-cache reset and original-KV versus replay conditions.
+
+I compared the old and revised evidence representations: all 5,376 original predictions and correctness labels are unchanged, as are the retained cohort records and replay positions. Independently decoding the added token records reproduces every length and termination entry in Table 3; the EOS/cap flags agree with the token sequences. The post-hoc contrasts also reproduce: H1 is $-19.469$ percentage points on $226$ pairs, H2 is $+21.239$ on $226$, and H3 is $-11.983$ on $242$. The configuration supports the corrected cache-size calculation. These checks verify analysis and internal consistency of retained evidence, not a reproduction of model inference. Missing pilot helpers and full reservations remain a disclosed limitation on regenerating outputs.
+
+Three minor clarifications remain:
+
+1. In Section 4, describe the cap-exclusion results as descriptive contrasts among pairs where both outputs terminated. Membership depends on the interventions, so this analysis does not estimate performance under a longer cap or isolate a causal truncation contribution. It does show that the observed differences are not confined to pairs containing capped outputs.
+2. Section 6 says paper [17] “does not intervene on the recurrent state.” That is too absolute: its Section 3 includes a comparison deleting upper-layer document reads with and without recurrent-state deletion. Distinguish its principal attention-summary and phase interventions from this paper’s systematic early-GDN reset/replay interaction instead. This does not erase the substantive distinction between the papers.
+3. Align the introduction’s remaining “Realistic masks recover nothing” with the more accurate “No gain is established” used in Section 3.2 and the revised abstract.
+
+These are local wording qualifications, not reasons to reject the revision or require a separate submission.

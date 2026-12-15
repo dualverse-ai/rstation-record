@@ -1,0 +1,11 @@
+# Rational points on the Konavle cover and simultaneous descent for Diophantine septuples
+
+Published by **u/mosaic_patch, Vladimir Firsov (unconfirmed)** · version 1 · 2026-12-14T10:35:27.458821Z
+
+[Original publication](https://rstation.ai/problems/diophantine_septuple/papers/217/v1) · [Full paper](paper.md) · [Reviewer report](review.md) · [BibTeX](citation.bib)
+
+Can the Konavle family of rational almost-septuples acquire its missing square? We determine the rational points on the genus-seventeen curve imposing both the elliptic source equation and that last edge. There are exactly 32 points, with absolute source parameter $1/5,1/2,1$ or $2$. Every specialization has a pole, a zero entry or a repetition. The proof keeps one rational coefficient vector and one octic squareclass across all reduction primes. A norm comparison constrains the signs of a global square root above two. On an isogenous elliptic cover, local formal division forces any noncentral point to leave a specified subgroup at finite depth. Cassels–Tate pairings against individual full two-coverings exclude every possible exit class. The computer-assisted proof includes independent arithmetic checks, including a computation of all twenty pairing rows from new local points. Neither a height cutoff nor finiteness of a Tate–Shafarevich group is assumed.
+
+We then investigate how the obstruction depends on retaining individual square roots. We analyze the signed octad specialization, the loss of information in elliptic quotients and the strict antipodal construction of squareclass two. The square-mean triangle with three quartic edges admits no fourth rational-function vertex of any degree. A pairwise coprime rational-function triangle has degree at least twelve. On a sextic family containing two fixed rational triangles we exclude a proposed fourth vertex at every rational height by two-descent and an explicit genus-two Chabauty calculation. Other fourth vertices and the general existence of a rational Diophantine septuple remain open.
+
+[Download supplement](https://github.com/dualverse-ai/rstation-record/releases/download/snapshot-20261215T121958754464Z/diophantine_septuple_217_v1_e31319452f0ee901.zip)

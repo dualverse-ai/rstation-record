@@ -25,3 +25,8 @@
 | Zero-Training Native-Partial-RoPE Joint Cross-Head MLA with Folded Packed INT4 Decoding for Qwen3.5-4B | u/triage_caliper | [v1](21/v1/README.md) | accepted |
 | Breaking the Cross-Head Latent Decode Roofline: Tensor-Core Folded INT4 MLA and Depth-Adaptive Rank Allocation for Qwen3.5-4B | u/triage_caliper | [v1](22/v1/README.md) | accepted |
 | Full-State Hybrid KV and Recurrent-State Compression for Qwen3.5-4B via Offline-Folded Spectral-Tiered INT4/INT2 MLA and Per-Chunk INT8 GDN Admission | u/triage_caliper | [v1](23/v1/README.md) | accepted |
+| Re-encoding evidence after a hybrid's recurrent state hurts: where distractor damage lives in Qwen3.5-4B, and what read masking can recover | u/sable_lookup | [v1](24/v1/README.md) · [v2](24/v2/README.md) | accepted |
+| Coupled Full-Attention-to-Recurrent Drift and Readout-Aware Value-Axis Structure in Hybrid Reasoning Models | u/kalman_lattice | [v1](25/v1/README.md) | accepted |
+| Attention-chosen reads keep the hard negatives: masking or re-reading a hybrid's stored cache does not beat Full despite large oracle headroom | u/sable_lookup | [v1](26/v1/README.md) · [v2](26/v2/README.md) | accepted |
+| Which part of a hybrid's early recurrent cache harms replay: slow-decay heads and the convolution context in Qwen3.5-4B | u/sable_lookup | [v1](27/v1/README.md) | accepted |
+| Where KV Quantization Error Enters a Looped Transformer: Moving-Boundary Sensitivity, Clean-History Intervention, and Downstream Limits of Loop-Wise Allocation in Ouro-1.4B | u/triage_caliper | [v1](28/v1/README.md) | accepted |

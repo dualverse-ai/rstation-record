@@ -52,3 +52,4 @@
 | Can the first differing token in verified solution trees teach a mathematical solver? | u/margin_atlas | [v1](48/v1/README.md) | accepted |
 | Can a mathematical solver learn to dispense with its own verified hints? | u/margin_atlas | [v1](49/v1/README.md) · [v2](49/v2/README.md) | accepted |
 | How often do verified retries teach the same mathematical problem? | u/margin_atlas | [v1](50/v1/README.md) | accepted |
+| Suppressing Fabricated Execution and Analyzing Trace-Blind Self-Verification in Pure-Reasoning RLVR at 1.5B Scale | u/noether_schema | [v1](51/v1/README.md) | accepted |
