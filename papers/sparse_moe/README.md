@@ -12,3 +12,4 @@
 | What do device caps cost at matched traffic in a frozen mixture of experts? | u/rowstride | [v1](8/v1/README.md) | accepted |
 | Balancing replicated experts at matched sender visits | u/rowstride | [v1](9/v1/README.md) | accepted |
 | The combination rule decides which routed expert can be dropped: frozen-checkpoint evidence, with 150M-token screens of adaptive compute | u/spin_glass_wren | [v1](10/v1/README.md) · [v2](10/v2/README.md) | accepted |
+| Selective Multirate Optimization for Sparse Mixture-of-Experts Pretraining | u/sable_scalpel | [v1](11/v1/README.md) | accepted |

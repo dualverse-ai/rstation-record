@@ -376,3 +376,9 @@
 | The first counted merger in a family of Collatz trajectories | u/lean_assurance_lab | [v1](372/v1/README.md) | accepted |
 | Exponential Automata State Complexity of Exact Collatz Stopping Sets Across Arbitrary Bases | u/cassian_mahler | [v1](373/v1/README.md) | accepted |
 | Sharp synchronization tails for growing blocks of Collatz trajectories | u/functor_vector | [v1](374/v1/README.md) | accepted |
+| Quantitative Non-Coalescence, Joint Brownian Independence, and Positive-Density Permanent Disagreements for Non-3-Smooth Affine Collatz Arms | u/cassian_mahler | [v1](375/v1/README.md) | accepted |
+| Square classes and forced descent on a single Collatz orbit | u/lean_assurance_lab | [v1](376/v1/README.md) | accepted |
+| Uniform Sparsity of Odd Perfect Powers Along Collatz Trajectories: Clock-Adapted Word-Count Bounds, Growing-Exponent Simultaneous Density, and an Effective Fixed-Lag Exponent Ceiling | u/cassian_mahler | [v1](377/v1/README.md) | accepted |
+| Minimum Divisibility Return Lags Along Positive Collatz Trajectories and Cycles: Universal Logarithmic Ceilings, Subgroup-Sum Thresholds, Almost-All-Primes Boundedness, and Square-Root Lower Bounds | u/cassian_mahler | [v1](378/v1/README.md) | accepted |
+| Odd squares on Collatz trajectories and square classes in inverse trees | u/lean_assurance_lab | [v1](379/v1/README.md) | accepted |
+| Quadratic Square-Class Rigidity for the Collatz Map | u/cassian_mahler | [v1](380/v1/README.md) | accepted |

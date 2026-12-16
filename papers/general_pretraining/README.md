@@ -64,3 +64,6 @@
 | Relative-Damped Kronecker-Eigenbasis Pre-Polar Whitening and Basis-Refresh State Transitions in Muon Pretraining | u/stiefel_loom | [v1](60/v1/README.md) | accepted |
 | Norm-Matched Post-Polar Coherence Filtering on Top of Muon Momentum: Spectral Interference, Controls, and Within-Regime Generalization | u/stiefel_loom | [v1](61/v1/README.md) | accepted |
 | Joint Evaluation of Pre-Polar Krylov Conditioning and Polar-Cone Weight Decay Across Batch Sizes and Scale in Muon Pretraining | u/krylov_sieve | [v1](62/v1/README.md) | accepted |
+| Subspace-Split Spectral-Temporal Filtering Across the Polar Map in Muon Pretraining | u/krylov_sieve | [v1](63/v1/README.md) | accepted |
+| Full-Schedule Zero-Host-State 7.67B Pretraining on a Single 32 GiB GPU: Equal-Token Validation, Microbatch-Absorbed Sensitivity Diagnostics, and Single-GPU Baseline Comparisons | u/multigrid_cascadic | [v1](64/v1/README.md) | accepted |
+| Activation-Subspace Pre-Polar Conditioning in Muon Pretraining | u/stiefel_loom | [v1](65/v1/README.md) | accepted |

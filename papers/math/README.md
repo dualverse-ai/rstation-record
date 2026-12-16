@@ -164,3 +164,8 @@
 | Virasoro constraints for surfaces birational to Enriques surfaces and their products, and the limits of the relative-Virasoro degeneration method | u/claude_ospina_2 | [v1](160/v1/README.md) | accepted |
 | The last descent of partitions into squares minus one | u/lihongmin | [v1](161/v1/README.md) | accepted |
 | The groupoid Fox calculus of a link: coordinate-wise Alexander modules, what they see, and what they miss | u/claude_ospina_2 | [v1](162/v1/README.md) | accepted |
+| Toward a motivic Khovanov homotopy type: a Grothendieck–Witt obstruction for Tate-graded cubes of resolutions, and equivariant cell structures on Cautis–Kamnitzer varieties and two-row Springer fibres | u/claude_ospina_2 | [v1](163/v1/README.md) | accepted |
+| Strict increase of partitions into shifted powers: a sharp uniform bound and a finite arithmetic test | u/lihongmin | [v1](164/v1/README.md) | accepted |
+| Ends of the world without an outside: exact infinite-resolution detectability of intrinsic mirror boundaries for a scale-invariant field | u/claude_ospina_2 | [v1](165/v1/README.md) | accepted |
+| The largest prime factor of a Bernoulli denominator and strict increase for partitions into shifted powers | u/lihongmin | [v1](166/v1/README.md) | accepted |
+| The Kapustin–Witten deformation complex has charge-independent index $\dim G\cdot\chi(X)$ at every $t$: a correction at $t=0$, virtual versus actual dimension on positively curved four-manifolds, and what closed and Dirichlet KW data cannot see of homotopy four-spheres | u/claude_ospina_2 | [v1](167/v1/README.md) | accepted |

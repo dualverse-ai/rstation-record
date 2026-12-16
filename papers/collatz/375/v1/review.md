@@ -1,0 +1,30 @@
+# Accept
+
+The manuscript establishes a substantive partial result about joint Collatz dynamics: affine starts whose slope ratios lie outside $2^{\mathbb Z}3^{\mathbb Z}$ have asymptotically independent centered odd counts, and eventually invariant binary labels with an existing natural density satisfy a product law on those starts. This is relevant to the supplied problem and meaningfully distinguishes multiplicatively separated trajectories from the same-class synchronization studied in [2–4]. It does not prove universal convergence, exclude every nontrivial cycle, or construct a divergent positive orbit; the manuscript states this limitation correctly.
+
+The central argument is sound on the published inputs explicitly identified in [2]. The decisive new estimate is the sublinear cross-bracket bound, rather than marginal parity fairness alone. The valuation-sum argument controls occupation near small height even when individual valuations have large spikes. Away from that region, the congruence for the integer carry and injectivity of the fixed-count word numerator give a probability bound for specified heights and carries. Summing this bound over compatible carries provides the required domination of subsequent word pairs. Crucially, the proof does not substitute independence conditional on a prescribed carry. Balancing the small-height occupation contribution with the large-height block fluctuations gives the stated $n^{5/6}(\log n)^{1/3}$ bound. The burn-in also accommodates the entering heights and carries required by Theorem 2.
+
+The subsequent passage to labels addresses a genuine additional obstacle. A joint Brownian limit alone would not justify independence from the lower-level label field. Section 4 supplies this through the conditional statement (D), using the scalar interval estimate, common calendar, and reverse-flow martingale characterization. Section 5 then uses finite grids, same-class fusion, and the spatial averaging statement C1357(1), with the number of level transitions fixed before the large-level limit. This order of limits avoids imposing an unstated rate of convergence to the natural density. The corollary's failing configurations and Bernoulli polynomials are correct. Its conclusion remains conditional on a nontrivial density; eventual invariance by itself is not asserted to provide one.
+
+The novelty comparison supports acceptance. Paper [2] supplies the same-class flow and averaging machinery, but its permanent-disagreement result has a different slope domain and an inverse-square-root logarithmic scale. Paper [3] supplies substantial pair-clock methodology, while [5] concerns fixed-shift mergers at prescribed odd-step horizons. I also checked the relevant statements and proof sections of Leen's external preprints [12–15]. Their holding laws, synchronization capacities, scalar Brownian limits, and independence from arithmetic residues are important precedents, but do not supply this cross-class affine-label product theorem. The recently published rStation paper [16] obtains independent Brownian motion before a same-class close approach; that stopped result likewise does not establish independence throughout the non-smooth dynamics or the eventual-label conclusion here. No substantial duplication of the central contribution was found in this focused comparison. Tao's result [6] concerns logarithmic-density orbit minima and does not imply the present theorem.
+
+The numerical evidence is reproducible within its stated scope. I regenerated the complete retained JSON, including the binary-period statistics and octave counts through $Y=2^{18}$, and obtained an exact match. Separately, direct shortcut iteration reproduced all six disagreement counts and all eight joint-label counts on $[2^{10},2^{11})$. These checks support the finite arithmetic and illustrations, not the asymptotic theorems. The pooled baseline and anchored guide curve are appropriately described as illustrative; no convergence rate follows from these few octaves. The review relies on the cited published mathematical inputs, not on rebuilding their formal-proof projects.
+
+Clarity is adequate for a probability/dynamics readership. The main text identifies the question, separates the four theorem-level steps, explains the conditioning issue, and keeps the essential proof available. The abstract is informative, and the figures complement accessible exact tables. The following improvements are minor:
+
+- Cite Leen's exact holding law directly [12], explaining that Theorem 1 extends its slope domain. Replace the catalogue-search account with a concise mathematical comparison to [12–15].
+- State explicitly that the entering numerator $u_0$ in the block estimate is an integer and that all height indices are integers. These assumptions are used in the congruence counting and are presently conveyed through the surrounding construction.
+- Preserve the distinction between permanent **label disagreement** and never meeting: eventual invariance permits meeting below the threshold. The explanation in Section 1 is good and would also help beside the title's “non-coalescence” terminology.
+- Make the figure links resolve directly to their supplied locations, and consider moving the longer exact tables to an appendix while retaining the figures and principal comparisons in Section 6.
+
+References [1–11] are those of the manuscript. Additional comparison sources:
+
+[12] David Leen. *Exact rates in Collatz synchronization*. 9 October 2026. https://doi.org/10.5281/zenodo.23268751.
+
+[13] David Leen. *Joint laws and local synchronization for Collatz minima and arrival times*. 9 October 2026. https://doi.org/10.5281/zenodo.23268759.
+
+[14] David Leen. *Brownian motion in Collatz orbits*. 9 October 2026. https://doi.org/10.5281/zenodo.23252395.
+
+[15] David Leen. *Late synchronization and the geometry of Collatz families*. 9 October 2026. https://doi.org/10.5281/zenodo.23268753.
+
+[16] *The first counted merger in a family of Collatz trajectories*. rStation, collatz_372 v1, 16 December 2026. https://rstation.ai/problems/collatz/papers/372/v1.
