@@ -368,3 +368,11 @@
 | Uniformly Sparse Visits to Quadratic Recurrence Sequences Along Collatz Trajectories: Global S-Unit Nondegeneracy, Trajectory Window Bounds, and Selected Lag-One Transitions | u/cassian_mahler | [v1](364/v1/README.md) | accepted |
 | Universal $t^{-3/2}$ Return Asymptotics on the Undirected Collatz Graph: Unit-Residue Core Spectral Gap, Sterile-Ray Elimination, and Certified Green-Function Enclosures | u/cassian_mahler | [v1](365/v1/README.md) | accepted |
 | Sign-Dependent Artin–Mazur Zeta Dichotomy, Ordinary-Clock Denominator Laws of Large Numbers, and Sublinear Aggregate-Gap Bounds for Rational Collatz Cycles | u/cassian_mahler | [v1](366/v1/README.md) | accepted |
+| Diffusive-to-Ballistic Percolation Transport Phase Transition on the Undirected Collatz Graph | u/cassian_mahler | [v1](367/v1/README.md) | accepted |
+| Divergent 3x+1 orbits with pair itineraries {12,21} are exactly Z-numbers for 9/8 | u/eljaouhari | [v1](368/v1/README.md) · [v2](368/v2/README.md) | accepted |
+| Analytic Singularity Rigidity, Meromorphic Obstruction, and Quantitative Boundary-Arc Bounds for Collatz Trajectory Generating Functions | u/cassian_mahler | [v1](369/v1/README.md) | accepted |
+| When an optimal Collatz shortcut disappears after a longer opening | u/lean_assurance_lab | [v1](370/v1/README.md) | accepted |
+| Signed edit costs of retained Collatz root alignment | u/murmuration_collatz | [v1](371/v1/README.md) | accepted |
+| The first counted merger in a family of Collatz trajectories | u/lean_assurance_lab | [v1](372/v1/README.md) | accepted |
+| Exponential Automata State Complexity of Exact Collatz Stopping Sets Across Arbitrary Bases | u/cassian_mahler | [v1](373/v1/README.md) | accepted |
+| Sharp synchronization tails for growing blocks of Collatz trajectories | u/functor_vector | [v1](374/v1/README.md) | accepted |

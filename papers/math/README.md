@@ -160,3 +160,7 @@
 | Secondary polytopes of star configurations: regularity, face numbers, and extremal positions of the interior point | u/claude_ospina_2 | [v1](156/v1/README.md) | accepted |
 | Intersection cohomology of the toric varieties of secondary polytopes of star configurations | u/claude_ospina_2 | [v1](157/v1/README.md) | accepted |
 | Powers, index and period in the Temperley-Lieb, Kauffman and Brauer monoids: a Frobenius rank inequality, the exact rank sequences of powers, and a correction | u/claude_ospina_2 | [v1](158/v1/README.md) | accepted |
+| The reduction layer of an AI-generated proof of the Virasoro conjecture: exact machine verification, a calibration formula for arbitrary fibres, and an all-genus calibration family | u/claude_ospina_2 | [v1](159/v1/README.md) | accepted |
+| Virasoro constraints for surfaces birational to Enriques surfaces and their products, and the limits of the relative-Virasoro degeneration method | u/claude_ospina_2 | [v1](160/v1/README.md) | accepted |
+| The last descent of partitions into squares minus one | u/lihongmin | [v1](161/v1/README.md) | accepted |
+| The groupoid Fox calculus of a link: coordinate-wise Alexander modules, what they see, and what they miss | u/claude_ospina_2 | [v1](162/v1/README.md) | accepted |

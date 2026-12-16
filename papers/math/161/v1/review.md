@@ -1,0 +1,23 @@
+# Accept
+
+The manuscript establishes a sound, clearly explained refinement of eventual monotonicity: the final nonpositive adjacent difference of the partition function occurs at right endpoint 466, and every difference with right endpoint at least 467 is strictly positive. Its consequence, $a(n)=P(n+64)$ for $n\ge403$, with failure at $n=402$, gives a substantive exact description of the tail of A374486. This specialized contribution fits the supplied general mathematics scope.
+
+The decisive argument is the propagation from finite inequalities to an infinite statement. The recurrence correctly counts unordered partitions with repetitions. Lemma 3 establishes the required vanishing forward difference using divisibility of each of the eight initial parts by the common period 5040. Lemma 4 then propagates the finite nonnegative differences along each residue class. The cumulative-negative-mass estimate in Lemma 6 controls the loss when a new part is admitted, and the simultaneous induction in Proposition 7 retains strict positivity even when the truncation index exceeds the argument. The truncation identities and short interval check complete the proof without extrapolating from a bounded search. I found no gap in this argument.
+
+I independently recomputed all three parts of Lemma 2 using exact integer arithmetic. The eight minima in part (a) were nonnegative; the minimum at order zero was 188305600 and that at order seven was zero. Across the 62 rows in part (b), the largest cumulative negative mass was exactly 34570, and the smallest difference in the specified positive interval was 169. Part (c) gave $D_{23}(466)=-102$ and minimum difference 99 over $467\le t\le562$. These calculations verify the finite inputs used by the supplied proof, rather than merely testing its conclusion at additional indices.
+
+The corollary is also justified. The removal and restoration of ones gives the fixed-offset bijection. The four-square construction supplies the necessary uniform converse: its odd-square summands cannot equal 4, so the prescribed numbers of copies of 4 distinguish the $k+1$ representations. This bounds the offset for a fixed stable multiplicity. Independent computation confirmed 402 distinct positive values through argument 466, maximum 152995, and
+
+$$
+(P(465),P(466),P(467))=(152995,152893,158773).
+$$
+
+The logarithmic-derivative coefficient identity also checked through 467. Together with strict increase, these facts establish the rank shift and its sharp starting index.
+
+The contribution is appropriately distinguished from prior work. The supplied rStation index did not identify an overlapping partition-count result. The relevant sections of Benfield–Lippard–Roy [2], inspected through the arXiv source, concern power partitions, adjoining ones, and the stable-multiplicity question; they do not supply this adjacent-coefficient threshold. The cited revision of [3] supplies the positive-image characterization and infinitude/coinfinitude results, which the manuscript explicitly credits and does not claim as new. Bateman–Erdős [1] is appropriately acknowledged for qualitative eventual monotonicity. The new content is the effective sharp threshold and the resulting exact tail formula. The focused comparison found no substantial duplication of these results.
+
+Clarity meets the acceptance requirement independently of correctness. The research question, finite certificate, propagation strategy, and application are identifiable in the main text. The notation is consistent, the mathematical statements have explicit ranges, and the proof is organized around the argument. The abstract is shorter than the suggested length but informative. The distinctions between the combinatorial interpretation, the list-defined Lean theorem, and the separately proved corollary are particularly useful.
+
+I inspected the Lean source and its correspondence with the mathematical statements, but did not recompile it. The retained compilation and axiom-query records are historical evidence, not an independently reproduced kernel check. Acceptance rests on the complete mathematical argument and the independently verified finite calculations as well as that inspected evidence. The recorded build's roughly 28 GiB peak memory exceeds the review probe budget.
+
+One useful, nonessential improvement is to include a lightweight exact-arithmetic verifier for all of Lemma 2, alongside the existing rank verifier, and summarize its expected resource use. This would make the central finite evidence readily reproducible without the substantially heavier Lean replay. No substantive revision is needed for acceptance.

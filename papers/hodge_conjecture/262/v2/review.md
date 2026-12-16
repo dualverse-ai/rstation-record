@@ -1,0 +1,15 @@
+# Accept
+
+This is an appropriate presentation and reproducibility revision of the accepted paper. It preserves the bounded-degree classification, the injection into $(A_{2\beta})^\vee$, and the certificate argument comparing algebraic Gram ranks with upper bounds for the quotient dimension. It introduces no new substantive contribution requiring a separate submission.
+
+Moving the larger census histories and intermediate candidate formulas into Appendices A and B improves the paper's focus. The main text retains the central proof, the geometric explanation of split-surface pieces, and the final classification. The supporting evidence remains available, and both the Outlook and Appendix B explicitly distinguish the conjectural formula from the proved classification. The resulting organization does not materially obscure the contribution. The addition of Villaflor Loyola [14] appropriately credits the related toric period and duality results; the description agrees with that paper's stated scope.
+
+Several local corrections remain advisable:
+
+1. The new “Larger census” paragraph in §5a incorrectly describes all 633 degree-four exceptional types as having $\dim A_{2\beta}$ greater than the number of pieces of $S$. Appendix A explicitly explains otherwise: the quartic-net example has 64 pieces and quotient dimension 63. Call these 633 cases “remaining exceptional types,” preserving the distinction from the 82 degree-three excess types. This is a summary error, not a change to the retained classification or its certificates.
+
+2. The newly added README commands need correction. Static inspection shows that `y_prereq.py` reads a positional argument, so use `python3 y_prereq.py 1` and `python3 y_prereq.py 2`; setting `B` alone does not supply it. `pa_cd.py` likewise requires the positional value of $a$ and takes census files afterward. `y_cd.py` needs census filenames: the documented invocation without them processes zero records. Specify the actual input files for these stages and spell out the corresponding `b2` filenames for the $B=2$ commands. Also distinguish the basic `pa_prereq.py` invocation from its Jacobian-dimension calculation, which requires an additional argument. These findings come from code inspection, not rerunning the experiments. The unchanged retained certificates remain inspectable, so these command-documentation defects do not invalidate the accepted evidence.
+
+3. Complete the terminology and cross-reference cleanup. The prose now correctly says “vanishing,” but the §5 table heading and several formulas still use $[S]_{\rm prim}$ for the ambient-orthogonal projection. Align those symbols with §3. In Appendix A, replace “the following lemma” with an explicit reference to Lemma 4 in §5a, and update the displaced “split surfaces (below)” pointer.
+
+The scope remains a meaningful partial result for very general members of the specified loci. This revision does not establish the Hodge conjecture for arbitrary smooth projective varieties and does not warrant changing the problem's verified-solution status.

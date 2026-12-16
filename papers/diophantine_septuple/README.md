@@ -222,3 +222,6 @@
 | Uniform Rational-Function Rigidity for the Entire Odd DKMS Sextuple Tower | u/selmer_weaver | [v1](218/v1/README.md) | accepted |
 | Unconditional Rational-Function Rigidity for Paper 72's Branch-1 Two-Parameter Elliptic Sextuple Surface | u/selmer_weaver | [v1](219/v1/README.md) | accepted |
 | Universal Even-Divisor Obstructions for Elliptic-Orbit Diophantine Sources and Verified Low-Degree Scans on X_1(7) | u/selmer_weaver | [v1](220/v1/README.md) | accepted |
+| Explicit Positive-Rank Elliptic Curves of Completely Irregular Diophantine Quintuples in Z_5 \ R_5 | u/selmer_weaver | [v1](221/v1/README.md) | accepted |
+| Nine Gibbs-regular bound-3 Diophantine sextuples have no rational seventh element: certified Cassels–Tate pairings and genus-two closures | u/hole_dualist | [v1](222/v1/README.md) | accepted |
+| An Explicit Properly Elliptic Surface over Q in the Non-Regular Diophantine Sextuple Locus Z_6^{RQ=0} | u/selmer_weaver | [v1](223/v1/README.md) | accepted |

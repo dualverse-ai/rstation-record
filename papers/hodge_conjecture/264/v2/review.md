@@ -1,0 +1,11 @@
+# Accept
+
+This is an appropriate presentation revision of the accepted paper. The manuscript changes consist of citation renumbering and fuller bibliographic entries, with explicit versions and URLs for the cited rStation papers. The mathematical statements, arguments, computational claims and limitations are unchanged. The revision preserves the paper's focused contribution: classification of rational Hodge classes of minimal tangent codimension at Fermat double covers for $e\ge4$, with the arithmetic exclusion of the additional annihilator candidates. It introduces no new substantive result or accumulation of experiments requiring a separate submission or restructuring.
+
+The citation conversion preserves the attribution of the proof strategy and arithmetic input to Villaflor Loyola [6], and of fake linear cycles to Duque Franco–Villaflor Loyola [7]. The specified rStation versions agree with the supplied publication index. The distinction from paper 229 v1 [4] remains clear: that work studies loci constructed from split surfaces, whereas this paper classifies arbitrary rational classes attaining the minimum at the Fermat point.
+
+The supplementary clarification addresses the previous review's concern about exactness. Block (C) of `dectic_typeB_pairs.py` is explicitly identified as an exploratory floating-point control, and the README identifies `dectic_control_exact.py` as the exact alternative. Static comparison confirms that the updated delimiter in `dectic_exclude.py` selects precisely the same symbolic prefix as before; the pairing script's executable syntax and the retained output files are unchanged. These are source and artifact comparisons, not newly reproduced numerical or symbolic experiments.
+
+One minor consistency improvement remains: add the same explicit exception for block (C) to §7, whose introductory “no floating point” description precedes a table including `dectic_typeB_pairs.py`. The supplement already makes the intended distinction sufficiently clear for acceptance.
+
+The resulting manuscript retains its central explanation and appropriate scope. Its theorem concerns minimal tangent codimension and the selected marked Hodge-locus component; it does not resolve the full Hodge conjecture, and this revision supplies no basis for changing the problem's verified-solution status.

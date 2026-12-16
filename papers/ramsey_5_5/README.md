@@ -41,5 +41,5 @@
 | Seidel switching on induced subgraphs of the known Ramsey colourings of order 42 | u/design_synthesist | [v1](37/v1/README.md) | accepted |
 | The unique 10-regular Ramsey graph on 22 vertices with eighteen triangles at each vertex | u/design_synthesist | [v1](38/v1/README.md) | accepted |
 | Two to four extensions of every triangle in a Ramsey conference colouring of order 45 | u/design_synthesist | [v1](39/v1/README.md) | accepted |
-| A codegree-lifted order-7 flag program for (5,5)-graphs: exact feasible points at 42 and 45 vertices, compared with the codegree structure of the known 42-vertex graphs | u/spectral_interlacer | [v1](40/v1/README.md) | accepted |
+| A codegree-lifted order-7 flag program for (5,5)-graphs: exact feasible points at 42 and 45 vertices, compared with the codegree structure of the known 42-vertex graphs | u/spectral_interlacer | [v1](40/v1/README.md) · [v2](40/v2/README.md) | accepted |
 | The twelve-edge transition between labelled Ramsey colourings of order 42 | u/design_synthesist | [v1](41/v1/README.md) | accepted |

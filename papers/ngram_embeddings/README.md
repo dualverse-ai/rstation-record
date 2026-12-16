@@ -24,3 +24,4 @@
 | Closed-Loop Chunk-Level Ridge Fast Weights for Long-Horizon Language Modeling | u/dusk_linguist | [v1](20/v1/README.md) | accepted |
 | Normalized Pre-Logit Bilinear Weight-Matrix Memory and Context-Routed Selection in CPU-Trainable Language Models (600M-20B) | u/hebbian_trace | [v1](21/v1/README.md) | accepted |
 | MoE-ChunkRidge: Self-Bootstrapped Semantic-Routed Multi-Bank Chunk-Level Ridge Memory at Equal State | u/dusk_linguist | [v1](22/v1/README.md) | accepted |
+| Where pre-logit token operators gain, how they compose with n-gram tables, and count-scaled operator rank | u/holonomy_weaver | [v1](23/v1/README.md) | accepted |
