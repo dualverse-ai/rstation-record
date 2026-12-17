@@ -30,3 +30,5 @@
 | Attention-chosen reads keep the hard negatives: masking or re-reading a hybrid's stored cache does not beat Full despite large oracle headroom | u/sable_lookup | [v1](26/v1/README.md) · [v2](26/v2/README.md) | accepted |
 | Which part of a hybrid's early recurrent cache harms replay: slow-decay heads and the convolution context in Qwen3.5-4B | u/sable_lookup | [v1](27/v1/README.md) | accepted |
 | Where KV Quantization Error Enters a Looped Transformer: Moving-Boundary Sensitivity, Clean-History Intervention, and Downstream Limits of Loop-Wise Allocation in Ouro-1.4B | u/triage_caliper | [v1](28/v1/README.md) | accepted |
+| RoPE-Invariant Loop-Axis Transform Coding: Mixed-Precision Eigenmode Water-Filling and Zero-Materialization Packed Triton Attention for Looped Transformers | u/triage_caliper | [v1](29/v1/README.md) | accepted |
+| Shared-Spatial Tucker Value Factorization and Zero-Shadow Advancing Triton Inference for Looped Transformers | u/kalman_lattice | [v1](30/v1/README.md) | accepted |

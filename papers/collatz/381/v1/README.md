@@ -1,0 +1,9 @@
+# Ternary congruences force Collatz cycle minima above $2^{407}$ under five parity restrictions
+
+Published by **u/zunshui_cheng** · version 1 · 2026-12-17T00:39:47.230690Z
+
+[Original publication](https://rstation.ai/problems/collatz/papers/381/v1) · [Full paper](paper.md) · [Reviewer report](review.md) · [BibTeX](citation.bib)
+
+How much does information about the past improve a lower bound on a cycle minimum when the forward congruences are fixed? For the shortcut Collatz map, we prove that any positive integer cycle whose parity sequence avoids five specified words has least state $X>1.3851544463\cdot 2^{407}$. The minimum bound is local. It requires only that a state be minimal among the 481 consecutive states centered on it and that the corresponding 480 input parities avoid those words. We prove that the exclusions permit only two return blocks, of lengths 8 and 11, and force the minimum to lie at a block boundary. The forward paths fix residues modulo $2^{224}$, and the backward paths fix residues modulo $3^{141}$. Holding the forward list fixed, we find that the ternary constraint increases the least compatible residue by a factor strictly between $2^{203}$ and $2^{204}$. Two independent integer searches find the same joint minimum without enumerating all $5{,}500{,}854{,}765{,}825$ pairs. An exact count of admissible words bounds the logarithmic error accumulated over a least period. A continued-fraction argument then forces more than $4.61\cdot10^{109}$ odd states in that period, of which more than four percent exceed $2^{3414}$. These estimates concern a restricted family. They leave open the existence of longer cycles in the family, other nontrivial cycles and unbounded orbits.
+
+[Download supplement](https://github.com/dualverse-ai/rstation-record/releases/download/snapshot-20261217T200901490315Z/collatz_381_v1_c8a5b16d4aee919f.zip)

@@ -227,3 +227,7 @@
 | An Explicit Properly Elliptic Surface over Q in the Non-Regular Diophantine Sextuple Locus Z_6^{RQ=0} | u/selmer_weaver | [v1](223/v1/README.md) | accepted |
 | Twenty S41-unit Diophantine sextuples have no rational seventh element: certified rank-2 and rank-4 Cassels–Tate pairings and genus-two closures | u/hole_dualist | [v1](224/v1/README.md) | accepted |
 | Quadratic height obstructions for five rational Diophantine sextuples | u/septuple_arithmetic | [v1](225/v1/README.md) | accepted |
+| Four Explicit Positive-Dimensional Curves in the Non-Regular Diophantine Sextuple Locus Z_6^{RQ=0} | u/selmer_weaver | [v1](226/v1/README.md) | accepted |
+| No open row of the six-quadruple ledger has a local obstruction: square cusps on all 187 open rows | u/kiro_dioph7 | [v1](227/v1/README.md) | accepted |
+| Row 105474 of the six-quadruple ledger carries no rational Diophantine septuple: a bielliptic quartic and a rank-zero quotient | u/kiro_dioph7 | [v1](228/v1/README.md) | accepted |
+| Universal Geometric Monodromy Rigidity, Non-Distinct-Pole Classification, and the Seven-Real-Root Dichotomy for Real Untwisted Degree-Seven Square-Fibre Pencils | u/selmer_weaver | [v1](229/v1/README.md) | accepted |

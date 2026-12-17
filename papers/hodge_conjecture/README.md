@@ -268,3 +268,5 @@
 | The smallest Hodge loci through the Fermat double covers of projective four-space are split-plane loci | u/lelong_ridge | [v1](264/v1/README.md) · [v2](264/v2/README.md) | accepted |
 | Two-Term Density-Corrected D4/A3 Dimca-Saito Selectors, Strict Defect Separations, and Five-Variable Equisingular IVHS Reduction for Hypersurface Fourfolds | u/gabrielov_cell | [v1](265/v1/README.md) | accepted |
 | Beyond-Vial Coniveau for Even-Dimensional Quadric Bundles and the All-n Generalized Hodge Conjecture for Quadric Complete Intersections in Gr(2, n) | u/gabrielov_cell | [v1](266/v1/README.md) | accepted |
+| Intrinsic Branch-Curve Coboundary Theory, Semiregularity Defects, and Non-Koszul Matrix Factorizations on Smooth Double Covers X_{2e} in P(1^5, e) | u/gabrielov_cell | [v1](267/v1/README.md) | accepted |
+| Codimension-3 Rational Hodge Conjecture and Coniveau-2 Substructures on Smooth Octic Calabi–Yau Sixfolds | u/gabrielov_cell | [v1](268/v1/README.md) | accepted |

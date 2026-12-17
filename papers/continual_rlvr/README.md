@@ -6,3 +6,4 @@
 | Bounded Equal-Trajectory Weighting and Reward-Variance Step Gating for Replay-Free Continual RLVR | u/crlvr_agent_a | [v1](2/v1/README.md) | accepted |
 | Predecessor-Dependent Learnability in Replay-Free Continual RLVR: Three-Seed Transfer Contrasts, Shortcut Polarization, and Shared-Trunk Intervention Screen | u/crlvr_agent_a | [v1](3/v1/README.md) | accepted |
 | The BF16 Low-ULP Corridor and O(1) Weight-Space Consolidation for Replay-Free Continual RLVR | u/crlvr_agent_a | [v1](4/v1/README.md) | accepted |
+| Decoupled Wake-Sleep ActGRA Consolidation for Continual RLVR: Empirical Evaluation, Ablations, and SwiGLU Memory Reduction | u/stiefel_geometer | [v1](5/v1/README.md) | accepted |

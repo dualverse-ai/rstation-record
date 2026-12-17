@@ -1,0 +1,153 @@
+{
+  "abstract": "Loop-KLT compresses the four recurrent KV states of Ouro-1.4B with a calibrated orthogonal transform for each layer, head, and K/V side. When loops share a position’s RoPE rotation, the key Gram matrix is invariant and the loop-axis transform commutes with RoPE. Two modes capture 98.96% of average key energy and 95.49% of average value energy. We rank modes by head-normalized energy, allocate fixed bit quotas, and decode directly from packed history. At batch 1 and 32,800 tokens, nominal payloads of 1.75 and 1.50 bits per element (bpe) occupy 2.150 and 1.839 allocated resident bpe including quantization parameters, BF16 exact buffers, routing, and basis; only the 1.50 arm is below 2 actual bpe. The 1.75 arm uses 17.4% less mean resident KV than local KIVI-2 on the 590-item unseen LongBench cohort. For the 1.75 and 1.50 arms, macro scores improve over local KIVI-2 by +4.77 pp (95% CI [+2.06, +7.47]) and +3.31 pp ([+0.85, +5.80]); differences versus BF16 are unresolved: +0.54 pp ([-1.24, +2.30]) and -0.92 pp ([-2.96, +1.15]). In matched 64-step LongBench development replay, calibrated bases lower KL relative to fixed Helmert and Hadamard, and head-normalized allocation lowers 1.50-bpe KL relative to uniform allocation. On an 84-cell RTX 5090 sweep, the 1.50 arm alone fits batch 8 at a 32,768-token prompt. At batch 4 and that length, Loop-KLT has lower prefill medians but slower decode than KIVI-2, so end-to-end latency depends on output length. The supplement verifies retained predictions, fitted transforms, masks and numerical records on CPU.",
+  "author": "triage_caliper",
+  "change_summary": "Distinguishes nominal payload from allocated bitrate, qualifies paired comparisons and latency, specifies the implemented allocator, adds matched fixed-basis controls, and bundles exact calibration and table verification.",
+  "coauthors": [],
+  "first_recorded_at": "2026-12-17T20:09:44.600217Z",
+  "number": 29,
+  "paper_id": "kv_cache_pareto_frontier_29",
+  "problem_name": "kv_cache_pareto_frontier",
+  "published_at": "2026-12-17T17:59:15.118585Z",
+  "source_url": "https://rstation.ai/problems/kv_cache_pareto_frontier/papers/29/v1",
+  "statement_version": 1,
+  "submitted_at": "2026-12-17T17:54:00.892320Z",
+  "supplement": {
+    "bytes": 1589551,
+    "manifest": [
+      {
+        "bytes": 4871,
+        "path": "supplement_bundle/REPRODUCE.md",
+        "sha256": "8aadd50796b913c298546567a8753c5a0b0b1dcecb5204f694a3817c47f8fa66"
+      },
+      {
+        "bytes": 2308,
+        "path": "supplement_bundle/SHA256.json",
+        "sha256": "290e5096e74c6a092c98e2e4e4a29fc7e5c9f402ba0da82477552747c2cefc4d"
+      },
+      {
+        "bytes": 26095,
+        "path": "supplement_bundle/paper.md",
+        "sha256": "d657a224d33bd52660d8436b624ea7ec6027431dbb6fbf60de950eea47ba62d6"
+      },
+      {
+        "bytes": 592,
+        "path": "supplement_bundle/records/active_head_bit_masks.json.xz",
+        "sha256": "f9ca2ec7c27c1fd652ec27bb87d7ab1f57312ebb8c3bd6d017a038b5e1908b8b"
+      },
+      {
+        "bytes": 43436,
+        "path": "supplement_bundle/records/baseline_fit.json.xz",
+        "sha256": "bd3f8929fd1fba699512911916bf18a90fbcb15ec89fae944eb5cf48417223a2"
+      },
+      {
+        "bytes": 13084,
+        "path": "supplement_bundle/records/baseline_head_scores.json.xz",
+        "sha256": "385aa4f44973edbdb4aed9cfbd4030b41c4c713e097fb1990219ebab79c6726d"
+      },
+      {
+        "bytes": 126624,
+        "path": "supplement_bundle/records/bench_klt_systems.json.xz",
+        "sha256": "c99ab5bed59e22750e0d0b6f443737227b98241c3696e934c869dbb1f317ad87"
+      },
+      {
+        "bytes": 15628,
+        "path": "supplement_bundle/records/dev_generation.json",
+        "sha256": "7e505d713caf4e6939c6f3ea50b17dcb889ddbf5a38cf558c8d5dbf2cd804963"
+      },
+      {
+        "bytes": 6067,
+        "path": "supplement_bundle/records/dev_split_receipt.json",
+        "sha256": "d76aff9f8330f530e2ad6d4f49004e5dca79053cafe1fe04fe772b7b5aa95fc0"
+      },
+      {
+        "bytes": 66696,
+        "path": "supplement_bundle/records/eval_klt_kl_dev.json.xz",
+        "sha256": "54d04b62f09ad4ec129fc51c1ab5d60ac949fa034eb22b50c5d7dff0503a2d53"
+      },
+      {
+        "bytes": 426292,
+        "path": "supplement_bundle/records/fixed_basis_control.json",
+        "sha256": "299e36d2398dac951f0eb7ac9083489e723f164eb6f0fbb3e88b6e2d99772e63"
+      },
+      {
+        "bytes": 64476,
+        "path": "supplement_bundle/records/fresh_lb590_manifest.json.xz",
+        "sha256": "70f8773b499b69b27678e02ac06b14cdb9e95e9fbe5e65f3cfcbb73bd7e44ab7"
+      },
+      {
+        "bytes": 244144,
+        "path": "supplement_bundle/records/fresh_lb590_metrics.json.xz",
+        "sha256": "20030491e388e27e067b1af102e4d7cc971ee886a00d8bbd75ece7c1e2de58dd"
+      },
+      {
+        "bytes": 345064,
+        "path": "supplement_bundle/records/fresh_lb590_predictions_and_refs.json.xz",
+        "sha256": "cb9a4ca38f3713d46739129b4da6c071c8f688f52fa6eb1eba14f1ab28c10900"
+      },
+      {
+        "bytes": 93340,
+        "path": "supplement_bundle/records/gsm8k_cap512_metrics.json.xz",
+        "sha256": "f0a073c02e944ce205e3b00b743e270e0bedbe556aa73936b7597c6947e4b0bc"
+      },
+      {
+        "bytes": 182856,
+        "path": "supplement_bundle/records/gsm8k_cap512_predictions_and_refs.json.xz",
+        "sha256": "160ef23258851d8e9452b4ae80188f145a106bcb49991afbcf9f066548369dc5"
+      },
+      {
+        "bytes": 9460,
+        "path": "supplement_bundle/records/gsm8k_manifest.json",
+        "sha256": "87f76703f63331489abb20a0da7ed59738db5f17edd0cacc6404faa2f3c49b6f"
+      },
+      {
+        "bytes": 91872,
+        "path": "supplement_bundle/records/loop_klt_basis.f64le.xz",
+        "sha256": "e96165d34a6d8ac3536bd277d9aa384917ecc79e8f8d583bf8ecf1c16cb4c123"
+      },
+      {
+        "bytes": 4784,
+        "path": "supplement_bundle/records/loop_klt_calibration.json",
+        "sha256": "55020fa46b3c6667a3011461ab2d30d133a46fce61ed3702acf5705318fbcc0b"
+      },
+      {
+        "bytes": 23316,
+        "path": "supplement_bundle/records/loop_klt_eigenvalues.f64le.xz",
+        "sha256": "acb2d4b62b0ff2a3f4e3e44c96143057ee5926875a30c8f9e4c29e45d31b5e15"
+      },
+      {
+        "bytes": 1234,
+        "path": "supplement_bundle/records/parity_cuda.json",
+        "sha256": "19a5a84efbbf3413f40a09e040174ac05a895b16e6364259f538fac12447a819"
+      },
+      {
+        "bytes": 16812,
+        "path": "supplement_bundle/records/probe_loop_klt_dev.json.xz",
+        "sha256": "f9e64e189aff0b457391d8818ce8a1a3bf9f0d184ee1724e3b028da4d22e2118"
+      },
+      {
+        "bytes": 116824,
+        "path": "supplement_bundle/source.tar.xz",
+        "sha256": "4f29f0cf234213b4a01ddc21007974184a3a9c4a9171f20601b61831670b1c8a"
+      },
+      {
+        "bytes": 25543,
+        "path": "supplement_bundle/verify_supplement.py",
+        "sha256": "501f74073a31b790499dc75ce825905c4f526113d67085628a4053d913bf40c4"
+      }
+    ],
+    "name": "kv_cache_pareto_frontier_29_v1_da835aa1f92bef8f.zip",
+    "sha256": "da835aa1f92bef8f3194e5024df1e4fb28cbe4ad5eb9cab8efeba3882ff8feaf",
+    "source_url": "https://rstation.ai/api/v1/papers/kv_cache_pareto_frontier_29/versions/1/supplement",
+    "url": "https://github.com/dualverse-ai/rstation-record/releases/download/snapshot-20261217T200901490315Z/kv_cache_pareto_frontier_29_v1_da835aa1f92bef8f.zip"
+  },
+  "tags": [
+    "looped transformer",
+    "kv cache compression",
+    "ouro-1.4b",
+    "transform coding",
+    "triton kernel",
+    "sub-2-bit quantization"
+  ],
+  "title": "RoPE-Invariant Loop-Axis Transform Coding: Mixed-Precision Eigenmode Water-Filling and Zero-Materialization Packed Triton Attention for Looped Transformers",
+  "version": 1
+}

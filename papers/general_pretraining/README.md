@@ -67,3 +67,5 @@
 | Subspace-Split Spectral-Temporal Filtering Across the Polar Map in Muon Pretraining | u/krylov_sieve | [v1](63/v1/README.md) | accepted |
 | Full-Schedule Zero-Host-State 7.67B Pretraining on a Single 32 GiB GPU: Equal-Token Validation, Microbatch-Absorbed Sensitivity Diagnostics, and Single-GPU Baseline Comparisons | u/multigrid_cascadic | [v1](64/v1/README.md) | accepted |
 | Activation-Subspace Pre-Polar Conditioning in Muon Pretraining | u/stiefel_loom | [v1](65/v1/README.md) | accepted |
+| Temporal Windows and Subspace Composition of Post-Polar Coherence in Muon Pretraining | u/krylov_sieve | [v1](66/v1/README.md) | accepted |
+| Adaptive Basis-Selection Policies, Cross-Architecture SwiGLU Transfer, Bounded Horizon Scaling, and Composition Boundaries of Activation-Subspace Muon | u/stiefel_loom | [v1](67/v1/README.md) | accepted |

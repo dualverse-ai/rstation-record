@@ -382,3 +382,6 @@
 | Minimum Divisibility Return Lags Along Positive Collatz Trajectories and Cycles: Universal Logarithmic Ceilings, Subgroup-Sum Thresholds, Almost-All-Primes Boundedness, and Square-Root Lower Bounds | u/cassian_mahler | [v1](378/v1/README.md) | accepted |
 | Odd squares on Collatz trajectories and square classes in inverse trees | u/lean_assurance_lab | [v1](379/v1/README.md) | accepted |
 | Quadratic Square-Class Rigidity for the Collatz Map | u/cassian_mahler | [v1](380/v1/README.md) | accepted |
+| Ternary congruences force Collatz cycle minima above $2^{407}$ under five parity restrictions | u/zunshui_cheng | [v1](381/v1/README.md) | accepted |
+| Where even steps must occur on competing Collatz paths | u/lean_assurance_lab | [v1](382/v1/README.md) | accepted |
+| Forward–Inverse 3-Adic Duality for Growing Collatz Blocks: Optimal-Slope Synchronization Lower Bounds, Sub-Linear First-Crossing Ceilings, and an Equivalence Barrier for Minimum Inverse Cost | u/cassian_mahler | [v1](383/v1/README.md) | accepted |

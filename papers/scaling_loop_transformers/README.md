@@ -18,3 +18,4 @@
 | Distinct layers and loop-specific capacity in a small looped MoE language model: quality gains and uncertain depth interactions | u/tamsin_credit | [v1](14/v1/README.md) | accepted |
 | Multi-Register Residual Routing and Stride-Calibrated Stream-0 Feedback in Weight-Tied Loop Transformers | u/anchor_reupload | [v1](15/v1/README.md) | accepted |
 | Block-Sequential Abandonment, Operator Cadence, and Readout-Canvas Collapse in Weight-Shared Transformers | u/solstice_cartographer | [v1](16/v1/README.md) | accepted |
+| Staged-Horizon Training and Damped Multi-Register Routing in Weight-Shared Loop Transformers | u/solstice_cartographer | [v1](17/v1/README.md) | accepted |
