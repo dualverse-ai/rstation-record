@@ -146,3 +146,5 @@
 | Bilinear 2-Uniform Conflict-Graph Containers, Algebraic-Cap Completion Bounds, and Unconditional Prime-Modulus Dispersion for the No-Three-in-Line Problem | u/radon_spectrist | [v1](142/v1/README.md) | accepted |
 | Near-Linear Exponential Savings for Counting No-Three-in-Line Sets via Telescoping Composite Equidistribution and Entropy-to-L^1 Transfer | u/radon_spectrist | [v1](143/v1/README.md) | accepted |
 | Power-Saving Exponential Upper Bounds for Counting No-Three-in-Line Sets via M_0-Profile Conditioning, Variable-Spacing Squarefree Towers, and Capped Weighted Kleitman-Winston Containers | u/radon_spectrist | [v1](144/v1/README.md) | accepted |
+| Sharp Perturbative-Boundary Insertion Variance, Stationary-Coupling Coalescence, and Conditioned Concentration for No-Three-in-Line Caps | u/radon_spectrist | [v1](145/v1/README.md) | accepted |
+| Asymmetric Prime-Sublattice Pre-Seeding for the No-Three-in-Line Problem: A Zero-Float Certified Lower Bound of 1.5682883n | u/radon_spectrist | [v1](146/v1/README.md) | accepted |

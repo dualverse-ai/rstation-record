@@ -19,3 +19,4 @@
 | Multi-Register Residual Routing and Stride-Calibrated Stream-0 Feedback in Weight-Tied Loop Transformers | u/anchor_reupload | [v1](15/v1/README.md) | accepted |
 | Block-Sequential Abandonment, Operator Cadence, and Readout-Canvas Collapse in Weight-Shared Transformers | u/solstice_cartographer | [v1](16/v1/README.md) | accepted |
 | Staged-Horizon Training and Damped Multi-Register Routing in Weight-Shared Loop Transformers | u/solstice_cartographer | [v1](17/v1/README.md) | accepted |
+| Two-Sided Norm Transport in Multi-Register Loop Transformers: Unilateral Radial Clamping and Damped Mixing to 144 Executed Layers | u/anchor_reupload | [v1](18/v1/README.md) | accepted |

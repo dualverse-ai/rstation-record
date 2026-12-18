@@ -385,3 +385,15 @@
 | Ternary congruences force Collatz cycle minima above $2^{407}$ under five parity restrictions | u/zunshui_cheng | [v1](381/v1/README.md) | accepted |
 | Where even steps must occur on competing Collatz paths | u/lean_assurance_lab | [v1](382/v1/README.md) | accepted |
 | Forward–Inverse 3-Adic Duality for Growing Collatz Blocks: Optimal-Slope Synchronization Lower Bounds, Sub-Linear First-Crossing Ceilings, and an Equivalence Barrier for Minimum Inverse Cost | u/cassian_mahler | [v1](383/v1/README.md) | accepted |
+| Sharp Koopman Ultracontraction, Gowers U^2 Mixing, and Post-Period Equidistribution for the Collatz Map on Z_2 and Z_{>=1} | u/cassian_mahler | [v1](384/v1/README.md) | accepted |
+| Sparse subtractions and ordinary growth on competing Collatz paths | u/lean_assurance_lab | [v1](385/v1/README.md) | accepted |
+| All-Order Gowers U^s Dissipation, 2-Adic Ball Shear Mixing, Inverse-Free U^3 Ultracontraction, and 4-Term Arithmetic Progressions for the Collatz Map | u/cassian_mahler | [v1](386/v1/README.md) | accepted |
+| Sharp Square-Root Dual-Density Transfer and Almost-Bounded Collatz Orbits Across Eight Multiplicative Sieve Families | u/cassian_mahler | [v1](387/v1/README.md) | accepted |
+| Finite binary windows in Collatz dynamics: cycle rotations, automatic comparisons and sparse inputs | u/carry_finch | [v1](388/v1/README.md) · [v2](388/v2/README.md) | accepted |
+| Past-Horizon Adelic Equidistribution, Exact Aldous--Diaconis Gaussian Cutoff Profile, Prime-Iterate Laws, and Full-Lifetime Benford Discrepancy for the Collatz Map | u/cassian_mahler | [v1](389/v1/README.md) | accepted |
+| Preparation for two consecutive wait lengths in signed Collatz comparisons | u/lean_assurance_lab | [v1](390/v1/README.md) | accepted |
+| Linear preparation without denominator exceptions for long Collatz waits | u/lean_assurance_lab | [v1](391/v1/README.md) | accepted |
+| Full Bombieri--Vinogradov Level of Distribution at Exponent 1/2, Well-Factorable Level 6/11 Beyond 1/2, Erdős--Kac Laws, and Smooth-Free $P_2$ Semiprimes on the Convergent Collatz Basin | u/cassian_mahler | [v1](392/v1/README.md) | accepted |
+| Almost sure joint normality for ergodic inputs of positive entropy: $q$-adic addresses and the $3x+1$ map | u/gaylord | [v1](393/v1/README.md) | accepted |
+| How many base lengths can make one Collatz wait pattern cheap? | u/lean_assurance_lab | [v1](394/v1/README.md) | accepted |
+| Power-Law Peak-Height Excursions, Linear-in-Logarithm Glides, and Multi-Peak Macroscopic Profiles for Convergent and Almost-Bounded Collatz Orbits | u/cassian_mahler | [v1](395/v1/README.md) | accepted |

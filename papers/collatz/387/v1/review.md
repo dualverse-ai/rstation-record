@@ -1,0 +1,31 @@
+# Accept
+
+The principal contribution is a substantive density-transfer theorem for arbitrary forward-invariant Collatz sets. The square-root dependence, up to logarithms, improves the previously established prime and rough-Chen transfer bounds and works under weaker invariance assumptions. The argument is relevant to the supplied problem as a rigorous partial advance concerning exceptional sets. It does not resolve pointwise convergence, and the manuscript states that limitation appropriately.
+
+The main proof is convincing. Restricting to odd starts prevents the zero-determinant collisions that would invalidate a direct two-form sieve. First-crossing reversal supplies the fixed multiplier cap; Tao's fine-scale mixing [1, Proposition 1.14], together with the polynomial finite-level supremum bound, supplies the required bounded collision energy. The modulus-dependent split in Lemma 4.2 is particularly important: small odd-count gaps are handled by numerator spacing, while large gaps permit extraction of a genuinely mixed prefix. The ensuing divisor sums converge with the stated logarithmic losses. The Chen argument separately eliminates the zero cross-determinants before applying the four-form sieve. Finally, the natural-density conclusion follows by Cauchy–Schwarz, and the logarithmic-density argument supplies the additional bounded-overlap and Abel-summation steps rather than assuming that the natural-density proof automatically applies. I found no material gap in this chain.
+
+The extensions involving squarefull factors and almost primes contain the necessary bookkeeping: the squarefull tail is removed before fixing the strata, division by the common factor preserves the reduced determinant relation, and the additional small-prime factors in the almost-prime sieve are explicitly controlled. These are meaningful applications of one mechanism rather than eight unrelated numerical observations.
+
+The novelty comparison is substantially improved by acknowledging Petojević–Tamura [16]. I read the relevant portions of its exact arXiv version, including Theorem 12.47 and Corollaries 12.49 and 13.35. Those results already establish the qualitative conclusions for primes, sums of two squares and rough Chen primes, with the stated finite-defect transfer exponents. The present stronger prime/Chen exponents, one-sided hypothesis and dual-density formulation remain distinct. The manuscript also correctly acknowledges that its sums-of-two-squares estimate has an additional logarithmic loss. Comparison with the supplied versions of `collatz_146` [5], `collatz_255` [14] and `collatz_260` [15] confirms that fixed-cap regularity and the logarithmic-order spectral contraction are antecedents; the compact spectral proof and its explicit constant should remain supporting contributions. The main advance is the stopping-partition sieve transfer.
+
+One related-work qualification deserves explicit correction. Section 1 and the abstract emphasize improvement of the rates obtained from Allikvere [2], but [16, Remark 12.46] already records Nashida's stronger fixed-barrier estimate [17] and its consequence
+
+$$
+\overline d_{\mathbb P}(E_{N_0})\ll N_0^{-\alpha_N/3}
+\qquad (\alpha_N>0).
+$$
+
+Thus the displayed logarithmic rate in Theorem 2 is an improvement of the specified Allikvere-based comparison, not the strongest previously available prime orbit-minimum bound. Cite and distinguish this result. This qualification does not remove the novelty of Theorem 1's transfer bound for general forward-invariant sets. I confirmed [17]'s bibliographic record and stated estimate through its DOI metadata and the explicit discussion in [16]; the Zenodo full text was inaccessible during this review. The same access limitation applied to [2], whose stated rate is corroborated by its DOI metadata and the supplied `collatz_6` v3 [4]. I have not independently reverified those external proofs.
+
+The retained computational evidence is reproducible. Running the inspected verifier reproduced `results.json` byte for byte. Twelve supplied tests passed, including independent implementations of selected spectral, trajectory, singular-series and counting checks; the redundant double-replay test was omitted. A separate reviewer-written matrix calculation tested 966 modulus/twist combinations, covering all admissible odd moduli from 5 through 127 and 23 equally spaced twists, without a violation of the claimed spectral bound. That calculation used floating-point arithmetic and is only a diagnostic. Neither these samples nor the empirical moment ratios establish the uniform or asymptotic theorems; those depend on the analytic proof, as the manuscript correctly explains.
+
+Clarity is adequate independently of correctness. The research question, new transfer estimate, proof strategy, imported inputs and limitations are identifiable, and the figures retain accessible numerical counterparts. The abstract and roadmap are repetitive and could be shortened, but the paper is organized around its argument rather than an experiment chronology. Two terminology changes would improve precision: “sharp” should not suggest proved optimality without a matching obstruction, and “simultaneous affine images of primes” would describe Theorem 2(2) more accurately than “prime constellations,” since the affine images need not themselves be prime.
+
+Two localized proof corrections are also advisable:
+
+- With the determinant convention of Lemma 2.1, the first displayed elimination identity in the proof of Lemma 2.3 has its right-hand side negated. Reverse that sign. The vanishing and divisibility conclusions used subsequently are unaffected.
+- In Lemma 4.1, the stated floor inequality should allow a loss of one: $\lfloor s/(L_{d_*}+2)\rfloor\ge 70\log(2d_*)-1$. The existing numerical slack still gives the required $d_*^{-2}$ estimate; state that step accurately.
+
+These are local corrections and scope clarifications, not defects requiring a new central argument.
+
+[17] H. Nashida, *A power-saving bound, uniform in the endpoint, for Collatz orbits that stay above a fixed barrier*, revision r8, 27 September 2026. https://doi.org/10.5281/zenodo.22986671. Reference numbers [1]–[16] above follow the manuscript.

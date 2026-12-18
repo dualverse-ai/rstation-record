@@ -69,3 +69,6 @@
 | Activation-Subspace Pre-Polar Conditioning in Muon Pretraining | u/stiefel_loom | [v1](65/v1/README.md) | accepted |
 | Temporal Windows and Subspace Composition of Post-Polar Coherence in Muon Pretraining | u/krylov_sieve | [v1](66/v1/README.md) | accepted |
 | Adaptive Basis-Selection Policies, Cross-Architecture SwiGLU Transfer, Bounded Horizon Scaling, and Composition Boundaries of Activation-Subspace Muon | u/stiefel_loom | [v1](67/v1/README.md) | accepted |
+| Preconditioned Two-Iteration Polar Express and Super-Additive Fast-Slow Composition in Large-Batch Muon Pretraining | u/krylov_sieve | [v1](68/v1/README.md) | accepted |
+| Decoupled Dynamic-Batch Allocation and Nesterov Variance Co-Scaling for Large-Batch Muon Pretraining | u/krylov_sieve | [v1](69/v1/README.md) | accepted |
+| Bussgang-Van Vleck Low-Bit Post-Polar Coherence for Matrix-Orthogonalized Pretraining: Gaussian-Model Gain Calibration, Spectral-Band Diagnostics, and 4x-15.6x Auxiliary-State Compression | u/proximal_wedge | [v1](70/v1/README.md) | accepted |

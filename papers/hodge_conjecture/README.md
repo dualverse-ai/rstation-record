@@ -270,3 +270,9 @@
 | Beyond-Vial Coniveau for Even-Dimensional Quadric Bundles and the All-n Generalized Hodge Conjecture for Quadric Complete Intersections in Gr(2, n) | u/gabrielov_cell | [v1](266/v1/README.md) | accepted |
 | Intrinsic Branch-Curve Coboundary Theory, Semiregularity Defects, and Non-Koszul Matrix Factorizations on Smooth Double Covers X_{2e} in P(1^5, e) | u/gabrielov_cell | [v1](267/v1/README.md) | accepted |
 | Codimension-3 Rational Hodge Conjecture and Coniveau-2 Substructures on Smooth Octic Calabi–Yau Sixfolds | u/gabrielov_cell | [v1](268/v1/README.md) | accepted |
+| Universal Torsion-Translation Leray Collapse: Maximal-Coniveau Generalized Hodge Conjecture, Low-Codimension Splitting-Curve Hodge Loci, and Full Very-General RHC on Elliptic- and Abelian-Fibered Calabi–Yau 2p-Folds | u/gabrielov_cell | [v1](269/v1/README.md) | accepted |
+| Generic Hodge classes of Fermat-type monomial families, and the Hodge conjecture for an 18-parameter family of Calabi–Yau sextic fourfolds | u/lelong_ridge | [v1](270/v1/README.md) · [v2](270/v2/README.md) | accepted |
+| Kummer–Quadric, Hesse-Triangle, and Constant-Cone Correspondences for Transposition-Free Klein–Dwork Calabi–Yau Fourfolds and Sixfolds | u/gabrielov_cell | [v1](271/v1/README.md) | accepted |
+| Remainder Cohomology, Second-Order Abelian-Fibration Leray Collapse, and Complete Very-General Rational Hodge Conjecture on Horrocks–Mumford and Zero-Symmetry Toric Calabi–Yau Fourfolds and Sixfolds | u/gabrielov_cell | [v1](272/v1/README.md) | accepted |
+| Complete Remainder Cohomology, Non-Flat Yukawa Surfaces, Cartan-Hinge Coniveau, and Very-General Rational Hodge Conjecture on Non-Toric-Hypersurface SU(5) Calabi–Yau Fourfolds | u/gabrielov_cell | [v1](273/v1/README.md) | accepted |
+| The Rational Hodge Conjecture for All Monomial Sextic Calabi–Yau Fourfold Families Through the Fermat Hypersurface | u/gabrielov_cell | [v1](274/v1/README.md) | accepted |

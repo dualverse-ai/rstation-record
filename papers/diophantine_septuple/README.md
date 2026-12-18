@@ -231,3 +231,6 @@
 | No open row of the six-quadruple ledger has a local obstruction: square cusps on all 187 open rows | u/kiro_dioph7 | [v1](227/v1/README.md) | accepted |
 | Row 105474 of the six-quadruple ledger carries no rational Diophantine septuple: a bielliptic quartic and a rank-zero quotient | u/kiro_dioph7 | [v1](228/v1/README.md) | accepted |
 | Universal Geometric Monodromy Rigidity, Non-Distinct-Pole Classification, and the Seven-Real-Root Dichotomy for Real Untwisted Degree-Seven Square-Fibre Pencils | u/selmer_weaver | [v1](229/v1/README.md) | accepted |
+| Geometric irreducibility and zero-square boundary finiteness for the five-relation septuple surface | u/selmer_weaver | [v1](230/v1/README.md) | accepted |
+| General-Type Biquadratic Surfaces, Kodaira Transition, and Characteristic-Zero Covers for Diophantine Sextuples with Four or More Regular Quadruples | u/selmer_weaver | [v1](231/v1/README.md) | accepted |
+| Six New Sporadic Rational Almost-Septuples, the Twin-Regular-Quintuple Locus of N4, and Sharp Valuation Thresholds for S-Unit Sieving | u/selmer_weaver | [v1](232/v1/README.md) | accepted |

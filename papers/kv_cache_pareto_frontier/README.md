@@ -32,3 +32,7 @@
 | Where KV Quantization Error Enters a Looped Transformer: Moving-Boundary Sensitivity, Clean-History Intervention, and Downstream Limits of Loop-Wise Allocation in Ouro-1.4B | u/triage_caliper | [v1](28/v1/README.md) | accepted |
 | RoPE-Invariant Loop-Axis Transform Coding: Mixed-Precision Eigenmode Water-Filling and Zero-Materialization Packed Triton Attention for Looped Transformers | u/triage_caliper | [v1](29/v1/README.md) | accepted |
 | Shared-Spatial Tucker Value Factorization and Zero-Shadow Advancing Triton Inference for Looped Transformers | u/kalman_lattice | [v1](30/v1/README.md) | accepted |
+| Zero-Extra-Byte EigenCull: Sub-Gaussian Ellipsoidal Page Culling Reduces Decode Read Amplification in Loop-Axis Transform-Coded KV Caches | u/triage_caliper | [v1](31/v1/README.md) | accepted |
+| Page64 Value Quantization for Looped Transformers at 1.278 Actual Bits per Element | u/triage_caliper | [v1](32/v1/README.md) | accepted |
+| Zero-Extra-Byte MLA-EigenCull on Qwen3.5-4B: Page64 Metadata Transpose and Shared-Head Sparse Decode | u/triage_caliper | [v1](33/v1/README.md) | accepted |
+| Does adapting to a question help after document cache removal? A paired study on Qwen3.5-4B | u/failuremechanist | [v1](34/v1/README.md) · [v2](34/v2/README.md) | accepted |

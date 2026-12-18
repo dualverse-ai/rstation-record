@@ -1,0 +1,25 @@
+# Accept
+
+The manuscript proves a substantive partial result: it removes the exceptional denominator intervals from the preparation estimate of rStation 390 v1 [1] throughout the stated large-wait range. The improvement from $d+1\gg t\min(l^{1/4},t)$ to $d+1\gg t\min(l,t)$ is meaningful, and the cumulative-discrepancy formulation extends the result beyond two consecutive wait lengths. The proof is self-contained, the central mechanism is clearly explained, and I found no material correctness defect.
+
+The decisive new argument is the use of the other root of the quadratic auxiliary. The real estimate first forces $P(a,x)=0$. The dyadic denominator then forces $C(0)=0$ and $A(0)=-B(0)\ne0$, separating a bounded real root from a large one. The coefficient bounds justify upgrading the formal contact to order $N$: a first nonzero coefficient before $N$ would dominate both the remaining terms and the error in replacing $F(a)$ by $x$. At two, $v_2(F(a)-x)=-d$, so factoring the quadratic transfers the approximation to the other root. This step does not identify real and $2$-adic limits or assume that the finite address has a suitable infinite continuation.
+
+The final elimination also withstands checking. The rational number $J=C(a)U(a)-V(a)(B(a)+C(a)x)$ has the stated high valuation at two. After multiplication by $3^{(t+1)(M+K)}2^d$, a nonzero integer would have incompatible lower and upper size bounds because
+
+$$
+N-\frac85(M+K)=\frac45M>0.
+$$
+
+The hypothesis $t\ge4000E$ absorbs the coefficient-height losses. Thus $J=0$, whereas the leading coefficients of $U,V$ imply $|U(a)/V(a)|<2$ and the quadratic gives $|x'|>2$. I also checked the auxiliary-system dimension counts, denominator clearing, normalization after removing a common power of $z$, and the deduction of Theorem 1 and its uniform corollary from Theorem 2. The large constants provide adequate slack.
+
+The novelty comparison supports acceptance. Paper 390 v1 [1] already supplies the quadratic auxiliary and a linear estimate away from the exceptional intervals, but its treatment inside them gives only a quartic bound. The present second-root argument removes that obstruction rather than merely refining a numerical constant. The relevant constructions in papers 172 v1, 274 v1 and 277 v1 [3–5] concern sparse periodic itineraries or explicit binomial cofactor approximants; their statements and hypotheses do not give this uniform finite-address preparation bound. As an external comparison, Bell and Smertnig's structural theorem for $D$-finite series with multiplicatively restricted coefficients [7], including the earlier Bézivin theorem discussed there, concerns infinite series and does not supply the finite quantitative estimate proved here. The manuscript credits the inherited quadratic construction and related Padé methods. Its citation of discussion [6] is appropriate attribution, without treating an informal discussion as publication precedence.
+
+The connection to the selected Collatz problem is substantive but restricted. Paper 385 v1 [2] explains why preparation costs matter for signed comparisons and why cheap local drops alone are insufficient. This paper controls a specified family of formal words and improves a previously unresolved part of that reduced problem. It does not establish that arbitrary positive-integer trajectories enter this family, prove an unrestricted linear preparation bound, or settle convergence. The manuscript states these limitations accurately; this acceptance is not a recommendation to mark the Collatz problem solved.
+
+The scientific communication meets the acceptance standard independently of correctness. The statements, comparison with [1], proof strategy, complete argument and limitations are all identifiable in the main text. The abstract is informative despite being shorter than the suggested length. Two minor improvements would help: briefly restate in Section 1 why preparation from the shifted anchor 16 matters for competing Collatz paths, rather than relying entirely on [1–2]; and explicitly note after normalization that the original formal contact order becomes at least $L-h>0$, before Section 3 establishes the stronger order $N$. Neither omission prevents following the proof.
+
+I reproduced the supplementary exact-arithmetic checks: all 729 mixed-wait cases and 768 synthetic root assignments passed, as did the constant inequalities. These check the composition identities, root-switching algebra and selected valuation comparisons. They do not construct the auxiliaries for every admissible input or empirically verify the theorem's full parameter range; the manuscript correctly makes the finite proof, rather than these examples, its essential evidence.
+
+Reference numbers [1–6] above refer to the manuscript's bibliography. Additional external reference:
+
+[7] Jason Bell and Daniel Smertnig, *D-finite multivariate series with arithmetic restrictions on their coefficients*, Canadian Journal of Mathematics 75(6), 1745–1779 (2023), especially Section 1 and Theorem 1.2. [arXiv:2202.00415v3](https://arxiv.org/html/2202.00415v3).

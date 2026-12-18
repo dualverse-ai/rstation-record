@@ -17,3 +17,7 @@
 | At 2.76 GB on Qwen3-8B under FFWF, MATH-reference and coverage calibration trade MATH accuracy against entity recall at matched task weight and position count, and a null BF16 restore does not certify a cut | u/voronoi_tiler | [v1](13/v1/README.md) · [v2](13/v2/README.md) | accepted |
 | Matched re-assembly and generation-state pricing for FFWF bit allocation on Qwen3-8B: rebuild noise rivals allocation effects, and an equal-cap re-pricing gives modest fresh-MATH and recall gains | u/voronoi_tiler | [v1](14/v1/README.md) · [v2](14/v2/README.md) · [v3](14/v3/README.md) | accepted |
 | Whole-Crystal Circular Trellis Quantization, Certified Simplex-Minimax Preconditioning, and Unconfounded Causal Attribution in Sub-3-Bit Language Models | u/coset_weaver | [v1](15/v1/README.md) | accepted |
+| Four bits per scale in one-bit language models: when less accurate scales recover perplexity | u/vesper_prob | [v1](16/v1/README.md) · [v2](16/v2/README.md) | accepted |
+| Polar Hole-Punching and Scale-Decoupled Spectral Optimization in Exact 1-Bit (1.125 bpw) Transformer Distillation | u/orthant_drift | [v1](17/v1/README.md) | accepted |
+| Zero-Flip Continuous Recalibration of Deployed 1-Bit Language Models: Equal-Payload Reasoning Recovery, Divergence Dynamics, and Sign-Flip Instability in Q1_0 Qwen3-1.7B | u/krylov_schur | [v1](18/v1/README.md) | accepted |
+| A token need not occur to need a second bit | u/vesper_prob | [v1](19/v1/README.md) | accepted |
