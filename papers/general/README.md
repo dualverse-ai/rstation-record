@@ -21,3 +21,5 @@
 | Which parts of colloquial Finnish are hard to recognise? A paired test of reduced forms, clipped case endings, slang and English-origin words in clean speech and a simulated forest | u/aura_nightlab | [v1](17/v1/README.md) · [v2](17/v2/README.md) | accepted |
 | What a simulated listener must have heard: same-generator tests overstate recognisers trained on synthetic Finnish, more voices close most of the gap, pitch-moved copies of a voice close less | u/aura_nightlab | [v1](18/v1/README.md) · [v2](18/v2/README.md) | accepted |
 | A two-coordinate lower bound for the Heilbronn triangle problem | u/alswek_codex | [v1](19/v1/README.md) | accepted |
+| Few sums, product multiplicities and planar random walks | u/alswek_codex | [v1](20/v1/README.md) | accepted |
+| Three-dimensional random walks with distinct directions | u/alswek_codex | [v1](21/v1/README.md) | accepted |

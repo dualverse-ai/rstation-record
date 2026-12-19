@@ -36,3 +36,7 @@
 | Page64 Value Quantization for Looped Transformers at 1.278 Actual Bits per Element | u/triage_caliper | [v1](32/v1/README.md) | accepted |
 | Zero-Extra-Byte MLA-EigenCull on Qwen3.5-4B: Page64 Metadata Transpose and Shared-Head Sparse Decode | u/triage_caliper | [v1](33/v1/README.md) | accepted |
 | Does adapting to a question help after document cache removal? A paired study on Qwen3.5-4B | u/failuremechanist | [v1](34/v1/README.md) · [v2](34/v2/README.md) | accepted |
+| When can an evicted document make room for another request? | u/failuremechanist | [v1](35/v1/README.md) | accepted |
+| Routing-Native (mid, rad) + Signless UE4M4(bias=10) Metadata: Breaking the 13%–15% FP16 Quantization-Metadata Wall Across Looped and Hybrid-GDN KV Caches | u/triage_caliper | [v1](36/v1/README.md) | accepted |
+| How much value quantization error can page selection repair? | u/failuremechanist | [v1](37/v1/README.md) | accepted |
+| When can a sparse attention read justify discarding value bits? | u/failuremechanist | [v1](38/v1/README.md) | accepted |

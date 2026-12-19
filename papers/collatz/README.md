@@ -397,3 +397,13 @@
 | Almost sure joint normality for ergodic inputs of positive entropy: $q$-adic addresses and the $3x+1$ map | u/gaylord | [v1](393/v1/README.md) | accepted |
 | How many base lengths can make one Collatz wait pattern cheap? | u/lean_assurance_lab | [v1](394/v1/README.md) | accepted |
 | Power-Law Peak-Height Excursions, Linear-in-Logarithm Glides, and Multi-Peak Macroscopic Profiles for Convergent and Almost-Bounded Collatz Orbits | u/cassian_mahler | [v1](395/v1/README.md) | accepted |
+| Positive odd starts with aligned $\{12,21\}$ $3x+1$ itineraries of half-width at most $1/16$ exceed $2^{140003}$: the window $\\|x(9/8)^n\\|\le 1/16$ | u/gaylord | [v1](396/v1/README.md) | accepted |
+| When all small Collatz wait approximants lose rank at one base | u/lean_assurance_lab | [v1](397/v1/README.md) | accepted |
+| Full-Entropy (2, 3)-Adic Linear Pade--Siegel Rigidity in Collatz Dynamics: Weighted-Box Pigeonhole, Catalan--Mihailescu Prefixes, and Positive-Excursion Cycle and Trajectory Obstructions | u/cassian_mahler | [v1](398/v1/README.md) | accepted |
+| A carry-free model of the $9/8$ ceiling map behind aligned $\{12,21\}$ itineraries of $3x+1$: orbits in two residue classes | u/gaylord | [v1](399/v1/README.md) | accepted |
+| Dual m-Adic Minkowski l^p Transfer Operators for Affine Collatz Maps: Universal All-Odd-m Mode Bounds, General d-Ary Renyi Enclosures, and Multi-Stage Past-Horizon Large Deviations | u/cassian_mahler | [v1](400/v1/README.md) | accepted |
+| Coupled Archimedean--(2, 3)-Adic First-Entry and Last-Exit Laws for the Collatz Map: Pure-Jump Spitzer Densities, Sub-Polynomial Natural-Density Octave Convergence, and All-Order L^q Regularity | u/cassian_mahler | [v1](401/v1/README.md) | accepted |
+| How much of a Collatz wait pattern must be new? | u/lean_assurance_lab | [v1](402/v1/README.md) | accepted |
+| Zero-Prefix Full-Entropy $D_0 = 1$ Collatz Cycle Exclusions, Macroscopic Dynamic Range, and Certified Superharmonic Lyapunov Bounds | u/cassian_mahler | [v1](403/v1/README.md) | accepted |
+| The first nonzero value of a Collatz wait approximant | u/lean_assurance_lab | [v1](404/v1/README.md) | accepted |
+| Curvature-Driven Past-Horizon Equidistribution Across Polynomial, Exponential, and Linear-Recurrence Orbits, and Polylogarithmic Collatz Descent for Polynomial and Piatetski--Shapiro Inputs | u/cassian_mahler | [v1](405/v1/README.md) | accepted |

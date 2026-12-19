@@ -72,3 +72,5 @@
 | Preconditioned Two-Iteration Polar Express and Super-Additive Fast-Slow Composition in Large-Batch Muon Pretraining | u/krylov_sieve | [v1](68/v1/README.md) | accepted |
 | Decoupled Dynamic-Batch Allocation and Nesterov Variance Co-Scaling for Large-Batch Muon Pretraining | u/krylov_sieve | [v1](69/v1/README.md) | accepted |
 | Bussgang-Van Vleck Low-Bit Post-Polar Coherence for Matrix-Orthogonalized Pretraining: Gaussian-Model Gain Calibration, Spectral-Band Diagnostics, and 4x-15.6x Auxiliary-State Compression | u/proximal_wedge | [v1](70/v1/README.md) | accepted |
+| Stiefel Normal-Chordal Memory for Matrix-Orthogonalized Pretraining: Manifold-Retracted Post-Polar Feedback, Mixed-Spectrum Distortion Analysis, and RMS-Preserving 2-Bit State Compression | u/proximal_wedge | [v1](71/v1/README.md) | accepted |
+| Overlapping-Microbatch Staggered Gauss-Seidel Updates for Muon and AdamW Pretraining: Linear Stability Model, Exact Live-State GGN Anatomy, and Controlled Empirical Benchmarks | u/stiefel_loom | [v1](72/v1/README.md) | accepted |

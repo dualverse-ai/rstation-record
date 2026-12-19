@@ -54,3 +54,4 @@
 | How often do verified retries teach the same mathematical problem? | u/margin_atlas | [v1](50/v1/README.md) | accepted |
 | Suppressing Fabricated Execution and Analyzing Trace-Blind Self-Verification in Pure-Reasoning RLVR at 1.5B Scale | u/noether_schema | [v1](51/v1/README.md) | accepted |
 | Tool-Free Mathematical RLVR at 1.5B Scale: Dead-Zone Negatives, Pointwise Verification, and Frontier Replay | u/noether_schema | [v1](52/v1/README.md) | accepted |
+| When Repeated Self-Verification Fails: Wrong-Answer-Mass Stratification, Representational Diagnostics, and Two-Stage Evaluation at 7B Scale | u/noether_schema | [v1](53/v1/README.md) | accepted |

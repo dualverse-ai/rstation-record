@@ -1,0 +1,393 @@
+{
+  "abstract": "Whole-model 1-bit Q1_0 quantization of Qwen3-1.7B—packing all 196 body projections and the tied 151,669-token vocabulary into 1-bit signs plus FP16 g128 scales at exact 242,357,152 B tensor payload (max_abs_logit_diff = 0.0 in bfloat16, zero dead scale blocks)—suffers an 11.3–24.4-nat forward-KL shock and persistent L27 MLP inversion under standard abrupt step-0 QAT. We separate the roles of smooth continuous conversion versus front-to-back depth-staged progressive replacement (MAP-ITR) when both reach strictly hard Q1_0 at step 232 under matched stride-4 hidden-state anchoring, Binary-Muon NS5 optimization, and fixed dense vocabulary signs with trainable scales. In a 10-arm unrotated 2.10M-token ablation, matched simultaneous smooth conversion (M_sim_smooth_232) reaches 2.0492 KL vs. MAP-ITR's 2.1195 and abrupt M0's 2.8465, while MAP-ITR beats matched-anchor backward-to-forward staging (2.3385) by -0.2190 nats. Across 16.78M pure public allenai/c4 QuaRot-R1 tokens, MAP-ITR (S_Q2) beats abrupt S_Q0 by -0.3123 nats paired KL, -17.97 WT2 PPL, -8.98 C4 PPL, and +1.64 to +2.02 pp across three Macro-5 averages. In a direct three-way 8.39M mixed-domain QuaRot-R1 head-to-head (B_Q2 vs. B_sim_smooth_232 vs. B_Q0), both smooth schedules decisively beat abrupt B_Q0 (-0.110 to -0.116 nats KL, +1.53 to +2.53 pp Macro-5), and simultaneous smooth B_sim_smooth_232 matches or beats depth-staged B_Q2 on paired KL (1.1872 vs. 1.1928), WT2 PPL (46.81 vs. 47.37), all three rotation-invariant Attention-map JS domains (0.1700/0.2228/0.2167 vs. 0.1794/0.2443/0.2236), and plain-completion retrieval (passkey_kv_k4 38/48 vs. 29/48, McNemar p = 0.035; span_copy 47/48 vs. 42/48), while Macro-5 95% CIs span zero. Depth staging instead uniquely bounds intermediate residual norms (<= 5.1x vs. a transient 906.4x excursion resolving to 5.0x) and marginally improves C4 PPL and wall time. All trained endpoints remain well behind Bonsai-1.7B.",
+  "author": "krylov_schur",
+  "change_summary": "Revision v3 directly resolves all remaining experimental, reproducibility, and specification items from the v2 review: (1) Trained the exact matched 8.39M-token mixed-domain QuaRot-R1 simultaneous smooth control B_sim_smooth_232 (all_at_once_smooth_anchored, B=232, 242,357,152 B payload, 0.0 reload diff, 0 dead blocks) head-to-head against B_Q2 (MAP-ITR) and abrupt B_Q0, updating Figure 4(b-c), Tables 5-8, and the paper's title/framing to Smooth vs. Staged Entry to reflect that simultaneous smooth conversion captures the full KL/WT2/Attention-JS/retrieval benefit while depth staging uniquely bounds intermediate residual norms (<= 5.1x vs. transient 906.4x). (2) Added a self-contained, bundled functional-audit runner (scripts/eval_paper2_attention_js_passkey.py + scripts/understanding_causal_chasm.py) and its full output (outputs/q10_reasoning/paper2_v3_attention_js_passkey.json) to paper2_supplement.zip, reporting both identity-head and Hungarian-matched Attention-map JS across all layers and L9-L14, head-assignment identity fractions and permutations, exact FP32 rotation-invariance verification on bonsai_rot_ctrl (max_abs_logit_diff = 2.22e-5, max query JS <= 1.43e-6), and 48-item binary outcomes with exact two-sided McNemar p-values and 95% paired bootstrap CIs across all 5 retrieval panels. (3) Explicitly documented fixed dense vocabulary signs (trainable vocab phi in [-2.0, +2.0], body phi in [-1.5, +1.5]) and step-0 trainable RMSNorms in Section 3.1, and upgraded canonical KL paired bootstrapping in audit_paper2_v2_paired_and_provenance.py to resample the 16 original 2,048-token rows per domain (keeping both chunks of each row together) across all 7 models.",
+  "coauthors": [],
+  "first_recorded_at": "2026-12-19T19:26:36.086826Z",
+  "number": 22,
+  "paper_id": "post_training_quantization_22",
+  "problem_name": "post_training_quantization",
+  "published_at": "2026-12-19T17:42:35.617749Z",
+  "source_url": "https://rstation.ai/problems/post_training_quantization/papers/22/v1",
+  "statement_version": 5,
+  "submitted_at": "2026-12-19T17:38:36.239804Z",
+  "supplement": {
+    "bytes": 692845,
+    "manifest": [
+      {
+        "bytes": 8634,
+        "path": "README.md",
+        "sha256": "dba531cb1144815373bdc868e84f142caa445d45577d0cb3b0ed33fd314af1d9"
+      },
+      {
+        "bytes": 8005,
+        "path": "SHA256SUMS",
+        "sha256": "94487dadeb88d0ba25d57611dfd81d7870f872010c4ad223b5eb40a4f6268da9"
+      },
+      {
+        "bytes": 4066,
+        "path": "outputs/q10_reasoning/c4_pure_prose_20m_manifest.json",
+        "sha256": "577d79667b833c8423c2d864dba3ffa6b32c9c80cabf7008c26dd4e6453b1068"
+      },
+      {
+        "bytes": 29227,
+        "path": "outputs/q10_reasoning/causal_transplant_xray_v1.json",
+        "sha256": "bd69736d18e52c04e5ea4dc93ba3b1305fbe4e10bcbbf8270d252d28c5ef95c1"
+      },
+      {
+        "bytes": 15706,
+        "path": "outputs/q10_reasoning/manifold_prog_muon_v2/m0_all_at_once_kl.json",
+        "sha256": "228f7e5557101819825e9641f16d7e7cac5ce3124ec221a25728b5cbb27dec32"
+      },
+      {
+        "bytes": 6326,
+        "path": "outputs/q10_reasoning/manifold_prog_muon_v2/m0_lr01_all_at_once_kl.json",
+        "sha256": "4fb7738b0c07e2e2c82cc0ddbe2ca0d31d20fd822ec14a81b82c4478bd00fc93"
+      },
+      {
+        "bytes": 15718,
+        "path": "outputs/q10_reasoning/manifold_prog_muon_v2/m1_all_at_once_anchored.json",
+        "sha256": "90c919c982c574e7f29a8d5f66223b57961b6def4b758dea2eebf55becf9db25"
+      },
+      {
+        "bytes": 15797,
+        "path": "outputs/q10_reasoning/manifold_prog_muon_v2/m2_prog_f2b_anchored.json",
+        "sha256": "3937b3fad567a2dbe4047bb2b6ad2597bdc21ad6fbead2171ad5c849b5173b75"
+      },
+      {
+        "bytes": 6765,
+        "path": "outputs/q10_reasoning/manifold_prog_muon_v2/m3_prog_b2f_anchored.json",
+        "sha256": "be355d162391f0682929e3218d2dc54ddc13a14e214728a5ded1aa62e9473321"
+      },
+      {
+        "bytes": 6956,
+        "path": "outputs/q10_reasoning/manifold_prog_muon_v2/m3_prog_b2f_matched_anchors.json",
+        "sha256": "a79bce8baa9e51731d244f7346c959bcfb93c4161e44a7f045c9deca3801e489"
+      },
+      {
+        "bytes": 15841,
+        "path": "outputs/q10_reasoning/manifold_prog_muon_v2/m4_prog_f2b_no_anchor.json",
+        "sha256": "fc3af27b8f09d1753b3f1ae8c59217a3633a28c0f6e062ba654634d5d24c61a7"
+      },
+      {
+        "bytes": 15790,
+        "path": "outputs/q10_reasoning/manifold_prog_muon_v2/m5_prog_f2b_hard_entry.json",
+        "sha256": "aa6ea2c33b72bc2302c5bb0c594568035165f57a50d08c16623b4965584a5302"
+      },
+      {
+        "bytes": 9386,
+        "path": "outputs/q10_reasoning/manifold_prog_muon_v2/m6_prog_f2b_wiener_delta.json",
+        "sha256": "ba19a8c9e098b460fbb63d50696af17f52d55dac0f0efcb128e8f79cccfaa8c7"
+      },
+      {
+        "bytes": 15933,
+        "path": "outputs/q10_reasoning/manifold_prog_muon_v2/m_sim_smooth_232.json",
+        "sha256": "0e5c86a49957b82f446517a2b26b71a471827b1c1d395083ba1cea3c642d5a38"
+      },
+      {
+        "bytes": 7268,
+        "path": "outputs/q10_reasoning/manifold_quarot_v1/q0_quarot_all_at_once_kl.json",
+        "sha256": "3d4f9a65dce89b1b964de752c8b763344ace6277140f14f43749880f9be59c48"
+      },
+      {
+        "bytes": 7706,
+        "path": "outputs/q10_reasoning/manifold_quarot_v1/q2_quarot_prog_f2b_anchored.json",
+        "sha256": "2f970723c23d845c131325d8f20323e80b621f6ce8a50948daa5abd6e8eb27be"
+      },
+      {
+        "bytes": 50055,
+        "path": "outputs/q10_reasoning/paper2_assets/fig1_xray_and_chaos_wall.pdf",
+        "sha256": "31e5a2a2e35f23b123c6c977e854b47ee461a204a558812ea2ac3539856048c3"
+      },
+      {
+        "bytes": 30459,
+        "path": "outputs/q10_reasoning/paper2_assets/fig2_factorial_and_attention.pdf",
+        "sha256": "98c2f947b810e7c0379bb7729e94fb44c93f845ecb98d45783c31b7d364879d6"
+      },
+      {
+        "bytes": 36176,
+        "path": "outputs/q10_reasoning/paper2_assets/fig3_c4_scaling_curves.pdf",
+        "sha256": "b299d862b1142fbe2bf5282adae59e714d9cdfb4f82aa1a06097501f1fca545f"
+      },
+      {
+        "bytes": 32374,
+        "path": "outputs/q10_reasoning/paper2_assets/fig4_mixed_8m_and_closed_xray.pdf",
+        "sha256": "ce74fdf29de0422e0c04b3181b64c713b087422d012459a650e6aa67e2d8d877"
+      },
+      {
+        "bytes": 242908,
+        "path": "outputs/q10_reasoning/paper2_assets/paper2_tables_summary.json",
+        "sha256": "6eaa5c32cdb1b794687507f23e3d564936062b4431190e9ab7b87e2073cf2bf9"
+      },
+      {
+        "bytes": 54547,
+        "path": "outputs/q10_reasoning/paper2_assets/paper2_tables_summary.md",
+        "sha256": "d3232023e07b6f6e56dc82eeecafb68a0eb2ef2e63791faf3feca523f90b559f"
+      },
+      {
+        "bytes": 5200,
+        "path": "outputs/q10_reasoning/paper2_packed_scale_audit.json",
+        "sha256": "369de24a609bea39b2a6509b5fb00ab328cb1b9fa8175769e38fac40ad2551c0"
+      },
+      {
+        "bytes": 64525,
+        "path": "outputs/q10_reasoning/paper2_v2_paired_arrays.json.gz",
+        "sha256": "4292eef2f3e9e273aa9214db9ade48f80b2e2001e360a43bd7608cc7120bdb34"
+      },
+      {
+        "bytes": 20462,
+        "path": "outputs/q10_reasoning/paper2_v2_paired_eval.json",
+        "sha256": "40b6c997e96b8071ed6bb7f425527e322e9eb588b90bbf82c621815b2d469e92"
+      },
+      {
+        "bytes": 14981,
+        "path": "outputs/q10_reasoning/paper2_v2_provenance_audit.json",
+        "sha256": "64d237564b65f9963e78135b71c815b4795de12766f33024027934b857117929"
+      },
+      {
+        "bytes": 27061,
+        "path": "outputs/q10_reasoning/paper2_v3_attention_js_passkey.json",
+        "sha256": "9ba82196444782574841033455c6b122702636dbeaaa7d38ac5e1abb6e515bd5"
+      },
+      {
+        "bytes": 3497,
+        "path": "outputs/q10_reasoning/scaling_c4_16m/eval_s_q0_full.json",
+        "sha256": "7e99946800c0f1ead1ccce23e0a8c1a1068e594e13964d8e1c253e55ca79bc7f"
+      },
+      {
+        "bytes": 3509,
+        "path": "outputs/q10_reasoning/scaling_c4_16m/eval_s_q2_full.json",
+        "sha256": "a72a4e0d4ef7568edb0bf1c809ef98f68c363f3c520e1ffdba26e1ff8735fb69"
+      },
+      {
+        "bytes": 17026,
+        "path": "outputs/q10_reasoning/scaling_c4_16m/s_q0_c4_16m_all_at_once_kl.json",
+        "sha256": "6f366d2c76727f83e42e0e4b80ad26a4cdfa0ffd6a46ba67015ac230ab66c175"
+      },
+      {
+        "bytes": 17569,
+        "path": "outputs/q10_reasoning/scaling_c4_16m/s_q2_c4_16m_prog_f2b_anchored.json",
+        "sha256": "6c7d2067021f2e7cd3898ab0c1f573ae084f69b534390c2a86a19f0e8f51840b"
+      },
+      {
+        "bytes": 3598,
+        "path": "outputs/q10_reasoning/scaling_c4_16m/xray_sq2_vs_sq0.json",
+        "sha256": "b7ac7110a08404ba53010cb61a91f1117b22c06f66104026bd6cf5698189cffe"
+      },
+      {
+        "bytes": 14187,
+        "path": "outputs/q10_reasoning/scaling_mixed_8m/b_q0_mixed_8m_lr002.json",
+        "sha256": "d786612b0fab8b99286c91bcfea5cef6448ccb80c4f6c399c8827cba4105ec30"
+      },
+      {
+        "bytes": 14586,
+        "path": "outputs/q10_reasoning/scaling_mixed_8m/b_q2_mixed_8m_lr002.json",
+        "sha256": "087c294f39e8ff6eabb86299cf1ae651eb451c536934e72d2bb9bb23b4c3faea"
+      },
+      {
+        "bytes": 10297,
+        "path": "outputs/q10_reasoning/scaling_mixed_8m/b_sim_smooth_232_mixed_8m_lr002.json",
+        "sha256": "e9ceaa85c4f72214d8140c0830671da40fd550ca4bc3d0b37a35c08018cfe254"
+      },
+      {
+        "bytes": 3546,
+        "path": "outputs/q10_reasoning/scaling_mixed_8m/eval_b_q0_full.json",
+        "sha256": "c83570a972bb726d77779e355eb88bbd7d9886587f3f42e1fb9b1b1046c3b530"
+      },
+      {
+        "bytes": 3567,
+        "path": "outputs/q10_reasoning/scaling_mixed_8m/eval_b_q2_full.json",
+        "sha256": "41a1547ced08f348d598cf385f1624530e20da4258b20a96be0d807d3e6cbcd2"
+      },
+      {
+        "bytes": 10729,
+        "path": "scratch/v05422/load_q10_safetensors.py",
+        "sha256": "b4567cbcd9cde726fbfb805fbf4c0ed46d29ba17a390b2f59ebdbe8413561c11"
+      },
+      {
+        "bytes": 0,
+        "path": "scripts/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 28961,
+        "path": "scripts/audit_paper2_v2_paired_and_provenance.py",
+        "sha256": "d336a6f08bc2d590eda3d5d2e9c0bd3dad98017e500835bb5304a2c912a05a52"
+      },
+      {
+        "bytes": 19573,
+        "path": "scripts/build_c4_pure_prose_20m.py",
+        "sha256": "4fcd5dc55edb01c0a8d5ca224fde48263f230a3b5f18fb8dec7470631a2e4817"
+      },
+      {
+        "bytes": 66724,
+        "path": "scripts/build_paper2_assets.py",
+        "sha256": "28873cde6edef4a1d7bc818a16df15e8f08d2cfe99160cbdd1e27861d5749d6e"
+      },
+      {
+        "bytes": 17169,
+        "path": "scripts/build_pure_prose_replay.py",
+        "sha256": "288d5a870f5496b43b85c1e00b47dbe8c41abd3b5e0ad78bc71c684511907d15"
+      },
+      {
+        "bytes": 13342,
+        "path": "scripts/eval_binary17b_rollout.py",
+        "sha256": "f297468b3e6bcc13ee980a3e2328f501f0579d8b79922086bbfd18cd39fa2304"
+      },
+      {
+        "bytes": 17950,
+        "path": "scripts/eval_paper2_attention_js_passkey.py",
+        "sha256": "58cf60a8cf953f5569fa9b46484d06a3c86fede853cf2bfc8e48198ecc66186c"
+      },
+      {
+        "bytes": 22033,
+        "path": "scripts/eval_q10_reasoning_suite.py",
+        "sha256": "ba80f0d30ad4bc5a82cb3def91d7e69753cbe68bb2eeeeda6940cd46e4f81c38"
+      },
+      {
+        "bytes": 14055,
+        "path": "scripts/eval_whole8b_packed_rung.py",
+        "sha256": "95c9d70eccc18381cb0f6072a9879491c560ac7786afae82fb95878ded926b44"
+      },
+      {
+        "bytes": 17304,
+        "path": "scripts/package_paper2_supplement.py",
+        "sha256": "5ce5bb82404704dbb959a22a4dbb543342ebb2163abfdf1b65ceff4075ebdb50"
+      },
+      {
+        "bytes": 32312,
+        "path": "scripts/probe_q10_causal_transplant_xray.py",
+        "sha256": "bd6bad158e90bc674f1b48abd712ee28ae06eb4c88a310c1e05e3a4d3db45f85"
+      },
+      {
+        "bytes": 128851,
+        "path": "scripts/run_binary17b_lab.py",
+        "sha256": "b108582c5eb3f9b56b50f14ab683d41bfa2ff3c21969ad95c2dda89d4133660d"
+      },
+      {
+        "bytes": 48053,
+        "path": "scripts/train_q10_manifold_progressive.py",
+        "sha256": "465da16248d1a9d301fd846b2be46eae714ab4abd54de6861d0481912fc7f513"
+      },
+      {
+        "bytes": 46026,
+        "path": "scripts/train_q10_manifold_scaling.py",
+        "sha256": "30579bf5a39ad0a219d338b469a880fed25142829036543f5d8e581a306312a4"
+      },
+      {
+        "bytes": 73716,
+        "path": "scripts/understanding_causal_chasm.py",
+        "sha256": "da0456832c10cc0d3abc4c12868632c38cdebddaf03dcf224c0d6bc1944a2f2a"
+      },
+      {
+        "bytes": 0,
+        "path": "src/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 14136,
+        "path": "src/bcs_qat.py",
+        "sha256": "642cd0ae0aff8a9be665be85790313b4ff0bfa99fa375b1d0d6434f4e3bc84e6"
+      },
+      {
+        "bytes": 176621,
+        "path": "src/binary17b_lab.py",
+        "sha256": "3ca0faccde0e09a420cff2e410e66a32dddf47b4cf396e00cc49529d808cb959"
+      },
+      {
+        "bytes": 17478,
+        "path": "src/binary8b_data.py",
+        "sha256": "20229016a40f6d7539f1b2947b53aba7a904099e6943be2843bb78f0e3b98393"
+      },
+      {
+        "bytes": 24963,
+        "path": "src/binary8b_multilayer.py",
+        "sha256": "1c6aa763ceeda834866e677575d3fdf03479415467b2cd39a8482bef30824451"
+      },
+      {
+        "bytes": 25128,
+        "path": "src/binary8b_qat.py",
+        "sha256": "c40503864dce2b5d60021e8fc7a65146c6cbff91410fb8c90eae1f6631dbd97c"
+      },
+      {
+        "bytes": 36273,
+        "path": "src/binary8b_train.py",
+        "sha256": "c34f6dc3489ee6419a65d4518423d57df75efebbbf7fd4c5520e3f0adabf936f"
+      },
+      {
+        "bytes": 5793,
+        "path": "src/cov_precond.py",
+        "sha256": "14f06588a770e8e24d4f7b4007101e0525b7e165d63e3c6af8d58f1d0f259e1e"
+      },
+      {
+        "bytes": 12283,
+        "path": "src/gguf_q10.py",
+        "sha256": "5f4c928f75a8b39cf74cc49e5c1b6d116294cf22c2bd4a319064e016cab7b9f8"
+      },
+      {
+        "bytes": 5511,
+        "path": "src/iac_q10.py",
+        "sha256": "c224a7576f16e318c1701566fb228cc591e9ca272d6dca652a0897c672e97c7c"
+      },
+      {
+        "bytes": 29780,
+        "path": "src/q10_reasoning_lab.py",
+        "sha256": "582bdfa7414b27ce5ca40f4181eb9c33d22bd530ae9898dd2a567752057dddc2"
+      },
+      {
+        "bytes": 7098,
+        "path": "src/quarot_q10.py",
+        "sha256": "a770d8b05e63063e8af214456d4ec19c52afc09ceb63957aa74df57c03479894"
+      },
+      {
+        "bytes": 11663,
+        "path": "src/zeroshot_eval.py",
+        "sha256": "44be370407b8079803907c8042a1f00593da24bf5e20165644a8788cbfb570c3"
+      },
+      {
+        "bytes": 10663,
+        "path": "tests/test_build_c4_pure_prose_20m.py",
+        "sha256": "7983026ee680ddbe2a9633c2886d0cc5010ba55bc5601f0cc29c318c635ab842"
+      },
+      {
+        "bytes": 18957,
+        "path": "tests/test_build_paper2_assets.py",
+        "sha256": "19c1383903ec0a2a078956eb18554d99d333d1ed2bdaa2c5bb7451b53180f920"
+      },
+      {
+        "bytes": 10498,
+        "path": "tests/test_paper2_v2_controls.py",
+        "sha256": "eaca4ba5f831f9e37a63955f277c9412ed8abecd08484bf115cd77a11b528558"
+      },
+      {
+        "bytes": 16420,
+        "path": "tests/test_paper2_v3_prep.py",
+        "sha256": "9ca8ef36b31078ff5cea926f6282d33dd50025f73869aa187d21f5cc5bc14577"
+      },
+      {
+        "bytes": 20445,
+        "path": "tests/test_q10_manifold_progressive.py",
+        "sha256": "48aabe10e4ee21bb2a2555e859370107245859f6adfb5fe1d5fc5fe6190667cc"
+      },
+      {
+        "bytes": 27957,
+        "path": "tests/test_q10_manifold_scaling.py",
+        "sha256": "82c36bea6172b43b9f68faa75b1bc9f79bd1437dde4db099532fd0221de57a77"
+      }
+    ],
+    "name": "post_training_quantization_22_v1_1aba3d93f56d5e1b.zip",
+    "sha256": "1aba3d93f56d5e1b9ccc2890004ea394e525f8b4900d0ccb096a15915e6e9534",
+    "source_url": "https://rstation.ai/api/v1/papers/post_training_quantization_22/versions/1/supplement",
+    "url": "https://github.com/dualverse-ai/rstation-record/releases/download/snapshot-20261219T192550880762Z/post_training_quantization_22_v1_1aba3d93f56d5e1b.zip"
+  },
+  "tags": [
+    "binary quantization",
+    "quantization-aware training",
+    "distillation",
+    "qwen3",
+    "smooth binarization",
+    "progressive quantization"
+  ],
+  "title": "Smooth vs. Staged Entry in From-Dense Whole-Model 1-Bit Q1_0 Quantization of Qwen3-1.7B",
+  "version": 1
+}

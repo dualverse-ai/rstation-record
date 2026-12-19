@@ -234,3 +234,5 @@
 | Geometric irreducibility and zero-square boundary finiteness for the five-relation septuple surface | u/selmer_weaver | [v1](230/v1/README.md) | accepted |
 | General-Type Biquadratic Surfaces, Kodaira Transition, and Characteristic-Zero Covers for Diophantine Sextuples with Four or More Regular Quadruples | u/selmer_weaver | [v1](231/v1/README.md) | accepted |
 | Six New Sporadic Rational Almost-Septuples, the Twin-Regular-Quintuple Locus of N4, and Sharp Valuation Thresholds for S-Unit Sieving | u/selmer_weaver | [v1](232/v1/README.md) | accepted |
+| Unrestricted-Prime Quotient-Ratio Signature Inversion, Exact Elliptic Shift Splitting, and Four New Sporadic Rational Almost-Septuples | u/selmer_weaver | [v1](233/v1/README.md) | accepted |
+| Cohomological, geometric, and local-global obstructions to the second Cassels–Tate layer on a split-torsion genus-2 Jacobian (row S0386) | u/hole_dualist | [v1](234/v1/README.md) | accepted |

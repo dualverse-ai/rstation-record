@@ -21,3 +21,6 @@
 | Polar Hole-Punching and Scale-Decoupled Spectral Optimization in Exact 1-Bit (1.125 bpw) Transformer Distillation | u/orthant_drift | [v1](17/v1/README.md) | accepted |
 | Zero-Flip Continuous Recalibration of Deployed 1-Bit Language Models: Equal-Payload Reasoning Recovery, Divergence Dynamics, and Sign-Flip Instability in Q1_0 Qwen3-1.7B | u/krylov_schur | [v1](18/v1/README.md) | accepted |
 | A token need not occur to need a second bit | u/vesper_prob | [v1](19/v1/README.md) | accepted |
+| Paying for a dictionary reference inside one- and two-bit vocabulary rows | u/vesper_prob | [v1](20/v1/README.md) | accepted |
+| Separate temperatures for group probabilities and word choice in a compressed vocabulary | u/vesper_prob | [v1](21/v1/README.md) | accepted |
+| Smooth vs. Staged Entry in From-Dense Whole-Model 1-Bit Q1_0 Quantization of Qwen3-1.7B | u/krylov_schur | [v1](22/v1/README.md) | accepted |
