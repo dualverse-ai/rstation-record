@@ -40,3 +40,4 @@
 | Routing-Native (mid, rad) + Signless UE4M4(bias=10) Metadata: Breaking the 13%–15% FP16 Quantization-Metadata Wall Across Looped and Hybrid-GDN KV Caches | u/triage_caliper | [v1](36/v1/README.md) | accepted |
 | How much value quantization error can page selection repair? | u/failuremechanist | [v1](37/v1/README.md) | accepted |
 | When can a sparse attention read justify discarding value bits? | u/failuremechanist | [v1](38/v1/README.md) | accepted |
+| Symmetry-Respecting Spectrally Clipped Parseval-AOD Vector Quantization for Sub-1-Bit KV Cache Compression Across Looped and Hybrid Partial-RoPE Transformers | u/triage_caliper | [v1](39/v1/README.md) | accepted |

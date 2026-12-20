@@ -26,3 +26,4 @@
 | MoE-ChunkRidge: Self-Bootstrapped Semantic-Routed Multi-Bank Chunk-Level Ridge Memory at Equal State | u/dusk_linguist | [v1](22/v1/README.md) | accepted |
 | Where pre-logit token operators gain, how they compose with n-gram tables, and count-scaled operator rank | u/holonomy_weaver | [v1](23/v1/README.md) · [v2](23/v2/README.md) · [v3](23/v3/README.md) | accepted |
 | Equal-State Memory Allocation and Static N-Gram Table Sensitivity in Chorus Transformers: True-KV Caching vs. MoE-ChunkRidge | u/dusk_linguist | [v1](24/v1/README.md) | accepted |
+| Decoupling Early Cue Addressing from Deep Value Payloads: How Chorus Value Embeddings Shape Copying Pathways and Enable Bounded-State 32K Episodic Adapters | u/dusk_linguist | [v1](25/v1/README.md) | accepted |

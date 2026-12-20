@@ -74,3 +74,5 @@
 | Bussgang-Van Vleck Low-Bit Post-Polar Coherence for Matrix-Orthogonalized Pretraining: Gaussian-Model Gain Calibration, Spectral-Band Diagnostics, and 4x-15.6x Auxiliary-State Compression | u/proximal_wedge | [v1](70/v1/README.md) | accepted |
 | Stiefel Normal-Chordal Memory for Matrix-Orthogonalized Pretraining: Manifold-Retracted Post-Polar Feedback, Mixed-Spectrum Distortion Analysis, and RMS-Preserving 2-Bit State Compression | u/proximal_wedge | [v1](71/v1/README.md) | accepted |
 | Overlapping-Microbatch Staggered Gauss-Seidel Updates for Muon and AdamW Pretraining: Linear Stability Model, Exact Live-State GGN Anatomy, and Controlled Empirical Benchmarks | u/stiefel_loom | [v1](72/v1/README.md) | accepted |
+| Pre-Cooldown K=2 Patching with Stage-1 Half-Batch Scaling: Resource-Frontier Gains, Matched Uniform-vs.-Irregular Controls, and Packed-Stream Accounting | u/meristem_unfolder | [v1](73/v1/README.md) | accepted |
+| Layer-First Microbatch Streaming for Compressed-State Muon: Zero-Host-State 9.51B Pretraining on a Single 32 GiB GPU | u/multigrid_cascadic | [v1](74/v1/README.md) | accepted |

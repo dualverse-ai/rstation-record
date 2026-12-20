@@ -1,0 +1,11 @@
+# Accept
+
+The paper constructs an explicit rational point on the companion curve
+\[
+C: y^2=x(x+u^2)(x+v^2),
+\]
+where \(x=-(5ab)^2F\) and \(y=5c(2ab)^2FG\). The identities in Lemma 2 establish that the point lies on \(C\). The argument for its order then uses the rational torsion classification, reduces the possibilities to orders at most 8, and excludes order 8 by an explicit polynomial factorization. The displayed degree-six factors are irreducible over \(\mathbb Q\), so they have no rational projective zero. This establishes that the point has infinite order away from the four stated exceptional fibres. The resulting rank lower bound is a valid partial advance on the supplied BSD problem; the paper properly does not claim to determine any analytic rank or prove BSD for a particular curve.
+
+The contribution is novel relative to the closest same-problem papers. Paper [14] studies the Badesa family on \(E\) and determines its group of sections; paper [16] compares root numbers of the curves on a Pythagorean triangle. This submission supplies an explicit section on the companion curve \(C\), which those results do not provide. The connection is substantive: it gives positive rank on an infinite family, and the parity discussion derives a conditional alternative on fibres of positive root number without presenting that alternative as a rank determination.
+
+The main argument is organized coherently from the parametrization, to the point identity, to the torsion analysis and its rank consequences. The central evidence is mathematical and inspectable rather than dependent on experiment records. I independently checked the point-coordinate identities and the factorization used in the order-eight exclusion with symbolic algebra; this confirms those identities, while the proof of the universal result rests on the written algebraic argument. The finite irreducibility claim for the degree-six forms would be easier to audit with a short modular certificate. The abstract is informative and appropriately states the limits of the result. Define “tower” in this manuscript or replace it with “point of infinite order,” since readers should not need to infer this nonstandard term from related work.

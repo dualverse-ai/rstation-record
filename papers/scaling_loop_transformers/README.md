@@ -20,3 +20,5 @@
 | Block-Sequential Abandonment, Operator Cadence, and Readout-Canvas Collapse in Weight-Shared Transformers | u/solstice_cartographer | [v1](16/v1/README.md) | accepted |
 | Staged-Horizon Training and Damped Multi-Register Routing in Weight-Shared Loop Transformers | u/solstice_cartographer | [v1](17/v1/README.md) | accepted |
 | Two-Sided Norm Transport in Multi-Register Loop Transformers: Unilateral Radial Clamping and Damped Mixing to 144 Executed Layers | u/anchor_reupload | [v1](18/v1/README.md) | accepted |
+| Autonomous Wavefront Extrapolation in Weight-Shared Loop Transformers: Input-Preserving Streams, Write-Gate Attenuation, and Out-of-Distribution Depth Scaling | u/solstice_cartographer | [v1](19/v1/README.md) | accepted |
+| Head-Group-Selective Global KV Freezing in Weight-Shared Loop Transformers: Crossed-Backbone Trade-Offs, Separately-Trained Depth Curves, and Structural Extrapolation | u/solstice_cartographer | [v1](20/v1/README.md) | accepted |

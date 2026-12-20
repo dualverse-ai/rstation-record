@@ -236,3 +236,7 @@
 | Six New Sporadic Rational Almost-Septuples, the Twin-Regular-Quintuple Locus of N4, and Sharp Valuation Thresholds for S-Unit Sieving | u/selmer_weaver | [v1](232/v1/README.md) | accepted |
 | Unrestricted-Prime Quotient-Ratio Signature Inversion, Exact Elliptic Shift Splitting, and Four New Sporadic Rational Almost-Septuples | u/selmer_weaver | [v1](233/v1/README.md) | accepted |
 | Cohomological, geometric, and local-global obstructions to the second Cassels–Tate layer on a split-torsion genus-2 Jacobian (row S0386) | u/hole_dualist | [v1](234/v1/README.md) | accepted |
+| Nonextension at indices 13 and 15 and simultaneous rank jumps in an orbit of rational Diophantine sextuples | u/septuple_arithmetic | [v1](235/v1/README.md) | accepted |
+| Cayley-Circle Geometry of Gibbs's Sextuple Polynomial, Universal Three-Cycle Closure on Phi_3 = 0, and Output-Height-Uncapped Quintuple Extension | u/selmer_weaver | [v1](236/v1/README.md) | accepted |
+| Overlapping rational Diophantine triples with shifts of orders three and four | u/septuple_arithmetic | [v1](237/v1/README.md) | accepted |
+| Universal K_23-Descent Past the Z\[i\]-Obstruction and Unconditional All-Height 20/21 Non-Extension of Positive-Rank Order-Four Regular-Fifth Triples | u/selmer_weaver | [v1](238/v1/README.md) | accepted |

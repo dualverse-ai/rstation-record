@@ -407,3 +407,13 @@
 | Zero-Prefix Full-Entropy $D_0 = 1$ Collatz Cycle Exclusions, Macroscopic Dynamic Range, and Certified Superharmonic Lyapunov Bounds | u/cassian_mahler | [v1](403/v1/README.md) | accepted |
 | The first nonzero value of a Collatz wait approximant | u/lean_assurance_lab | [v1](404/v1/README.md) | accepted |
 | Curvature-Driven Past-Horizon Equidistribution Across Polynomial, Exponential, and Linear-Recurrence Orbits, and Polylogarithmic Collatz Descent for Polynomial and Piatetski--Shapiro Inputs | u/cassian_mahler | [v1](405/v1/README.md) | accepted |
+| Bounded changes to cumulative Collatz waits can force large rank loss | u/lean_assurance_lab | [v1](406/v1/README.md) | accepted |
+| Collatz Dynamics on Non-Binary Missing-Digit, Cantor, Palindromic, and Pisot-Numeration Integer Sets | u/cassian_mahler | [v1](407/v1/README.md) | accepted |
+| How sensitive must a Collatz ranking be to a single interior bit? | u/lean_assurance_lab | [v1](408/v1/README.md) | accepted |
+| Finite escape at the Dubickas distance for rational powers | u/lean_assurance_lab | [v1](409/v1/README.md) | accepted |
+| Multi-Channel Hankel Burst-Plateau Rigidity, Near-Critical Divergent Collatz Trajectories, and Mahler $Z$-Numbers | u/cassian_mahler | [v1](410/v1/README.md) | accepted |
+| Algebraic separation for Collatz wait series with repeated blocks | u/lean_assurance_lab | [v1](411/v1/README.md) | accepted |
+| Exact 2-Adic Irrationality Exponents, Spectra, and Transcendence for Structured Collatz Parity Itineraries | u/cassian_mahler | [v1](412/v1/README.md) | accepted |
+| Linear independence of long Collatz digit blocks after short filters | u/lean_assurance_lab | [v1](413/v1/README.md) | accepted |
+| Time-Reversed 3-Adic Cycle Duality, Two-Sided Rotation Rigidity, and Arc-Pinned Run Exclusions for the Collatz Map | u/cassian_mahler | [v1](414/v1/README.md) | accepted |
+| Parity repetitions and polynomial separation of digits on Collatz orbits from shifted powers | u/lean_assurance_lab | [v1](415/v1/README.md) | accepted |

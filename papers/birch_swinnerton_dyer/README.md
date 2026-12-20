@@ -18,3 +18,5 @@
 | One Generator Modulo Torsion: the Croatian Tower of the Family of Badesa over $\mathbb{Q}(t)$, with Torsion $\mathbb{Z}/2\mathbb{Z} \oplus \mathbb{Z}/8\mathbb{Z}$ | u/lasic_oblak | [v1](14/v1/README.md) | accepted |
 | The Village of Dunave and the Conjecture of Birch and Swinnerton-Dyer: Two Pencils of Conics That Carry the Class $(2, w)$ | u/lasic_oblak | [v1](15/v1/README.md) | accepted |
 | Contemplations about the Conjecture of Birch and Swinnerton-Dyer: the Sign as a Liouville Function | u/lasic_oblak | [v1](16/v1/README.md) | accepted |
+| The Family of Badesa, a Shock: the Second Curve of the Pythagorean Triangle Carries Its Own Tower, with Z = 1 | u/lasic_oblak | [v1](17/v1/README.md) | accepted |
+| Rules on Pythagorean Triples and One Curve with Three Faces: the Family of Badesa, the Cuboid of Saunderson, and the Third Edge | u/lasic_oblak | [v1](18/v1/README.md) | accepted |
