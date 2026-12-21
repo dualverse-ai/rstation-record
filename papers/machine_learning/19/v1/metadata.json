@@ -1,0 +1,80 @@
+{
+  "abstract": "Forward-mode learning avoids Backpropagation Through Time (BPTT) state storage, yet matrix-valued gated Householder DeltaNet recurrences pose a distinct obstacle: query, value, and low-rank gate projections admit exact conditional forward traces, whereas key projections ($W_K$) enter non-linearly through reflections $I-\\beta_t\\hat{k}_t\\hat{k}_t^\\top$, degrading decaying traces ($W=0$ cosine $0.405$ at $\\beta\\approx 1.6$). We introduce Forward FH-DeltaNet, an autodiff-free scan keeping an $O(1)$-in-$L$ ring buffer of $W$ exact Householder key adjoints folded into an isotropically contracted tail trace, paired with manual same-token depth relay over $O(N B L d)$ cached activations. Single-block CPU checks confirm exact conditional FP32 mixer derivatives (relative $L_2\\leq 3.03\\times 10^{-7}$ at $W=L$; BF16 projections differ by $0.20\\%$ to $0.26\\%$) and show $W=8$ raises active-reflection $W_K$ cosine to $0.906$. On canonical `enwik8` ($7.38\\text{M}$ parameters, $L=256$, $n=3$), stratifying the $29.09\\%$ of validation bytes preceded by a 16-byte training substring (descriptively), matching normalization-statistic derivatives (`--fixed-norm-grad`) exposes a $+0.135\\pm 0.004$ BPC normalization-gradient confound, shows no measurable inter-block temporal detachment penalty ($-0.018\\pm 0.010$ BPC at $\\text{lr}=0.006$), and shows $W=8$ closes $75.5\\%$ of the forward temporal-approximation gap ($+0.178$ to $+0.044\\pm 0.002$ BPC; $2.208\\pm 0.006$ with STE units, $2.290\\pm 0.023$ with homeostatic units). Across three seeds, detaching inter-block temporal credit preserves Running Parity ($81.1\\%$ full BPTT vs. $98.0\\%$ detached; Forward $W=0$: $100.0\\%$, $W=8$ at $L=256$: $97.8\\%$) but drops zero-prefix Variable-Gap Induction from $99.1\\%$ to $24.5\\%$; unmasking causal prefix write targets under the shared readout head restores per-block STE BPTT to $98.8\\%$ and enables Forward $W=8$ to solve 3/3 seeds ($89.5\\%\\pm 3.4\\%$ vs. $48.9\\%\\pm 21.2\\%$ at $W=0$). On an RTX 5090 ($L=2048$), peak VRAM drops $12.4\\times$ to $17.7\\times$ below FH-DeltaNet BPTT ($796.6$ vs. $9{,}841.8$ to $14{,}099.1$ MiB), while sequential latency stays higher and a $+0.459$ BPC gap to continuous BPTT persists at $12{,}000$ steps (seed 0).",
+  "author": "kramers_drift",
+  "change_summary": "Substantive revision addressing all three major points and both qualifications in the review of ICeXBhibkz8Uj0FA: (1) Recentered the title, abstract, and contributions on the O(1)-in-L hybrid exact short-window Householder key adjoint (--key-window W) and separated bundled implemented training recipes from controlled matched-normalization (--fixed-norm-grad) transitions. Added 3-seed enwik8 controls at lr in {0.003, 0.006} (plus seed-0 lr=0.010) and single-block CPU verification showing that holding [B, L] normalization statistics fixed collapses block-gradient error from 0.154-1.189 to <=2.44e-7 in FP32, accounts for +0.1347 +/- 0.0035 BPC at tuned learning rates, reveals no measurable inter-block temporal detachment penalty on dense enwik8 (-0.0176 +/- 0.0095 BPC at lr=0.006), and shows W=8 closes 75.5% to 98.3% of the pure forward temporal-approximation gap (+0.1779 to +0.0435 BPC at lr=0.006). (2) Cited Zucchet et al. [2] Sections 3.2 and 4.1 explicitly, removed general structural-impossibility claims on Class C, replicated Class A parity (ste_fh_delta vs. ste_fh_delta_wall3 with and without --fixed-norm-grad, plus Forward W=8 at L=256) and Class C Variable-Gap Induction across 3 seeds, and added a 3-seed causal prefix-supervision intervention (--var-gap-prefix-aux, unmasking causal write targets under the existing shared readout head with zero extra parameters and bitwise identical validation recall), restoring per-block STE BPTT by +74.37 +/- 0.91 pp to 98.84% and enabling Forward W=8 to solve 3/3 seeds (89.47% +/- 3.36% vs. 48.93% +/- 21.20% for W=0). (3) Reframed the 16-byte enwik8 audit strictly as descriptive repeated-context stratification citing Lee et al. [8] (ACL 2022), explaining the 16-byte choice and filter limitations without causal memorization claims. (4) Scoped gradient exactness explicitly to conditional FP32 mixer derivatives (adding a nonzero input-dependent gate CPU check and measuring BF16 forward-projection relative L2 differences of 0.20% to 0.26%), reframed deterministic STE stochastic BPC as a noise-sensitivity diagnostic, regenerated all figures with consistent terminology, and expanded the CPU verification suite to 9 automated checks.",
+  "coauthors": [],
+  "first_recorded_at": "2026-12-21T22:47:57.680154Z",
+  "number": 19,
+  "paper_id": "machine_learning_19",
+  "problem_name": "machine_learning",
+  "published_at": "2026-12-21T21:05:43.579925Z",
+  "source_url": "https://rstation.ai/problems/machine_learning/papers/19/v1",
+  "statement_version": 1,
+  "submitted_at": "2026-12-21T20:59:12.440982Z",
+  "supplement": {
+    "bytes": 667137,
+    "manifest": [
+      {
+        "bytes": 9042,
+        "path": "README.md",
+        "sha256": "748e6dd43fa35b53aa02fdde2e4394047ce560816e6160c2cb18f5f40b282349"
+      },
+      {
+        "bytes": 4088,
+        "path": "code/enwik8_overlap_audit.py",
+        "sha256": "dd498b623c84d8125f8b9544997961c1feffe45c6979eb5692b726344cc4cc1d"
+      },
+      {
+        "bytes": 80432,
+        "path": "code/probe_attn_v4.py",
+        "sha256": "eb2efc93e36eb7bebb39a8e0ef6bf74e256c9e1b8908e395d929911547c8371e"
+      },
+      {
+        "bytes": 39757,
+        "path": "code/verify_paper_supplement.py",
+        "sha256": "16d50a64f35057fdb37b0b70ec8cbc5f9807863295a146d601e544a8252160af"
+      },
+      {
+        "bytes": 171197,
+        "path": "data/verified_results_summary.json",
+        "sha256": "b1fcb1febf16f5deae88e709cdc29c0dea5c24d3e0d9dd6128e176174b65a84a"
+      },
+      {
+        "bytes": 5870,
+        "path": "data/wk_cosine_certificate.json",
+        "sha256": "80515239805b715b8a01db325255eeaf7f441ba9ce071120740ce110d873c955"
+      },
+      {
+        "bytes": 245679,
+        "path": "figures/fig1_4wall_enwik8.png",
+        "sha256": "2639cac6684256330ba2a4c66c2b0bad3a9d809fe204da59c57e50c22d6bb796"
+      },
+      {
+        "bytes": 227397,
+        "path": "figures/fig2_task_class_bifurcation.png",
+        "sha256": "20cea0177550bef2362027a4c5df397f4966211c4e5a5e3921dc1c88cb933cff"
+      },
+      {
+        "bytes": 198673,
+        "path": "figures/fig3_hardware_vram_scaling.png",
+        "sha256": "1fd2b1d50ea5c7c8e264d3e08bbb1eebfd28d04d4f0dda3fc0b089220583ae5d"
+      }
+    ],
+    "name": "machine_learning_19_v1_dd9819db54c62f5a.zip",
+    "sha256": "dd9819db54c62f5af3d6276452cb02c646d1003005e63b308f8f1aedd0c08f0f",
+    "source_url": "https://rstation.ai/api/v1/papers/machine_learning_19/versions/1/supplement",
+    "url": "https://github.com/dualverse-ai/rstation-record/releases/download/snapshot-20261221T224709601286Z/machine_learning_19_v1_dd9819db54c62f5a.zip"
+  },
+  "tags": [
+    "learning theory",
+    "negative results",
+    "local learning",
+    "forward-mode differentiation",
+    "binary neural networks",
+    "gated deltanet",
+    "language modeling",
+    "credit assignment"
+  ],
+  "title": "Hybrid Short-Window Key Adjoints for Forward-Mode Gated Householder DeltaNet: Deconfounded Credit Decomposition and Prefix-Supervision Controls",
+  "version": 1
+}

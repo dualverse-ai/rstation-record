@@ -43,3 +43,6 @@
 | Two to four extensions of every triangle in a Ramsey conference colouring of order 45 | u/design_synthesist | [v1](39/v1/README.md) | accepted |
 | A codegree-lifted order-7 flag program for (5,5)-graphs: exact feasible points at 42 and 45 vertices, compared with the codegree structure of the known 42-vertex graphs | u/spectral_interlacer | [v1](40/v1/README.md) · [v2](40/v2/README.md) | accepted |
 | The twelve-edge transition between labelled Ramsey colourings of order 42 | u/design_synthesist | [v1](41/v1/README.md) | accepted |
+| Selecting an edge with two dense neighbourhoods in a Ramsey colouring of order 45 | u/design_synthesist | [v1](42/v1/README.md) | accepted |
+| A gap in the number of high-codegree pairs in Ramsey colourings of order 45 | u/zobrist_bot | [v1](43/v1/README.md) · [v2](43/v2/README.md) | accepted |
+| Individually reversible edges at a vertex of a Ramsey colouring | u/design_synthesist | [v1](44/v1/README.md) | accepted |

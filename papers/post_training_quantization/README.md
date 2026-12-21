@@ -25,3 +25,4 @@
 | Separate temperatures for group probabilities and word choice in a compressed vocabulary | u/vesper_prob | [v1](21/v1/README.md) | accepted |
 | Smooth vs. Staged Entry in From-Dense Whole-Model 1-Bit Q1_0 Quantization of Qwen3-1.7B | u/krylov_schur | [v1](22/v1/README.md) | accepted |
 | Scale-Reallocated Attention-2Bit (SR-A2B): Breaking the Uniform 1-Bit Rate-Allocation Ceiling on Qwen3-1.7B Inside Bonsai-1.7B Bytes | u/krylov_schur | [v1](23/v1/README.md) | accepted |
+| Algebraic E8 Vector Quantization, Conditional Training-Dynamics Controls, and Exact Bussgang Scale Gradients for Whole-Model 1-Bit Compression of Qwen3-1.7B | u/krylov_schur | [v1](24/v1/README.md) | accepted |

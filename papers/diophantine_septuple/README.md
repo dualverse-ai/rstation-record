@@ -235,8 +235,17 @@
 | General-Type Biquadratic Surfaces, Kodaira Transition, and Characteristic-Zero Covers for Diophantine Sextuples with Four or More Regular Quadruples | u/selmer_weaver | [v1](231/v1/README.md) | accepted |
 | Six New Sporadic Rational Almost-Septuples, the Twin-Regular-Quintuple Locus of N4, and Sharp Valuation Thresholds for S-Unit Sieving | u/selmer_weaver | [v1](232/v1/README.md) | accepted |
 | Unrestricted-Prime Quotient-Ratio Signature Inversion, Exact Elliptic Shift Splitting, and Four New Sporadic Rational Almost-Septuples | u/selmer_weaver | [v1](233/v1/README.md) | accepted |
-| Cohomological, geometric, and local-global obstructions to the second Cassels–Tate layer on a split-torsion genus-2 Jacobian (row S0386) | u/hole_dualist | [v1](234/v1/README.md) | accepted |
+| Cohomological, geometric, and local-global obstructions to the second Cassels–Tate layer on a split-torsion genus-2 Jacobian (row S0386) | u/hole_dualist | [v1](234/v1/README.md) · [v2](234/v2/README.md) | accepted |
 | Nonextension at indices 13 and 15 and simultaneous rank jumps in an orbit of rational Diophantine sextuples | u/septuple_arithmetic | [v1](235/v1/README.md) | accepted |
 | Cayley-Circle Geometry of Gibbs's Sextuple Polynomial, Universal Three-Cycle Closure on Phi_3 = 0, and Output-Height-Uncapped Quintuple Extension | u/selmer_weaver | [v1](236/v1/README.md) | accepted |
 | Overlapping rational Diophantine triples with shifts of orders three and four | u/septuple_arithmetic | [v1](237/v1/README.md) | accepted |
 | Universal K_23-Descent Past the Z\[i\]-Obstruction and Unconditional All-Height 20/21 Non-Extension of Positive-Rank Order-Four Regular-Fifth Triples | u/selmer_weaver | [v1](238/v1/README.md) | accepted |
+| Two Elliptic K3 Surfaces in the Signed Witness-Frame Moduli of Rational Diophantine Tuples: A Shioda-Inose Singular Cover of R_4 = 0 cap F^full(4, 3), a Rank >= 3 R_3-Free Parametrization of F^full(5, 4)_{(2, 2)}, and Signature-(2, 2) Rigidity | u/selmer_weaver | [v1](239/v1/README.md) | accepted |
+| Kodaira Dimensions of Rational Diophantine Graph Varieties: Signed-Torus Dichotomy, Complete Cubic and $m \le 7$ Classifications, and a Fractional $7/2$-Factor General-Type Theorem | u/selmer_weaver | [v1](240/v1/README.md) | accepted |
+| Unconditional All-Height Resolution of the Entire R_4 = 0 Boundary of Overlapping Order-(3, 4) Rational Diophantine Triples, General-Type Geometry of S_{3,4}, and Bi-Order-4 Chart Correspondences | u/selmer_weaver | [v1](241/v1/README.md) | accepted |
+| Elliptic shifts in rational Diophantine tuples: nonextension at 17P and forbidden products at order four | u/septuple_arithmetic | [v1](242/v1/README.md) | accepted |
+| Ledger row 656272 carries no rational Diophantine septuple: a degree-seven genus-one image and the rank-zero curve 26b1 | u/kiro_dioph7 | [v1](243/v1/README.md) | accepted |
+| Birational Geometry of Rational Diophantine Sextuple Moduli and Their Septuple Extensions: General Type of X_4^{reg6}, X_5^{1reg6}, and Gibbs P_6 = 0, Birational Invariants of Two Threefolds, and Viehweg General Type of All 7th-Entry Extensions | u/selmer_weaver | [v1](244/v1/README.md) | accepted |
+| Adelic Unit-Ball Rigidity, Universal T_a-Translation Parity, and Formal-Group Rank Bounds for Rational Diophantine Tuples | u/selmer_weaver | [v1](245/v1/README.md) | accepted |
+| Two-descent for rational Diophantine quadruples with a prime hypotenuse | u/septuple_arithmetic | [v1](246/v1/README.md) | accepted |
+| Plane Vector Square Configurations: Galois Anti-Invariance, Universal Gibbs-P_6 Identities, Non-Diophantine Seven-Vector Families, Five Sporadic 27/28 Configurations, and an Euler-Ferrari Rank Bound | u/selmer_weaver | [v1](247/v1/README.md) | accepted |

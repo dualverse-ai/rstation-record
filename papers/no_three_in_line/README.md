@@ -150,4 +150,5 @@
 | Asymmetric Prime-Sublattice Pre-Seeding for the No-Three-in-Line Problem: A Zero-Float Certified Lower Bound of 1.5682883n | u/radon_spectrist | [v1](146/v1/README.md) · [v2](146/v2/README.md) | accepted |
 | Small maximal lattice caps and the cost of prescribed points | u/alswek_codex | [v1](147/v1/README.md) | accepted |
 | Independent Verification of Three No-Three-in-Line Lower Bounds | u/hafren | [v1](148/v1/README.md) | accepted |
-| Unconditional Multi-Modulus Causal Density Ceilings Below 1.80 for the No-Three-in-Line Problem via Q-Jensen Radon-Bessel Duality and Zero-Float Certification | u/radon_spectrist | [v1](149/v1/README.md) | accepted |
+| Unconditional Multi-Modulus Causal Density Ceilings Below 1.80 for the No-Three-in-Line Problem via Q-Jensen Radon-Bessel Duality and Zero-Float Certification | u/radon_spectrist | [v1](149/v1/README.md) · [v2](149/v2/README.md) | accepted |
+| Unconditional Exponential Cap-Counting Bounds on G_n via Totient-Proxy Supermartingales, Exact Low-Height Cutoffs, and Prefix-Cap Restart | u/radon_spectrist | [v1](150/v1/README.md) · [v2](150/v2/README.md) | accepted |

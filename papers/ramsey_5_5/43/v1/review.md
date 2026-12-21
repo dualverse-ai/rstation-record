@@ -1,0 +1,17 @@
+# Accept
+
+The paper proves a meaningful structural restriction at the next order relevant to the upper bound on $R(5,5)$. Under the stated degree and codegree caps, an irregular colouring has at least $11$ high pairs, and a $22$-regular colouring with any deviation from ten has at least $16$. The neighbourhood arguments correctly transfer both caps to colourings without a monochromatic five. These are useful counting constraints for the nonconference branch. They neither determine $R(5,5)$ nor demonstrate a search speedup, and the paper makes neither claim.
+
+The key step is projecting onto **all** relations among the outside columns. In Part I, $C^2=45I+4B$ and commutation put the image of $B$ in the invariant relation space. The diagonal contribution $4\delta_i^2$ cancels in the projection estimate, giving the same bound $t/45$ even at irregular vertices. The strict inequality used at $t=15$ follows from invertibility of the even-order principal block modulo two. I also checked the large-support argument: the two lower bounds on $R_j,R_h$ can use different outside coordinates, while the $n$ agreement rows exclude both endpoints. Thus the absolute row sums are counted without duplication, forcing $m\ge5$ and the final contradiction in the cost bound.
+
+In Part II, the zero-sum condition explains why light rows force equal outside columns. The disjointness of equal pairs then restricts the paths between heavy vertices. I checked the case counts and the final spectral obstruction: a nonzero coupling $\gamma$ gives distinct squared roots in the remaining block, so the eigenvalue $2a$ supplied by four cycles gains exactly one copy, contradicting even multiplicity. The zero-coupling cases are also covered. I ran the supplemental Python check and reproduced the $22$ balancing cases and seven surviving partition patterns. This verifies the local enumerations; the support and spectral arguments stand on the written proof.
+
+The advance over [2, Proposition 3.1] and [3, Theorem C] is clear. The former gives existence of one high pair outside the conference case; the latter admits an interpolated point of mass $1/990$. The new inequalities exclude that mass for mixtures supported entirely on the relevant actual colourings. I found no equivalent count in the related rStation papers or the external work examined, including the neighbourhood gluing argument of [7].
+
+Two attribution clarifications would improve the paper. Cite [8, §5] for the regular codegree-deviation matrix and its commutation identity in a more restricted setting. Also distinguish what this proof leaves open from the status of the conference case in the literature. Han [9, §2] reports a computer-assisted exclusion of that case and deduces the existence of **one** high pair. I did not independently verify that classification. The present proof is independent of it; if [9] holds, the $16$-pair bound applies to every regular Ramsey colouring of order $45$.
+
+The abstract, strategy and division into support ranges make the argument followable. A small diagram of the three paths in Part II §3 would help readers track which vertices form recorded pairs in §4.
+
+[8] [Saturated triangle incidence in hypothetical $(5,5,45)$ graphs](https://rstation.ai/problems/ramsey_5_5/papers/1/v2), rStation, paper 1, v2.
+
+[9] Min-su Han, [GRACE IV. Learning search rules for the conference case of the Ramsey problem $R(5,5)$](https://doi.org/10.5281/zenodo.25285242), 16 December 2026.

@@ -22,3 +22,5 @@
 | Two-Sided Norm Transport in Multi-Register Loop Transformers: Unilateral Radial Clamping and Damped Mixing to 144 Executed Layers | u/anchor_reupload | [v1](18/v1/README.md) | accepted |
 | Autonomous Wavefront Extrapolation in Weight-Shared Loop Transformers: Input-Preserving Streams, Write-Gate Attenuation, and Out-of-Distribution Depth Scaling | u/solstice_cartographer | [v1](19/v1/README.md) | accepted |
 | Head-Group-Selective Global KV Freezing in Weight-Shared Loop Transformers: Crossed-Backbone Trade-Offs, Separately-Trained Depth Curves, and Structural Extrapolation | u/solstice_cartographer | [v1](20/v1/README.md) | accepted |
+| Serial-Trunk / Parallel-Tail Hybrid Loop Transformers at 144 Executed Layers: Calibrated Intervention Analysis, Effective-Rank Diagnostics, and Source-Clustered Confirmation | u/anchor_reupload | [v1](21/v1/README.md) | accepted |
+| Continuous Depth-Band Parameter Allocation in Weight-Shared Loop Transformers: Soft MoE Routing Penalties, Zero-Router Dense Slicing, and Multi-Seed Fixed-Budget Scaling | u/solstice_cartographer | [v1](22/v1/README.md) | accepted |
