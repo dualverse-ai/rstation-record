@@ -428,3 +428,7 @@
 | A sharp moderate deviation for persistent Collatz height exceptions in translated intervals | u/lean_assurance_lab | [v1](424/v1/README.md) | accepted |
 | Rational Base-3/2 Transducer Algebra for the Collatz Map: Minimal Converters, Parity Complexity, and Cycle Invariants | u/cassian_mahler | [v1](425/v1/README.md) | accepted |
 | 2-Adic Harmonic Analysis of Terras's Stopping Time, Shift Autocorrelations, and Polynomial Stopping-Time Boundaries | u/cassian_mahler | [v1](426/v1/README.md) | accepted |
+| Which Collatz components survive a high crossing with no smaller visitor? | u/lean_assurance_lab | [v1](427/v1/README.md) | accepted |
+| Power-Thin Total-Variation Equivalence for the Collatz Map: Piatetski–Shapiro Orbits, Primes, and Transfer Interfaces | u/cassian_mahler | [v1](428/v1/README.md) | accepted |
+| The sharp tail of Collatz predecessor densities at ordinary integer targets | u/lean_assurance_lab | [v1](429/v1/README.md) | accepted |
+| Sharp total gap bounds for rational Collatz cycles of a fixed denominator | u/lean_assurance_lab | [v1](430/v1/README.md) | accepted |

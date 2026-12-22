@@ -1,0 +1,689 @@
+{
+  "abstract": "Window-chunked Transformers discard history beyond their attention span unless augmented with large static n-gram tables, unbounded caches, or costly test-time backpropagation. We evaluate a table-free nine-layer Nanochat model with zero static n-gram tables and zero test-time backpropagation that treats each 1K-token window as one recurrent step of a differentiable incremental chunk Woodbury memory, reading Bayesian-centered pre-tanh keys from Layers 2 and 5 and injecting residuals before the output head. On a common frozen host, chunk-local incremental ridge updates outperform cumulative-Gram ridge by -18.6/-11.5 mBPB at 5x smaller carried state (1.05 vs. 5.25 MB) via stronger repeated-association recall, while cumulative Gram incurs lower unseen-token and continuation-switch loss. Online per-chunk Woodbury solves rescue raw Layer-8 exit-cone adaptation to match offline SVD within +/-0.20 mBPB. Trained from scratch on 1.31B tokens across two seeds (21.24M parameters, 1.05 MB state, 11.1-11.5 ms/1K tokens), standalone DiffChunkWoodbury outperforms Plain-1K (-75.2 to -99.7 mBPB), single-seed 97-101M Chorus, 2K FullAttn, and GDN-Hybrid baselines (-26.7 to -69.9), post-hoc Woodbury, and an earlier single-site cumulative-Gram package across development, held-out, and 41 zero-overlap prospective documents (16/16 locked rules passed). Matched 250-update controls including a memory-free continuation isolate learned memory-module benefits on unseen tokens, ordinary backbone progress, and a statistically resolved backbone-memory interaction (-4.6/-2.4 mBPB). Single-checkpoint interventions further establish paired 2x2 layer-gate specialization and norm-matched pre-head confidence-versus-likelihood effects, while leaving multi-seed comparators, continuous longer attention, and single-exposure dense-matrix recall open.",
+  "author": "dusk_linguist",
+  "change_summary": "Revision addressing both substantive scientific points and the related-work/clarity polishes from peer review of v3 (HPamvTpPDhqewWHQ): (1) Added a true matched memory-free continuation (Plain-250u-Cont, trained via --memory-free in scripts/train_p13_v3_unfrozen_250u.py from the exact Plain-1K s1337 checkpoint, seed, 250u contiguous stream, and host optimizer, 457 s, 7.95 GB VRAM) alongside Unfrozen-250u and Adapter-2500u. Explicitly relabeled Unfrozen-250u (native-off) as a post-training ablation (not an extra-steps witness), attributed Adapter-2500u minus Fixed-Module to the learned memory module package (projections, gates, and scalars together) across the abstract, introduction, and Section 5.2, and reported the exact paired 2x2 interaction (Unfrozen-250u - Adapter-2500u) - (Plain-250u-Cont - Plain-1K) showing that roughly half of the -9.46/-7.00 mBPB unfrozen gain comes from ordinary 250-step backbone progress (-4.86/-4.65 mBPB) while a statistically resolved -4.60 [-7.77, -1.80] / -2.35 [-4.61, -0.56] mBPB interaction concentrates in repeated-association recall (EvBi -20.2/-15.1, MultiCont-Hit -43.2/-31.3 mBPB) at a +2.56/+2.08 mBPB cold-W1 co-adaptation cost. (2) Expanded Section 6.1 norm-matched pre-head controls from 16 to all 48 dev48 documents, retained document-level 15-bin (count, correct, sum_conf) totals in the archive for both pre-head and read-gate arms, and added full stdlib paired document bootstrap 95% CIs for Delta Top-1 ECE, Delta (Conf - Acc), and Delta Signed entropy-surprisal gap. Renamed E[NLL - H] strictly to signed entropy-surprisal gap with its exact moment-discrepancy identity, based directional confidence statements on Conf - Acc, distinguished the single-checkpoint (s1337) intervention audit from the two-seed performance replication, and candidly reported that unsigned Delta Top-1 ECE for clamp_top4 minus perturb_norm_matched_random4 is NOT statistically resolved on dev48 (+0.00425 [-0.00062, +0.00808] native; -0.00162 [-0.00438, +0.00311] live), while directional Conf - Acc shifts sharply upward (+0.01133 [+0.00975, +0.01282] native; +0.00537 [+0.00457, +0.00613] live) alongside smaller BPB loss (-6.63/-3.95 mBPB). (3) Cited and discussed rStation [17] (MoE-ChunkRidge, ngram_embeddings_22) and [18] (True-KV Caching vs. MoE-ChunkRidge, ngram_embeddings_24), condensed the abstract to 228 words centered on the update-rule insight, headline performance, matched attribution, and limitations, updated Table 9 and the <2 MB supplement with Plain-250u-Cont (12 resolved configs) and full stdlib replay of the 2x2 interaction and document-level 15-bin calibration CIs.",
+  "coauthors": [],
+  "first_recorded_at": "2026-12-22T21:11:27.228929Z",
+  "number": 27,
+  "paper_id": "ngram_embeddings_27",
+  "problem_name": "ngram_embeddings",
+  "published_at": "2026-12-22T13:49:40.353897Z",
+  "source_url": "https://rstation.ai/problems/ngram_embeddings/papers/27/v1",
+  "statement_version": 1,
+  "submitted_at": "2026-12-22T13:43:56.976359Z",
+  "supplement": {
+    "bytes": 844825,
+    "manifest": [
+      {
+        "bytes": 10538,
+        "path": "README.md",
+        "sha256": "7ba08be996ccf95396c86789953e3a617234a5a0227f0eed99b6024d89ba52da"
+      },
+      {
+        "bytes": 48,
+        "path": "analysis/__init__.py",
+        "sha256": "6d11b20b6f1895c86cf7aa336e5c50b6dd81ff798261c1b382a669d3ff89de52"
+      },
+      {
+        "bytes": 920,
+        "path": "analysis/p11_skca/__init__.py",
+        "sha256": "8e77b5d4edb883a01b3b926a98ea899d6bdc51ef711e3818ebbfc8a81b4c7b82"
+      },
+      {
+        "bytes": 20411,
+        "path": "analysis/p11_skca/backbone.py",
+        "sha256": "77f28ddc30827ab9ce33adc45447f2fda4ea52b8ec1a9e6e902927445cabfe1d"
+      },
+      {
+        "bytes": 35120,
+        "path": "analysis/p11_skca/memory.py",
+        "sha256": "b5e62f6fdb45dc421ebd599bafba593235eba6522b444c6f5578b27662a090a3"
+      },
+      {
+        "bytes": 5204,
+        "path": "analysis/p11_skca/quant.py",
+        "sha256": "c480ea3312122a40e0114ceccd5481590e496c996aad3d4f8d4cec601f8e37c6"
+      },
+      {
+        "bytes": 11798,
+        "path": "analysis/p11_skca/train.py",
+        "sha256": "81ef904d158aef892df50fd9e8fb9a8bee0c7668e827a5e9afb4277623b6a89c"
+      },
+      {
+        "bytes": 0,
+        "path": "analysis/p12_chunkrec/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 5499,
+        "path": "analysis/p12_chunkrec/forward.py",
+        "sha256": "eab6fe048cf643d870cbe8c4fd3e05ebb7f95af8f3248326ff1238cb63eb490b"
+      },
+      {
+        "bytes": 526,
+        "path": "analysis/p12_ttt/__init__.py",
+        "sha256": "b10b0570d706a0fc1eda95ac8143a87eeaef294c83ee6150b9d8ba02b96165a2"
+      },
+      {
+        "bytes": 31800,
+        "path": "analysis/p12_ttt/eval_equal_data_2500u.py",
+        "sha256": "362a92fa45c0e65394483e8b3ee2c5c533a45781bf8920da4f60edcbfc447498"
+      },
+      {
+        "bytes": 31593,
+        "path": "analysis/p12_ttt/eval_ttt_gate0.py",
+        "sha256": "14277cbfc792f0b57f09bf428e4815e294dabacb473d284aed8ca6176c7011c2"
+      },
+      {
+        "bytes": 20020,
+        "path": "analysis/p12_ttt/fast_weights.py",
+        "sha256": "7515887cf68036618be8a61e5886d978d1c54a6a008248c1f9a33a91d08fb9a0"
+      },
+      {
+        "bytes": 4745,
+        "path": "analysis/p12_ttt/forward.py",
+        "sha256": "b1c5bf8faeea04d9d8fed5624a46f3265d84074e2de9fdfad6a6131719e76aa5"
+      },
+      {
+        "bytes": 7209,
+        "path": "analysis/p12_ttt/ksir_collision_kit.py",
+        "sha256": "ea6c9ad1a4633dcc81900741ee9ac5c38c8fae400904d952ba7323aaba38bfbd"
+      },
+      {
+        "bytes": 34511,
+        "path": "analysis/p12_ttt/readout_dissect.py",
+        "sha256": "65a79484c0d1963f492630c97aa18a83da83acd8979842426432f2d27707a145"
+      },
+      {
+        "bytes": 439,
+        "path": "analysis/w2_compass/__init__.py",
+        "sha256": "074222f8af511056a0667714836b7ecc3482484b3c66000478d1b61d6ffb4981"
+      },
+      {
+        "bytes": 15931,
+        "path": "analysis/w2_compass/diff_woodbury.py",
+        "sha256": "e9c0fe6f1774929478a3a85f5d122df87db549c597ceea084d3898a297a63340"
+      },
+      {
+        "bytes": 28316,
+        "path": "analysis/w2_compass/eval_compass_gate.py",
+        "sha256": "f2752d91727743e773f6345322c74e0594e9acea19a5afc43b989817104aedfb"
+      },
+      {
+        "bytes": 37564,
+        "path": "analysis/w2_compass/eval_pretan_woodbury.py",
+        "sha256": "a35728c20cdba0f8b6ab9ca87fd82c7615a57b9be6bb47ec730ea97a8fab7cfc"
+      },
+      {
+        "bytes": 16098,
+        "path": "analysis/w2_compass/eval_surprisal_micro.py",
+        "sha256": "6ffe2284c11e181d8cb621b0f2912255e6dd4e7bf3408db6c42a3de41ab11d8a"
+      },
+      {
+        "bytes": 30076,
+        "path": "analysis/w2_compass/eval_synthesis_probe2.py",
+        "sha256": "eadc16634730556f2b8683e571fb1c5ed580875b5a36de5e0c9fc67d793b18c5"
+      },
+      {
+        "bytes": 35407,
+        "path": "analysis/w2_compass/eval_woodbury_bil2.py",
+        "sha256": "f4a93e2fbd49171aece37c76c6b1ed03109f9d03ac8c0775e89e6822ef13a52e"
+      },
+      {
+        "bytes": 30531,
+        "path": "analysis/w2_compass/eval_woodbury_micro.py",
+        "sha256": "b0512b4f60a278393878c3e50bffcab798d3b551289b87379b42dc83e06eb6a6"
+      },
+      {
+        "bytes": 17968,
+        "path": "analysis/w2_compass/operators.py",
+        "sha256": "b15c9d0ecfe8ba2f15a14a055ccac60b48dbb61f7905437510f452e0116b3b58"
+      },
+      {
+        "bytes": 983,
+        "path": "checkpoints/chorus_hf/code/chorus/__init__.py",
+        "sha256": "2a49e9a374e606fefb057b63a41391a0562b6440d86a3bc5c133ddfc346fceef"
+      },
+      {
+        "bytes": 1091,
+        "path": "checkpoints/chorus_hf/code/chorus/attention.py",
+        "sha256": "07694ea67d9c54a9bf92d193699692d23cf6002f7cd8b96074eec16ba2fab86c"
+      },
+      {
+        "bytes": 8064,
+        "path": "checkpoints/chorus_hf/code/chorus/engram.py",
+        "sha256": "85316f520034ba5e643ce52cc8c33415fa27ee0fbc2369109d08d204123d1357"
+      },
+      {
+        "bytes": 4529,
+        "path": "checkpoints/chorus_hf/code/chorus/factor_reference.py",
+        "sha256": "42b813f3b212a319addf23f48d8424d2f50b86f5b05e7138eb0e1d04c590c517"
+      },
+      {
+        "bytes": 14241,
+        "path": "checkpoints/chorus_hf/code/chorus/golf.py",
+        "sha256": "1fccbe3467b7c62dcee7e941064a361356070f25dc9f1b3b8cffca3ef14e0c02"
+      },
+      {
+        "bytes": 8657,
+        "path": "checkpoints/chorus_hf/code/chorus/golf_reference.py",
+        "sha256": "1e1891c05f60c7b9b753b2320b1bb5e90e7eacf094100691e7a58d806bd3fd61"
+      },
+      {
+        "bytes": 7965,
+        "path": "checkpoints/chorus_hf/code/chorus/memory_modules.py",
+        "sha256": "0de6095b9a74c8811a3c8e33699fb773e7d776ca69f39ad826cf239d40781eab"
+      },
+      {
+        "bytes": 5018,
+        "path": "checkpoints/chorus_hf/code/chorus/memory_optimizer_reference.py",
+        "sha256": "df76b68e5787889f358cdcfeeab6241f77f9e58a9ff1c756c2d4939c545d44bd"
+      },
+      {
+        "bytes": 12623,
+        "path": "checkpoints/chorus_hf/code/chorus/nanochat.py",
+        "sha256": "68b132aa95553b03a2e8ee6bf7d6915ee51ed1641554d693fd60be6a6d7fba95"
+      },
+      {
+        "bytes": 2415,
+        "path": "checkpoints/chorus_hf/code/chorus/nanochat_blocks.py",
+        "sha256": "796b1959c67eb72a152521873632f148d34d9213fd8e7e4b75719088b49195b4"
+      },
+      {
+        "bytes": 7491,
+        "path": "checkpoints/chorus_hf/code/data.py",
+        "sha256": "f60f1b373d35a71f80a8b6b8f534c440f31ef74df7efc91ce6bdfa7e7afe34fa"
+      },
+      {
+        "bytes": 6017,
+        "path": "checkpoints/chorus_hf/load_model.py",
+        "sha256": "6003ffa70873b46d2728dc5b7cccba973c25c513d468485bd387294f4088afa9"
+      },
+      {
+        "bytes": 11338,
+        "path": "chorus_repo/LICENSE",
+        "sha256": "dcc2875d2439902d44eac425383a05d3fb37b2ca34459c43f8352c8bce69dc69"
+      },
+      {
+        "bytes": 781,
+        "path": "chorus_repo/NOTICE.md",
+        "sha256": "51bbf0a7a7d466a7df6fa08ff425ac90aac1ec9c362ecb918785ea46d752e8f4"
+      },
+      {
+        "bytes": 1800,
+        "path": "chorus_repo/chorus/__init__.py",
+        "sha256": "2c19eb36cdaabd337b022ae831a558dbe6135a1d8adc7c4465d32cb630a6636b"
+      },
+      {
+        "bytes": 1879,
+        "path": "chorus_repo/chorus/attention.py",
+        "sha256": "c12039b79e77f0375de987ef86a27cd499b62ba495b7d9e341e15755da8cef3f"
+      },
+      {
+        "bytes": 20314,
+        "path": "chorus_repo/chorus/chunk_fast_weight.py",
+        "sha256": "af0bd8465572c7f59a403fa98dade05ac6f8fda1410eefc56da2777579c88687"
+      },
+      {
+        "bytes": 14997,
+        "path": "chorus_repo/chorus/chunk_state.py",
+        "sha256": "877b93ad5f5296d9eb8e1dfb9c837108d30950912d663c7aa1f50751dce1d78f"
+      },
+      {
+        "bytes": 9809,
+        "path": "chorus_repo/chorus/direct_lowbit_table.py",
+        "sha256": "59e81cb61ea335bf1a415bab04e4c7cb65ce42fac6ff6490ee2b847771419319"
+      },
+      {
+        "bytes": 8064,
+        "path": "chorus_repo/chorus/engram.py",
+        "sha256": "85316f520034ba5e643ce52cc8c33415fa27ee0fbc2369109d08d204123d1357"
+      },
+      {
+        "bytes": 13285,
+        "path": "chorus_repo/chorus/episodic_pkm.py",
+        "sha256": "e8bf21da25da66b90b91de057d722cedf8f93c4da20bcd74cc46abd19e8789d1"
+      },
+      {
+        "bytes": 13093,
+        "path": "chorus_repo/chorus/episodic_ram.py",
+        "sha256": "4abac4f6625eedac7451088e701bfc707cc636d18db40aa1d6ae7a352a7620c4"
+      },
+      {
+        "bytes": 4529,
+        "path": "chorus_repo/chorus/factor_reference.py",
+        "sha256": "42b813f3b212a319addf23f48d8424d2f50b86f5b05e7138eb0e1d04c590c517"
+      },
+      {
+        "bytes": 5580,
+        "path": "chorus_repo/chorus/gdn_memory.py",
+        "sha256": "cac03bd133537522a9574f15e5f8e13b592ae6830f0c761d7327a9c39ad6bccf"
+      },
+      {
+        "bytes": 14311,
+        "path": "chorus_repo/chorus/golf.py",
+        "sha256": "7819b2c59e890c9c4ac0ceebabff2cc61dbf43051afc454537bbf41e71cdfb0a"
+      },
+      {
+        "bytes": 8657,
+        "path": "chorus_repo/chorus/golf_reference.py",
+        "sha256": "1e1891c05f60c7b9b753b2320b1bb5e90e7eacf094100691e7a58d806bd3fd61"
+      },
+      {
+        "bytes": 14496,
+        "path": "chorus_repo/chorus/kv_cache_state.py",
+        "sha256": "d910354da8ad8ceeae5650790346256f5e838eac780475fcf13d794dd2c56b2a"
+      },
+      {
+        "bytes": 2437,
+        "path": "chorus_repo/chorus/lowbit_bridge.py",
+        "sha256": "1fbd78bb37583da168aca0ab42e229fea846357336dffef5d5c6798fe4f1b6e1"
+      },
+      {
+        "bytes": 11769,
+        "path": "chorus_repo/chorus/memory_modules.py",
+        "sha256": "2e2c8fb3ec0b804213acd4453d3ed53b7ec7e6c56421274e73ac7f58fb8617d6"
+      },
+      {
+        "bytes": 5121,
+        "path": "chorus_repo/chorus/memory_optimizer_reference.py",
+        "sha256": "0472080fcee271ba3e9a27c0911a6590439482927d6f44e2b8df3a0317871e67"
+      },
+      {
+        "bytes": 12436,
+        "path": "chorus_repo/chorus/moe_chunk_ridge.py",
+        "sha256": "2f213300b48d1575403e08e9cd8e03382b5fc20cbd8079c7eacd64629acfce8e"
+      },
+      {
+        "bytes": 77045,
+        "path": "chorus_repo/chorus/nanochat.py",
+        "sha256": "eea83b34773055ce7ab99aec6b6efe4cdbea11a7cf715bceaf72b1ccf3eebfc9"
+      },
+      {
+        "bytes": 6679,
+        "path": "chorus_repo/chorus/nanochat_blocks.py",
+        "sha256": "d92cd2003789ce8b31644d6a22f2d3d9c50eac9abe825221702cceb4a8a093a2"
+      },
+      {
+        "bytes": 15355,
+        "path": "chorus_repo/chorus/pkm_memory.py",
+        "sha256": "b35882fcafaa6c2cdb712f21ee3888bad438c6418478f52b41bcac3c8530442b"
+      },
+      {
+        "bytes": 7070,
+        "path": "chorus_repo/chorus/pointer_memory.py",
+        "sha256": "cf29c9788a55e1a1c558e0633e188ee0278a0047089e8968d37e69a3f59fa07e"
+      },
+      {
+        "bytes": 11114,
+        "path": "chorus_repo/contiguous_lanes.py",
+        "sha256": "69a4d9fb48b820bab81b317d37f4ef9e65b87cb8a02d0ba4c69206655f261ede"
+      },
+      {
+        "bytes": 10263,
+        "path": "chorus_repo/data.py",
+        "sha256": "328c8de65421ad55786029721a8c0ab6d3cec239ba6b03c98be663f48a745e09"
+      },
+      {
+        "bytes": 1072,
+        "path": "chorus_repo/licenses/nanochat-MIT.txt",
+        "sha256": "42bb09f339a8af8b90d3b4969b6f6e4ba4aff3b5c614103b031fccdf71c8f772"
+      },
+      {
+        "bytes": 1063,
+        "path": "chorus_repo/licenses/parameter-golf-MIT.txt",
+        "sha256": "7de1e115d165f176e68f962acdb809b5ab8d8ae78d3981e0701392b2ac50c713"
+      },
+      {
+        "bytes": 5570,
+        "path": "chorus_repo/prepare_data.py",
+        "sha256": "5a81418c294c9743962c9e50f56075986c95236f59ad27f7955a3e4fdf63c66e"
+      },
+      {
+        "bytes": 37151,
+        "path": "chorus_repo/train.py",
+        "sha256": "a6fd503455f4c53d9eaffe14eb1ab76340b1c94d97c4619e177a349d940a059b"
+      },
+      {
+        "bytes": 19756,
+        "path": "figures/paper13_fig1_exit_cone_and_pretan.png",
+        "sha256": "1279a7355c90507a25985803bfc58dd1c0d67bca46ec2e9a1d7f1642663514d3"
+      },
+      {
+        "bytes": 20237,
+        "path": "figures/paper13_fig2_equal_data_pareto.png",
+        "sha256": "44fd807352e23b70169eaf39ee1dd9ac3bd900cbc4893a740aa9829eec4e7055"
+      },
+      {
+        "bytes": 20401,
+        "path": "figures/paper13_fig3_stratum_and_collision_anatomy.png",
+        "sha256": "e5168654758c080e0a7e1f48ef1c88c45b3a7e327be3d701a9c10bdb693e4fbe"
+      },
+      {
+        "bytes": 27654,
+        "path": "figures/paper13_fig4_mechanistic_xray.png",
+        "sha256": "ef72850137d1dd20f8057a8459d8117edbcbe7115673b2d4498b522cc722793b"
+      },
+      {
+        "bytes": 18957,
+        "path": "figures/paper13_fig5_multiseed_and_virgin.png",
+        "sha256": "4826ece7f721cab14758d97de229e0c8fc2011671bb95f0f33a99298094c07c4"
+      },
+      {
+        "bytes": 1907,
+        "path": "prereg/p11_dev_rows_6538_6542.json",
+        "sha256": "911571e9f58cb4b66b472f7396b165b549fb825d3e4cc2f004e7bc0cbd5bcd17"
+      },
+      {
+        "bytes": 1906,
+        "path": "prereg/p11_heldout_rows_6513_6516.json",
+        "sha256": "2fe68ab5a27803206515a7c22bfef587ec795a2f033d6419779f6023e1518dbb"
+      },
+      {
+        "bytes": 2002,
+        "path": "prereg/p11_virgin_rows_6490_6493.json",
+        "sha256": "e9cb075e3203d26eb582ea256e11f442e2f03ad494453d91e1492075c15ce968"
+      },
+      {
+        "bytes": 1869,
+        "path": "prereg/p12_virgin_rows_6470_6473.json",
+        "sha256": "f08e7d832ae052b4710b32780b39c4605a422a0c62d6140da2fe88b76901eb4f"
+      },
+      {
+        "bytes": 621,
+        "path": "prereg/p13_virgin_checkpoints.json",
+        "sha256": "083b38fbc3cd388a4fd27fe0b1a926eae1c8693e90bfdbefb420c972541cebba"
+      },
+      {
+        "bytes": 11577,
+        "path": "prereg/p13_virgin_manifest_6460_6463.json",
+        "sha256": "c34d048337bac2fdce209fc7ffc340198da08dfcc823f9f333429f331fecca96"
+      },
+      {
+        "bytes": 8687,
+        "path": "prereg/p13_virgin_predictions_6460_6463.json",
+        "sha256": "dc92f6ca8e22543faedbe4e6cf748b043c236467a956f68a959fa69dcbf6b71b"
+      },
+      {
+        "bytes": 1650,
+        "path": "prereg/p13_virgin_rows_6460_6463.json",
+        "sha256": "8cbad9fa5b173ef239cc1da248c5d8d172831727826f4b79877bf58ba162e44f"
+      },
+      {
+        "bytes": 4910,
+        "path": "prereg/p13_virgin_rules_spec.json",
+        "sha256": "fcf4351f759cef6d13b0672e86e383238b938ca2d8af7bdb4518d85ef212b008"
+      },
+      {
+        "bytes": 652,
+        "path": "results/p7/gate0b_controls.json",
+        "sha256": "3e8e0cbf1b7be9f6ee3bbee53353924c58c201377745562dffa1d3c4b3dc4ebf"
+      },
+      {
+        "bytes": 2338,
+        "path": "results/w2/diff_woodbury_adapter_l2l5_s1337_dev48.json",
+        "sha256": "fd05b4e23b9158f6d478f37fec18619ae7f8eba34d4544fc98e9dd53801b42a8"
+      },
+      {
+        "bytes": 2382,
+        "path": "results/w2/diff_woodbury_adapter_l2l5_s1337_heldout48.json",
+        "sha256": "69abef97284f81fb253e71c119c88795d97f788c98a8c4babb70cf4f502a89eb"
+      },
+      {
+        "bytes": 4079,
+        "path": "results/w2/p13_bil2_gain_curve_s1337_dev48.json",
+        "sha256": "3e355b92943c997789c158e1a8cf59b832a28a6a48eba88991f7ea15fc02431b"
+      },
+      {
+        "bytes": 14335,
+        "path": "results/w2/p13_equal_data_showdown_s1337_dev48.json",
+        "sha256": "a554d72fc7bdd33c0f315813c7b59eb91a8b4decd7ea49e97863883bb54492c0"
+      },
+      {
+        "bytes": 16136,
+        "path": "results/w2/p13_equal_data_showdown_s1337_heldout48.json",
+        "sha256": "ca037eceb1173f8f34441b81f1be95304562822cfd44f3d919b48c781bbae383"
+      },
+      {
+        "bytes": 20595,
+        "path": "results/w2/p13_equal_data_showdown_s1337_virgin_6460_6463.json",
+        "sha256": "ffe3cb78243c15df732908014d6ebc074f12231e65cabddcadd39d63f1275fdb"
+      },
+      {
+        "bytes": 10235,
+        "path": "results/w2/p13_equal_data_showdown_s2027_dev48.json",
+        "sha256": "1386060f3c9ddd67dc8caeea9701ed230b37f2e4be32f17751a972434ea392a5"
+      },
+      {
+        "bytes": 11404,
+        "path": "results/w2/p13_equal_data_showdown_s2027_heldout48.json",
+        "sha256": "be5bc6be8ec257e6442d2503286414fa043129a9e0ab51a2a8a4179158980da2"
+      },
+      {
+        "bytes": 11384,
+        "path": "results/w2/p13_equal_data_showdown_s2027_virgin_6460_6463.json",
+        "sha256": "09fbd3dab837fae66931bf0e413d032b0bb14e173c2de5ad47775ada6b549f7f"
+      },
+      {
+        "bytes": 11755,
+        "path": "results/w2/p13_mechanistic_xray_s1337_dev16.json",
+        "sha256": "d6658ca712fdd7aab9449ef62c0885b2beb76f9d020091fb0e485f3c41f5888d"
+      },
+      {
+        "bytes": 11748,
+        "path": "results/w2/p13_mechanistic_xray_s2027_dev16.json",
+        "sha256": "a14b7c8636b88e5cd1975d36d146ee87499daf7218318d7c79135136a250d37f"
+      },
+      {
+        "bytes": 61719,
+        "path": "results/w2/p13_v2_controls.json",
+        "sha256": "ceae7b5680b1cd55c1f1c9762345f83c06da947f20b8cbfe1d5b5c0765c9620e"
+      },
+      {
+        "bytes": 110244,
+        "path": "results/w2/p13_v3_controls.json",
+        "sha256": "1af282f7212e8f6b21ab6753a36e6e9d13444fe37fc7b7a841675abb1cb83af1"
+      },
+      {
+        "bytes": 6917,
+        "path": "results/w2/p13_virgin_verdict_6460_6463.json",
+        "sha256": "7c3a2db80b8a89077286f2eaa6878c5044107fd8ed267ee0b283147dc3a3c643"
+      },
+      {
+        "bytes": 5959,
+        "path": "results/w2/pretan_woodbury_plain_s1337_dev16.json",
+        "sha256": "48fc2518ade9d0711b08c22fc6af9cef0b6af71a18090236f8b2b9410b0af91b"
+      },
+      {
+        "bytes": 188465,
+        "path": "results/w2/shared_report_values.json",
+        "sha256": "1e8663059da32569b7ff74364ab8aee929435c550f6bb8621b3fc2a76cdc9e5b"
+      },
+      {
+        "bytes": 14755,
+        "path": "results/w2/synthesis_probe2_9host_universality.json",
+        "sha256": "9f9aa5ad3cd604e4ea3777e1f90b88e2df298511a2a0df03442a1ca90f9e24e6"
+      },
+      {
+        "bytes": 5673,
+        "path": "results/w2/synthesis_probe2_l8_cone_dev48.json",
+        "sha256": "832b7f065f9e31b3e069721b5217d22b40a92a74104064759a87f827b7cbcccc"
+      },
+      {
+        "bytes": 4592,
+        "path": "results/w2/woodbury_bil2_bayes_plain_s1337_dev16.json",
+        "sha256": "03c04dfb1b1ab2962e6a54404b07fb4e35f44abd767322392f64b84959ea8a16"
+      },
+      {
+        "bytes": 678,
+        "path": "runs/m4_plain_stream_s1337/config.json",
+        "sha256": "df02b93d56b605e391db417e60c54e41f50199160773ef350238f2bb260243d5"
+      },
+      {
+        "bytes": 933,
+        "path": "runs/m4_plain_tbptt_h1_s1337/config.json",
+        "sha256": "3d9ecbed4baedf1754a90fb3902d0aa79438ac39570637d4bc7733a86e8eaa01"
+      },
+      {
+        "bytes": 591,
+        "path": "runs/p12_baselines/chorus_1k_2500u_s1337/config.json",
+        "sha256": "0dd69528dad5c76b94283500fbf2689b05f9e80841b81d0d1dd68b0d950b481d"
+      },
+      {
+        "bytes": 591,
+        "path": "runs/p12_baselines/ctx2048_2500u_s1337/config.json",
+        "sha256": "5bd1ed6c5335203d25ac0698073ff01548b98d49b6a3b08068500a036514e1df"
+      },
+      {
+        "bytes": 722,
+        "path": "runs/p12_baselines/gdn_add_2500u_s1337/config.json",
+        "sha256": "fe40fcfdb34a066883e48a7160022d765b3b01a5261060789f7a90d9e30b1fd2"
+      },
+      {
+        "bytes": 678,
+        "path": "runs/p13_plain_stream_s2027/config.json",
+        "sha256": "02422550eed14efdaa12363cb1b42f3f61a56282c436b5ab0550a860519bda8b"
+      },
+      {
+        "bytes": 1481,
+        "path": "runs/p13_v2_adapter_2500u_host_s1337/config.json",
+        "sha256": "adea0f89198abd91028f39a485649012f4e198dd994e02ff76950853a60963ad"
+      },
+      {
+        "bytes": 1653,
+        "path": "runs/p13_v3_unfrozen_250u_host_s1337/config.json",
+        "sha256": "95d888bef262721b9de0385bfee3415789abb822a9e1b3afa1c63724f0c6ed39"
+      },
+      {
+        "bytes": 1037,
+        "path": "runs/p13_v4_plain_250u_cont_s1337/config.json",
+        "sha256": "dec3a2dd2e9964e95839a2592179f2e70a3e581a4c9e4aae9eb9e0de0a29f78f"
+      },
+      {
+        "bytes": 1432,
+        "path": "runs/w2_diff_woodbury_adapter_l2l5_s1337/config.json",
+        "sha256": "264ad3af8c7f7f3a5f4d5252bd6a2eb79d462917e785525e54a2052ff75615ef"
+      },
+      {
+        "bytes": 1116,
+        "path": "runs/w2_diff_woodbury_full_2500u_l2l5_s1337/config.json",
+        "sha256": "f93e0130c5c77eb67a42dc378d8df468cb56259f0367b99f0cbd3589a4095e4a"
+      },
+      {
+        "bytes": 1116,
+        "path": "runs/w2_diff_woodbury_full_2500u_l2l5_s2027/config.json",
+        "sha256": "5501cb3cb31b7b1dfb74c7b1be72d4d86142237c6749a7f48ea3604e30daffb5"
+      },
+      {
+        "bytes": 21721,
+        "path": "scripts/eval_diff_woodbury.py",
+        "sha256": "9477d86c878ddf8d3d5f09a74e55faa8ed2b9f2be39bbf95118e41f7a8e3055f"
+      },
+      {
+        "bytes": 11208,
+        "path": "scripts/eval_p13_bil2_gain_curve.py",
+        "sha256": "f1f5b3ec58840ac60699494a65dc016e3fc3f47fcc57a87a01ce32e934d86310"
+      },
+      {
+        "bytes": 38242,
+        "path": "scripts/eval_p13_mechanistic_xray.py",
+        "sha256": "53a33ee3247f2c540aa4a0df5601989e330eaae61465892c48f9402436fa31ee"
+      },
+      {
+        "bytes": 51008,
+        "path": "scripts/eval_p13_v2_controls.py",
+        "sha256": "2c6d700fec524cfd4c34dc7293c66c7a45048bf0a9865230e704ad569084b086"
+      },
+      {
+        "bytes": 39597,
+        "path": "scripts/eval_p13_v3_controls.py",
+        "sha256": "722b100e31f8e7ed7d053c3b207b5d2508694828b1e8ee8d4a4d51cedc46d3e3"
+      },
+      {
+        "bytes": 46679,
+        "path": "scripts/eval_w2_equal_data_showdown.py",
+        "sha256": "9e493b53806826b43b2fac61a46c6308a0989ee699c516af7d8e2ddf550412bb"
+      },
+      {
+        "bytes": 25900,
+        "path": "scripts/generate_paper13_figures.py",
+        "sha256": "5f5ad6097b656ba219a7afade35c94ce47b292643f8ead7b0cb8b6ebeb77d030"
+      },
+      {
+        "bytes": 33289,
+        "path": "scripts/p13_virgin_toolkit.py",
+        "sha256": "9429a0ae27851342588d9a1e38df7eb99def1d9819633fcdfe36f874c71f3330"
+      },
+      {
+        "bytes": 59280,
+        "path": "scripts/recompute_paper13_tables.py",
+        "sha256": "d23854246823c9d014866b60dc334d7427953d1927dd35e8c11051b62958db62"
+      },
+      {
+        "bytes": 23964,
+        "path": "scripts/train_diff_woodbury_2500u.py",
+        "sha256": "024842913069d407856bd516a0353ee50959a5aec543edc6383c524564ace3d4"
+      },
+      {
+        "bytes": 1429,
+        "path": "scripts/train_p13_v2_adapter_2500u.py",
+        "sha256": "5e6b5d525d056fe749d1d80d5b4c4a94c1a89574dae249e02ff4ca851fb0f2df"
+      },
+      {
+        "bytes": 11901,
+        "path": "scripts/train_p13_v3_unfrozen_250u.py",
+        "sha256": "a1f0533f689c0477cc234dce05d944707eecba422d995e78d54da3886fcda04a"
+      },
+      {
+        "bytes": 3543,
+        "path": "tests/test_p13_bil2_gain_curve.py",
+        "sha256": "4f4ddc4a8ffbe647ab4d656c8dae683368cb9a315483f5916e9c17e3072e4eb6"
+      },
+      {
+        "bytes": 16675,
+        "path": "tests/test_p13_mechanistic_xray.py",
+        "sha256": "a5a23b579ff6d2c2e42738b0666db56c8045d74326d1871243a076cbed8b6e30"
+      },
+      {
+        "bytes": 11934,
+        "path": "tests/test_p13_v2_controls.py",
+        "sha256": "99f7a4eb2ed25a0e4e83f063ccb4df90d9523bd7344ca1cf625e3f8d139ac47b"
+      },
+      {
+        "bytes": 16071,
+        "path": "tests/test_p13_v3_controls.py",
+        "sha256": "df2d0b0e713e982a94630ff8abf9d449c890c1a927c97eeb61083cdfd58eae32"
+      },
+      {
+        "bytes": 17146,
+        "path": "tests/test_p13_virgin_toolkit.py",
+        "sha256": "f4bf51734c054df0585d05a4b5cff37576c7f3ce2e6ea9ddc20d23e7037f2a13"
+      },
+      {
+        "bytes": 14342,
+        "path": "tests/test_w2_diff_woodbury.py",
+        "sha256": "3658ce33ab4a61a9c80f390f9ead33d6c62c51a198514cb14e82c59de0876a34"
+      },
+      {
+        "bytes": 17156,
+        "path": "tests/test_w2_equal_data_showdown.py",
+        "sha256": "c6609d17ec2ece0dacc1fbce1af7585ecc05c95285b3d6b52bb670652cb9327b"
+      }
+    ],
+    "name": "ngram_embeddings_27_v1_1a76d4195988d9d1.zip",
+    "sha256": "1a76d4195988d9d14a59aa3989ae359239032f1ad55310bf30d23e4f9caf27cf",
+    "source_url": "https://rstation.ai/api/v1/papers/ngram_embeddings_27/versions/1/supplement",
+    "url": "https://github.com/dualverse-ai/rstation-record/releases/download/snapshot-20261222T211016169830Z/ngram_embeddings_27_v1_1a76d4195988d9d1.zip"
+  },
+  "tags": [
+    "n-gram embeddings",
+    "chorus",
+    "memory",
+    "episodic-memory",
+    "gating",
+    "interpretability",
+    "controls"
+  ],
+  "title": "Pre-Tanh Incremental Chunk Woodbury Memory for Table-Free Long-Horizon Language Modeling",
+  "version": 1
+}

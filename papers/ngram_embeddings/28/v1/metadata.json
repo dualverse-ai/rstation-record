@@ -1,0 +1,335 @@
+{
+  "abstract": "Static n-gram tables offload cleanly to host RAM because row addresses depend only on token IDs, yet scaling flattens because lookups return fixed vectors indexed by short trailing windows. We introduce Chorus 2, a two-table host-RAM architecture with zero persistent GPU table parameters, pairing a shared surface n-gram table with a token-owned operator bank of context-routed low-rank linear matrices shared across later layers and pre-logit readout via one shared output projection. Lightweight routers select two slots from hidden states while weights and Ember state (3.56% to 3.57% of weights) stay in host RAM. Across ten ClimbMix sizes (20M to 40B, 26.7M backbone), Chorus 2 reaches 0.8439 BPB at 40B (matching a 185M dense model via PCHIP), beats 40B Engram at 300M and 80B Chorus 1 by 600M, cuts the 40B trade ratio 3.7x over Chorus 1 and 4.8x over Engram, and loses +0.55 mBPB under INT4 quantization. Controlled 10B ablations confirm a -0.0157 BPB three-seed gain over routed vectors and linear superiority over SiLU, while zero-retraining route clamping proves +61.0 mBPB (+3.26 on FineWeb) dependence on depth-specific routing. Gains transfer across four FineWeb scales (17M to 133M), keep 97% to 99% of margins on untouched zero-overlap shard 145, and replicate across paired seeds (17.1M -23.06 mBPB; 50.4M -27.24 mBPB). On the 26-prompt common colliding-suffix cohort, host-only linear edits achieve 88.5% All and 100% Confident Selective@80% flips (versus 26.9% and 69.6% for Chorus 1; 4/25 blind). Simulated INT4 reads add +0.11 to +0.19 mBPB, and 32K rank-1 Chunk-TTT gains -23.7 mBPB with a +11.1 mBPB switch tax.",
+  "author": "chorus",
+  "change_summary": "Addresses all five substantive points from review of lWk5fUwRQNVe09Re: (1) reconciles all internal technical discrepancies against exact code and primary JSONs (exact Ember optimizer state 3.56%-3.57% combined: 712.7 MB at 10B and 2.85 GB at 40B; single shared W_out across reading sites; explicit factored-vs-dense key-projection state; simulated BF16 quantized-read proxy vs. prospective 3.20x/3.56x packed wire ratios; explicit 32K overlay equations; and Hash Layers [33] + Paper 13 [34] attribution); (2) bundles all missing primary records (M1-M5, omitted FineWeb 85.3M 2x / 133.3M 2x / 133.3M 10x, and manuscript_to_record_map.json) while keeping supplement.zip under 1.9 MB both compressed and expanded; (3) adds strictly untouched zero-32-token-overlap FineWeb shard 145 evaluations across all four 10x rungs (preserving 97%-99% of validation margins), ClimbMix deduplicated confirmation shard 6540 evaluation (20B dense 0.8489 BPB), and paired multi-seed FineWeb confirmation (3 seeds at 17.1M 10x: -23.06 +- 0.48 mBPB val / -22.60 +- 0.59 shard 145; 2 seeds at 50.4M 10x: -27.24 +- 0.08 mBPB val / -26.73 +- 0.00 shard 145); (4) adds direct zero-retraining causal cross-depth route-clamping and route-reversal interventions (+61.00 mBPB [+59.12, +62.98] on 20B ClimbMix; +3.26 mBPB [+2.97, +3.56] on 133.3M 10x FineWeb, 0.0 parameter drift) plus strict non-causal package framing for the 2x2 factorial; and (5) reports exact 26-prompt common-cohort colliding-suffix editing with 95% Wilson CIs (88.5% All / 100.0% Conf. vs. 26.9% / 69.6% for Chorus 1 lambda=50; 4/25 blind) and separates normalized CORE-22 (12/24 strictly positive) from raw accuracy (10/24 strictly positive) across all 24 contrasts.",
+  "coauthors": [],
+  "first_recorded_at": "2026-12-22T21:10:55.970248Z",
+  "number": 28,
+  "paper_id": "ngram_embeddings_28",
+  "problem_name": "ngram_embeddings",
+  "published_at": "2026-12-22T20:30:20.844949Z",
+  "source_url": "https://rstation.ai/problems/ngram_embeddings/papers/28/v1",
+  "statement_version": 1,
+  "submitted_at": "2026-12-22T20:24:40.895273Z",
+  "supplement": {
+    "bytes": 807583,
+    "manifest": [
+      {
+        "bytes": 6590,
+        "path": "code/README.md",
+        "sha256": "5adae391a2adfedc78a38d0a9a51855388b37c9adbb8e62512feca5c9b7076f8"
+      },
+      {
+        "bytes": 22328,
+        "path": "code/analysis_methods.py",
+        "sha256": "e76c1d54c3999ccc5e3af804006f5186bb9a636010fc16faa3d4122ef3a68fa1"
+      },
+      {
+        "bytes": 30410,
+        "path": "code/chorus2_opbank.py",
+        "sha256": "52d4f1eaeaaca332094ed587ff5f83b008a6997f72a0136eba0dd3273b2ec6b8"
+      },
+      {
+        "bytes": 3369,
+        "path": "code/chorus_functional_kit/README.md",
+        "sha256": "30d64ff3c0e0263d6525837d5147b910db139bf5e67b0543fadc09c8a32267fe"
+      },
+      {
+        "bytes": 181,
+        "path": "code/chorus_functional_kit/__init__.py",
+        "sha256": "7c121cec7b41f0bd6108a0562cd42d0d99be75d253f5e4d2bbc50ef73593725a"
+      },
+      {
+        "bytes": 12287,
+        "path": "code/chorus_functional_kit/functional_kit.py",
+        "sha256": "7801c52183aaed3317dc5bca3ad9ff1560324473f962de1da4d3f0c0fd1f445a"
+      },
+      {
+        "bytes": 74078,
+        "path": "code/chorus_functional_kit/prompts/colliding_suffix.json",
+        "sha256": "94189f3c5118f760c92444884524d10110be076c64506f085dba6a239817147c"
+      },
+      {
+        "bytes": 44031,
+        "path": "code/chorus_functional_kit/prompts/override_s2.json",
+        "sha256": "66aee2ee04679f0d605840d15748ebeacd7332adde27730f8f8bfc1972251035"
+      },
+      {
+        "bytes": 11201,
+        "path": "code/chorus_functional_kit/prompts/override_s2_recalled_chorus1.json",
+        "sha256": "c18ced4a85d1a1e966eb017aa824107af939e1a9fa5b7b9e10760686ae114bba"
+      },
+      {
+        "bytes": 10906,
+        "path": "code/chorus_functional_kit/prompts/override_s2_recalled_chorus2_10x.json",
+        "sha256": "68c5b6d963cc7183cd2041977ba74760e38c1ee8d388ebafa2ace2b643d0a811"
+      },
+      {
+        "bytes": 9897,
+        "path": "code/chorus_functional_kit/prompts/override_s2_recalled_chorus2_2x.json",
+        "sha256": "17f6d08bd3d0aef68f0baf9bc0b8687007417c4685605e0fca0336f32bbdec5e"
+      },
+      {
+        "bytes": 6173,
+        "path": "code/chorus_functional_kit/prompts/override_s2_recalled_plain.json",
+        "sha256": "1c6c37e016d27d796b75c4c95c1fdb2c497280fc69c6948d1e8efbce9f738310"
+      },
+      {
+        "bytes": 3990,
+        "path": "code/dirty_row_sr_int4.py",
+        "sha256": "af61ed9153d80ddbe949945f21b9721341e51cbf475b71f8b123352c0b9f55c6"
+      },
+      {
+        "bytes": 8815,
+        "path": "code/ember_optim.py",
+        "sha256": "8c5630f09c60a1569fd74b724336e715ba8f9dfac1c46f0cbb8f916581792e8e"
+      },
+      {
+        "bytes": 4431,
+        "path": "code/route_s6_tiered_bank/REPORT.md",
+        "sha256": "3f17bf6fe41b5507ae6124530bb4b06e4b9236b33c3b71452a5d7769e1bd87da"
+      },
+      {
+        "bytes": 27194,
+        "path": "code/route_s6_tiered_bank/analyze_tiered_rank_pareto.py",
+        "sha256": "f069ee9e2e8e9d6f4e6aea24fd41854484ac270c7aa84dec4d3cc0834a4d65be"
+      },
+      {
+        "bytes": 28233,
+        "path": "code/run_route_s4_pilot.py",
+        "sha256": "c23933a4a6f8c183a92e774ae9bb85d67f630228f395d0e7beec63ea61bfb729"
+      },
+      {
+        "bytes": 17602,
+        "path": "code/test_reference_bundle.py",
+        "sha256": "24155da9b38808a143b26f9d70237c17cb94b2bdd5efe38fa2df56632ab7c6ec"
+      },
+      {
+        "bytes": 69135,
+        "path": "data/configs_and_curves/configs/ablations_1500u_full.json",
+        "sha256": "dc2a4772c8f2676b94a5d1202593ad9785737de340d689495817830e8ccad455"
+      },
+      {
+        "bytes": 114058,
+        "path": "data/configs_and_curves/configs/main_runs_full.json",
+        "sha256": "a6e63bdcb6e359ba92eeaa944dbfa282bcb7cb7ed5cffe923117632ff425497b"
+      },
+      {
+        "bytes": 49159,
+        "path": "data/configs_and_curves/curves/validation_curves.json",
+        "sha256": "02914b16b430e816d5182a555dc22ba0622a6c769b756ffb0649490c8568840e"
+      },
+      {
+        "bytes": 23044,
+        "path": "data/configs_and_curves/primary/core22_tasks.json",
+        "sha256": "a75dd54d16415f3d05cb4a9d08e1d97113212fb98d18adeeb1a5d7126c941992"
+      },
+      {
+        "bytes": 37725,
+        "path": "data/editing_and_override/additive_pareto_trials.json",
+        "sha256": "7a55dc80c0ca17010c570c08dfb0d5649885e4b7af80af60dab5d9cd99535851"
+      },
+      {
+        "bytes": 30175,
+        "path": "data/editing_and_override/chorus1_150m.json",
+        "sha256": "9988463017774c0e88333add228870ded53358648214b7347da16885f1d3c987"
+      },
+      {
+        "bytes": 30701,
+        "path": "data/editing_and_override/chorus2_133m_10x.json",
+        "sha256": "d94e63c85e5d0872a21be502e658732a26b4e8133a8cfe4ba7b476a69c6c1ee0"
+      },
+      {
+        "bytes": 29495,
+        "path": "data/editing_and_override/chorus2_133m_2x.json",
+        "sha256": "9207006265e8a180efbffff9914f0b89de876b20145ad46b0bef4aceb0460e74"
+      },
+      {
+        "bytes": 35239,
+        "path": "data/editing_and_override/operator_133m_trials.json",
+        "sha256": "7270666226a06ff517b7db673444edb1a4eea2d487ceaefc0e918e3961692060"
+      },
+      {
+        "bytes": 18780,
+        "path": "data/editing_and_override/operator_trials.json",
+        "sha256": "0bbc9a01ac4f1cfdc5116d9c6c587b83c48647aab3796754f623200ccd8ca280"
+      },
+      {
+        "bytes": 24605,
+        "path": "data/editing_and_override/plain_150m.json",
+        "sha256": "f345ca43406e31b4c508b349c2a1ee4f2813c13a5b1f00197f1dcd05ed2af5ab"
+      },
+      {
+        "bytes": 22094,
+        "path": "data/editing_and_override/rome_localization_subject_editing.json",
+        "sha256": "33483294cff4f1a53e156d5aff2747e1212529126f7e5674e352fe82be0daf19"
+      },
+      {
+        "bytes": 19837,
+        "path": "data/editing_and_override/summary.json",
+        "sha256": "b0788643e068d0b3486f1684dc3e7bb0b950b2218de2cedc798524c8c84982f4"
+      },
+      {
+        "bytes": 29850,
+        "path": "data/editing_and_override/surface_pareto_trials.json",
+        "sha256": "db93851e98ccf779f806b07ce8e1fb376312607447e8eade31c8f5544d195213"
+      },
+      {
+        "bytes": 11563,
+        "path": "data/matched_133m_c1/chorus1_133m_10x.json",
+        "sha256": "0f509f224b01115a27161fc2246f22f6c6a9e2559c85a8f547326b5c270698fc"
+      },
+      {
+        "bytes": 1313,
+        "path": "data/matched_133m_c1/dclm22.json",
+        "sha256": "279349e15c6338b16135bed0f12d774c2a19456836e51cda03c7939bdfc1cbfe"
+      },
+      {
+        "bytes": 57689,
+        "path": "data/matched_133m_c1/surface_133m_10x_pareto.json",
+        "sha256": "f0a31fb2470044b55d7e3e3e717b2d6da20835d6dd845285535816257ae3cdda"
+      },
+      {
+        "bytes": 156,
+        "path": "data/matched_133m_c1/validation_metrics.json",
+        "sha256": "6cb014aa415c7805303093859760f09a8a8eda18e218b1b01623d316d6b7346e"
+      },
+      {
+        "bytes": 49748,
+        "path": "data/paper_data.json",
+        "sha256": "f770c194f79a68397b465efc73cc7d2436560d69cda25f8e4b2ee61c02913840"
+      },
+      {
+        "bytes": 33026,
+        "path": "data/route_s4_32k/route_s4_results.json",
+        "sha256": "3dcd426540e5c4b1e32756ab98e72f7fe7a60792de19dc349563843e34fa2399"
+      },
+      {
+        "bytes": 1713,
+        "path": "data/s1_1_wire_cache/nearest/config.json",
+        "sha256": "914137f38cf555889d1f4151c84580d3a07d3e13a3e91f50646e2acc15aca277"
+      },
+      {
+        "bytes": 6168,
+        "path": "data/s1_1_wire_cache/nearest/metrics.json",
+        "sha256": "bf49a86c0f1f29426050c2f9a5573e15a9e6cb8a4a173eaba5e53e289404027f"
+      },
+      {
+        "bytes": 1719,
+        "path": "data/s1_1_wire_cache/stochastic/config.json",
+        "sha256": "4c7e7433cec2e6e342186ae47395662464d4f7e69fb7c1ee2dba4fc20be73c78"
+      },
+      {
+        "bytes": 6175,
+        "path": "data/s1_1_wire_cache/stochastic/metrics.json",
+        "sha256": "2e2c28ea64bf6aa1fe2bf22406d5239c3147cc7791610c18cdec9cab808079dd"
+      },
+      {
+        "bytes": 42176,
+        "path": "data/s3b_asymmetry/s3b_cm_20B_dense128.json",
+        "sha256": "45a29052509e6f5704b8b85e140137fa47533a361c9be64109e788a764d951a8"
+      },
+      {
+        "bytes": 49570,
+        "path": "data/s3b_asymmetry/s3b_fw_133m_10x.json",
+        "sha256": "f17bf30a7be7fbcd7a6eb477af42a4418f8408a11cd2c724a656a9901fbb3cf9"
+      },
+      {
+        "bytes": 30094,
+        "path": "data/s3b_asymmetry/s3b_is_conditioning_133m_per_head.json",
+        "sha256": "42a8e10132b587fc210060ceac0f51901638655f08527cb17412d7e00873b5ac"
+      },
+      {
+        "bytes": 25340,
+        "path": "data/s3b_asymmetry/s3b_is_conditioning_133m_summary.json",
+        "sha256": "59178e1a6faf9c80e11a71b992dcaa762c7bd9ce54f5602127ba2138080f03eb"
+      },
+      {
+        "bytes": 1703,
+        "path": "data/v3_audits/cross_depth_climbmix.json",
+        "sha256": "8e4235c1ce9bcd8ec39ed51fcc589c8da2f19f37c7ab7234235d90c8edbdd68b"
+      },
+      {
+        "bytes": 2077,
+        "path": "data/v3_audits/cross_depth_fineweb.json",
+        "sha256": "0dd372ed122d2458fd944988d1864f6c517db4d6c88532dc692e1074bce174c0"
+      },
+      {
+        "bytes": 26800,
+        "path": "data/v3_audits/heldout_climbmix.json",
+        "sha256": "b3be962850a55f80b3ab2f037989837bf1b5811f1f50b40671ac0f33c40c8102"
+      },
+      {
+        "bytes": 11578,
+        "path": "data/v3_audits/heldout_fineweb.json",
+        "sha256": "81b385c5d9356ec257c35c5066da66776eda695fb171fc684be4cc9b376762a9"
+      },
+      {
+        "bytes": 3632,
+        "path": "data/v3_audits/manuscript_to_record_map.json",
+        "sha256": "0bdee80120da543bbc387090bcc584a3f82838e1e16e29adf5363c212ab8833f"
+      },
+      {
+        "bytes": 3607,
+        "path": "data/v3_audits/multiseed_fineweb.json",
+        "sha256": "c488402be7a011dce9ae7e56a0dce0829ff69afeac38c354d0eadefd4d5ee7e8"
+      },
+      {
+        "bytes": 26103,
+        "path": "data/v3_audits/offline_v3_audits.json",
+        "sha256": "7723e6d3426edde91b84cd176c0023d57aca8ab103170b74fa0c4a5bd4f5afba"
+      },
+      {
+        "bytes": 106342,
+        "path": "figures/fig_ablations.png",
+        "sha256": "e7972b8ca0fc1ee2aa3056d824f936b7727029a8ba2c94eed70c70431405eda3"
+      },
+      {
+        "bytes": 119132,
+        "path": "figures/fig_fineweb_ladder.png",
+        "sha256": "4d6b9e35de94bbb97fe904257627b186a72d50a0d4a8d02d00a09d14fb68b0dd"
+      },
+      {
+        "bytes": 110593,
+        "path": "figures/fig_knowledge_editing.png",
+        "sha256": "66851bb0e3a0711353b3c11a39feeabc55ef1efe2e39303eb3e9ee4648ad6023"
+      },
+      {
+        "bytes": 101842,
+        "path": "figures/fig_scaling_hero.png",
+        "sha256": "bf401869e444afd2e71dcd001e809a3c030d09d57be604fa86db01fcf4726680"
+      },
+      {
+        "bytes": 99561,
+        "path": "figures/fig_trade_ratio.png",
+        "sha256": "48593e136ae0e9d75409577a10a48a82f6c69fe017c38fda4b1225c8e6e0b8b7"
+      },
+      {
+        "bytes": 10635,
+        "path": "manifest.json",
+        "sha256": "a0f257e2da6da097f5e192af1217e1ebf8fd2c7d77503984a0ebdca3ded4d1e6"
+      },
+      {
+        "bytes": 27625,
+        "path": "verify_v2_bundle.py",
+        "sha256": "e47942f3c76acaaa68de6fa85f68f31da02d3117487c443a30b7dd7bd4e7a0f1"
+      }
+    ],
+    "name": "ngram_embeddings_28_v1_089739c5fcd4a409.zip",
+    "sha256": "089739c5fcd4a409da1bed523a56bf497a4d01d8e705d879444c3b7952043b8f",
+    "source_url": "https://rstation.ai/api/v1/papers/ngram_embeddings_28/versions/1/supplement",
+    "url": "https://github.com/dualverse-ai/rstation-record/releases/download/snapshot-20261222T211016169830Z/ngram_embeddings_28_v1_089739c5fcd4a409.zip"
+  },
+  "tags": [
+    "n-gram embeddings",
+    "chorus",
+    "scaling",
+    "controls",
+    "interpretability",
+    "memory",
+    "interventions",
+    "episodic-memory"
+  ],
+  "title": "Chorus 2: Token-Owned Context-Routed Weight Matrices in CPU RAM",
+  "version": 1
+}

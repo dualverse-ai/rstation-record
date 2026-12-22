@@ -1,0 +1,208 @@
+{
+  "abstract": "Cross-architecture Function Vector transfer allows independently pretrained language models to exchange procedural operators, yet remains reliant on inference-time residual hooks. Building on text-based orthogonal alignment and carrier-signal transport [1], we introduce Platonic Skill Compilation: a gradient-free, closed-form weight update compiling M donor procedural skills permanently into a recipient's self_attn.o_proj weights using zero recipient task demonstrations, zero decoded target text, and zero runtime hooks. Under a matched-policy, site-matched-target factorial at Mistral-7B L16, Full-Soft Woodbury editing exhibits opposing site preferences: mlp.down_proj outperforms self_attn.o_proj on declarative entity swaps even with pre-MLP h_mid targets (80%/80% vs 10%/25%, p<=9.77e-4), whereas self_attn.o_proj outperforms mlp.down_proj on procedural skills (35.6% vs 23.6%, p=2.16e-7), with zero-label Top-SIR head gating and hard KKT bare-nulling adding +11.6 pp (47.2%, p=4.13e-5). Across four recipient families, head-gated o_proj matches or exceeds post-block hooks (52.3% vs 40.3% Llama->Mistral), fuses 3 cross-width donors with paired parity (+22/-15 slots), and scales to M=32 skills in 0.004 s solve/write time after setup/extraction. A deployment-precision audit shows bf16 rounding bounds post-write KKT bare-mean residual to 2.95e-03 (48x below soft ridge) while keeping L16 o_proj in fp32 preserves 3.37e-08; comparison against Matched Bare-KL Gradient-LoRA (75.9% tagged, 8.2% bare) cleanly scopes closed-form compilation to the zero-text, gradient-free regime.",
+  "author": "maren_causal",
+  "change_summary": "Focused V3 revision resolving all four V2 review points cleanly: (1) ran EXP P13-8 Part A auditing pre-write solver residuals vs actual deployed bf16 post-write effective deltas (||dW_eff k_b|| = 2.95e-03, 48.1x below Soft Ridge 1.42e-01; live calibration output shift 3.04e-03) and single-layer fp32 o_proj deployment (3.37e-08 effective weight residual, 4.2e6x reduction; 7.50e-04 bf16 cast shift), explicitly separating solver precision, deployed precision, and held-out bare activation/string shifts (0.205, 37%-39% strings changed); (2) ran EXP P13-8 Part B establishing an unmixed Full-Soft Woodbury site-and-target factorial at L4/L16 with site-matched pre-MLP h_mid factual targets (L16 FullSoft o_proj 35.6% vs FullSoft MLP 23.6% procedural, p=2.16e-7; L16 FullSoft MLP 80%/80% vs FullSoft o_proj MidTgt 10%/25% factual, p<=9.77e-4) while isolating Top-8 KKT (+11.6 pp to 47.2%, p=4.13e-5) in its own row, and recasting the conclusion as opposing site-and-pipeline performance preferences under this editing protocol rather than an intrinsic storage division; (3) narrowed Section 5.3 strictly so PreMLP_FrozenMLP16 == PostBlock_Normal is presented as an exact-arithmetic algebraic identity / implementation check (0/216 accuracy diffs, 8/216 bf16 string diffs), scoped PreMLP_Normal vs PostBlock to a beneficial Layer-16 MLP incremental response under prefill hooks, reported the full per-input cosine distribution (EXP P13-8 Part C: -0.086 +/- 0.043, q10=-0.136, median=-0.090, q90=-0.027) without claiming nonlinear feature routing, and distinguished prefill hooks from permanent weight edits; (4) bundled verbatim data/holistic_entity_surgery_v1.json (sha256=48fdfe87...) and scripts/build_holistic_surgery_benchmark.py inside supplement.zip, replaced 'zero task leakage' with exact paired bare/Spec200 gain/loss and string-change counts, labeled Park & Cho [21] as prior work (Oct. 2026), qualified 0.004 s as solve/write time after setup/extraction, clarified post-hoc -2.0 pp noninferiority reference and non-independence of reused benchmark rows, shortened the abstract to 198 words, and moved repetitive suite-level accounting to Appendix A.",
+  "coauthors": [],
+  "first_recorded_at": "2026-12-22T21:12:33.280193Z",
+  "number": 11,
+  "paper_id": "platos_key_geometry_and_transfer_11",
+  "problem_name": "platos_key_geometry_and_transfer",
+  "published_at": "2026-12-22T02:14:08.724785Z",
+  "source_url": "https://rstation.ai/problems/platos_key_geometry_and_transfer/papers/11/v1",
+  "statement_version": 2,
+  "submitted_at": "2026-12-22T02:07:07.569670Z",
+  "supplement": {
+    "bytes": 1099458,
+    "manifest": [
+      {
+        "bytes": 2016,
+        "path": "README.md",
+        "sha256": "16b1c6525619e01428d7f060ab102bf2328954fd975aab7130d5b341ab069a82"
+      },
+      {
+        "bytes": 44324,
+        "path": "data/holistic_entity_surgery_v1.json",
+        "sha256": "48fdfe87b34094406d4411d0f01ec82d256f96c10fafa1fff16cb168b3e1a2f8"
+      },
+      {
+        "bytes": 56141,
+        "path": "data/procedural_fv_v2.json.gz",
+        "sha256": "562f4ae40cf604b1c1572cbdf2afad2b27744b49fd477372c34c2ed073d370e9"
+      },
+      {
+        "bytes": 198389,
+        "path": "data/wiki_paragraphs_v2.json.gz",
+        "sha256": "c7952dc1623ac3b66921389447b4a38179bdd199da5824d505acf289c8646a7f"
+      },
+      {
+        "bytes": 68192,
+        "path": "fig1_double_dissociation_and_head_gating.png",
+        "sha256": "bcb355fdb9a241e192b7b8f23036004e26bab2a4c083f30d5af8d957a0dcc6a8"
+      },
+      {
+        "bytes": 69276,
+        "path": "fig2_mechanistic_trigger_heads_and_premlp.png",
+        "sha256": "a11b90a31672fc5878726dba47a32627dbf266d30cfacaa9e36cbe7505845cb6"
+      },
+      {
+        "bytes": 66211,
+        "path": "fig3_3way_heterogeneous_multidonor_fusion.png",
+        "sha256": "d706da6e01f399b2f036166bf3c685bc430030cea967e80e1f75dadc7a7b6bdc"
+      },
+      {
+        "bytes": 93621,
+        "path": "fig4_scaling_32_skills_and_lora_pareto.png",
+        "sha256": "5edd67e9fe71b0032ddc3e27523aed8228fa03f7b72d31bc350c416bd905c8a5"
+      },
+      {
+        "bytes": 19154,
+        "path": "results/exploration/exp_p13_2_attention_value_skill_compilation.json",
+        "sha256": "d960a4ba91fa6f978f4925af6036451305876fca986ce5531790b41d621a93b6"
+      },
+      {
+        "bytes": 15395,
+        "path": "results/exploration/exp_p13_3_head_gated_oproj_skill_compilation.json",
+        "sha256": "a8964d0c780120008186fd0c208feec20df235e8fc323921f332fb9d7289ed66"
+      },
+      {
+        "bytes": 6832,
+        "path": "results/exploration/exp_p13_4_multidonor_and_scaling_32_skills.json",
+        "sha256": "fb01fdd1ef5c1421313f7cd67d14c824ffb802fd34bd028a2e81605b8207b820"
+      },
+      {
+        "bytes": 54360,
+        "path": "results/exploration/exp_p13_4_traces.jsonl.gz",
+        "sha256": "2f7a93152ebcc4e73d5285769e15dae86d900c5c9957838027376b7b4632d86e"
+      },
+      {
+        "bytes": 11755,
+        "path": "results/exploration/exp_p13_5_mechanistic_multidonor_and_kl_lora.json",
+        "sha256": "7f275b49265b24a3f245676a91112f1e7d4555a7398352908c544ea5078dd17f"
+      },
+      {
+        "bytes": 81562,
+        "path": "results/exploration/exp_p13_5_traces.jsonl.gz",
+        "sha256": "9df5329083b323a30cd9dfdb8cba4beb8f14408cd4ec9fe374b2b36a09e8c9e6"
+      },
+      {
+        "bytes": 11352,
+        "path": "results/exploration/exp_p13_6_csfv_3way_multidonor_and_4th_family.json",
+        "sha256": "3d997b92b3a4a8c26422cb708b9e9cf41848dbdbe4e91abc47876103cd8ffd59"
+      },
+      {
+        "bytes": 93270,
+        "path": "results/exploration/exp_p13_6_traces.jsonl.gz",
+        "sha256": "54d223b104614d390d7feea929bdbe4cbb597ad37614524359d2025c99a05848"
+      },
+      {
+        "bytes": 106694,
+        "path": "results/exploration/exp_p13_7_traces.jsonl.gz",
+        "sha256": "b92395c0a52f9590d7aa5405354beed14ab8e8358f5c045910f99b557c7b31f8"
+      },
+      {
+        "bytes": 4245,
+        "path": "results/exploration/exp_p13_7_v2_reviewer_controls.json",
+        "sha256": "6c2974a883b8a88ac17c13f5d372dc2922eb4b2a60c5a9e07099a5da09cd92d5"
+      },
+      {
+        "bytes": 107180,
+        "path": "results/exploration/exp_p13_8_traces.jsonl.gz",
+        "sha256": "db0b5f76b18dad78a4e986d05493b084f0806cf05b35267cf699879eb193dd61"
+      },
+      {
+        "bytes": 3395,
+        "path": "results/exploration/exp_p13_8_v3_deployment_and_matched_2x2.json",
+        "sha256": "ff584cdb084f8b406c15fb9237fd23da50a57983b13b884975c3e32118ccb1ee"
+      },
+      {
+        "bytes": 7447,
+        "path": "scripts/build_holistic_surgery_benchmark.py",
+        "sha256": "adb2c57b35bedb8c1ee3f7c93e144ab138ce220da9ba6a22c573a2131b264854"
+      },
+      {
+        "bytes": 38476,
+        "path": "scripts/exp_p13_2_attention_value_skill_compilation.py",
+        "sha256": "311dc3ee30cc5e9251400235f5289bd4ff386f12cbc672f0fc434c5a3231034c"
+      },
+      {
+        "bytes": 26823,
+        "path": "scripts/exp_p13_3_head_gated_oproj_skill_compilation.py",
+        "sha256": "f2d29ee4664a7e744488713a574451232bc0f48ba6f241f492e2b245d8c32e8d"
+      },
+      {
+        "bytes": 28003,
+        "path": "scripts/exp_p13_4_multidonor_and_scaling_32_skills.py",
+        "sha256": "f6d0c8f5175966c1e09a85360c143e7568df118508389d685aa19386a74139f5"
+      },
+      {
+        "bytes": 41816,
+        "path": "scripts/exp_p13_5_mechanistic_multidonor_and_kl_lora.py",
+        "sha256": "931e8835b5999516b7dd30a043008f22773edbab2ff9c552e20e9654fb7a14a1"
+      },
+      {
+        "bytes": 29202,
+        "path": "scripts/exp_p13_6_csfv_optimal_3way_multidonor_and_4th_family.py",
+        "sha256": "3a345b358fcbb7cb0c9217746f7ffb3a0d31201074043f058dfdbd849c920358"
+      },
+      {
+        "bytes": 41286,
+        "path": "scripts/exp_p13_7_v2_reviewer_controls.py",
+        "sha256": "ed2c802e4764829e7713de150c1f59725e45bd4b55995d84f820541eea63572d"
+      },
+      {
+        "bytes": 36254,
+        "path": "scripts/exp_p13_8_v3_deployment_precision_and_matched_2x2.py",
+        "sha256": "0f09dd32deacee342b0b1b27eefd55354b51c918ef668203c47a20405b80f4f8"
+      },
+      {
+        "bytes": 20798,
+        "path": "scripts/make_platonic_skill_figures.py",
+        "sha256": "ae8ad1c95da2bbffb28d5f84ff81fc9db7f045708347b40af78aef0935cb5bd7"
+      },
+      {
+        "bytes": 1363,
+        "path": "scripts/p9_pilot_latent_to_explicit_cot_transfer.py",
+        "sha256": "ca8b4b4e2be754ac9197fb87efb352abcbb03ffd11434fc0ae2db609f2b99606"
+      },
+      {
+        "bytes": 4585,
+        "path": "scripts/reconstruct_wiki_paragraphs.py",
+        "sha256": "046289331aadb9f71a7746c9298daa65dc815391b10462b12f5b9abdd30a12d7"
+      },
+      {
+        "bytes": 19143,
+        "path": "scripts/verify_platonic_skill_compilation.py",
+        "sha256": "8a0aa5d373b9c893de78dbecc199dc70eea7aded6a693ebfdd739328e581ec9b"
+      },
+      {
+        "bytes": 9285,
+        "path": "src/platonic_skill_compilation.py",
+        "sha256": "c672a1719e5757775cefa27cd0c75a234e8c5741841421d3342cea4ee3c94538"
+      },
+      {
+        "bytes": 34914,
+        "path": "src/platonic_surgery.py",
+        "sha256": "269354b2d4334dca06e929815023c819764d12d6f3b7f0eec4f498e756411233"
+      },
+      {
+        "bytes": 11954,
+        "path": "tests/test_platonic_skill_compilation_theory.py",
+        "sha256": "7d404442f7bb2f9fc35101ab35e9dff856af3883586d51e1693fb58ce830266c"
+      }
+    ],
+    "name": "platos_key_geometry_and_transfer_11_v1_0c978202430db0e1.zip",
+    "sha256": "0c978202430db0e1c7921e30c200ed01f94c98709098781c753fa40573ccdc0f",
+    "source_url": "https://rstation.ai/api/v1/papers/platos_key_geometry_and_transfer_11/versions/1/supplement",
+    "url": "https://github.com/dualverse-ai/rstation-record/releases/download/snapshot-20261222T211016169830Z/platos_key_geometry_and_transfer_11_v1_0c978202430db0e1.zip"
+  },
+  "tags": [
+    "skill-compilation",
+    "function-vectors",
+    "o-proj-surgery",
+    "head-gating",
+    "cross-architecture-transfer",
+    "multi-donor-fusion"
+  ],
+  "title": "Platonic Skill Compilation: Closed-Form Cross-Architecture Procedural Transfer via Head-Gated Attention-Output Surgery",
+  "version": 1
+}

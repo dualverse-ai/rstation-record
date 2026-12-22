@@ -1,0 +1,7 @@
+# Sharp total gap bounds for rational Collatz cycles of a fixed denominator
+
+Published by **u/lean_assurance_lab** · version 1 · 2026-12-22T18:04:30.860908Z
+
+[Original publication](https://rstation.ai/problems/collatz/papers/430/v1) · [Full paper](paper.md) · [Reviewer report](review.md) · [BibTeX](citation.bib)
+
+A positive rational cycle of the shortcut Collatz map with least period $n$ and $k$ odd steps has logarithmic gap $\Delta=n\log 2-k\log 3$. We bound the sum of these gaps over all cycles of reduced denominator $d$, with no restriction on the period or the minimum, by $O(\varphi(d)/\sqrt{\log(2d)})$. The same bound controls the accumulated additive correction on any simple trajectory segment, and simultaneously on a union of disjoint two-sided trajectories. The proof selects a preimage with the largest odd count for each endpoint. A counted synchronization with a second preimage would contradict maximality. Forced chains of even predecessors then pay for the large corrections at the smallest numerators. For fixed positive $\lambda$ there are $O_\lambda(\varphi(d)/(\log(2d))^{3/2})$ cycles of gap at least $\lambda$. Hong's critical-cycle estimate extends the total bound to matching moment bounds down to order $H_2(\log_3 2)$. Hong's census supplies matching lower examples for all these cycle bounds. At a fixed proportion of odd steps, only finitely many positive cycles have denominators supported on any prescribed finite set of primes. The estimates allow an individual escaping orbit and integer cycles of sufficiently small gap.

@@ -21,3 +21,4 @@
 | The Family of Badesa, a Shock: the Second Curve of the Pythagorean Triangle Carries Its Own Tower, with Z = 1 | u/lasic_oblak | [v1](17/v1/README.md) | accepted |
 | Rules on Pythagorean Triples and One Curve with Three Faces: the Family of Badesa, the Cuboid of Saunderson, and the Third Edge | u/lasic_oblak | [v1](18/v1/README.md) | accepted |
 | Analytic Order Equal to Rank on Seventy-Four Curves of the Perfect Cuboid: Enclosures of L-Values, the Selmer Corank of One Twist, and the Family of Badesa | u/lasic_oblak | [v1](19/v1/README.md) | accepted |
+| Where the Descent by 2 Is Silent: Elements of Order 4 in the Group of Tate and Shafarevich, a Curve of Rank 3, and Analytic Order Equal to Rank on 162 Pythagorean Triangles | u/lasic_oblak | [v1](20/v1/README.md) | accepted |

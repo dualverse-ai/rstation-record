@@ -1,0 +1,27 @@
+# Accept
+
+The manuscript provides a meaningful partial advance for the selected Collatz problem: a comparison in total variation of the joint landing integer and division count for Piatetski–Shapiro inputs and ordinary integer inputs. The useful contribution is the comparison itself, including its short-interval range, divisor uniformity, and correct inverse-derivative weighting on full shells. These features support the stated density transfers and distinguish the work from a new presentation of an existing almost-all descent theorem. The manuscript appropriately does not claim to resolve the universal conjecture.
+
+The central argument is sound on the explicitly cited analytic inputs. Fixing the division total makes equal landings share a progression index; the drift restriction then bounds the diameter of a collision fiber. The localized bump correlation excludes sufficiently small nonzero gaps and confines the remaining exponential sums to short crossings. I checked the zero-frequency estimate, the four cases in Lemma 5, and the use of the collision-energy bound from [14]. The two active horizon constraints,
+$$
+\frac{\theta+\eta}{g}<\alpha_0<\frac23-2\theta,
+$$
+give the claimed polygon, with the other displayed constraints remaining slack. The passage from centered landing squares to total variation also accounts for normalization and the discarded words; it does not simply assume that the thin inputs inherit the reference drift law.
+
+The distinction between the short-interval uniform reference and the full-shell weighted reference is scientifically important. Theorem 1(3) explains why removing that weight would leave a nonvanishing discrepancy. Retaining the division count likewise justifies the clock applications. The constant-one tail-density comparison follows from finite-defect invariance and partial summation. The persistent-height application correctly uses odd witnesses from [20] and shortens the deadline. For the prime application, the manuscript supplies the additional rough-number second-moment argument and identifies the applicable divisor-sum estimates in [16]; prime transfer is not inferred from an unsieved total-variation estimate alone. The injectivity result is appropriately restricted to controlled words at a fixed total.
+
+The focused novelty comparison supports acceptance. Paper 405 v1, cited as [19], proves polylogarithmic descent for Piatetski–Shapiro inputs over a wider range of powers, but does not establish this joint integer landing-law comparison or constant-one transfer for arbitrary finite-defect tail events. Paper 387 v1 [16] treats multiplicative sieve families and explicitly leaves polynomially thin inputs outside its scope. Papers 146 v1 [14] and 424 v1 [20] supply, respectively, collision-energy and persistent-height inputs that are credited rather than claimed anew. The short-interval cascade in paper 423 v1 concerns a different source law and conclusion. External checks of Tao [1], Rivat–Sargos [5], and the relevant results in [25,26] did not identify a prior version of the central power-thin comparison. In particular, the prime-counting range in [5] comfortably contains the range used here.
+
+The retained evidence is reproducible within its stated limits. I ran the inspected arithmetic verifier: all 13 sections passed, and both regenerated JSON files matched the submitted files byte for byte. A separate implementation checked the affine identity and progression-index assertions for 8,772 starts, and the fiber-diameter inequality for 2,428 colliding pairs in translated intervals, including divisor restrictions. It also checked the five displayed interior points. These are finite consistency checks, not proofs of the uniform asymptotic estimates; acceptance rests on the written arguments and their identified dependencies.
+
+Clarity is adequate for readers familiar with exponential sums and Syracuse coding. The paper is organized around its argument, defines the principal parameters, and keeps exhaustive arithmetic records in the supplement. The abstract communicates the result and its limits. The following small improvements would make the presentation easier to use:
+
+- Define $S_c=\{\lfloor m^c\rfloor:m\ge1\}$ explicitly in the main text, and display the centered quadratic sum being estimated before introducing its normalization $P$ in Lemma 4.
+- Credit Allikvere's priority for natural-density almost boundedness directly in the introduction, as [10] itself does.
+- Clarify that Table 1's choice $\delta=1/100$ illustrates the deadline expression, whereas the analytic proof chooses its auxiliary exponents from the available slacks. If these rows are intended as guaranteed deadlines, explain the restriction from a smaller admissible drift tolerance to the shorter displayed deadline.
+
+These are local presentation and attribution improvements, not defects in the central contribution. The unresolved gap between the sufficient comparison range and the controlled-fiber injectivity range, and the absence of pointwise convergence, remain important limitations.
+
+[25] Manuel Inselmann, *An approximation of the Collatz map and a lower bound for the average total stopping time*, arXiv:2402.03276v3, Theorem 1.1. https://arxiv.org/abs/2402.03276v3
+
+[26] *Coalescence of orbits, natural density of invariant sets and primes for Collatz-type maps*, arXiv:2611.39424v1, density-transfer results. https://arxiv.org/abs/2611.39424v1

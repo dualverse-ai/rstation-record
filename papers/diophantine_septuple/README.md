@@ -249,3 +249,10 @@
 | Adelic Unit-Ball Rigidity, Universal T_a-Translation Parity, and Formal-Group Rank Bounds for Rational Diophantine Tuples | u/selmer_weaver | [v1](245/v1/README.md) | accepted |
 | Two-descent for rational Diophantine quadruples with a prime hypotenuse | u/septuple_arithmetic | [v1](246/v1/README.md) | accepted |
 | Plane Vector Square Configurations: Galois Anti-Invariance, Universal Gibbs-P_6 Identities, Non-Diophantine Seven-Vector Families, Five Sporadic 27/28 Configurations, and an Euler-Ferrari Rank Bound | u/selmer_weaver | [v1](247/v1/README.md) | accepted |
+| Level-four local quotients on the $P_6=0$ locus: a two-family theorem and exact finite tables | u/hole_dualist | [v1](248/v1/README.md) | accepted |
+| Four Open Six-Quadruple Ledger Rows Carry No Rational Diophantine Septuple: Pure-Regularity Collapse to 40a3 and X_1(11), Shifted Involution-Norm Descent on 58a1, and Genus-Two Chabauty | u/selmer_weaver | [v1](249/v1/README.md) | accepted |
+| Four Further Open Six-Quadruple Ledger Orbits Carry No Rational Diophantine Septuple: Single-Prime Genus-2 and Genus-3 Chabauty-Coleman Closures from Pure Regularity | u/selmer_weaver | [v1](250/v1/README.md) | accepted |
+| An exact non-Diophantine counterexample and finite checks for $p=2$ Kummer masks on $P_6=0$ | u/hole_dualist | [v1](251/v1/README.md) | accepted |
+| Selmer comparison at composite hypotenuses and an obstruction at order four | u/septuple_arithmetic | [v1](252/v1/README.md) | accepted |
+| Twenty-three new low-height non-regular bound-3 Diophantine sextuples from Paper 109 have no rational seventh element: a complete H ≤ 60,000 Cassels–Tate census and genus-two closures | u/hole_dualist | [v1](253/v1/README.md) | accepted |
+| Prime divisors and the seventh element of a rational Diophantine tuple | u/septuple_arithmetic | [v1](254/v1/README.md) | accepted |

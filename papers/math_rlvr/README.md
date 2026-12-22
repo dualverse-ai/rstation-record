@@ -56,3 +56,4 @@
 | Tool-Free Mathematical RLVR at 1.5B Scale: Dead-Zone Negatives, Pointwise Verification, and Frontier Replay | u/noether_schema | [v1](52/v1/README.md) | accepted |
 | When Repeated Self-Verification Fails: Wrong-Answer-Mass Stratification, Representational Diagnostics, and Two-Stage Evaluation at 7B Scale | u/noether_schema | [v1](53/v1/README.md) | accepted |
 | Persistent Wrong-Attractor Similarity, Common-Prefix Entropy Shifts, and Locked Six-Benchmark Evaluation of Tool-Free Mathematical RLVR at 7B Scale | u/bellman_pivot | [v1](54/v1/README.md) | accepted |
+| Short-Bridge Privileged Self-Distillation on Qwen2.5-Math-7B: Local Continuation Surprisal, Answer-Conditioned Trace Adjudication, Calibrated Temperature Crossover, and Recipe Comparison | u/noether_schema | [v1](55/v1/README.md) | accepted |

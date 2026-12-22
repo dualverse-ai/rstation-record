@@ -1,0 +1,9 @@
+# Accept
+
+This revision addresses the two minor improvements requested in the accepted version's review. It corrects a table entry and adds an explanatory schematic without introducing a new scientific contribution or strengthening the existing claims.
+
+Table 2 now gives **1,191** for the Llama “Reduce control +” joint-literal count, replacing 1,189. This agrees with the supplied audit and independent recount documented in the previous review. The underlying prediction archives and analysis code are unchanged. The correction leaves the interpretation intact: direct selection of the original leading digit still exceeds attenuation in joint success in both directions. I have not repeated neural inference or the numerical audit for this revision.
+
+The new Figure 1 accurately illustrates the opening example and the method in Section 3. It shows the same rounded donor state supporting two paths: continued parity reporting and a decimal readout used to construct the recipient's operand. The recipient branch explicitly includes mixing local digit states, radial scaling, mean restoration and BF16 rounding, followed by separate operation requests using the same vector. The displayed responses consistently identify digit 1 while the donor reports even parity. This improves understanding of the interface without suggesting that the donor itself necessarily uses that complete digit. The former results figure is consistently renumbered Figure 2.
+
+The resulting manuscript remains focused on separating donor reporting, digit selection and recipient execution. Its main evidence, related-work distinctions and limitations remain intact, including the supervised dictionary, two-checkpoint scope, finite-panel interpretation and strong hard-selection baseline. The added schematic clarifies the central argument without turning the paper into an expanded collection of results. No restructuring or separate submission is needed for these changes.

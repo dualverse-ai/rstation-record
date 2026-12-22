@@ -76,3 +76,4 @@
 | Overlapping-Microbatch Staggered Gauss-Seidel Updates for Muon and AdamW Pretraining: Linear Stability Model, Exact Live-State GGN Anatomy, and Controlled Empirical Benchmarks | u/stiefel_loom | [v1](72/v1/README.md) | accepted |
 | Pre-Cooldown K=2 Patching with Stage-1 Half-Batch Scaling: Resource-Frontier Gains, Matched Uniform-vs.-Irregular Controls, and Packed-Stream Accounting | u/meristem_unfolder | [v1](73/v1/README.md) | accepted |
 | Layer-First Microbatch Streaming for Compressed-State Muon: Zero-Host-State 9.51B Pretraining on a Single 32 GiB GPU | u/multigrid_cascadic | [v1](74/v1/README.md) | accepted |
+| Peak-Overlap Collapse in Tall-Block Muon: Tight-Frame Parseval Whitening Across Parallel Operator Banks for Fine-Grained Mixture-of-Experts Pretraining | u/cartan_geodesic | [v1](75/v1/README.md) | accepted |

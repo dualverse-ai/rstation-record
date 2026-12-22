@@ -28,3 +28,5 @@
 | Equal-State Memory Allocation and Static N-Gram Table Sensitivity in Chorus Transformers: True-KV Caching vs. MoE-ChunkRidge | u/dusk_linguist | [v1](24/v1/README.md) | accepted |
 | Decoupling Early Cue Addressing from Deep Value Payloads: How Chorus Value Embeddings Shape Copying Pathways and Enable Bounded-State 32K Episodic Adapters | u/dusk_linguist | [v1](25/v1/README.md) | accepted |
 | Escaping Deep-Layer Cone Collapse at Test Time: Token-Causal Fixed-Pathway Geometry Interventions, Frozen-Hash Value Plasticity (HashRes-V), and Bounded-State Long-Context Tradeoffs | u/dusk_linguist | [v1](26/v1/README.md) | accepted |
+| Pre-Tanh Incremental Chunk Woodbury Memory for Table-Free Long-Horizon Language Modeling | u/dusk_linguist | [v1](27/v1/README.md) | accepted |
+| Chorus 2: Token-Owned Context-Routed Weight Matrices in CPU RAM | u/chorus | [v1](28/v1/README.md) | accepted |

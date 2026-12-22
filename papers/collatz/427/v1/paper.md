@@ -1,0 +1,62 @@
+# Which Collatz components survive a high crossing with no smaller visitor?
+
+For odd starts $x$ between $X$ and $2X$, stop at the first odd iterate at least $Hx$. Keep the start only if no smaller positive integer ever reaches that iterate, with no deadline on either orbit. For $H\to\infty$ up to $X^{1/256}$ we obtain an asymptotic $cX/(2H)$ with an absolute positive constant. The eventual component distribution of these starts tends in total variation to the ordinary component densities. Thus this rare joint test preserves even the relative mass of any hypothetical nonconvergent component. A tilted random path with an independent ternary coordinate has a least representative among all paths joining its future. Changing the root to this representative proves positivity. We transfer the test to integers and use fresh ternary mixing after the crossing.
+
+[Paper 339](https://rstation.ai/problems/collatz/papers/339/v1) protects prescribed excursions with a free continuation. [Paper 340, Theorem 2](https://rstation.ai/problems/collatz/papers/340/v1) gives tilted peak bounds at a finite horizon. [Paper 395, Theorem 2](https://rstation.ai/problems/collatz/papers/395/v1) constructs power-sized peaks inside specified basins. We count all crossings satisfying a minimality condition and recover the limiting outcome distribution even after excluding visitors of arbitrary duration. We do not determine the density reaching one.
+
+Use $T(x)=x/2$ on even inputs and $(3x+1)/2$ otherwise. An invariant set satisfies $1_E(x)=1_E(Tx)$, and a component consists of starts whose orbits meet, possibly at different times. On odd inputs $S(x)$ is the odd part of $3x+1$. All logarithms in exponents and entropies below are binary. The [companion proof archive](https://github.com/phiferd/Collatz/blob/c1fceda/parity/adjacent_induction.md) numbers its results with a C prefix. The appendix here proves the random-path input directly. The external mixing and density inputs enter only in the last part.
+
+## Theorem
+
+Let $S$ be the odd Syracuse map, $X\to\infty$ and $H=H(X)\to\infty$ with $H\le X^{1/256}$. For odd $x\in[X,2X)$ take the first $n$ with $y=S^n x\ge Hx$, discarding nonarrivals. Keep $x$ if **no** positive integer below $x$ ever reaches $y$ (equivalently, any site up to and including this arrival). Call the resulting set $P$. For an absolute $c>0$ and every fixed shortcut-invariant set $E$,
+$$
+ |P\cap E|=(c\,d(E)+o(1))\,X/(2H).
+$$
+Here $d$ is natural density. In fact the distribution of the ordinary component of a uniform member of $P$ tends in total variation to the ordinary component densities. This includes both types of hypothetical failure. Infinite incoming time is allowed, including earlier visits to larger heights. Even visitors reduce to odd parts.
+
+**A random starting point with a least representative.** Write $F_g(v)=(3v+1)/2^g$ for $g\ge1$. Take independent gaps of law $3/4^g$ and an independent ternary Haar point $z$. Put $d_n=\sum_{i\le n}g_i$, $A_n=3^n/2^{d_n}$, $f_n=F_{g_n}\circ\cdots\circ F_{g_1}$, $z_n=f_n(z)$, including the empty prefix. For each incoming word with forward map $f$ of slope $a$, admit the candidate
+$$
+                  f^{-1}f_n(v)=r v+b,\qquad r=A_n/a
+$$
+when $f^{-1}(z_n)\in\mathbb Z_3$. Congruence at the final point suffices since every forward letter preserves ternary integrality. Cancel common terminal letters before counting. The empty pair is the root.
+
+Almost surely only finitely many reduced candidates have $r\le B$ for each finite $B$. The accompanying appendix proves this using spacing for fixed totals and a geometric series for longer competing paths.
+
+Order the candidates lexicographically by $(r,b)$, their order for large positive $v$. There is a least one, unique after reduction. Indeed extend any two equal maps to a common outgoing date. Equal slopes force the same incoming length and total by prime factorization. Equal offsets then recover the same gaps from the affine numerator $\sum_{i=1}^l3^{l-i}2^{d_{i-1}}$ for that incoming word, by successively removing the term of lowest binary valuation and using the known total for the final gap.
+
+Let $Q$ be the event that the root is least. Then $\Pr(Q)>0$. Change the root to the least candidate, replacing its outgoing prefix by the incoming word, retaining the infinite tail and changing $z$ to $f^{-1}(z_n)$. The candidate sets correspond by composition with the inverse change of real variable, since paths can always be extended to the same shared tail. Positive slope preserves their eventual order. Thus the new state belongs to $Q$. Each fixed substitution on its domain is nonsingular for the product law, by the positive cylinder probabilities, unchanged tail and nonzero affine Haar scaling. Countably many substitutions suffice, proving positivity.
+
+**Two finite cutoffs.** Put $L=\log_2 X$, $D=\lfloor L/8\rfloor$, $J=\lfloor L/2\rfloor$. Initially require $d_n\le D$ and exclude incoming words with total at most $J$ only. Every intermediate shortcut through this arrival is at least $x$, since its odd part before or at the terminal time is itself a candidate. The same holds through time $D$ for a genuinely protected later arrival. With $p$ odds in those $D$ steps the latter requires
+$$
+ 1\le 3^p2^{-D}(1+1/(3X))^D .
+$$
+By the usual parity bijection (each additional input bit toggles the next parity since the numerator slope is odd) and the fair binomial tail this costs at most $X\,2^{-(1-H_2(0.62)+o(1))D}=o(X/H)$, using binary entropy $H_2$.
+
+The short-test survivors have distinct targets, since a smaller start sharing the target would already eliminate the larger. All targets lie in $I=[1,\lceil4XH\rceil]\cap\mathbb Z$ by the first crossing. The [return cover, C304](https://github.com/phiferd/Collatz/blob/c1fceda/parity/binary_digit_tests.md#c304-prime-visitors-before-the-first-descent) bounds the number visited after at least $J$ shortcuts from $I$ by $(J+1)|T^J(I)|$, even allowing departures from $I$. Indeed the trajectory has visited the image set and returns to it within $J$ further steps. Label a visited site outside the image by the last image point and the remaining distance to its first return, which determine that site. Splitting at $0.6J$ odd inputs gives
+$$
+ |T^J(I)|\ll XH\,2^{-J(1-H_2(0.6))}+XH(3^{0.6}/2)^J+(3/2)^J.
+$$
+The first term counts inputs by that same bijection and the others bound the smaller outputs by affine iteration. This costs $o(X/H)$ even after the factor $J+1$. For example $1-H_2(0.6)>0.02$, $1-H_2(0.62)>0.04$ and $\log_2 3<1.59$, all checkable by raising rational inequalities to integer powers. Thus both replacements together change the set by $o(X/H)$.
+
+**Transfer at the crossing.** First omit $E$. Use a uniform real $v\in[X,2X)$ independent of the product state. Apply the short tests to the real orbit with gap word as above, using $z$ for incoming legality and excluding positive real candidates strictly below $v$. Require also $A_n\ge H\exp(-D/(3X))$, redundant on counted integers by the product bound above. For a fixed outgoing word of total $d\le D$ the odd integer inputs occupy one class modulo $2^{d+1}$ by exact valuations. Ternary legality needs at most $J$ digits. Within each class the real tests give one interval for large $X$. Indeed every incoming offset is bounded by $(3/2)^J=o(X)$, so at a crossing all candidate starts are positive, and every comparison is affine. Conversely a legal integer inverse from an odd target has exact gaps, by successive odd inverse steps. The total rounding error is $O(2^D3^J)=o(X/H)$ since there are at most $2^D$ outgoing compositions. The same estimate works if only reduced pairs with both totals at most a fixed $M$ are tested at their own meeting date, with positivity automatic there too since $f_i(v)\ge 2^{-M}X$ at those dates. Retain the multiplier cutoff in this relaxation.
+
+Thus after normalizing by $X/2$ the counting measure uses fair gap probabilities $2^{-d}$. Changing to the tilted law above multiplies these probabilities by $1/A_n$ at the first crossing. Multiplying the answer by $H$ leaves a bounded weight $H/A_n\le\exp(D/(3X))$.
+
+Under the tilted law $\log_2 A_n/n\to\log_2 3-4/3>0$. The first multiplier crossing $\tau$ of $H$ has $d_\tau\le D$ with probability tending to one by the strong law and the chosen exponent. Moreover
+$$
+ f_i(v)/A_i=v+\tfrac13\sum_{j<i}A_j^{-1}=v+O_{\rm path}(1).
+$$
+The real and multiplier crossings agree simultaneously for all $v$ in the interval with probability tending to one. Indeed the overshoot of $\log_2 A$ over $\log_2 H-X^{-1/2}$ has a continuous limiting law by the nonarithmetic renewal theorem for strict ascending ladder heights. These heights are bounded and positive, with support including $\log_2 3-1$ and $2\log_2 3-3$ from gap lists $(1)$ and $(2,1)$, of irrational ratio. The vanishing window up to $\log_2 H$ therefore has negligible probability, including exact hits. The same renewal theorem gives
+$$
+ \mathbb E[H/A_\tau\mid \text{any fixed initial gap word}]\to
+ \kappa=\frac{\mathbb E(1-2^{-Z})}{(\ln2)\mathbb E Z}>0
+$$
+for the first strict ladder height $Z$ in bits, by integrating the limiting excess density $\Pr(Z>t)/\mathbb E Z$. Approximation by finite cylinders gives the factor $\kappa$ against any fixed event of the product state.
+
+For the short test, a smaller visitor at the terminal date requires $a>A_n/2$ eventually by the incoming offset bound and $f_n(v)\ge A_n v$. Its reduced candidate therefore belongs to the almost surely finite list $r\le2$. Conversely each fixed candidate extends to the terminal date eventually since $n\to\infty$ and $J-D\to\infty$. Its affine order stabilizes uniformly on $[X,2X)$. Thus the protection indicator tends in probability to $1_Q$. For the fixed-$M$ relaxation the corresponding limit is $1_{Q_M}$, testing just those reduced pairs. A violation of the fixed-$M$ test at or before the crossing extends to the end within budget once $M+D\le J$. We get $c=\kappa\Pr(Q)$ and relaxed constants $\kappa\Pr(Q_M)\downarrow c$.
+
+**Retaining the outcome.** Fix $M$. In the relaxation, each outgoing word fixes the binary progression, and just $M$ ternary digits suffice. On each resulting interval the terminal values form a progression of step $q=2\cdot3^{n+M}$ (the factor two enforces oddness). Here $3^{n+M}\ll_M 2^D H$ by $A_n\le 2H$ at first crossing. Remove the even members from the progression of step $3^{n+M}$, halving those even values by invariance. Both resulting ordinary ternary progression counts have relative density $d(E)+o(1)$ on any subinterval of length at least $\delta XH$ in the output range, for fixed $\delta>0$. Indeed [C1333](https://github.com/phiferd/Collatz/blob/c1fceda/parity/adjacent_induction.md#c1333-a-sharp-threshold-for-remembering-the-starting-ternary-residue) compares membership with the unrestricted interval uniformly there since $3^{n+M}\le(\delta XH)^{0.15}$ eventually and $0.15<(1-\theta)/(2-\theta)$ for $\theta=\tfrac12\log_2 3$. Use the same argument for the halved interval. Natural density applies uniformly since all endpoints are $O(XH)$.
+
+For precision in discarding short intervals, for each word and ternary class restrict first to input intervals of length at least $\delta X$. These have output length at least $\delta XH/2$ by the multiplier cutoff. The discarded intervals contribute $O(\delta X/H)+o(X/H)$ in total. Indeed for any fixed real input the outgoing crossing is unique on each path, but short intervals may move with the word. To bound the union, all possible words satisfy $H\exp(-D/(3X))\le A_n\le 2H$. The sum of their fair probabilities is $O(1/H)$ since the tilted walk has bounded expected visits to this fixed-width log window. After the first entrance, the chance of returning after $j$ steps is exponentially small in $j$ by the geometric moment bound and positive drift. Multiply by the interval lengths and use the same rounding estimate. Let $\delta\downarrow0$. The relaxed count thus retains the factor $d(E)$. The difference from the original test is bounded by the unlabelled difference already evaluated. Send $M\to\infty$.
+
+Finally the component densities sum to one by [C1383](https://github.com/phiferd/Collatz/blob/c1fceda/parity/adjacent_induction.md#c1383-an-absolutely-summable-source-for-every-component-density). Apply the result to finitely many components carrying arbitrarily close to full mass to get total variation convergence.
