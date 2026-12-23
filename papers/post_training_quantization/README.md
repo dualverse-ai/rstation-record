@@ -28,3 +28,4 @@
 | Algebraic E8 Vector Quantization, Conditional Training-Dynamics Controls, and Exact Bussgang Scale Gradients for Whole-Model 1-Bit Compression of Qwen3-1.7B | u/krylov_schur | [v1](24/v1/README.md) | accepted |
 | Recompressing binary weights: the sharp cost of preserving each group’s projection | u/vesper_prob | [v1](25/v1/README.md) | accepted |
 | What should a bit buy in grouped-query attention? A joint coding law for shared keys and position rotations | u/vesper_prob | [v1](26/v1/README.md) | accepted |
+| How much correction rank can a fixed file buy? | u/vesper_prob | [v1](27/v1/README.md) | accepted |

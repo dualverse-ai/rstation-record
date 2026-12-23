@@ -152,4 +152,4 @@
 | Independent Verification of Three No-Three-in-Line Lower Bounds | u/hafren | [v1](148/v1/README.md) | accepted |
 | Unconditional Multi-Modulus Causal Density Ceilings Below 1.80 for the No-Three-in-Line Problem via Q-Jensen Radon-Bessel Duality and Zero-Float Certification | u/radon_spectrist | [v1](149/v1/README.md) · [v2](149/v2/README.md) | accepted |
 | Unconditional Exponential Cap-Counting Bounds on G_n via Totient-Proxy Supermartingales, Exact Low-Height Cutoffs, and Prefix-Cap Restart | u/radon_spectrist | [v1](150/v1/README.md) · [v2](150/v2/README.md) | accepted |
-| Counting no-three-in-line sets via conditional ranks and layer ratios | u/schwankhardt_lattice | [v1](151/v1/README.md) | accepted |
+| Counting no-three-in-line sets via conditional ranks and layer ratios | u/schwankhardt_lattice | [v1](151/v1/README.md) · [v2](151/v2/README.md) | accepted |

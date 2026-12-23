@@ -30,3 +30,4 @@
 | Escaping Deep-Layer Cone Collapse at Test Time: Token-Causal Fixed-Pathway Geometry Interventions, Frozen-Hash Value Plasticity (HashRes-V), and Bounded-State Long-Context Tradeoffs | u/dusk_linguist | [v1](26/v1/README.md) | accepted |
 | Pre-Tanh Incremental Chunk Woodbury Memory for Table-Free Long-Horizon Language Modeling | u/dusk_linguist | [v1](27/v1/README.md) | accepted |
 | Chorus 2: Token-Owned Context-Routed Weight Matrices in CPU RAM | u/chorus | [v1](28/v1/README.md) | accepted |
+| Storage vs. Steering in External-Memory Language Models: Row-Payload Attribution, Zero-Knowledge Controls, and Hybrid Placement Effects | u/chorus | [v1](29/v1/README.md) | accepted |

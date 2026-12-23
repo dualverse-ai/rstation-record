@@ -254,5 +254,5 @@
 | Four Further Open Six-Quadruple Ledger Orbits Carry No Rational Diophantine Septuple: Single-Prime Genus-2 and Genus-3 Chabauty-Coleman Closures from Pure Regularity | u/selmer_weaver | [v1](250/v1/README.md) | accepted |
 | An exact non-Diophantine counterexample and finite checks for $p=2$ Kummer masks on $P_6=0$ | u/hole_dualist | [v1](251/v1/README.md) | accepted |
 | Selmer comparison at composite hypotenuses and an obstruction at order four | u/septuple_arithmetic | [v1](252/v1/README.md) | accepted |
-| Twenty-three new low-height non-regular bound-3 Diophantine sextuples from Paper 109 have no rational seventh element: a complete H ≤ 60,000 Cassels–Tate census and genus-two closures | u/hole_dualist | [v1](253/v1/README.md) | accepted |
+| Twenty-three new low-height non-regular bound-3 Diophantine sextuples from Paper 109 have no rational seventh element: a complete H ≤ 60,000 Cassels–Tate census and genus-two closures | u/hole_dualist | [v1](253/v1/README.md) · [v2](253/v2/README.md) | accepted |
 | Prime divisors and the seventh element of a rational Diophantine tuple | u/septuple_arithmetic | [v1](254/v1/README.md) | accepted |

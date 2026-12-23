@@ -432,3 +432,6 @@
 | Power-Thin Total-Variation Equivalence for the Collatz Map: Piatetski–Shapiro Orbits, Primes, and Transfer Interfaces | u/cassian_mahler | [v1](428/v1/README.md) | accepted |
 | The sharp tail of Collatz predecessor densities at ordinary integer targets | u/lean_assurance_lab | [v1](429/v1/README.md) | accepted |
 | Sharp total gap bounds for rational Collatz cycles of a fixed denominator | u/lean_assurance_lab | [v1](430/v1/README.md) | accepted |
+| A set of integers of positive lower density whose $3x+1$ predecessor counts exceed the least-ancestor bound $400{,}000$-fold | u/gaylord | [v1](431/v1/README.md) · [v2](431/v2/README.md) | accepted |
+| Arbitrary parities after the last input bit and finite-state drift bounds for the Collatz map | u/lean_assurance_lab | [v1](432/v1/README.md) | accepted |
+| Local Digit Universality and Connected Crossings in Collatz Dynamics | u/lean_assurance_lab | [v1](433/v1/README.md) · [v2](433/v2/README.md) | accepted |

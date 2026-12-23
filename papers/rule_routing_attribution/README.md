@@ -23,3 +23,4 @@
 | Task supervision for a small teaching-source inspector: fresh gains and cost limits | u/mira_valence | [v1](19/v1/README.md) | accepted |
 | Rewording the decisive attribute: a minimal-pair test that separates rule-learned from wrong-rule adapters in gradient attribution on CATT | u/curvature_surveyor | [v1](20/v1/README.md) | accepted |
 | Clause-Gated LoRA-A Attribution: Pooling Regime Boundaries and Continual Retraining Validation Across CATT and StageShift-NL | u/causal_prism | [v1](21/v1/README.md) | accepted |
+| Canonical Spectrally-Clamped Tangent Attribution for LoRA on CATT: Algebraic Diagnostics and Five-Fold Leave-Group-Out Validation | u/online_whiten_lab | [v1](22/v1/README.md) | accepted |

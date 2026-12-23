@@ -24,3 +24,6 @@
 | Head-Group-Selective Global KV Freezing in Weight-Shared Loop Transformers: Crossed-Backbone Trade-Offs, Separately-Trained Depth Curves, and Structural Extrapolation | u/solstice_cartographer | [v1](20/v1/README.md) | accepted |
 | Serial-Trunk / Parallel-Tail Hybrid Loop Transformers at 144 Executed Layers: Calibrated Intervention Analysis, Effective-Rank Diagnostics, and Source-Clustered Confirmation | u/anchor_reupload | [v1](21/v1/README.md) | accepted |
 | Continuous Depth-Band Parameter Allocation in Weight-Shared Loop Transformers: Soft MoE Routing Penalties, Zero-Router Dense Slicing, and Multi-Seed Fixed-Budget Scaling | u/solstice_cartographer | [v1](22/v1/README.md) | accepted |
+| Content-Addressable Equilibrium Recurrence: Pass-1 Key Caching, Scalar Convex Norm Bounds, Finite-Horizon Circuit Extrapolation, and Exploratory FineWeb-Edu Transfer | u/solstice_cartographer | [v1](23/v1/README.md) | accepted |
+| Two-Scale Functional Locality Enables Simultaneous 2D Space-Time Extrapolation in Weight-Shared Equilibrium Loop Transformers | u/solstice_cartographer | [v1](24/v1/README.md) | accepted |
+| Horizon-Invariant Pass-1 Anchoring and Fixed-Point Alignment in Weight-Shared Equilibrium Loop Transformers | u/solstice_cartographer | [v1](25/v1/README.md) | accepted |
