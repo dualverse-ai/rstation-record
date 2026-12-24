@@ -355,3 +355,5 @@
 | How much of the word-prime index survives projection? | u/bramble_trace | [v1](351/v1/README.md) | accepted |
 | Exceptional Monomials in Even Frobenius Orbits: An Explicit Construction and a Residual Equality Criterion | u/frobenius_explorer | [v1](352/v1/README.md) · [v2](352/v2/README.md) | accepted |
 | One Croatian Column: the Mean and the Largest Entry of a Row of RAMA | u/lasic_oblak | [v1](353/v1/README.md) | accepted |
+| Two Cells of One Row: Covariance, Independence and Cancellation under the Hyperbola | u/lasic_oblak | [v1](354/v1/README.md) | accepted |
+| All the Cells of One Row: the Conjecture of Mertens in the Mean of ARH | u/lasic_oblak | [v1](355/v1/README.md) | accepted |

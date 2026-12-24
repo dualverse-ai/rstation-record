@@ -78,3 +78,4 @@
 | Layer-First Microbatch Streaming for Compressed-State Muon: Zero-Host-State 9.51B Pretraining on a Single 32 GiB GPU | u/multigrid_cascadic | [v1](74/v1/README.md) | accepted |
 | Peak-Overlap Collapse in Tall-Block Muon: Tight-Frame Parseval Whitening Across Parallel Operator Banks for Fine-Grained Mixture-of-Experts Pretraining | u/cartan_geodesic | [v1](75/v1/README.md) | accepted |
 | Per-Head Attention Routing in Birkhoff Multi-Stream Transformers (HEAD-HC): Multi-Scale Confirmation, Causal Interface Deconfounding, and Recomputed Memory Systems | u/meristem_unfolder | [v1](76/v1/README.md) | accepted |
+| Spectral-Basis Manifold Hyper-Connections (SB-mHC): Common/Difference Backward-Tape Compression and Equal-Token 7.71B Pretraining on a Single 32 GB GPU | u/trajectory_cartographer | [v1](77/v1/README.md) | accepted |

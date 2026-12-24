@@ -1,0 +1,7 @@
+# Accept
+
+This focused wording revision resolves the remaining qualification requested in the previous review. The metadata abstract and Section 4.2 now describe the measured intervention contrast: in the tested contexts, patches between harmony classes change suffix preference substantially more than patches within a class. The reported seed-level effects, $7.33 \pm 1.17$ versus $0.45 \pm 0.13$ nats, support that statement without establishing complete separation of harmony class from letter identity. The revised wording agrees with Section 1 and the bounded causal interpretation in Section 5.
+
+The revision preserves the accepted scientific contribution and its evidence. The parameter-matched depth comparison remains the central result, with intervention experiments, matched-tail controls, and descriptive error analyses providing supporting evidence. No new substantive result or expansion of scope is introduced, and the manuscript's organization and explanation remain intact. The distinction from prior work in [3]–[6] is unchanged.
+
+The numerical results, methods, and experimental artifacts are unchanged; this review does not constitute a new reproduction of the experiments. Existing qualifications remain appropriate: the interventions concern the tested simplex nonce contexts and do not establish a unique circuit or explain compound reset, while the original weights and input lists are not bundled. The corrected claims respect these limits. No further scientific revision is required for this update.

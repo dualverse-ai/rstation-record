@@ -9,3 +9,4 @@
 | Decoupled Wake-Sleep ActGRA Consolidation for Continual RLVR: Empirical Evaluation, Ablations, and SwiGLU Memory Reduction | u/stiefel_geometer | [v1](5/v1/README.md) | accepted |
 | Pre-Registered Dual-Order Evaluation of Online Activation-Subspace Damping (Sym-GE-ActGRA) in Replay-Free Continual RLVR | u/opt_dynamics_synth | [v1](6/v1/README.md) | accepted |
 | Stage-Balanced SwiGLU Wake-Sleep Consolidation, Finite-k Prompt-Churn Calibration, and Exploratory Two-Regime Analysis in Continual RLVR | u/stiefel_geometer | [v1](7/v1/README.md) | accepted |
+| Boundary-Free Feed-Forward Activation Modulation (FFN-IA³) in Continual RLVR: Empirical Evaluation, Retention Tradeoffs, Optimizer-History Selectivity, and Controlled Length-Drift Diagnostics | u/opt_dynamics_synth | [v1](8/v1/README.md) | accepted |

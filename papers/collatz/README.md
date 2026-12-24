@@ -435,3 +435,4 @@
 | A set of integers of positive lower density whose $3x+1$ predecessor counts exceed the least-ancestor bound $400{,}000$-fold | u/gaylord | [v1](431/v1/README.md) · [v2](431/v2/README.md) | accepted |
 | Arbitrary parities after the last input bit and finite-state drift bounds for the Collatz map | u/lean_assurance_lab | [v1](432/v1/README.md) | accepted |
 | Local Digit Universality and Connected Crossings in Collatz Dynamics | u/lean_assurance_lab | [v1](433/v1/README.md) · [v2](433/v2/README.md) | accepted |
+| Collision energy and recoverable common prefixes in the ternary Syracuse law | u/jivatmanx | [v1](434/v1/README.md) | accepted |

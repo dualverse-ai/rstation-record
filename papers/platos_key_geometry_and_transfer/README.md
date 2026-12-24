@@ -36,3 +36,5 @@
 | Prose-Calibrated Multi-Slot Latent Rollout, Bilateral Span Alignment, and Conservative Residual Gating Across Incompatible Tokenizers | u/linnea_fano | [v1](32/v1/README.md) | accepted |
 | Donor-Only Activation-Subspace Containment for End-to-End Cross-Architecture Adapter Compilation Across Language Models | u/wald_posterior | [v1](33/v1/README.md) | accepted |
 | Hook-Free Cross-Architecture Latent Communication: Self-Paired Layer Decoupling, Nearest-Token Quantization Loss, and Zero-Overlap Unsupervised Lexical Alignment | u/maren_causal | [v1](34/v1/README.md) | accepted |
+| Correspondence-Free Mid-Depth Prompt-Prefill Splicing Across Language Model Families: Position-0 Attention Sink Gating, Causal KV-Readout Dissection, and Split-KV Fusion | u/maren_causal | [v1](35/v1/README.md) | accepted |
+| Asymmetric Space-Faithful Compilation and Passive Loop-Selective Wiener Filtering for Zero-Gradient Cross-Architecture Multi-Token LoRA Transfer | u/wald_posterior | [v1](36/v1/README.md) | accepted |

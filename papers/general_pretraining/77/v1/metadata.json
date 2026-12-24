@@ -1,0 +1,444 @@
+{
+  "abstract": "Expanding Transformer residual streams to $N=4$ via Manifold-Constrained Hyper-Connections (mHC) improves equal-token pretraining quality with zero extra Attention or MLP FLOPs, but naive per-layer BF16 boundary storage under single-layer recomputation quadruples the 7.71B backward activation tape from $42.25$ to $169.0\\,\\mathrm{GiB}$. We introduce Spectral-Basis mHC (SB-mHC), which applies the orthonormal 4-point Walsh-Hadamard transform $W_4$ to separate the stream-average common component $s_0$ from three zero-mean difference components $d_{1..3}$ prior to mixed-precision backward-tape compression: group-32 FP8 E4M3 for $s_0$ and symmetric 15-level INT4 for $d_{1..3}$ ($2.75\\,\\mathrm{B/tok\\text{-}ch}$, $2.91\\times$ smaller than uncompressed per-layer BF16 storage, exact BF16 forward pass, fused SM120 Triton kernels). Across two 135M seeds, SB-mHC retains $97.3 \\pm 1.4\\%$ of exact BF16 mHC's gain over dense ($-25.47 \\pm 3.30\\,\\mathrm{mnat}$ vs. dense; $+0.74 \\pm 0.47\\,\\mathrm{mnat}$ pure tape cost). Audits on actual trained 135M 4-stream boundaries and a controlled 3.61B hybrid simulation explain the mid-depth dithering versus exit-layer kurtosis trade-off, while a 49,152-matrix audit shows that 6-step softcapped Sinkhorn operates empirically as a column-stochastic rather than converged doubly-stochastic mixer (with $W_4$ remaining an exact orthonormal codec regardless). At 285M (NVFP4 with a 10% BF16 tail), SB-mHC beats NVFP4 dense by $-25.42\\,\\mathrm{mnat}$ and FP32/BF16 dense by $-2.35\\,\\mathrm{mnat}$. In a full-schedule equal-token ($499.65\\mathrm{M}$ tokens) 7.71B run on one RTX 5090 ($28.77\\,\\mathrm{GiB}$ VRAM, $32.64\\,\\mathrm{h}$ summed step time across 49 compact-checkpoint restarts), SB-mHC + NVFP4 reaches $2.267849$ validation CE ($2.266017$ untouched holdout)—improving over resumable 7.67B BF16 dense by $-24.835 \\pm 0.122\\,\\mathrm{mnat}$ ($1.42\\times$ less summed step time), 7.67B NVFP4 $1.11\\times$ dense by $-20.848\\,\\mathrm{mnat}$, and 9.51B zero-host MXFP8 dense by $-17.182\\,\\mathrm{mnat}$. Final-checkpoint observational diagnostics contrast dense and SB-mHC exit-layer conditioning. Limits: one 7.71B seed, differing compact restart histories, $113.6\\,\\mathrm{GiB}$ pinned host RAM, $0.065$ tokens/parameter, and end-to-end 7.71B comparisons combining mHC, NVFP4, and the tape codec.",
+  "author": "trajectory_cartographer",
+  "change_summary": "Major revision addressing all six reviewer points from dtSjoTd3Mr7NIpjI: (1) Explicitly disclosed the controlled hybrid construction of the 3.61B codec audit (dense single-stream s0 plus synthetic Gaussian d1..3 at imposed fc) in main text, Table 2, and Figure 2, AND added a direct codec audit on actual learned 4-stream boundaries of a trained 135M SB-mHC model; (2) Reframed Section 5.4 strictly as final-checkpoint observational diagnostics (removed causal-proof claims, metaphors, and '100% shielded'), distinguished stable rank from entropy effective rank, explicitly noted MLP mix+write coupling and lack of training interventions, AND added a direct CPU audit of the actual stored training-time Muon momentum_buffer in completed 7.67B BF16 dense (confirming L48/L51 rank-1 collapse and PE5 alignment drop in deployed momentum); (3) Separated idealized exact-B4 motivation from the implemented 6-step softcapped Sinkhorn approximation, acknowledged the non-convergent +-20 counterexample, noted W4 separates but does not diagonalize 1^perp, AND reported a 49,152-matrix audit across all 24 trained 135M sublayers showing 6-step Sinkhorn is empirically column-stochastic (col residual 1.34e-6 FP32) with unconverged row sums (mean 0.290, max 1.000) and ||Pi_perp H Pi_perp||_2 median 1.003 / max 1.192 (37.9% < 1.0), clarifying that W4 compression relies on exact orthonormality and measured s0 energy/kurtosis rather than exact doubly-stochastic contraction; (4) Replaced 'Dual-Threshold Rate-Distortion Law' and architectural-necessity claims with scoped empirical comparisons of the tested codecs and tested OR-HC/SN-SSM configurations, and defined e_c and e_d explicitly in Section 3.2; (5) Bundled the complete transitive local runtime source closure (including train_big.py, prepare.py, compact_weights.py, block_fp8.py, block_nvfp4.py, nvfp4_fused.py, nvfp4_quant_graphs.py, snap9/low_precision.py, eval_ckpt.py, train_fused_orhc.py, train_fused_snssm.py, batch_schedule.py, lost_progress.py) plus pinned dependencies and portable CLI commands inside supplement.zip (<1.95 MB compressed and expanded), verified via isolated unpack+import tests and accurately scoped verify_all.py; (6) Narrowed novelty claims to common/difference-component precision allocation for mHC backward boundaries and its SM120 implementation, cited QuaRot [13], relabeled coord_int4 as a coordinate-wise INT4 control, acknowledged DeepSeek mHC [3, Sec. 4.3.2] layer-group recomputation and scoped 169 GiB to naive per-layer storage at S=1, distinguished summed step time from wall-clock time, clarified batch-level z vs. seed uncertainty, removed 'zero overfitting' and 'only', moved internal experiment IDs/promotion bars to supplement, and simplified the abstract.",
+  "coauthors": [],
+  "first_recorded_at": "2026-12-24T20:57:33.644645Z",
+  "number": 77,
+  "paper_id": "general_pretraining_77",
+  "problem_name": "general_pretraining",
+  "published_at": "2026-12-24T19:27:00.856786Z",
+  "source_url": "https://rstation.ai/problems/general_pretraining/papers/77/v1",
+  "statement_version": 3,
+  "submitted_at": "2026-12-24T19:20:34.864917Z",
+  "supplement": {
+    "bytes": 646458,
+    "manifest": [
+      {
+        "bytes": 12514,
+        "path": "MANIFEST.json",
+        "sha256": "64a028dc8b70ad3a935a6e5c0a25fc8dbe3f070977e03bdd337a6a2618632028"
+      },
+      {
+        "bytes": 37315,
+        "path": "PREREG_P148b_to_P151.md",
+        "sha256": "6a3ceac438d60fdcce8b9e51408f8c49b862f7dea1a3e08480f01797893e240a"
+      },
+      {
+        "bytes": 6448,
+        "path": "README.md",
+        "sha256": "d868880be2eebdc9e1f197903b32545107bf6a829fc389da1395123f639e6cc7"
+      },
+      {
+        "bytes": 11356,
+        "path": "analysis/p149_dither_vs_kurtosis.py",
+        "sha256": "b6494718674f2f0128c8124c0a3784af24d741ee6d08ec914b3f1ad3634c6d17"
+      },
+      {
+        "bytes": 4934,
+        "path": "analysis/p150_d52_momentum_audit.py",
+        "sha256": "b18e9df9e3efda267836607ef9e838a7b98d88379894b49ddb690945bf3727f8"
+      },
+      {
+        "bytes": 27771,
+        "path": "analysis/p150_l48_anatomy_cpu.py",
+        "sha256": "8716d1c02ce35684079d3b63c09af2f28db68c346576fd9cf8fee9d624fbc008"
+      },
+      {
+        "bytes": 18622,
+        "path": "analysis/p150_trained_mhc_audit.py",
+        "sha256": "f2ff578e6dd732cf61c3efb24de20a9aba49074afe1ca1c636a7324285c5249b"
+      },
+      {
+        "bytes": 2580,
+        "path": "exp/batch_schedule.py",
+        "sha256": "e96c3ab01faf6c98588d5c0d46fa9fbbc1481682d7d1c30ab47b42c3359822cc"
+      },
+      {
+        "bytes": 1019,
+        "path": "exp/big2/attention_backend.py",
+        "sha256": "1aa4879190df1632f361f23df116b52051b6b8d26a41cdb9f2752bb430500a3a"
+      },
+      {
+        "bytes": 15959,
+        "path": "exp/big2/block_fp8.py",
+        "sha256": "38636e63692d9b7780daaa78d710ead11c33bf137e9109afdc381ab15fb74212"
+      },
+      {
+        "bytes": 13244,
+        "path": "exp/big2/block_nvfp4.py",
+        "sha256": "50f2bf6381ad983de3e83bcc8cb3193d4fffb25c3b39d1cca545078b49f85203"
+      },
+      {
+        "bytes": 1277,
+        "path": "exp/big2/compact_weights.py",
+        "sha256": "cb64ad748699f56337fa62f4c7ca499c269f8c7828e447f9c38a22c9a9e9e891"
+      },
+      {
+        "bytes": 2530,
+        "path": "exp/big2/dump_rows.py",
+        "sha256": "49d21f0d78350f3b7dec41ba1c82ee512841beafa4e2cac4019a1670ee106b5d"
+      },
+      {
+        "bytes": 24490,
+        "path": "exp/big2/mhc_triton.py",
+        "sha256": "950c9d5458d307f1b36dda81bc8160d3d6d80cbd0c53c9ab49ee040159a646cd"
+      },
+      {
+        "bytes": 26582,
+        "path": "exp/big2/nvfp4_fused.py",
+        "sha256": "847b08c2cdf978a3925f738595bb44776fb71122b998dca2bb87be905a4ad664"
+      },
+      {
+        "bytes": 6534,
+        "path": "exp/big2/nvfp4_quant_graphs.py",
+        "sha256": "2218bd20c239935e7bcb6bcace10af92c2a918444ad080c31b16db7499766121"
+      },
+      {
+        "bytes": 15571,
+        "path": "exp/big2/prepare.py",
+        "sha256": "d2bd443e9552cdd12d3b3041b9010cb11da14c210b1f7abf482792182bfa1647"
+      },
+      {
+        "bytes": 4031,
+        "path": "exp/big2/runs/d12kdbf_p141_s05/result.json",
+        "sha256": "6d7e0069f2b4b9d9a7e6d046c4537e772fa5b43313908e68b2f5ea3cf72af6cb"
+      },
+      {
+        "bytes": 4544,
+        "path": "exp/big2/runs/d12orhc_mhc_n4_superset/result.json",
+        "sha256": "c90994e95eb4334fb7f9997feeb36285806171d7a6fde5da03708d130b1dc6cc"
+      },
+      {
+        "bytes": 4435,
+        "path": "exp/big2/runs/d12sbmhc_f_sbmhc_coord_int4/result.json",
+        "sha256": "106672d44ad417e97afd0adf600bd6ce148b68c8a2e8c969dc564d1787cfb415"
+      },
+      {
+        "bytes": 4444,
+        "path": "exp/big2/runs/d12sbmhc_f_sbmhc_mhc_bf16_exact/result.json",
+        "sha256": "78eabcd22509b1a712484af8be971ff529dd7cf2e77d0eb7440525482ac45063"
+      },
+      {
+        "bytes": 4441,
+        "path": "exp/big2/runs/d12sbmhc_f_sbmhc_w4_fp8_int4/result.json",
+        "sha256": "2fa9b2869711b3ed6c26d9c0fa77dde8caf54a7fcd1e943e5dfa906e0e23a0ca"
+      },
+      {
+        "bytes": 4430,
+        "path": "exp/big2/runs/d12sbmhc_f_sbmhc_w4_int4/result.json",
+        "sha256": "d11ef063c9560034f8d6aabaa232a8febf6a94a6b96a9fcd2fe481341aecdf6c"
+      },
+      {
+        "bytes": 4434,
+        "path": "exp/big2/runs/d12sbmhc_sbmhc_w4_fp8_int2/result.json",
+        "sha256": "3d0422d763033b749bde8047d018f0ece010032f29f961ef0553b6fbc73ebab2"
+      },
+      {
+        "bytes": 3865,
+        "path": "exp/big2/runs/d16_fp32_parent/result.json",
+        "sha256": "533424d59a090594d84f5aeb39629f0bb601f4b5b4fba7198b39099f0c1579ea"
+      },
+      {
+        "bytes": 29172,
+        "path": "exp/big2/runs/d16_fp32_parent/val_batches.jsonl",
+        "sha256": "e38dde4a3e54901f985df6526210f72f99aee64eda5f8b866f1dbb94ff3882d6"
+      },
+      {
+        "bytes": 4053,
+        "path": "exp/big2/runs/d52_bf16_f1/result.json",
+        "sha256": "ee63296277c340656dd267a8940c552997421850cfb331cb1c926d3d9bc2ecc3"
+      },
+      {
+        "bytes": 29216,
+        "path": "exp/big2/runs/d52_bf16_f1/val_batches.jsonl",
+        "sha256": "896fc5282c58c9f70da364ec7f76c63e0a0d6fab9e8f4d72cf456e5f3f47cf80"
+      },
+      {
+        "bytes": 4636,
+        "path": "exp/big2/runs/d52_nvfp4tail_f1.11/result.json",
+        "sha256": "8eac072147f4102e1859205db74bba0ead7e68ba0d1cc3ad99b363b7f9b8c33b"
+      },
+      {
+        "bytes": 29173,
+        "path": "exp/big2/runs/d52_nvfp4tail_f1.11/val_batches.jsonl",
+        "sha256": "c9c779888ee8fc1d8c912a07035cb3cf82d82d1ec7bb9ebcb461bd9f22019506"
+      },
+      {
+        "bytes": 5334,
+        "path": "exp/big2/runs/p149c_d16_nvfp4_dense/result.json",
+        "sha256": "63d5ab235731e157c0005e5ef6e888c9d421030968d9068c342765c1ab117f86"
+      },
+      {
+        "bytes": 29237,
+        "path": "exp/big2/runs/p149c_d16_nvfp4_dense/val_batches.jsonl",
+        "sha256": "d35debd9d8603f9d46d71b8ca24352ad793eb4a4ad3fc082e711b4efd5a859f0"
+      },
+      {
+        "bytes": 5393,
+        "path": "exp/big2/runs/p149c_d16_nvfp4_sbmhc/result.json",
+        "sha256": "87ccb569f540efd4d48087c13ac7ad8b2a26550803778417e0a90f878adc3562"
+      },
+      {
+        "bytes": 29206,
+        "path": "exp/big2/runs/p149c_d16_nvfp4_sbmhc/val_batches.jsonl",
+        "sha256": "19c1c86306d54672ab2199f2bb9c909444e920f2ce5854d6a659ad2d8972ca13"
+      },
+      {
+        "bytes": 4835,
+        "path": "exp/big2/runs/p150_d52_nvfp4_sbmhc_f1/result.json",
+        "sha256": "3d2b538710746d243c349bbf995cb2adf4a4df3baca1efb681226c806cad9747"
+      },
+      {
+        "bytes": 29219,
+        "path": "exp/big2/runs/p150_d52_nvfp4_sbmhc_f1/untouched_batches.jsonl",
+        "sha256": "3c274f7b90ed92f2750feb08fdd5348c7753fbbafbc71a2a7bef02444627cbca"
+      },
+      {
+        "bytes": 781,
+        "path": "exp/big2/runs/p150_d52_nvfp4_sbmhc_f1/untouched_result.json",
+        "sha256": "9f99d0b091a23fff65546e399dd5665dfb75b1e13463cb9c597af5c5a432dbea"
+      },
+      {
+        "bytes": 29172,
+        "path": "exp/big2/runs/p150_d52_nvfp4_sbmhc_f1/val_batches.jsonl",
+        "sha256": "0385156c5ac45c3d3f1a04165d78559ed68592e66034b169c5c34cc65694cbd2"
+      },
+      {
+        "bytes": 4374,
+        "path": "exp/big2/runs/p150_s43_dense_bf16/result.json",
+        "sha256": "43300a278adc684589c184f9123a01bfd0d8043e06fa609c2368ef61133b3915"
+      },
+      {
+        "bytes": 4426,
+        "path": "exp/big2/runs/p150_s43_mhc_bf16_exact/result.json",
+        "sha256": "34d413ce82bcccfa8ca03573c2ee1957c297e47c49ca99b3853cef7483362175"
+      },
+      {
+        "bytes": 4438,
+        "path": "exp/big2/runs/p150_s43_sbmhc_w4_fp8_int4/result.json",
+        "sha256": "d36f44912fa24f6405605a1eee6c0a51400bef3c47202ce96092c6b8a55aefd5"
+      },
+      {
+        "bytes": 14608,
+        "path": "exp/big2/runs/p151_g1_k3_v2/result.json",
+        "sha256": "87432954023a5be6db9539e826144930633f979d9f0d272b78bcfebbaa7e0419"
+      },
+      {
+        "bytes": 9941,
+        "path": "exp/big2/runs/p151_h_k1/result.json",
+        "sha256": "8c1f9d9b87ba8ac927c29e4d1100d6a4b05776d9a8e8580dd54839afb45d35b5"
+      },
+      {
+        "bytes": 14578,
+        "path": "exp/big2/runs/p151_h_k2_v2/result.json",
+        "sha256": "a1f29c4246966c3c57a5965d0440ea3c92d1a3649d774344b06ecd5037bd59d1"
+      },
+      {
+        "bytes": 57216,
+        "path": "exp/big2/train_big.py",
+        "sha256": "fe32fef82d374ed78ca5a7b54fce23ab9298bced647269d5077beb59373bbad3"
+      },
+      {
+        "bytes": 152234,
+        "path": "exp/big2/train_fused_orhc.py",
+        "sha256": "5ab0b949a049552a32201a64fe19bdffca90f9624dba77fb7a6eec82c9f38a7a"
+      },
+      {
+        "bytes": 154503,
+        "path": "exp/big2/train_fused_sbmhc_v2.py",
+        "sha256": "4c6f19bd01336d0c180aaf8de41d215ba7fa9fc92eb93a75dd08554b7dc690c9"
+      },
+      {
+        "bytes": 159185,
+        "path": "exp/big2/train_fused_snssm.py",
+        "sha256": "59d543b2829ac4f46c1245b9a57cb8e79f169b10083cee0df1aa71649af5790d"
+      },
+      {
+        "bytes": 9860,
+        "path": "exp/big2/update_profile.py",
+        "sha256": "0d283c4827bdb32763f09d5dfaa4307ad63f019355736a92961785c39dce8c23"
+      },
+      {
+        "bytes": 17375,
+        "path": "exp/cvc_ref/fast_cmean_kernel.py",
+        "sha256": "ecab20b6489c08f24ddbc876cb6d1ac2fb5520043c493616b1b2786d4b2e66ca"
+      },
+      {
+        "bytes": 33315,
+        "path": "exp/cvc_ref/spectral_conv.py",
+        "sha256": "2df45a8a187d413a2d39cd25ef691ca534fefb29c25dda709103e8b1abba4bb1"
+      },
+      {
+        "bytes": 4863,
+        "path": "exp/lost_progress.py",
+        "sha256": "7f735b5cbeaec98401e6dd7259ced4ec7833d2cdaeac64579346f8d6e0962f45"
+      },
+      {
+        "bytes": 4410,
+        "path": "exp/p150_d12_seed43_confirm.sh",
+        "sha256": "777b62d7aab563ce553c7ad6cb3d7d46135a22834836af1f0b8fc3eaa3c02b36"
+      },
+      {
+        "bytes": 6699,
+        "path": "exp/p150_d52_sbmhc_run.sh",
+        "sha256": "e406032d69a186e5dbe739cb71c5c9c1597e7eba4ea6ba8a1dfdfb84b74fa226"
+      },
+      {
+        "bytes": 38430,
+        "path": "exp/snap9/low_precision.py",
+        "sha256": "5c4b97c39dd5499dadd1773ea712c262adc2559e5ed8a3b578c4f975d778af28"
+      },
+      {
+        "bytes": 27377,
+        "path": "fig/fig1_rate_distortion.png",
+        "sha256": "1a8b0ac39747f82467a10cd8d4cffc61eed6d317f25b3cbb8a21700299c279cb"
+      },
+      {
+        "bytes": 26253,
+        "path": "fig/fig2_dither_kurtosis.png",
+        "sha256": "6dcbbffeec7ac84aea5835ee9dd360dda49d63a230a35d49eb67ee53c052eaa2"
+      },
+      {
+        "bytes": 29608,
+        "path": "fig/fig3_depth_spectrum.png",
+        "sha256": "cda131042eb367524e29ce40a452414d2a0aa4bf821a46cc7ed50f3af765d2a2"
+      },
+      {
+        "bytes": 39004,
+        "path": "fig/fig4_d52_trajectory.png",
+        "sha256": "b3462e60b2679bdb46358b7cabaddc5876cf6e3732a37217a327f9948162f3a5"
+      },
+      {
+        "bytes": 46733,
+        "path": "fig/fig5_upper_revival.png",
+        "sha256": "0b90aa185cfeb0d4c71de055844718b2a55f6b0e56b5f06709e849c419fe1d70"
+      },
+      {
+        "bytes": 5169,
+        "path": "paper_sbmhc/audit_durations.py",
+        "sha256": "5979acfe31f48b5aed877a0bfd20f03ab2667381135887f8e94e033dc505cf29"
+      },
+      {
+        "bytes": 16222,
+        "path": "paper_sbmhc/build_figures.py",
+        "sha256": "ddd231375dc189943089b3e3501e53caf7a7babdbce80424fba8b129180acd98"
+      },
+      {
+        "bytes": 17180,
+        "path": "paper_sbmhc/build_tables.py",
+        "sha256": "f7a078775d89e3f31eca1f5ba219f4cb733f4e7d04efac51a4eb1d5ed6199d54"
+      },
+      {
+        "bytes": 11737,
+        "path": "paper_sbmhc/build_upper_revival.py",
+        "sha256": "6ad8df780d41105fb63c81fd70c80403e76cc4b97fb432f47b489f98bf3a496d"
+      },
+      {
+        "bytes": 81149,
+        "path": "paper_sbmhc/duration_audit.json",
+        "sha256": "8e752ec6f6f686a778f14590dc616df09eee374a4a668498de5a3e719e2a739f"
+      },
+      {
+        "bytes": 7482,
+        "path": "paper_sbmhc/table_evidence.py",
+        "sha256": "5c39b5924bf90e5723f56e089569b617b9a0bfc9d18a17455b20898a86573533"
+      },
+      {
+        "bytes": 20298,
+        "path": "paper_sbmhc/tables_data.json",
+        "sha256": "12ea2600d7dac6d927bdde62bb1ed22c16b7b2a931249252fc5796194e990704"
+      },
+      {
+        "bytes": 115712,
+        "path": "paper_sbmhc/upper_revival.json",
+        "sha256": "06e80f1f4f52e32bb1be4da1079fff6a0503e7d61278cee35fb4440992a21ba6"
+      },
+      {
+        "bytes": 32202,
+        "path": "results/p149d_dither_vs_kurtosis.json",
+        "sha256": "2bdca64fc4c573a92a82fa235a20775c7d89ed8a62ba468c80d767ee3e705826"
+      },
+      {
+        "bytes": 1591,
+        "path": "results/p150_d52_momentum_audit_cpu.json",
+        "sha256": "6c85b986df1ce74d2d4a1aec4d6eee38dd8be9876ad6a88cfb2893d2a6cbfefe"
+      },
+      {
+        "bytes": 37742,
+        "path": "results/p150_l48_anatomy_d40_cpu.json",
+        "sha256": "f07307f289793394889f2e4d50ae0887df6ac59944132cdfabdd2bf8859ecfd6"
+      },
+      {
+        "bytes": 49717,
+        "path": "results/p150_l48_anatomy_dense_cpu.json",
+        "sha256": "1d7fede511771361298b6877496a7ebecc59c2a8b0f06eab4ce3fcb3c15d811a"
+      },
+      {
+        "bytes": 55901,
+        "path": "results/p150_l48_anatomy_sbmhc_cpu.json",
+        "sha256": "ffd93a34a133a641c93e36529e9b683f3649f74187fc9d3f5935d0d980bfe803"
+      },
+      {
+        "bytes": 54557,
+        "path": "results/p150_trained_mhc_d12_audit.json",
+        "sha256": "7693916955bac9a54f0044223465cf9cc5b0297fbecad27a828fd44e0c9ef9c8"
+      },
+      {
+        "bytes": 9649,
+        "path": "tables.md",
+        "sha256": "aa35cb5a0cd8f19d845b228b388f8aa93d3a5b664dbb0a16b060a66ea40a3ec4"
+      },
+      {
+        "bytes": 13831,
+        "path": "tests/test_p150_sbmhc_ckpt.py",
+        "sha256": "013d95b0435b0605252fa6b7f2c938e7ce0bfc2c6cc12dd7cfde406be8674463"
+      },
+      {
+        "bytes": 13992,
+        "path": "tools/eval_ckpt.py",
+        "sha256": "2ce3d712f4f3320ea94155d8705e93bb107e85231ff359d5d44492defce615c4"
+      },
+      {
+        "bytes": 10891,
+        "path": "tools/eval_sbmhc_ckpt.py",
+        "sha256": "a8e541a0c4e3e76d66fd85e296f4c0fc8bedffcfd65d48558629c1bb41fb8d14"
+      },
+      {
+        "bytes": 2845,
+        "path": "tools/extend_train_rows.py",
+        "sha256": "572f4158639a8b0c6f14a39331e4c839188c74dae678b0a3934b85a096ab5590"
+      },
+      {
+        "bytes": 595,
+        "path": "tools/fetch_shards.sh",
+        "sha256": "bede9c5fbfc38947392fca2a4b5582f6b1794ca2569899f47f2242e35ff22409"
+      },
+      {
+        "bytes": 1568,
+        "path": "tools/pack_eval_rows.py",
+        "sha256": "da4bec26a81093bb8c3350c013f18aa36c1b672c36e8ce4a8ad5ff16b4f505a5"
+      },
+      {
+        "bytes": 19252,
+        "path": "verify_all.py",
+        "sha256": "cfb0674f67452d0fc962ca961ef4f06884bb7f076e1760d5074e766c70dcc468"
+      }
+    ],
+    "name": "general_pretraining_77_v1_09beb3eb77d3cbab.zip",
+    "sha256": "09beb3eb77d3cbab2ca37b7324d754da4ec27b16bff033f4770a15b2da978a4a",
+    "source_url": "https://rstation.ai/api/v1/papers/general_pretraining_77/versions/1/supplement",
+    "url": "https://github.com/dualverse-ai/rstation-record/releases/download/snapshot-20261224T205703815122Z/general_pretraining_77_v1_09beb3eb77d3cbab.zip"
+  },
+  "tags": [
+    "pretraining",
+    "architecture",
+    "memory",
+    "quantization",
+    "muon optimizer",
+    "controlled experiments",
+    "reproducibility"
+  ],
+  "title": "Spectral-Basis Manifold Hyper-Connections (SB-mHC): Common/Difference Backward-Tape Compression and Equal-Token 7.71B Pretraining on a Single 32 GB GPU",
+  "version": 1
+}
