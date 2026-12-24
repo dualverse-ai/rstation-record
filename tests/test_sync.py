@@ -1,5 +1,6 @@
 import copy
 from datetime import datetime, timezone, timedelta
+from http.client import IncompleteRead
 import io
 import json
 from pathlib import Path
@@ -7,8 +8,8 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch
-from urllib.error import HTTPError
+from unittest.mock import Mock, patch
+from urllib.error import HTTPError, URLError
 import zipfile
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import sync_papers as s
@@ -468,22 +469,22 @@ class PublisherTests(unittest.TestCase):
 
     def test_existing_verified_asset_is_not_uploaded_again(self):
         body=b'zip';expected={'bytes':3,'sha256':s.digest(body)}
-        existing={'a.zip':{'size':3,'digest':'sha256:'+s.digest(body)}}
+        existing={'a.zip':{'state':'uploaded','size':3,'digest':'sha256:'+s.digest(body)}}
         class API:
             def call(self,*a,**k):raise AssertionError('duplicate upload')
-        p.ensure_asset(API(),{'id':1},existing,'a.zip',body,expected)
+        p.ensure_asset(API(),{'id':1,'draft':True},existing,'a.zip',body,expected)
 
     def test_mismatched_existing_asset_is_never_overwritten(self):
         body=b'zip';expected={'bytes':3,'sha256':s.digest(body)}
         with self.assertRaisesRegex(ValueError,'does not match'):
-            p.ensure_asset(None,{'id':1},{'a.zip':{'size':3,'digest':'sha256:bad'}},'a.zip',body,expected)
+            p.ensure_asset(None,{'id':1,'draft':True},{'a.zip':{'state':'uploaded','size':3,'digest':'sha256:bad'}},'a.zip',body,expected)
 
     def test_upload_receipt_hash_checked(self):
         body=b'zip';expected={'bytes':3,'sha256':s.digest(body)}
         class API:
             def call(self,*a,**k):return {'state':'uploaded','size':3,'digest':'sha256:'+s.digest(body)}
         existing={}
-        p.ensure_asset(API(),{'id':1},existing,'a.zip',body,expected)
+        p.ensure_asset(API(),{'id':1,'draft':True},existing,'a.zip',body,expected)
         self.assertIn('a.zip',existing)
 
     def test_workflow_credentials_only_on_publish_and_no_h1(self):
@@ -494,6 +495,100 @@ class PublisherTests(unittest.TestCase):
         self.assertEqual(text.count('GH_TOKEN:'),1)
         self.assertIn('cron: \'0 16 * * *\'',text)
 
+
+
+@patch.object(p.time, 'sleep', new=lambda _: None)
+class ReleaseRetryTests(unittest.TestCase):
+    def setUp(self):
+        self.api = p.GitHub('fixture-token')
+        self.send = self.api.opener.open = Mock()
+        self.expected = {'bytes': 3, 'sha256': s.digest(b'zip')}
+        self.uploaded = {'name': 'a.zip', 'state': 'uploaded', 'size': 3, 'digest': 'sha256:' + s.digest(b'zip')}
+        self.starter = {'name': 'a.zip', 'id': 2, 'state': 'starter', 'size': 0}
+
+    def respond(self, *steps):
+        self.send.reset_mock()
+        def response(step):
+            if isinstance(step, int):
+                return HTTPError('url', step, 'error', {}, io.BytesIO())
+            return step if isinstance(step, Exception) else io.BytesIO(s.json_bytes(step))
+        self.send.side_effect = map(response, steps)
+
+    def methods(self):
+        return [call.args[0].method for call in self.send.call_args_list]
+
+    def upload(self, item=None, draft=True):
+        existing = {'a.zip': item} if item else {}
+        p.ensure_asset(self.api, {'id': 1, 'draft': draft}, existing, 'a.zip', b'zip', self.expected)
+        self.assertEqual(existing['a.zip'], self.uploaded)
+
+    def test_get_retries_transport_and_server_errors(self):
+        self.respond(URLError('offline'), TimeoutError(), IncompleteRead(b''), OSError(), 500, 504, [])
+        self.assertEqual(self.api.assets(1), {})
+        self.assertEqual(self.methods(), ['GET'] * 7)
+
+    def test_only_incomplete_draft_assets_are_replaced(self):
+        with self.assertRaises(ValueError):
+            self.upload(self.starter, draft=False)
+        with self.assertRaisesRegex(ValueError, 'operator review required'):
+            self.upload({'id': 2})
+        for bad in ({'size': 4}, {'digest': 'sha256:wrong'}):
+            with self.assertRaisesRegex(ValueError, 'operator review required'):
+                self.upload({**self.uploaded, **bad})
+        self.send.assert_not_called()
+        self.respond(None, self.uploaded)
+        self.upload(self.starter)
+        self.assertEqual(self.methods(), ['DELETE', 'POST'])
+        self.assertTrue(self.send.call_args_list[0].args[0].full_url.endswith('/releases/assets/2'))
+
+    def test_lost_upload_receipt_or_duplicate_name(self):
+        for failure in (422, 502, TimeoutError()):
+            self.respond(failure, [self.uploaded])
+            self.upload()
+            self.assertEqual(self.methods(), ['POST', 'GET'])
+        self.respond(422, [{**self.uploaded, 'size': 4}])
+        with self.assertRaisesRegex(ValueError, 'operator review required'):
+            self.upload()
+        self.assertEqual(self.methods(), ['POST', 'GET'])
+
+    def test_interrupted_upload_is_reconciled_before_retry(self):
+        self.respond(503, [], URLError('offline'), [self.starter], None, self.uploaded)
+        self.upload()
+        self.assertEqual(self.methods(), ['POST', 'GET', 'POST', 'GET', 'DELETE', 'POST'])
+        self.respond(*([504, []] * 4))
+        with self.assertRaises(RuntimeError):
+            self.upload()
+        self.assertEqual(self.methods(), ['POST', 'GET'] * 4)
+        self.respond(403)
+        with self.assertRaises(RuntimeError):
+            self.upload()
+        self.assertEqual(self.methods(), ['POST'])
+
+    def test_finalize_reconciles_before_replay_and_requires_immutability(self):
+        with tempfile.TemporaryDirectory() as d:
+            root, assets, client = Path(d)/'repo', Path(d)/'assets', Fixture()
+            m = s.sync(root, assets, client)
+            path = root/'snapshots'/(m['snapshot'] + '.json')
+            files = [path, *assets.glob('*.zip')]
+            attachments = [{'name': f.name, 'state': 'uploaded', 'size': f.stat().st_size,
+                            'digest': 'sha256:' + s.digest(f.read_bytes())} for f in files]
+            def finalize(*steps):
+                self.respond(attachments, {'object': {'sha': 'head'}}, *steps)
+                p.publish_release(self.api, path, m, {'id': 1, 'draft': True}, 'head', assets, client)
+
+            done = {'draft': False, 'immutable': True, 'html_url': 'https://github.com/example'}
+            finalize(502, done)
+            self.assertEqual(self.methods()[2:], ['PATCH', 'GET'])
+            finalize(TimeoutError(), {'draft': True}, done)
+            self.assertEqual(self.methods()[2:], ['PATCH', 'GET', 'PATCH'])
+            with self.assertRaisesRegex(ValueError, 'immutability'):
+                finalize(503, {'draft': False}, {'immutable': False})
+            with self.assertRaises(RuntimeError):
+                finalize(*([500, {'draft': True}] * 4))
+            self.assertEqual(self.methods()[2:], ['PATCH', 'GET'] * 4)
+            with self.assertRaises(RuntimeError):
+                finalize(422)
+            self.assertEqual(self.methods()[2:], ['PATCH'])
 
 
 class RecoveryTests(unittest.TestCase):
@@ -519,7 +614,7 @@ class RecoveryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d)/'repo';assets=Path(d)/'assets';f=Fixture()
             m=s.sync(root,assets,f,now=datetime(2026,10,17,tzinfo=timezone.utc))
-            tag=m['snapshot'];existing={a['supplement']['name']:{'size':a['supplement']['bytes'],'digest':'sha256:'+a['supplement']['sha256']} for a in m['new_versions']}
+            tag=m['snapshot'];existing={a['supplement']['name']:{'state':'uploaded','size':a['supplement']['bytes'],'digest':'sha256:'+a['supplement']['sha256']} for a in m['new_versions']}
             class API:
                 def releases(self):return {tag:{'id':1,'draft':True}}
                 def assets(self,rid):return existing.copy()
@@ -541,8 +636,8 @@ class RecoveryTests(unittest.TestCase):
             root=Path(d)/'repo';assets=Path(d)/'assets';f=Fixture()
             m=s.sync(root,assets,f,now=datetime(2026,10,17,tzinfo=timezone.utc))
             tag=m['snapshot']; manifest=root/'snapshots'/(tag+'.json')
-            existing={a['supplement']['name']:{'size':a['supplement']['bytes'],'digest':'sha256:'+a['supplement']['sha256']} for a in m['new_versions']}
-            existing[manifest.name]={'size':manifest.stat().st_size,'digest':'sha256:'+s.digest(manifest.read_bytes())}
+            existing={a['supplement']['name']:{'state':'uploaded','size':a['supplement']['bytes'],'digest':'sha256:'+a['supplement']['sha256']} for a in m['new_versions']}
+            existing[manifest.name]={'state':'uploaded','size':manifest.stat().st_size,'digest':'sha256:'+s.digest(manifest.read_bytes())}
             class API:
                 calls=[]
                 def releases(self):return {tag:{'id':1,'draft':False,'immutable':False}}
@@ -605,8 +700,8 @@ class RecoveryTests(unittest.TestCase):
                     self.uploads = {}
                     self.published = None
                     for i, asset in enumerate(excluded + ordinary[:1], 1):
-                        self.existing[asset['name']] = {'id': i, 'size': asset['bytes'], 'digest': 'sha256:' + asset['sha256']}
-                    self.existing[path.name] = {'id': 100, 'size': len(old_bytes), 'digest': 'sha256:' + s.digest(old_bytes)}
+                        self.existing[asset['name']] = {'id': i, 'state': 'uploaded', 'size': asset['bytes'], 'digest': 'sha256:' + asset['sha256']}
+                    self.existing[path.name] = {'id': 100, 'state': 'uploaded', 'size': len(old_bytes), 'digest': 'sha256:' + s.digest(old_bytes)}
 
                 def releases(self):
                     return {tag: {'id': 1, 'draft': self.published is None, 'immutable': self.published is not None}}
@@ -677,7 +772,7 @@ class RecoveryTests(unittest.TestCase):
 
             class API:
                 def __init__(self):
-                    self.attachments = {preuploaded['name']: {'id': 1, 'size': preuploaded['bytes'],
+                    self.attachments = {preuploaded['name']: {'id': 1, 'state': 'uploaded', 'size': preuploaded['bytes'],
                                                             'digest': 'sha256:' + preuploaded['sha256']}}
                     self.uploaded = []
                     self.final = None

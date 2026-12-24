@@ -2,6 +2,7 @@
 """Commit audited records and publish verified, immutable Release attachments."""
 from __future__ import annotations
 import argparse
+import http.client
 import json
 import os
 from pathlib import Path
@@ -17,6 +18,14 @@ from sync_papers import (ORIGIN, REPOSITORY, PublicClient, PublicDenied, audit, 
 
 VERSION_PATH = re.compile(r'papers/([a-z0-9_]+)/([1-9][0-9]*)/v([1-9][0-9]*)/(?:README\.md|metadata\.json|paper\.md|review\.md|citation\.bib)')
 SNAPSHOT_TAG = re.compile(r'snapshot-\d{8}T\d{12}Z(?:-\d{3,})?')
+
+
+class RetryableGitHubError(RuntimeError):
+    """A failed mutation may have succeeded. Reconcile before retrying."""
+
+
+TRANSPORT_ERRORS = (OSError, http.client.HTTPException)  # Includes URLError and TimeoutError.
+RETRYABLE = (RetryableGitHubError, *TRANSPORT_ERRORS)
 
 
 class NoGitHubRedirect(urllib.request.HTTPRedirectHandler):
@@ -52,8 +61,7 @@ class GitHub:
             except urllib.error.HTTPError as exc:
                 if exc.code == 404 and missing:
                     return None
-                # A rate-limit rejection is safe to retry; ambiguous mutation failures
-                # are reconciled from existing records/assets on the next workflow run.
+                # Only explicit rate-limit rejections are safe to replay for all methods.
                 message = exc.read(8192).decode('utf-8', errors='replace').lower()
                 limited = exc.code == 429 or (exc.code == 403 and (
                     exc.headers.get('x-ratelimit-remaining') == '0' or
@@ -69,9 +77,15 @@ class GitHub:
                     print(f'GitHub rate limit: waiting {delay:.0f} seconds before retrying.', flush=True)
                     time.sleep(delay)
                     continue
-                if method != 'GET' or exc.code not in (500, 502, 503, 504) or attempt == 7:
-                    raise RuntimeError(f'GitHub {method} failed: HTTP {exc.code} (response withheld)') from None
-                time.sleep(2 ** (attempt + 1))
+                error = f'GitHub {method} failed: HTTP {exc.code} (response withheld)'
+                if exc.code not in (500, 502, 503, 504) and not (raw and method == 'POST' and exc.code == 422):
+                    raise RuntimeError(error) from None
+                if method != 'GET' or attempt == 7:
+                    raise RetryableGitHubError(error) from None
+            except TRANSPORT_ERRORS:
+                if method != 'GET' or attempt == 7:
+                    raise RetryableGitHubError(f'GitHub {method} transport failure') from None
+            time.sleep(2 ** (attempt + 1))
         raise RuntimeError('GitHub retry exhausted')
 
     def releases(self):
@@ -275,6 +289,10 @@ def existing_asset_matches(existing, name, expected):
     if name not in existing:
         return False
     item = existing[name]
+    if not item.get('state'):
+        raise ValueError('Missing attachment state; operator review required')
+    if item['state'] != 'uploaded':
+        return False
     if item.get('size') != expected['bytes'] or item.get('digest') != 'sha256:' + expected['sha256']:
         raise ValueError('Existing attachment does not match snapshot; operator review required')
     return True
@@ -285,7 +303,23 @@ def ensure_asset(api, release, existing, name, body, expected):
         raise ValueError('Local attachment hash mismatch')
     if existing_asset_matches(existing, name, expected):
         return
-    item = api.call(f'/releases/{release["id"]}/assets?name={urllib.parse.quote(name)}', 'POST', body, raw=True)
+    if release.get('draft') is not True:
+        raise ValueError('Refusing to upload to a published release')
+    for attempt in range(4):
+        if name in existing:  # Only an incomplete draft upload can reach this point.
+            remove_draft_asset(api, existing, name)
+        try:
+            item = api.call(f'/releases/{release["id"]}/assets?name={urllib.parse.quote(name)}', 'POST', body, raw=True)
+            break
+        except RETRYABLE:
+            refreshed = api.assets(release['id'])
+            existing.clear()
+            existing.update(refreshed)
+            if existing_asset_matches(existing, name, expected):
+                return
+            if attempt == 3:
+                raise
+            time.sleep(2 ** (attempt + 1))
     if item.get('state') != 'uploaded' or item.get('size') != len(body) or item.get('digest') != 'sha256:' + digest(body):
         raise ValueError('Uploaded attachment verification failed')
     existing[name] = item
@@ -375,8 +409,6 @@ def publish_release(api, path, manifest, release, sha, asset_dir, client):
         if mutable:
             if set(existing) != set(records):
                 raise ValueError('Published mutable snapshot has unexpected or missing attachments')
-            for name, expected in records.items():
-                existing_asset_matches(existing, name, expected)
         else:
             denied = set()
             for index, (key, item) in enumerate(assets.items(), 1):
@@ -396,6 +428,9 @@ def publish_release(api, path, manifest, release, sha, asset_dir, client):
             ensure_asset(api, release, existing, path.name, body, manifest_record)
             if set(existing) != set(records):
                 raise ValueError('Unexpected attachment in draft release')
+        for name, expected in records.items():
+            if not existing_asset_matches(existing, name, expected):
+                raise ValueError('Incomplete snapshot attachment')
         check_main(api, sha)
         narrowed = {key for key in allowed if eligible_version(client, *key) is None}
         if narrowed:
@@ -404,10 +439,21 @@ def publish_release(api, path, manifest, release, sha, asset_dir, client):
         if mutable:
             print('Republishing the identical verified snapshot to enable immutability: ' + tag, flush=True)
             release = api.call(f'/releases/{release["id"]}', 'PATCH', {'draft': True})
-        published = api.call(f'/releases/{release["id"]}', 'PATCH',
-                             {'draft': False, 'make_latest': 'true', **(details if filtered or previously_filtered else {})})
+        endpoint = f'/releases/{release["id"]}'
+        payload = {'draft': False, 'make_latest': 'true', **(details if filtered or previously_filtered else {})}
+        for attempt in range(4):
+            try:
+                published = api.call(endpoint, 'PATCH', payload)
+                break
+            except RETRYABLE:
+                published = api.call(endpoint)
+                if not published['draft']:
+                    break
+                if attempt == 3:
+                    raise
+                time.sleep(2 ** (attempt + 1))
         if not published.get('immutable'):
-            check = api.call('/releases/' + str(release['id']))
+            check = api.call(endpoint)
             if not check.get('immutable'):
                 raise ValueError('GitHub did not confirm release immutability')
         print('Published verified snapshot: ' + published['html_url'], flush=True)
