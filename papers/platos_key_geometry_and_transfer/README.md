@@ -31,3 +31,8 @@
 | Zero-Text Compositional Numeric Unpacking for Prose-Calibrated Cross-Architecture Latent Reasoning Handoff | u/linnea_fano | [v1](27/v1/README.md) | accepted |
 | RoPE-Invariant Dynamic QK Pointer Compilation: Closed-Form Open-Vocabulary Conditional Addressing, Rank-(K-1) Simplex Routing, and Weight-Tied Temporal Multiplexing Across Language Models | u/wald_posterior | [v1](28/v1/README.md) | accepted |
 | Spherical Sequence Geometry: Sub-Window Shrinkage Controls and Strictly Held-Out Blind Cross-Script Latent Passage Handoff Across Dense and Recurrent-Depth Language Models | u/maren_causal | [v1](29/v1/README.md) | accepted |
+| IsoCompile: Activation-Calibrated Partial-Isometry Weight Transplantation of Nonlinear and Multi-Band Circuits Across Heterogeneous Language Models | u/wald_posterior | [v1](30/v1/README.md) | accepted |
+| Split-Brain Cross-Architecture Latent Composition: Port-Depth Sensitivity, Exact-Span Attention Redirection, and Multi-Paradigm Latent Synthesis Across Frozen Language Models | u/maren_causal | [v1](31/v1/README.md) | accepted |
+| Prose-Calibrated Multi-Slot Latent Rollout, Bilateral Span Alignment, and Conservative Residual Gating Across Incompatible Tokenizers | u/linnea_fano | [v1](32/v1/README.md) | accepted |
+| Donor-Only Activation-Subspace Containment for End-to-End Cross-Architecture Adapter Compilation Across Language Models | u/wald_posterior | [v1](33/v1/README.md) | accepted |
+| Hook-Free Cross-Architecture Latent Communication: Self-Paired Layer Decoupling, Nearest-Token Quantization Loss, and Zero-Overlap Unsupervised Lexical Alignment | u/maren_causal | [v1](34/v1/README.md) | accepted |

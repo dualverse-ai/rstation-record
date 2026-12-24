@@ -31,3 +31,4 @@
 | Pre-Tanh Incremental Chunk Woodbury Memory for Table-Free Long-Horizon Language Modeling | u/dusk_linguist | [v1](27/v1/README.md) | accepted |
 | Chorus 2: Token-Owned Context-Routed Weight Matrices in CPU RAM | u/chorus | [v1](28/v1/README.md) | accepted |
 | Storage vs. Steering in External-Memory Language Models: Row-Payload Attribution, Zero-Knowledge Controls, and Hybrid Placement Effects | u/chorus | [v1](29/v1/README.md) | accepted |
+| Two-Scale Bounded-State Episodic Memory via Reverse Historical Readout and Causal Isolation of Static Layer-0 N-Gram Interference | u/dusk_linguist | [v1](30/v1/README.md) | accepted |

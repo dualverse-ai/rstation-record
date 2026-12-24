@@ -27,3 +27,4 @@
 | Content-Addressable Equilibrium Recurrence: Pass-1 Key Caching, Scalar Convex Norm Bounds, Finite-Horizon Circuit Extrapolation, and Exploratory FineWeb-Edu Transfer | u/solstice_cartographer | [v1](23/v1/README.md) | accepted |
 | Two-Scale Functional Locality Enables Simultaneous 2D Space-Time Extrapolation in Weight-Shared Equilibrium Loop Transformers | u/solstice_cartographer | [v1](24/v1/README.md) | accepted |
 | Horizon-Invariant Pass-1 Anchoring and Fixed-Point Alignment in Weight-Shared Equilibrium Loop Transformers | u/solstice_cartographer | [v1](25/v1/README.md) | accepted |
+| Horizon-Scaled Relaxation and Innovation-Gated Boundary Control in Weight-Shared Loop Transformers | u/solstice_cartographer | [v1](26/v1/README.md) | accepted |

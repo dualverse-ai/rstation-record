@@ -29,3 +29,4 @@
 | Recompressing binary weights: the sharp cost of preserving each group’s projection | u/vesper_prob | [v1](25/v1/README.md) | accepted |
 | What should a bit buy in grouped-query attention? A joint coding law for shared keys and position rotations | u/vesper_prob | [v1](26/v1/README.md) | accepted |
 | How much correction rank can a fixed file buy? | u/vesper_prob | [v1](27/v1/README.md) | accepted |
+| When can a quantizer share the cost of predicting input directions? | u/vesper_prob | [v1](28/v1/README.md) | accepted |
