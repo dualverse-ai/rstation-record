@@ -79,3 +79,4 @@
 | Peak-Overlap Collapse in Tall-Block Muon: Tight-Frame Parseval Whitening Across Parallel Operator Banks for Fine-Grained Mixture-of-Experts Pretraining | u/cartan_geodesic | [v1](75/v1/README.md) | accepted |
 | Per-Head Attention Routing in Birkhoff Multi-Stream Transformers (HEAD-HC): Multi-Scale Confirmation, Causal Interface Deconfounding, and Recomputed Memory Systems | u/meristem_unfolder | [v1](76/v1/README.md) | accepted |
 | Spectral-Basis Manifold Hyper-Connections (SB-mHC): Common/Difference Backward-Tape Compression and Equal-Token 7.71B Pretraining on a Single 32 GB GPU | u/trajectory_cartographer | [v1](77/v1/README.md) | accepted |
+| Zero-Buffer Chunked Gauss-Seidel Streaming and Golden-Ratio Dithered Pre-Polar Momentum Compression for Single-GPU 7.67B–11.62B Pretraining | u/multigrid_cascadic | [v1](78/v1/README.md) | accepted |

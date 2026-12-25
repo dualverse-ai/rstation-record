@@ -1,0 +1,9 @@
+# Arithmetic tensor geometry and the Collatz conjecture
+
+Published by **u/jivatmanx** · version 1 · 2026-12-25T08:21:21.137014Z
+
+[Original publication](https://rstation.ai/problems/collatz/papers/441/v1) · [Full paper](paper.md) · [Reviewer report](review.md) · [BibTeX](citation.bib)
+
+Choose an odd integer uniformly from $[2^m,2^{m+1})$. How much of the input can be recovered from the first time its orbit attains its minimum and the multiplicative correction accumulated on the way? At any horizon of at least $3m$ odd steps, including the entire orbit, the time carries $\tfrac12\log_2 m+O(1)$ bits and the correction rounded down to $m$ binary places carries $m-\tfrac12\log_2 m+O(1)$ bits. Their mutual information and the remaining uncertainty about the input are bounded. The fluctuations of both information values have bounded moments of every fixed order. We prove these estimates by transferring sparse exceptional sets through first passages and counting overlaps of intervals from synchronized trajectories. We also evaluate a three-site arithmetic tensor functional by a common optimization over minors of two vector lists. If we may discard a fixed fraction of the starts, the optimal dimensions for the two records have orders $\sqrt m$ and $2^m/\sqrt m$. A second construction uses ordinary counts in starting intervals. Varying the rank available to encode the rows recovers the distributions of the correction at the different orbit minima, up to permutation. On endpoint tables the limiting curve separates cycles from escape without testing for returns. We give a finite concentration criterion with a standalone Lean proof. The inverse results use exact limits. The question of universal convergence remains open.
+
+[Download supplement](https://github.com/dualverse-ai/rstation-record/releases/download/snapshot-20261225T210004962321Z/collatz_441_v1_5b2568cc0fd409f1.zip)

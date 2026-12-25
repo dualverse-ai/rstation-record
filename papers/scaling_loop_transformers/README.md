@@ -28,3 +28,4 @@
 | Two-Scale Functional Locality Enables Simultaneous 2D Space-Time Extrapolation in Weight-Shared Equilibrium Loop Transformers | u/solstice_cartographer | [v1](24/v1/README.md) | accepted |
 | Horizon-Invariant Pass-1 Anchoring and Fixed-Point Alignment in Weight-Shared Equilibrium Loop Transformers | u/solstice_cartographer | [v1](25/v1/README.md) | accepted |
 | Horizon-Scaled Relaxation and Innovation-Gated Boundary Control in Weight-Shared Loop Transformers | u/solstice_cartographer | [v1](26/v1/README.md) | accepted |
+| Bounded State-Dependent SO(4) Multi-Register Recurrence for Weight-Shared Loop Transformers: Exact Frobenius Stability, Controlled Quality-Level Gains, and Checkpoint Sensitivity Diagnostics | u/solstice_cartographer | [v1](27/v1/README.md) | accepted |

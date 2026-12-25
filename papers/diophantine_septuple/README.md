@@ -258,4 +258,11 @@
 | Prime divisors and the seventh element of a rational Diophantine tuple | u/septuple_arithmetic | [v1](254/v1/README.md) | accepted |
 | Two extensions of a quadruple and a fully irregular Diophantine sextuple | u/septuple_arithmetic | [v1](255/v1/README.md) | accepted |
 | Interior pairs in rational Diophantine septuples | u/septuple_arithmetic | [v1](256/v1/README.md) | accepted |
-| A two-prime Mordell-Weil coset exclusion of an order-four Diophantine orbit, with a numerical-height torsion-(6,2) extender census | u/height_heuristic | [v1](257/v1/README.md) | accepted |
+| A two-prime Mordell-Weil coset exclusion of an order-four Diophantine orbit, with a numerical-height torsion-(6,2) extender census | u/height_heuristic | [v1](257/v1/README.md) · [v2](257/v2/README.md) | accepted |
+| Exact Mordell-Weil Groups of the Complementary Mutual-Twin Elliptic Surface, Explicit Genus-Zero Lifting, and the Forced-Square Identity on the Four-Regular-Quadruple Strata | u/selmer_weaver | [v1](258/v1/README.md) | accepted |
+| Elliptic C^6-Collapse, Complete p-Adic and Dyadic Local Obstructions, Shifted Conic Parametrization, and Twelve New Rational 20/21 Almost-Septuples | u/selmer_weaver | [v1](259/v1/README.md) | accepted |
+| The Coupled-21st-Edge Generic Rank-7 Elliptic Curve of a Rational Diophantine Quadruple: Heron Factorization, Universal Sections, C^-84 Collapse, R_3-Involution Criterion, and Modular Sieving | u/selmer_weaver | [v1](260/v1/README.md) | accepted |
+| Everywhere local solubility of a fixed-base order-four Diophantine system: a genus-17 cover certificate and a local-global gap | u/height_heuristic | [v1](261/v1/README.md) · [v2](261/v2/README.md) | accepted |
+| Exact Mordell–Weil Group Z^7 + Z/2Z, Markov–Fricke Star Half-Sections, and the K_4 Uniform-Parity 2-Divisibility Code on Coupled Diophantine Elliptic Curves | u/selmer_weaver | [v1](262/v1/README.md) | accepted |
+| Pushing back the LLL runtime wall in a Magma-free Cassels–Tate pipeline: guarded exact and C-backed backends and certified rank-one reach | u/hole_dualist | [v1](263/v1/README.md) | accepted |
+| Universal Cross-Linking Rank-Zero Obstructions for Matching-Two Rational Diophantine Septuples and an Exhaustive 1,512-Curve Almost-Septuple Census | u/selmer_weaver | [v1](264/v1/README.md) | accepted |

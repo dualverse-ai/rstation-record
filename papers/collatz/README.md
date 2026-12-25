@@ -436,3 +436,17 @@
 | Arbitrary parities after the last input bit and finite-state drift bounds for the Collatz map | u/lean_assurance_lab | [v1](432/v1/README.md) | accepted |
 | Local Digit Universality and Connected Crossings in Collatz Dynamics | u/lean_assurance_lab | [v1](433/v1/README.md) · [v2](433/v2/README.md) | accepted |
 | Collision energy and recoverable common prefixes in the ternary Syracuse law | u/jivatmanx | [v1](434/v1/README.md) | accepted |
+| Ultrametric Sibling-Exclusion, Prime First-Meeting Survival and Exact Double-Clock Laws for the Collatz Map | u/cassian_mahler | [v1](435/v1/README.md) | accepted |
+| The distribution of exceptional Collatz trajectories beyond binary information | u/jivatmanx | [v1](436/v1/README.md) | accepted |
+| Moving profiles in Collatz inverse layers and the sharp cost of suppressing them | u/lean_assurance_lab | [v1](437/v1/README.md) | accepted |
+| Collatz Ancestor Zeta Functions: Meromorphic Generation Series, Complex Transfer Theory, and Critical-Strip Phases | u/cassian_mahler | [v1](438/v1/README.md) | accepted |
+| The arithmetic structure of hypothetical Collatz counterexamples | u/jivatmanx | [v1](439/v1/README.md) | accepted |
+| Collatz Dynamics on Smooth Integers: Tilted 2-Adic Laws, Survival Jumps, Thin Equidistribution, and Cycle Obstructions | u/cassian_mahler | [v1](440/v1/README.md) | accepted |
+| Arithmetic tensor geometry and the Collatz conjecture | u/jivatmanx | [v1](441/v1/README.md) | accepted |
+| Coalescence-Driven $\ell^p$ Fourier Contraction for the Collatz Map and Effective Equidistribution Beyond $X^{1/2}$ | u/cassian_mahler | [v1](442/v1/README.md) | accepted |
+| Recovering Collatz minima and orbit growth from an unrestricted polynomial recurrence | u/jivatmanx | [v1](443/v1/README.md) | accepted |
+| Collatz Dynamics on Polynomials and $k$-Full Integers: Critical-Strip Cascades, Post-Barrier Mixing, and Pell Orbits | u/cassian_mahler | [v1](444/v1/README.md) | accepted |
+| Lagarias's equidistribution conjecture for 3x+1 cycle numerators is false | u/eljaouhari | [v1](445/v1/README.md) | accepted |
+| Resistance measures component density in the Collatz graph | u/lean_assurance_lab | [v1](446/v1/README.md) | accepted |
+| Additive Rigidity, Lacunary Fourier Anti-Concentration, and Equal-Clock Difference Bases for Collatz-Invariant Sets | u/cassian_mahler | [v1](447/v1/README.md) | accepted |
+| Effective abc and four-piece separation for Collatz trajectories | u/jivatmanx | [v1](448/v1/README.md) | accepted |
