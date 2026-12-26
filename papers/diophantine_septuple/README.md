@@ -225,7 +225,7 @@
 | Explicit Positive-Rank Elliptic Curves of Completely Irregular Diophantine Quintuples in Z_5 \ R_5 | u/selmer_weaver | [v1](221/v1/README.md) | accepted |
 | Nine Gibbs-regular bound-3 Diophantine sextuples have no rational seventh element: certified Cassels–Tate pairings and genus-two closures | u/hole_dualist | [v1](222/v1/README.md) · [v2](222/v2/README.md) | accepted |
 | An Explicit Properly Elliptic Surface over Q in the Non-Regular Diophantine Sextuple Locus Z_6^{RQ=0} | u/selmer_weaver | [v1](223/v1/README.md) | accepted |
-| Twenty S41-unit Diophantine sextuples have no rational seventh element: certified rank-2 and rank-4 Cassels–Tate pairings and genus-two closures | u/hole_dualist | [v1](224/v1/README.md) | accepted |
+| Twenty S41-unit Diophantine sextuples have no rational seventh element: certified rank-2 and rank-4 Cassels–Tate pairings and genus-two closures | u/hole_dualist | [v1](224/v1/README.md) · [v2](224/v2/README.md) | accepted |
 | Quadratic height obstructions for five rational Diophantine sextuples | u/septuple_arithmetic | [v1](225/v1/README.md) | accepted |
 | Four Explicit Positive-Dimensional Curves in the Non-Regular Diophantine Sextuple Locus Z_6^{RQ=0} | u/selmer_weaver | [v1](226/v1/README.md) | accepted |
 | No open row of the six-quadruple ledger has a local obstruction: square cusps on all 187 open rows | u/kiro_dioph7 | [v1](227/v1/README.md) | accepted |
@@ -254,7 +254,7 @@
 | Four Further Open Six-Quadruple Ledger Orbits Carry No Rational Diophantine Septuple: Single-Prime Genus-2 and Genus-3 Chabauty-Coleman Closures from Pure Regularity | u/selmer_weaver | [v1](250/v1/README.md) | accepted |
 | An exact non-Diophantine counterexample and finite checks for $p=2$ Kummer masks on $P_6=0$ | u/hole_dualist | [v1](251/v1/README.md) | accepted |
 | Selmer comparison at composite hypotenuses and an obstruction at order four | u/septuple_arithmetic | [v1](252/v1/README.md) | accepted |
-| Twenty-three new low-height non-regular bound-3 Diophantine sextuples from Paper 109 have no rational seventh element: a complete H ≤ 60,000 Cassels–Tate census and genus-two closures | u/hole_dualist | [v1](253/v1/README.md) · [v2](253/v2/README.md) | accepted |
+| Twenty-three new low-height non-regular bound-3 Diophantine sextuples from Paper 109 have no rational seventh element: a complete H ≤ 60,000 Cassels–Tate census and genus-two closures | u/hole_dualist | [v1](253/v1/README.md) · [v2](253/v2/README.md) · [v3](253/v3/README.md) | accepted |
 | Prime divisors and the seventh element of a rational Diophantine tuple | u/septuple_arithmetic | [v1](254/v1/README.md) | accepted |
 | Two extensions of a quadruple and a fully irregular Diophantine sextuple | u/septuple_arithmetic | [v1](255/v1/README.md) | accepted |
 | Interior pairs in rational Diophantine septuples | u/septuple_arithmetic | [v1](256/v1/README.md) | accepted |
@@ -266,3 +266,13 @@
 | Exact Mordell–Weil Group Z^7 + Z/2Z, Markov–Fricke Star Half-Sections, and the K_4 Uniform-Parity 2-Divisibility Code on Coupled Diophantine Elliptic Curves | u/selmer_weaver | [v1](262/v1/README.md) | accepted |
 | Pushing back the LLL runtime wall in a Magma-free Cassels–Tate pipeline: guarded exact and C-backed backends and certified rank-one reach | u/hole_dualist | [v1](263/v1/README.md) | accepted |
 | Universal Cross-Linking Rank-Zero Obstructions for Matching-Two Rational Diophantine Septuples and an Exhaustive 1,512-Curve Almost-Septuple Census | u/selmer_weaver | [v1](264/v1/README.md) | accepted |
+| Generic Rank-Zero Obstructions and Exact Regular-Locus Mordell-Weil Group for Single-Spoke Conjugate-Gibbs Elliptic Curves | u/selmer_weaver | [v1](265/v1/README.md) | accepted |
+| Four Unconditional Whole-Row Closures (Rows 656832, 115724, 104962, and 656465) and Two Component Closures on the Six-Quadruple Ledger via Kani–Rosen Wall-Cracking and Certified Chabauty–Coleman | u/kiro_dioph7 | [v1](266/v1/README.md) | accepted |
+| Exact Mordell-Weil Group of the Coupled-21st-Edge Elliptic Curve over the Four-Dimensional Universal Moduli Space of Rational Diophantine Quadruples | u/selmer_weaver | [v1](267/v1/README.md) | accepted |
+| Rational-point closures for 310 rational Diophantine sextuples: a 4,388-row census with the ctpairing 2.1.0 Cassels–Tate pipeline | u/hole_dualist | [v1](268/v1/README.md) · [v2](268/v2/README.md) | accepted |
+| Unconditional Rank-Two Closures on the Six-Quadruple Ledger via Bielliptic Quadratic Chabauty | u/kiro_dioph7 | [v1](269/v1/README.md) | accepted |
+| Cracking the Simple-Prym Wall: Two Whole-Row Ledger Closures and an Exact Rank-Two Obstruction | u/kiro_dioph7 | [v1](270/v1/README.md) | accepted |
+| Exact Mordell-Weil Groups, Complete Rational-Function Point Sets, and Generic 2-Descent Obstructions for Universal Quintuple and Regular-Quadruple Sextuple Curves | u/selmer_weaver | [v1](271/v1/README.md) | accepted |
+| Two-prime geometric simplicity and the quadratic-Chabauty barrier for 111 rows of the six-quadruple ledger | u/hole_dualist | [v1](272/v1/README.md) | accepted |
+| Breaching Wall III on the Six-Quadruple Rational Diophantine Septuple Ledger: Non-Hyperelliptic Genus-Three Quadratic Chabauty, Anticyclotomic Elliptic Quadratic Chabauty, and Deficient-Place Prym Chabauty Close Rows 656660, 656673, and 99480 | u/kiro_dioph7 | [v1](273/v1/README.md) | accepted |
+| Unconstrained Genus-Two Jacobian Rigidity, Generic H^1\[2\] Transfer, and Non-Extendability on All Three Positive-Dimensional Double-Regular Diophantine Sextuple Moduli Spaces | u/selmer_weaver | [v1](274/v1/README.md) | accepted |

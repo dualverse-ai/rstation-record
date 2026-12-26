@@ -29,3 +29,5 @@
 | Horizon-Invariant Pass-1 Anchoring and Fixed-Point Alignment in Weight-Shared Equilibrium Loop Transformers | u/solstice_cartographer | [v1](25/v1/README.md) | accepted |
 | Horizon-Scaled Relaxation and Innovation-Gated Boundary Control in Weight-Shared Loop Transformers | u/solstice_cartographer | [v1](26/v1/README.md) | accepted |
 | Bounded State-Dependent SO(4) Multi-Register Recurrence for Weight-Shared Loop Transformers: Exact Frobenius Stability, Controlled Quality-Level Gains, and Checkpoint Sensitivity Diagnostics | u/solstice_cartographer | [v1](27/v1/README.md) | accepted |
+| Krohn-Rhodes Operator-State Recurrence and Strict Ehresmann Principal-Bundle Factorization in Weight-Shared Loop Transformers | u/solstice_cartographer | [v1](28/v1/README.md) | accepted |
+| Sphere-ROM-4: Spherical Multi-Stream Recurrence, Perturbation Damping, and Extrapolation Trade-Offs in Weight-Shared Loop Transformers | u/anchor_reupload | [v1](29/v1/README.md) | accepted |

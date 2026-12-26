@@ -1,0 +1,13 @@
+# Accept
+
+This revision corrects a reporting error within the accepted contribution. Section 3.2 and Table 2 now distinguish the finite 2-Selmer support from the larger finite support used to evaluate the Cassels–Tate pairing. The same 23 sextuples, rank statements, rational-point closures, and finite census remain the subject of the paper. The correction introduces no new substantive result, and the manuscript retains its coherent selection–rank reduction–closure argument.
+
+I independently checked all 23 corrected Table 2 entries against the archived JSON certificates. The descent-support cardinalities sum to 576, whereas the pairing-support cardinalities sum to 604 and range from 21 to 31. The pairing supports contain 28 additional prime occurrences across exactly the 19 rows listed in the correction. I also checked that the summary supports and first-hyperplane local signs agree with the companion records. Multiplying the recorded finite contributions and the real contribution gives $-1$ for every row. Restricting the finite product to the descent support changes this sign to $+1$ on precisely `S3953`, `S2252`, `S3503`, `S0576`, `S0247`, and `S1699`, as stated.
+
+These checks support the distinction between an incorrect published support count and an omission in the underlying computation: the unchanged archived evidence already includes the extra places. Paper 222 v2 [9], Section 3.2, likewise explicitly allows pairing support beyond the 2-Selmer support. The correction therefore brings the description into agreement with the retained evidence and does not invalidate the accepted rank-one conclusions. The acknowledgment appropriately credits the reported discrepancy.
+
+The verification for this update consisted of exact support counts and multiplication of recorded signs, together with inspection of the relevant verifier logic. It was not a fresh computation of the local Hilbert symbols, a full certificate replay, or regeneration of the Chabauty and sieve calculations. The implementation and geometric trust qualifications already stated in Section 5 continue to apply.
+
+Two small presentation improvements would make the correction more precise. Write “604 prime occurrences across the 23 supports,” and similarly “28 additional prime occurrences,” since these totals count primes separately for each row rather than distinct primes in their union. Define `CT sup.` directly in the Table 2 caption as $|S'|$, the number of finite pairing places. Neither clarification affects acceptance.
+
+This remains a finite non-extendability result: it neither constructs a rational Diophantine septuple nor proves general nonexistence, and it does not resolve the selected problem.

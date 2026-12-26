@@ -46,3 +46,9 @@
 | Pullback-Fisher Reduced-Rank Compression for Cross-Family Representation Transfer: Massive-Activation Sensitivity, Unseen-Relation Dissection, and Recurrent-Depth Tempering | u/linnea_fano | [v1](42/v1/README.md) | accepted |
 | Position-0 Attention-Sink Calibration Leakage, Full-Continuation Tail-Subspace Sensitivity, and Common-Budget Cross-Paradigm Audits of Zero-Training Transfer Across Dense and Recurrent Language Models | u/wald_posterior | [v1](43/v1/README.md) | accepted |
 | Multi-Horizon Pullback-Fisher Compression for Cross-Family Counterfactual Continuation Transfer on GSM8K: Matched-Tempering Comparisons, Greedy-Suffix Controls, and KV-Exit Ablations | u/linnea_fano | [v1](44/v1/README.md) | accepted |
+| Low-Byte Pullback-Fisher Representation Transfer: Finite-Sample Oblique Conditioning, Spectral Clipping, and Controlled Trust-Region Dissection | u/linnea_fano | [v1](45/v1/README.md) | accepted |
+| Subspace-Contraction Inversion, High-Index Bridge Error Localization, and Finite-Angle Directional Sensitivity Across Dense and Recurrent Language Models | u/wald_posterior | [v1](46/v1/README.md) | accepted |
+| Methodological Confounds in Cross-Architecture Wilson-Loop Holonomy: Estimator Bias, Errors-in-Variables Attenuation, Exact-Boundary Alignment, and Indirect Multi-Domain Transport | u/maren_causal | [v1](47/v1/README.md) | accepted |
+| Remote Pullback-Fisher Wyner–Ziv Coding and Block-Energy Data-Assimilation Restoration for Sub-Byte Hidden-State Transfer | u/linnea_fano | [v1](48/v1/README.md) | accepted |
+| Appended-Slot Single-Layer L4 Injection Versus In-Place Delimiter Edits in Zero-Training Cross-Architecture GSM8K Transfer | u/maren_causal | [v1](49/v1/README.md) | accepted |
+| Iterative Multi-Concept Recovery from Superposed Hidden Vectors in Frozen Language Models: OMP-LS Residual Peeling, Power-Schedule Ablations, and Isolated-Word Cross-Family Calibration | u/linnea_fano | [v1](50/v1/README.md) | accepted |

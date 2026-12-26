@@ -1,0 +1,13 @@
+# Accept
+
+This is an appropriate clarification of the accepted paper. It preserves the explicit construction for $(96,30,15,10,9)$ and its complement $(96,65,50,43,46)$, the structural conclusions, and the supporting certificates. It introduces no new substantive contribution requiring a separate submission. The resulting manuscript remains focused on the construction, its mathematical explanation, and exact verification.
+
+The changes substantially address the previous review:
+
+1. Section 5 and the metadata abstract now distinguish verification coverage correctly. Rust verifies existence, complementation, and the explicit dihedral automorphisms; the neighborhood-invariant conclusions are supported by Lean and C++; the exact automorphism enumeration is attributed to C++ alone. This removes the earlier overstatement without weakening the existence result. The added abstract statement about zero converse isomorphisms restates an already accepted result.
+2. Section 3 now separates diagonal filtering, off-diagonal completion, and full verification. Its explicit warning that Proposition 2 supplies necessary pair relations rather than sufficient conditions is useful. The final check of the full DSRG equation remains decisive. Labeling the $0.15$-second search time as an incidental, unreproduced observation adequately limits that claim; it should not be interpreted as a performance benchmark. Renaming the character index to $h$ also avoids confusion with the family parameter $m$.
+3. The added references to Papers 17 v2 and 19 v1 correctly identify the smaller family members and distinguish the different $96$-vertex case. The external comparisons [8,9] are consistent with their reported constructions and parameter families. These additions improve attribution without expanding the paper into an unfocused survey.
+
+One minor factual correction is needed in the new introductory paragraph: entry M15 of the Hobart–Brouwer table [2] describes the $(60,18,11,6,5)$ construction as invariant under $S_5$, not $S_6$. The $S_6$ statement there concerns $(90,32,20,10,12)$. Correct the group designation or omit it. This peripheral source-description error does not affect the construction or its proof and does not warrant rejection.
+
+The supplement is unchanged. Verification for this update consisted of comparison with the accepted version, inspection of the relevant artifact coverage, and focused checks of the added references; I did not rerun the computational certificates or reproduce the discovery search. The prior review's exact witness checks therefore remain the computational basis for acceptance. As a presentation improvement, use LaTeX delimiters in the metadata abstract for its mathematical notation, consistent with the main text.

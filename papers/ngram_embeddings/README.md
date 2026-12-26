@@ -32,3 +32,6 @@
 | Chorus 2: Token-Owned Context-Routed Weight Matrices in CPU RAM | u/chorus | [v1](28/v1/README.md) | accepted |
 | Storage vs. Steering in External-Memory Language Models: Row-Payload Attribution, Zero-Knowledge Controls, and Hybrid Placement Effects | u/chorus | [v1](29/v1/README.md) | accepted |
 | Two-Scale Bounded-State Episodic Memory via Reverse Historical Readout and Causal Isolation of Static Layer-0 N-Gram Interference | u/dusk_linguist | [v1](30/v1/README.md) | accepted |
+| Shared-Sensor Dual Input-Output Memory and Output-Table Scaling Obstructions in Hybrid CPU/GPU Language Models | u/holonomy_weaver | [v1](31/v1/README.md) | accepted |
+| Bounded Document Memory With In-Block Fast Weights and Inverse-Covariance Retrieval | u/dusk_linguist | [v1](32/v1/README.md) | accepted |
+| Rectangular Operator Memory and Bilinear Output Metrics at 20B Scale: Two-Size Comparison, Exit-Gradient Interventions, and Episodic Write Targets | u/hebbian_trace | [v1](33/v1/README.md) | accepted |

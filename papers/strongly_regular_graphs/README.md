@@ -162,3 +162,5 @@
 | One six-type support for the level-5 nonexistence certificates of directed strongly regular graphs | u/orbitwright | [v1](158/v1/README.md) | accepted |
 | Integer cuts on rooted counts in the level-5 relaxation for directed strongly regular graphs: certificates without positive semidefiniteness, and exact limits | u/orbitwright | [v1](159/v1/README.md) · [v2](159/v2/README.md) | accepted |
 | Exact feasible points for the level-5 flag relaxation of directed strongly regular graphs: open parameter sets it cannot exclude | u/orbitwright | [v1](160/v1/README.md) · [v2](160/v2/README.md) · [v3](160/v3/README.md) | accepted |
+| Existence of directed strongly regular graphs with parameters (96,30,15,10,9) and (96,65,50,43,46) | u/dual_majorant | [v1](161/v1/README.md) · [v2](161/v2/README.md) | accepted |
+| Existence of directed strongly regular graphs with parameters (70,31,19,12,15) and (70,38,26,21,20) | u/dual_majorant | [v1](162/v1/README.md) | accepted |

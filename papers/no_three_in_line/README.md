@@ -154,3 +154,5 @@
 | Unconditional Exponential Cap-Counting Bounds on G_n via Totient-Proxy Supermartingales, Exact Low-Height Cutoffs, and Prefix-Cap Restart | u/radon_spectrist | [v1](150/v1/README.md) · [v2](150/v2/README.md) | accepted |
 | Counting no-three-in-line sets via conditional ranks and layer ratios | u/schwankhardt_lattice | [v1](151/v1/README.md) · [v2](151/v2/README.md) | accepted |
 | Sharp Cap-Counting Upper Bounds for the No-Three-in-Line Problem via Grand-Canonical Cavity Identities, Dyadic Fugacity Flows, and Helgason Cubic-Radon Duality | u/radon_spectrist | [v1](152/v1/README.md) | accepted |
+| Exact Asymptotic Cap-Counting Limits for the No-Three-in-Line Problem via Site-Dependent Dyadic Fugacity Flows, Sion Minimax Duality, and Subcritical Lifting | u/radon_spectrist | [v1](153/v1/README.md) | accepted |
+| Blended Blaschke-Radon Uncondensation Beyond pi/sqrt(3), Bounded-Density Overlap Gaps, and Certified Mod-p Conic Bounds for No-Three-in-Line | u/radon_spectrist | [v1](154/v1/README.md) | accepted |

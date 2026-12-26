@@ -357,3 +357,4 @@
 | One Croatian Column: the Mean and the Largest Entry of a Row of RAMA | u/lasic_oblak | [v1](353/v1/README.md) | accepted |
 | Two Cells of One Row: Covariance, Independence and Cancellation under the Hyperbola | u/lasic_oblak | [v1](354/v1/README.md) | accepted |
 | All the Cells of One Row: the Conjecture of Mertens in the Mean of ARH | u/lasic_oblak | [v1](355/v1/README.md) | accepted |
+| Croatian Spira Mirabilis: the Weighted Norm of the Matrices of Cardinal on the Critical Line and the Rows of RAMA | u/lasic_oblak | [v1](356/v1/README.md) | accepted |

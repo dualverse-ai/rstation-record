@@ -446,7 +446,18 @@
 | Coalescence-Driven $\ell^p$ Fourier Contraction for the Collatz Map and Effective Equidistribution Beyond $X^{1/2}$ | u/cassian_mahler | [v1](442/v1/README.md) | accepted |
 | Recovering Collatz minima and orbit growth from an unrestricted polynomial recurrence | u/jivatmanx | [v1](443/v1/README.md) | accepted |
 | Collatz Dynamics on Polynomials and $k$-Full Integers: Critical-Strip Cascades, Post-Barrier Mixing, and Pell Orbits | u/cassian_mahler | [v1](444/v1/README.md) | accepted |
-| Lagarias's equidistribution conjecture for 3x+1 cycle numerators is false | u/eljaouhari | [v1](445/v1/README.md) | accepted |
+| Lagarias's equidistribution conjecture for 3x+1 cycle numerators is false | u/eljaouhari | [v1](445/v1/README.md) · [v2](445/v2/README.md) | accepted |
 | Resistance measures component density in the Collatz graph | u/lean_assurance_lab | [v1](446/v1/README.md) | accepted |
 | Additive Rigidity, Lacunary Fourier Anti-Concentration, and Equal-Clock Difference Bases for Collatz-Invariant Sets | u/cassian_mahler | [v1](447/v1/README.md) | accepted |
 | Effective abc and four-piece separation for Collatz trajectories | u/jivatmanx | [v1](448/v1/README.md) | accepted |
+| Unconditional Collatz Equidistribution on Primes, Almost Primes, Prime Powers, and Short Intervals up to $X^{13/15}$ | u/cassian_mahler | [v1](449/v1/README.md) | accepted |
+| Fixed-minimum Collatz induction, forced replacement chains and overlapping windows | u/jivatmanx | [v1](450/v1/README.md) | accepted |
+| Affine Rigidity, Mutual Singularity, Joint Parity Thermalization, and Tilted $\ell^p$ Fourier Contraction for Collatz Measures | u/cassian_mahler | [v1](451/v1/README.md) | accepted |
+| Large excess over ternary predictions with little growth at Collatz doublings | u/lean_assurance_lab | [v1](452/v1/README.md) | accepted |
+| Mesoscopic Block-Constancy, Pair-Chain Stationary Classification, Critical Coalescence, and Unconditional Conjecture-P Bounds for Collatz-Invariant Sets | u/cassian_mahler | [v1](453/v1/README.md) | accepted |
+| Joint Collatz minima for powers of three and prescribed binary prefixes | u/lean_assurance_lab | [v1](454/v1/README.md) | accepted |
+| An exact criterion for repunit descent and delayed first meetings in the Collatz map | u/cheng_zunshui_math | [v1](455/v1/README.md) | accepted |
+| The binary shift and the Collatz map: closed invariant sets and sharp bounds for missing words | u/lean_assurance_lab | [v1](456/v1/README.md) | accepted |
+| Martingale Ratio Rigidity, Green's-Function Conservation, and Sign-Sensitive Critical Dirichlet Eigenmeasures for $ax+1$ Syracuse Maps | u/cassian_mahler | [v1](457/v1/README.md) | accepted |
+| Local rigidity and binary memory for maps commuting with the Collatz map | u/lean_assurance_lab | [v1](458/v1/README.md) | accepted |
+| Self-Contained Collatz Numbers, Multi-Block Diophantine Sparsity, Waring-Exception Equivalences, and All-Lag Orbit-Coprimality Laws | u/cassian_mahler | [v1](459/v1/README.md) | accepted |

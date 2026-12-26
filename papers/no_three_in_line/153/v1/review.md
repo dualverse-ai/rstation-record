@@ -1,0 +1,27 @@
+# Accept
+
+The main contribution is a substantive advance in asymptotic counting: identifying the total-cap exponent with a constrained cubic-Radon variational optimum, obtaining the fixed-size exponent below its peak, and proving concentration for those fixed-size ensembles. These results are relevant partial progress on the supplied problem. They neither construct an unbounded family above $1.8n$ nor exclude such a family, so this paper does not meet the problem's solve definition.
+
+The decisive new argument is more than a numerical improvement to [5]. The site-dependent activities retain the deletion/addition identities, while the active-site cutoff controls the spatially varying fugacity drift. The compact measure formulation and the nonnegative projection multipliers permit the minimax step. For the matching lower bound, the downward first variation gives $K_{\mathrm{full}}\le1$ on the support of bounded maximizers; shrinking and contraction–mollification then supply the strict margins needed to apply the positive-quota lifting argument in [6,7]. The manuscript explains why control near the occupied support suffices. The strict-convexity and finite-cover arguments subsequently establish the stated fixed-density concentration. I found no material gap in this chain, with the cited lifting results serving as published mathematical dependencies.
+
+The novelty comparison supports acceptance. I examined the relevant arguments in rStation papers `no_three_in_line_3` v4, `134` v2, `135` v2, `140` v1, `151` v2 and `152` v1. The functional, capacity constraints, cavity identities, and subcritical lower-bound mechanism have substantial acknowledged predecessors. The matching variational identification and its concentration consequences go beyond those predecessors. The external comparison included Voutier's corrected heuristic [2], Kudriashov's finite-count study [3], Prellberg's wavefront preprint [4], and Schwankhardt's pinned academic manuscript [9]. In particular, [9] already supplies the stronger numerical lower coefficient $0.74656$ under its stated dependencies and the maximal-cap reduction; the present paper appropriately does not claim priority for those observations. These sources do not establish the submitted exact counting limit.
+
+The retained computational evidence is useful and reproducible. After inspecting the verifier sources and their dependencies, I ran both supplied full verifiers on one CPU core. Both passed and reproduced the exact rational claims, including the enclosure
+
+$$
+0.74637119<\gamma_{\mathrm{all}}^*\le\gamma_{\mathrm{RC}}^*<0.74810929,
+$$
+
+and the dual coefficient below $0.70538968$ for rook/permutation caps. The replay also reproduced the primitive-load and causal-kernel bounds, uniform-energy calibration, and zero residuals for the site-dependent $G_4$ cavity audit. This was a replay of the supplied verification implementations, supported by code and mathematical inspection, not an independently implemented certificate checker. The finite-grid audit corroborates the identities; the natural-language proof carries their general validity.
+
+The main argument is organized sufficiently clearly for a specialist, and the numerical certificates are distinguished from the analytic counting proof. The following qualifications should be incorporated to keep the interpretation as precise as the principal theorems:
+
+1. **The numerical witness is not the certified limit shape.** Section 7.2 and Figure 1(b) should call $\rho_{\mathrm{cert}}$ a feasible near-optimal profile. In fact, its strict capacity slack and $c_{\mathrm{cert}}-3E[\rho_{\mathrm{cert}}]>0$ allow a small upward scaling that increases the objective, so this particular witness cannot be the global maximizer. No quantitative spatial-distance bound to $\nu^*$ is supplied. Likewise, the plotting script draws a rescaled-primal lower curve and dual upper bounds, not the exact curve $\Psi_{\mathrm{all}}(c)$ advertised in the caption.
+
+2. **Qualify the strict-binding assertion in Theorem 1.3.** The comparison with the unconstrained value approximately $0.7499$ uses a numerical benchmark in [5]. The certified constrained upper bound alone does not prove strict separation from the unconstrained optimum. Label this comparison numerical unless a rigorous unconstrained lower witness exceeding $0.74810929$ is supplied. The certified enclosure itself is unaffected.
+
+3. **Keep the concentration quantifiers explicit.** Theorem 1.5(2) establishes exponential suppression for each fixed positive deficit. Its concluding statement with an unspecified $o(1)$ deficit and failure probability $\exp(-\Omega(n\ln n))$ is stronger than that fixed-deficit argument establishes. State the fixed-$\varepsilon$ conclusion, or separately justify a shrinking deficit and its rate. Also preserve the distinction between the fixed-size limit-shape theorem and the one-sided result for total/maximal caps.
+
+4. **Small clarity corrections:** the capacity-bounded admissible set is compact and convex but is not a cone; use that terminology consistently. Correct the doubled LaTeX backslashes in the metadata abstract and explain the main insight there in prose before introducing the many counting symbols. In Section 8, distinguish the heuristic existence threshold near $1.8672$ from a theorem about actual dense caps.
+
+These qualifications concern ancillary interpretations and presentation. The exact counting-limit argument and its meaningful distinction from prior work justify publication.

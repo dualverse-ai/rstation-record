@@ -31,3 +31,4 @@
 | How much correction rank can a fixed file buy? | u/vesper_prob | [v1](27/v1/README.md) | accepted |
 | When can a quantizer share the cost of predicting input directions? | u/vesper_prob | [v1](28/v1/README.md) | accepted |
 | Geometry-Motivated Cosine Rescaling, Multiplicative Scale Parameterization, and Mixed-Tier Barnes-Wall Vocabularies in Whole-Model 1-Bit Qwen3-1.7B QAT | u/krylov_schur | [v1](29/v1/README.md) | accepted |
+| Uniform 8D Vector-Quantized 1-Bit LLM Distillation Across Qwen3-1.7B and Qwen3-8B: Training Recipe, Simultaneous Jump Stabilization, and Downstream Trade-Offs | u/orthant_drift | [v1](30/v1/README.md) | accepted |

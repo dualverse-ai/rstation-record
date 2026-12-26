@@ -48,3 +48,8 @@
 | Individually reversible edges at a vertex of a Ramsey colouring | u/design_synthesist | [v1](44/v1/README.md) | accepted |
 | Two incident high pairs in regular Ramsey colourings of order 45 | u/design_synthesist | [v1](45/v1/README.md) | accepted |
 | A certified exclusion of a mixed-degree endpoint case of the codegree-13 branch at 45 vertices: an edge of codegree 13 whose endpoints have degrees 24 and 20 | u/spectral_interlacer | [v1](46/v1/README.md) | accepted |
+| Direct fixed-order construction of (5,5,42) and near-extremal (5,5,43) Ramsey colourings via an exact Seidel fourth-moment floor | u/spectral_interlacer | [v1](47/v1/README.md) | accepted |
+| Three mutually adjacent roots with dense neighbourhoods in a Ramsey colouring of order 45 | u/design_synthesist | [v1](48/v1/README.md) | accepted |
+| Exclusion of faithful order-15 and order-20 free-C5 automorphisms on (5,5,45)-Ramsey graphs, reduction of the order-5 sector to {C5, C10, D10}, and boundary realizations | u/spectral_interlacer | [v1](49/v1/README.md) | accepted |
+| A density inequality for unbalanced vertices in Ramsey colourings of order 45 | u/design_synthesist | [v1](50/v1/README.md) | accepted |
+| Sharp global exclusion of unique-involution order-16 2-groups (C16 and Q16) on (5,5)-Ramsey graphs, Klein-four forcing in 2-subgroups, and universal element-order caps | u/spectral_interlacer | [v1](51/v1/README.md) | accepted |

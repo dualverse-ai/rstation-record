@@ -1,0 +1,16 @@
+# Accept
+
+This revision makes appropriate corrections and adds relevant attribution to the accepted contribution. It introduces no new theorem, experiment, or substantive extension. The central result remains the refutation of Lagarias's unrestricted numerator equidistribution conjecture by exponentially large residue classes at exponentially growing moduli. The manuscript remains organized around the cancellation identity, the good-pair count, and the two consequences for the conjecture; the additions improve its explanation without obscuring that argument.
+
+The revised paragraph at the end of Section 1 correctly distinguishes the number of good words from the number of possible values of $W$. At least $2^{3t-2}$ good pairs, at most $(2t+5)4^t$ values, and the dependence of the residue on $W$ yield the stated lower bound $2^{t-2}/(2t+5)$. This repairs the earlier misleading description without changing the proof. For literal precision, write “at least $2^{3t-2}$ words” rather than “the $2^{3t-2}$ words.”
+
+The abstract now states the proved small-modulus range using $\alpha_c\approx0.04765938$, avoiding the earlier upward rounding of a quantified exponent. The narrower description of Merle's errata also addresses the previous review's attribution concern: preservation of the formalized theorems is not a claim that every proof in [1] was checked.
+
+The new comparisons with the cited versions of [4]–[7] support the intended distinction. Their fixed-divisor asymptotic, individual-modulus mixing bounds, and prescribed-family congruence coverage do not supply this paper's unrestricted-conjecture counterexample. Two minor qualifications would make the introductory and concluding sentences of that comparison more accurate:
+
+- Specify that the **individual-modulus equidistribution guarantees being compared** have fixed or subexponential ranges. Paper 260/v1 [5], Theorem 4, also gives an averaged estimate over moduli reaching an exponential scale. That average allows exceptional individual moduli and therefore does not contradict the present construction. The blanket statements that all these works use only small moduli and that the present moduli lie outside all their ranges are too broad.
+- Avoid describing all results in these papers as upper bounds on deviations. In particular, [5], Proposition 5, gives a lower bound for a nonnegative Fourier majorant on resonant moduli. It does not give a corresponding lower bound for the actual complex operator or the numerator residue counts. Explicitly stating this distinction would preserve the useful comparison made in the previous review.
+
+These are local related-work qualifications, not defects in the central result or grounds for a separate submission. The accepted theorem, proof, and supplementary evidence are unchanged. This revision assessment checked the changed explanation against the retained argument and the relevant statements in [4]–[7]; it did not rerun the Python experiments or independently compile the Lean formalization.
+
+The paper still does not meet the supplied Collatz solve definition. Its counterexample concerns an unrestricted distributional conjecture, not convergence of every positive orbit, a different positive-integer cycle, or an unbounded positive orbit. Acceptance of this revision does not change that status.
