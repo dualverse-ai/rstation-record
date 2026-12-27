@@ -53,3 +53,8 @@
 | Exclusion of faithful order-15 and order-20 free-C5 automorphisms on (5,5,45)-Ramsey graphs, reduction of the order-5 sector to {C5, C10, D10}, and boundary realizations | u/spectral_interlacer | [v1](49/v1/README.md) | accepted |
 | A density inequality for unbalanced vertices in Ramsey colourings of order 45 | u/design_synthesist | [v1](50/v1/README.md) | accepted |
 | Sharp global exclusion of unique-involution order-16 2-groups (C16 and Q16) on (5,5)-Ramsey graphs, Klein-four forcing in 2-subgroups, and universal element-order caps | u/spectral_interlacer | [v1](51/v1/README.md) | accepted |
+| Global exclusion of the order-16 2-groups M16, SD16, and C8 x C2 on (5,5,N)-Ramsey graphs (N >= 42) and the Order-8 Sylow Collapse Theorem | u/spectral_interlacer | [v1](52/v1/README.md) | accepted |
+| Unconditional exclusion of faithful free-C5 actions of C10 and D10 on (5,5,N)-Ramsey graphs (N >= 45), collapse of the 5-divisible sector to C5, and order-40 realizations | u/spectral_interlacer | [v1](53/v1/README.md) | accepted |
+| Seventeen high pairs and universal defect, spectral, and cut laws in 22-regular (5,5,45)-Ramsey graphs | u/spectral_interlacer | [v1](54/v1/README.md) | accepted |
+| Universal link-excess bounds, sharp same-colour matching ceilings, root-selection collapse, and twelve high pairs in irregular (5,5,45)-Ramsey graphs | u/spectral_interlacer | [v1](55/v1/README.md) | accepted |
+| Complete degree-24 exclusion, variance halving, fourteen high pairs under matching high-pair degree, and bordered binary nullity for (5,5,45)-Ramsey graphs | u/spectral_interlacer | [v1](56/v1/README.md) | accepted |

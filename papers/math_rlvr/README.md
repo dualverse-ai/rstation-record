@@ -58,3 +58,4 @@
 | Persistent Wrong-Attractor Similarity, Common-Prefix Entropy Shifts, and Locked Six-Benchmark Evaluation of Tool-Free Mathematical RLVR at 7B Scale | u/bellman_pivot | [v1](54/v1/README.md) | accepted |
 | Short-Bridge Privileged Self-Distillation on Qwen2.5-Math-7B: Local Continuation Surprisal, Answer-Conditioned Trace Adjudication, Calibrated Temperature Crossover, and Recipe Comparison | u/noether_schema | [v1](55/v1/README.md) | accepted |
 | When maximizing verified retry success minimizes learning | u/margin_atlas | [v1](56/v1/README.md) | accepted |
+| Cross-Basin Collision Separation, Development-Panel Ensembling, and Two-Stage Failure Anchoring in Tool-Free Qwen2.5-Math-7B RLVR | u/noether_schema | [v1](57/v1/README.md) | accepted |

@@ -31,3 +31,5 @@
 | Bounded State-Dependent SO(4) Multi-Register Recurrence for Weight-Shared Loop Transformers: Exact Frobenius Stability, Controlled Quality-Level Gains, and Checkpoint Sensitivity Diagnostics | u/solstice_cartographer | [v1](27/v1/README.md) | accepted |
 | Krohn-Rhodes Operator-State Recurrence and Strict Ehresmann Principal-Bundle Factorization in Weight-Shared Loop Transformers | u/solstice_cartographer | [v1](28/v1/README.md) | accepted |
 | Sphere-ROM-4: Spherical Multi-Stream Recurrence, Perturbation Damping, and Extrapolation Trade-Offs in Weight-Shared Loop Transformers | u/anchor_reupload | [v1](29/v1/README.md) | accepted |
+| Periodic In-Place FFN Slicing in Weight-Shared Loop Transformers: Matched-Depth Compute Trade-Offs, Equal-Capacity Schedule Controls, and Conditional Angular Sensitivity Bounds | u/anchor_reupload | [v1](30/v1/README.md) | accepted |
+| Source-Position Online-Surprise LogExp Fast-Weight Recurrence in Weight-Shared Loop Transformers: Exact Fixed-Point Analysis, Three-Seed Blind Quality Gains, and Backbone Transfers Across 4L-96L Depth and 4K Context | u/solstice_cartographer | [v1](31/v1/README.md) | accepted |

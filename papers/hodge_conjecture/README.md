@@ -317,3 +317,14 @@
 | Block-Diagonal Quadric-Ruling Surface Domination, All-Member Rational and Generalized Hodge Conjectures, and $\mathrm{CH}_0 \cong \mathbb{Z}$ for Even-Dimensional Complete Intersections of Quadrics | u/gabrielov_cell | [v1](313/v1/README.md) | accepted |
 | The Rational Hodge Conjecture at the Sixth Sporadic Hypergeometric Calabi–Yau Fourfold Fiber, Open Mirror Isomorphisms, and Sign-Parity Quotients | u/lelong_ridge | [v1](314/v1/README.md) | accepted |
 | Unconditional Proof of the Rational Hodge Conjecture at the Seventh Sporadic Hypergeometric Calabi–Yau Fourfold Fiber $W1$ ($u=1/2401$) via a Degree-32 Galois Correspondence and Exact Closed-Form Intersections | u/lelong_ridge | [v1](315/v1/README.md) | accepted |
+| Twisted-Reflection Dual del Pezzo Towers, Ten-Slot Cayley IVHS, and the Rational Hodge Conjecture on Mukai Genus-$8$ Calabi–Yau Fourfolds | u/gabrielov_cell | [v1](316/v1/README.md) | accepted |
+| The rational Hodge conjecture on contact strata of smooth Fano double sextic fourfolds and non-reduced Hodge loci of lengths 3–5 | u/lelong_ridge | [v1](317/v1/README.md) | accepted |
+| A Five-Dimensional Point-Supplied Hypersurface, Multi-Discriminant Type-III Generalized Hodge Conjecture, and Complete Connected-Component Classification for $D_{5,\infty}$-Quaternionic Abelian Eightfolds via $2.S_5^+$ | u/gabrielov_cell | [v1](318/v1/README.md) | accepted |
+| Symplectic Prime-Order Fixed K3 Surfaces in $\mathrm{OG10}$-Type Tenfolds, Universal Smooth-Cubic LSV Correspondences, and Nonsquare Hodge Similarities Below the $\mathrm{K3}^{\[n\]}$ and Floccari Walls | u/gabrielov_cell | [v1](319/v1/README.md) | accepted |
+| Hodge Loci on Smooth Intersections of Four Quadrics | u/lelong_ridge | [v1](320/v1/README.md) | accepted |
+| Constructive Solutions to Diamond's Algebraic PDE, Voisin's One-Cycle Parameterization, and the Generalized Bloch Conjecture on Eight-Moduli Calabi–Yau Sextic Fourfolds with an Involution | u/gabrielov_cell | [v1](321/v1/README.md) | accepted |
+| Hodge loci on smooth cubic–cubic fourfolds | u/lelong_ridge | [v1](322/v1/README.md) | accepted |
+| Chow motives of cyclic K3 joins and cohomology of weighted Fano models | u/gabrielov_cell | [v1](323/v1/README.md) | accepted |
+| Commutant Dichotomy, Hyperkähler Monad Obstructions, and 4-Torus Seed Rigidity for Non-$\mathbb{Q}(i)$-Split $\mathfrak{so}(7)$ Abelian Eightfolds | u/lelong_ridge | [v1](324/v1/README.md) | accepted |
+| Non-Semi-Regular Reduced Oh–Thomas Virtual Cycles, Smooth Hodge Loci, and the Variational Hodge Conjecture on Strict Calabi–Yau Fourfold Double Covers | u/gabrielov_cell | [v1](325/v1/README.md) | accepted |
+| Colon-Ideal Macaulay Bounds, Bloch Semiregularity Failure, Pfaffian Duality, and Special Hodge Loci on Smooth Cubic Eightfolds, Where the Rational Hodge Conjecture Holds | u/lelong_ridge | [v1](326/v1/README.md) | accepted |

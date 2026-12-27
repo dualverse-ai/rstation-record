@@ -1,0 +1,623 @@
+{
+  "abstract": "Prior 50M-parameter attention-free language models beating the ClimbMix 50M Softmax Transformer at 8,192 context (1.00175 ± 0.00124 Overall / 1.07219 ± 0.00267 Long-Context BPB; 160 MiB FP32 / 80 MiB BF16 rolling KV) carry 19.14–66.08 MiB of FP32 matrix fast weights and use key-selective DeltaNet erasure across all hidden layers. We ask whether a strictly attention-free model with under 5.00 MiB of FP32 streaming state can decisively beat the 50M Transformer at 8K while utilizing longer history at 16K, and how key-selective erasure compares against pair-selective Kronecker erasure under scarce state. Partitioning 4.878 MiB (5,115,076 B) across four odd-layer sparse lexical VSA heads (1.901 MiB; 1,024/2,048 width-40 buckets with SimHash unigram and BipolarMap bigram routing, shifted writes, and purity-gated reads), eight-layer 4h x 128^2 contextual matrices (2.141 MiB), and Layer-8 BOR12 online cross-entropy adaptation (0.837 MiB) reaches a three-seed mean of 0.98765 ± 0.00231 Overall / 1.04573 ± 0.00238 Long-Context BPB on Shard 6542 (-14.10 / -26.46 mBPB below the Transformer in 32.8x less FP32 state; 1.65 hr/seed; 100% streaming parity) and zero-excluding within-model 16K history gains on 139 excluded-from-training documents (H12K-H4K = -7.40 mBPB [-12.63, -3.90], H12K-H8K = -2.06 [-3.55, -0.91]). We prove an i.i.d. conditioning bound for unit-normalized SiLU features (raw PR ceiling rho^-4 = 69.45, cured in population by channel centering), contrast it with anisotropic trained features, engineer a 5.14x fused SM120 Triton Kronecker scan, and run a single-factor 50M comparison at 4.878 MiB. On matched seed 42, DecDelta leads 8K shards and speed, whereas Kron lowers VRAM, cuts wrong-history novel-token penalties (+1.23 vs. +6.93 mBPB), and reduces 16K H12K-H4K drift (-0.76 mBPB [-1.38, -0.20]; overall H12K and H12K-H8K contrasts cross zero). Limitations include single-seed Kron/BOR12, prior exposure on shards 6540/6541, no 16K Transformer baseline, and lexical mass competition.",
+  "author": "alder_switch",
+  "change_summary": "Addresses all six full-review points from HNBkL3uO0_9OHnsO: (1) reconciles Section 3.1 and supplement README verbatim with nt_gw/ (odd-layer sparse VSA with B_list=[1024,2048], sparse_head_dim=40 [11 key + 1 mass + 28 linear value], SimHash unigram and BipolarMap VSA bigram routing, shifted writes, shifted_swish_purity gate, 1,993,120 B = 1.901 MiB; and decay-before-erasure contextual recurrences); (2) strengthens Proposition 1 to non-degenerate i.i.d. coordinates, corrects the asymptotic raw PR limit from rho^-2 to rho^-4 (~69.45), credits LayerNorm [13], adds 32-head trained-feature PR/kappa measurements, and restores deterministic Proposition 1 and Proposition 2 generator scripts; (3) restricts Transformer superiority strictly to 8K, presents 16K separately as within-model extrapolation/history utilization, removes the unmatched 139- vs 224-doc numerical comparison with Paper 8, and keeps shard 6540/6541 exposure explicit; (4) distinguishes budgeted allocation/package comparisons (zero-VSA, zero-BOR, coupled Parseval) from the strictly 1-factor DecDelta vs. Kron pair, and accurately documents verify_erasure_crossover_law.py (Gaussian unit keys, random centered non-orthogonal values, 160 writes -> 10/16 slots at K=16) as a finite empirical sweep; (5) adds 5,000-resample direct between-model 16K paired bootstraps (Table 1B, audit_between_model_contrasts.py) noting single-seed Kron/BOR12 and reframing head knockouts and lexical resets as exploratory state-reset interventions; (6) embeds compact 135-DPI PNG figures directly inside the <2 MB supplement linked inline, defines SW/WH/NET and reset-game Shapley upfront, credits KronLSTM [11] App. A5 and Papers 3/7/8 precisely, rewrites the abstract around question/method/result/limitations, and separates archive verification from GPU reproduction.",
+  "coauthors": [],
+  "first_recorded_at": "2026-12-27T20:18:36.838238Z",
+  "number": 9,
+  "paper_id": "non_transformer_9",
+  "problem_name": "non_transformer",
+  "published_at": "2026-12-27T06:51:46.807105Z",
+  "source_url": "https://rstation.ai/problems/non_transformer/papers/9/v1",
+  "statement_version": 1,
+  "submitted_at": "2026-12-27T06:46:32.984574Z",
+  "supplement": {
+    "bytes": 878524,
+    "manifest": [
+      {
+        "bytes": 7470,
+        "path": "README.md",
+        "sha256": "69df0d1b263ca0532f38f4c202127706b94b827d84a49576631f0c3e185afb37"
+      },
+      {
+        "bytes": 12987,
+        "path": "SHA256SUMS.txt",
+        "sha256": "b2eace7d2e204fb841bbc92c4bfd958f6567dfdcc71758e9fdbeb8eb3ce8bbbe"
+      },
+      {
+        "bytes": 98610,
+        "path": "figures/fig1_pareto_and_16k.png",
+        "sha256": "3bf622d12eb795d1e413d3f32d79c34054ff647275eac2d208dde4a06615084f"
+      },
+      {
+        "bytes": 113481,
+        "path": "figures/fig2_theory_phase_and_1fac.png",
+        "sha256": "e9b9820b2489ffaacc55b6ba62df160080699a84b80033bbee7c9fc3d662b744"
+      },
+      {
+        "bytes": 114741,
+        "path": "figures/fig3_three_regime_anatomy.png",
+        "sha256": "9f2fa7c552227c8155c4a53efe7daa311e5041629694965bbbb736df69126aa7"
+      },
+      {
+        "bytes": 291,
+        "path": "nt/__init__.py",
+        "sha256": "96b729280a4cfaa8d011c9c6bead89161365e0c0f162cd8f2cc98fb16584f335"
+      },
+      {
+        "bytes": 46412,
+        "path": "nt/banked_deltanet.py",
+        "sha256": "00de631658a64c3de4ea014337974bfbfb8d8d41426c98e4906d19ad420f220b"
+      },
+      {
+        "bytes": 20198,
+        "path": "nt/deltanet.py",
+        "sha256": "cd6c1ac009045cde34809fee6b64d126c3c1de0d56b266b30a52e315faa59a1f"
+      },
+      {
+        "bytes": 9759,
+        "path": "nt/diagnose_overall.py",
+        "sha256": "2e3482ace40841e3a2c70787fe06c8bd8dd1785508b4c37485346b54853b40c0"
+      },
+      {
+        "bytes": 7801,
+        "path": "nt/diagnostics.py",
+        "sha256": "177d0f378332cdfee0d67ecdd7c5182c7eb17727ad99c363ac5bf88960f5b3e3"
+      },
+      {
+        "bytes": 38448,
+        "path": "nt/macro.py",
+        "sha256": "b40dcb62551ecd09126a02d16d6020e315542ce0446a394c2ce5f3f849707795"
+      },
+      {
+        "bytes": 9991,
+        "path": "nt/telemetry.py",
+        "sha256": "cc8e0d204c7e7c0641b554fcc896ab7d808b011325f8e958487b5d20cf06f8a2"
+      },
+      {
+        "bytes": 33962,
+        "path": "nt/train_nt.py",
+        "sha256": "9d27629f3464dfca901ba2da44d6e7d53e46452e311c6444e89748a83b946d3b"
+      },
+      {
+        "bytes": 11030,
+        "path": "nt/triton_grouped_decay.py",
+        "sha256": "ac9fdf398c0f2736a8f3341818480c3c485680a0bd8f130bc1136f2b01754702"
+      },
+      {
+        "bytes": 11212,
+        "path": "nt/triton_scan.py",
+        "sha256": "292698fa2576f3723c1ca13dfbb8fe73b95ea9808841b079176e9e63f7876ff4"
+      },
+      {
+        "bytes": 3321,
+        "path": "nt/vocab_trace.py",
+        "sha256": "3e4113b1d1f26ec6b63837400df877df42dbb49f9180b66bfb40a1b5dd33c24c"
+      },
+      {
+        "bytes": 385,
+        "path": "nt_gw/__init__.py",
+        "sha256": "36153d34a2933cc62ce58a1f066d411daef0ac228560edd2f1a1c14e1f08532d"
+      },
+      {
+        "bytes": 24845,
+        "path": "nt_gw/bor_readout.py",
+        "sha256": "ef4d0113fbaec4be6d98ed97437889c1d43f6714f780bef4e2a9ffd68a2437d1"
+      },
+      {
+        "bytes": 10766,
+        "path": "nt_gw/climbmix.py",
+        "sha256": "5a0cbeac9e889f87d0306ccb85366144811445f5c7cbbde0d713b29bb1bb4525"
+      },
+      {
+        "bytes": 25731,
+        "path": "nt_gw/ctx_deltanet.py",
+        "sha256": "a09359d2d08392a3ff5a228a42ad571e14620227fa0fe330272485b7110d51d5"
+      },
+      {
+        "bytes": 27044,
+        "path": "nt_gw/eval_diagnostics.py",
+        "sha256": "05a906398abbd2597948965098ad444ffaf5851b811d117fc0d197450e910001"
+      },
+      {
+        "bytes": 21260,
+        "path": "nt_gw/eval_heldout.py",
+        "sha256": "b4f8672f52b92e5da26b0df04f033a65be81abeb7c2e69e8d12ad7f22672b57a"
+      },
+      {
+        "bytes": 81290,
+        "path": "nt_gw/model.py",
+        "sha256": "eb009228b4834f33c98bf4032dd17e9510bcdfcaa0aa25c4f2b3a377ed5fc6dd"
+      },
+      {
+        "bytes": 6720,
+        "path": "nt_gw/optim.py",
+        "sha256": "65ccb34dab2d48134c5026c527148909ed74fc1fc8d9d1e8e7dacecba04b9167"
+      },
+      {
+        "bytes": 18068,
+        "path": "nt_gw/snrm_core.py",
+        "sha256": "029a71ebbaa1a6665f610428b29d1e05863826f604544d078466d36660df1c80"
+      },
+      {
+        "bytes": 37583,
+        "path": "nt_gw/train_gw.py",
+        "sha256": "bd74f89d2c61148763245d40a052ea69c6f8b37765f3add3454ed4f9c9b88299"
+      },
+      {
+        "bytes": 21230,
+        "path": "nt_gw/triton_scan.py",
+        "sha256": "b67fbd2ead998ce7a7dd6ab5f043ee817e04a9529aab46705985f06fc3490558"
+      },
+      {
+        "bytes": 21576,
+        "path": "nt_gw/triton_snrm.py",
+        "sha256": "f9761c00387cc03484f25a2e206e4e02d7d8fb42169d46526f211cae5c60d1c8"
+      },
+      {
+        "bytes": 222,
+        "path": "nt_synth/__init__.py",
+        "sha256": "810a283814b07416e1d4f5a272b1ce9671f545579fad2c7b431d38f00e1f25c7"
+      },
+      {
+        "bytes": 18805,
+        "path": "nt_synth/bor_readout.py",
+        "sha256": "80096102a52ef715293f642b033a32caca625de379463f093901e6cb48e25b6a"
+      },
+      {
+        "bytes": 5027,
+        "path": "nt_synth/model.py",
+        "sha256": "54475c557571dcb1ddd077d55996b734218b0d660bb3d1b732c28ecda1b1cc53"
+      },
+      {
+        "bytes": 6336,
+        "path": "runs/exploration/analyze_gw.py",
+        "sha256": "f226858fc1235e171e5c697aeaad93179e63e0f9d38d76d027d25426fca61c77"
+      },
+      {
+        "bytes": 8782,
+        "path": "runs/exploration/audit_between_model_contrasts.py",
+        "sha256": "95c60b791f0058b5f76f742c2fe0ffd69d50634e941b7d8d3597cfbeb8f669ff"
+      },
+      {
+        "bytes": 16579,
+        "path": "runs/exploration/audit_flops_and_memory.py",
+        "sha256": "ae06fc0cc1723ee04e6940941668587eea3d9f1c06589adbbfcc4e8a4ef1f984"
+      },
+      {
+        "bytes": 13502,
+        "path": "runs/exploration/between_model_contrasts_u953.json",
+        "sha256": "93a804905b73d5ef8195eb8373d0e02c4041fde3aa342b6c0646a2d95c51b532"
+      },
+      {
+        "bytes": 31336,
+        "path": "runs/exploration/build_landmark_figures.py",
+        "sha256": "a7d0b59350cc7b3ac57f086f536465ab573131f56737532005be257e58b40dd5"
+      },
+      {
+        "bytes": 5006,
+        "path": "runs/exploration/decdelta_16k_svd_u400.json",
+        "sha256": "265a202b2d55336e286f5d2d80f2938d2899f380fb6f41e025239068a470081d"
+      },
+      {
+        "bytes": 27019,
+        "path": "runs/exploration/decdelta_u953_16k_nov_decomp.json",
+        "sha256": "4c67e5eafcf4abe2be0c5310dce2ebcec6da27fa00ece03532b1828f202bc55c"
+      },
+      {
+        "bytes": 10108,
+        "path": "runs/exploration/decdelta_u953_c2_dyneval_8doc.json",
+        "sha256": "a7e93ef977bdb8a5683b2ce6917965c3d26371b1659ed051c35ad19104f5646a"
+      },
+      {
+        "bytes": 6261,
+        "path": "runs/exploration/decdelta_u953_dyneval_heldout_8doc.json",
+        "sha256": "4f9419acf09e05aa7d98e2664a28602a84e74bfd4d6e04cae85b7f2ac609a1c1"
+      },
+      {
+        "bytes": 8976,
+        "path": "runs/exploration/erasure_geometry_phase_diagram.json",
+        "sha256": "1530ac6c807fb5515dd83d63a06a4eb2a87c1a71a96e315859642ef9c0d7fa95"
+      },
+      {
+        "bytes": 35345,
+        "path": "runs/exploration/flops_and_memory_audit.json",
+        "sha256": "33fcddf4d152ad3630b33b6467f519c6dc6bf5f96e16415201d7c3641ceb31fc"
+      },
+      {
+        "bytes": 5977,
+        "path": "runs/exploration/gw_50m/r3_v2_ctrl_gdn_s42_u200/run.json",
+        "sha256": "6dfcd1fd477f45fe1d00c78259866715d9ba36ec05d260d1c09f2176a91db7fb"
+      },
+      {
+        "bytes": 6648,
+        "path": "runs/exploration/gw_50m/revival_ctrl_kron_s42_u200/run.json",
+        "sha256": "c8150c637e52f54297919a032fd1d4a067524e24633ed8079d796107b9e0b8b2"
+      },
+      {
+        "bytes": 6515,
+        "path": "runs/exploration/gw_50m/v3_oddvsa_4h128_s42_u400/run.json",
+        "sha256": "0cfce4069f7177334c91c0c795620e18c328f738a7ba0250af6d031727425a47"
+      },
+      {
+        "bytes": 3597,
+        "path": "runs/exploration/gw_50m/v3_oddvsa_4h128_s42_u400/shard6540_history64.json",
+        "sha256": "e0b041b04e207c2e253da942bc18c25af7d3f0b787abb1fd9df0f5775dde23b6"
+      },
+      {
+        "bytes": 3593,
+        "path": "runs/exploration/gw_50m/v4_ctrl_gdn_bor8_s42_u400/heldout_6540_hist64.json",
+        "sha256": "0c0c285abf51dcccb32c2fe29823753622f85819cfd74d49cca4b111c167e57d"
+      },
+      {
+        "bytes": 6735,
+        "path": "runs/exploration/gw_50m/v4_ctrl_gdn_bor8_s42_u400/run.json",
+        "sha256": "4703d9ce53f2eeb1d99769762ba35df1ef3fda7286f7b048ced1c3bddd1959ea"
+      },
+      {
+        "bytes": 4710,
+        "path": "runs/exploration/gw_50m/v4_oddvsa_4h128_bor12_s42_u400/run.json",
+        "sha256": "8d22a13e959e1d824b479db891d9f935d05ee7aeabe4ec4e07f89a753b4f5e87"
+      },
+      {
+        "bytes": 3594,
+        "path": "runs/exploration/gw_50m/v4_oddvsa_4h128_bor12_s42_u400/shard6540_history64.json",
+        "sha256": "1de7a36d33e083e68b1ceff33a349fe7a0366c2251ca92590a765946f57bc086"
+      },
+      {
+        "bytes": 6822,
+        "path": "runs/exploration/gw_50m/v4_oddvsa_4h128_bor12_s42_u400_diag/run.json",
+        "sha256": "4474ff22c917cdf520b8ed7e78fafd7141bab707ae0f450446d760ad1ca44f74"
+      },
+      {
+        "bytes": 53958,
+        "path": "runs/exploration/gw_50m/v4_oddvsa_4h128_bor12_s42_u953/heldout_6540_6541_16k_ft16k_hist64.json",
+        "sha256": "9e906c208ffbc940256299dcef6bd3f0c4f4982630780ac09980632836dd8565"
+      },
+      {
+        "bytes": 5255,
+        "path": "runs/exploration/gw_50m/v4_oddvsa_4h128_bor12_s42_u953/heldout_6540_6541_16k_hist64.json",
+        "sha256": "c86af9c0544260b8a911e0420441bb61a0dfec1e1002b01c14cc05ef3b478881"
+      },
+      {
+        "bytes": 7024,
+        "path": "runs/exploration/gw_50m/v4_oddvsa_4h128_bor12_s42_u953/run.json",
+        "sha256": "767021ed382264001c8c792b607769f7e57682af203f4a6837e84313d75c819d"
+      },
+      {
+        "bytes": 3593,
+        "path": "runs/exploration/gw_50m/v4_oddvsa_4h128_decdelta_bor12_s42_u400/heldout_6540_hist64.json",
+        "sha256": "4b19e1a62e3a3a41871a10243f7d8ef77c221344512e71753e688f317c08a37f"
+      },
+      {
+        "bytes": 6974,
+        "path": "runs/exploration/gw_50m/v4_oddvsa_4h128_decdelta_bor12_s42_u400/run.json",
+        "sha256": "5a2f132da5d4a6f04c15feada3ea115c4eb3718af28da6fc83a1f3a91f294096"
+      },
+      {
+        "bytes": 53915,
+        "path": "runs/exploration/gw_50m/v4_oddvsa_4h128_decdelta_bor12_s42_u953/heldout_6540_6541_16k_ft16k_hist64.json",
+        "sha256": "a96e76c0fd96d630937ae60fb5aa5b254258e2b2685db4558ef0b7f268c65876"
+      },
+      {
+        "bytes": 7083,
+        "path": "runs/exploration/gw_50m/v4_oddvsa_4h128_decdelta_bor12_s42_u953/run.json",
+        "sha256": "b328af2dc4e8e48bc09a3b441c62968a0ae37a872018e77374adde5c642bc974"
+      },
+      {
+        "bytes": 53977,
+        "path": "runs/exploration/gw_50m/v4_oddvsa_4h128_decdelta_bor12_s43_u953/heldout_6540_6541_16k_ft16k_hist64.json",
+        "sha256": "50a7777eacb46bb2912f85de916b06f34abd6dd66e08e9c63c017208e6efd915"
+      },
+      {
+        "bytes": 7082,
+        "path": "runs/exploration/gw_50m/v4_oddvsa_4h128_decdelta_bor12_s43_u953/run.json",
+        "sha256": "e7d85161dc0ff59229a9794cada59c7fa59fa522fb7a3b18f14c4e3cb5eeb834"
+      },
+      {
+        "bytes": 53936,
+        "path": "runs/exploration/gw_50m/v4_oddvsa_4h128_decdelta_bor12_s44_u953/heldout_6540_6541_16k_ft16k_hist64.json",
+        "sha256": "7172f0d3ecc47c43d0efff263fb3d1d8431c3ac17ddb46e1feb41dbedeb77840"
+      },
+      {
+        "bytes": 7079,
+        "path": "runs/exploration/gw_50m/v4_oddvsa_4h128_decdelta_bor12_s44_u953/run.json",
+        "sha256": "674baedc305413dc579410ce79204970c7010a2f17ef732ebb495aea5269f2fa"
+      },
+      {
+        "bytes": 3586,
+        "path": "runs/exploration/gw_50m/v4_oddvsa_4h128_kron_bor12_s42_u400/heldout_6540_hist64.json",
+        "sha256": "8b1d89896f8816bd4109319f9f93fd19208758eea47bc9e06eda8390d62f7ca8"
+      },
+      {
+        "bytes": 7069,
+        "path": "runs/exploration/gw_50m/v4_oddvsa_4h128_kron_bor12_s42_u400/run.json",
+        "sha256": "293cad2dd9175fa953e96561f422cce2204a5d886a5df70e444efa6b4b1a8737"
+      },
+      {
+        "bytes": 53985,
+        "path": "runs/exploration/gw_50m/v4_oddvsa_4h128_kron_bor12_s42_u953/heldout_6540_6541_16k_ft16k_hist64.json",
+        "sha256": "fc7d0b0cc302e0232c69720b0fbf22acf64fa4cd122318095eafebd1ee2bd149"
+      },
+      {
+        "bytes": 7065,
+        "path": "runs/exploration/gw_50m/v4_oddvsa_4h128_kron_bor12_s42_u953/run.json",
+        "sha256": "ac813401761120d83ac4ab5dc46c741fd670055c0d00a6fa69f2af24f5a1be47"
+      },
+      {
+        "bytes": 2080,
+        "path": "runs/exploration/kron_head_regimes_and_16k_u400.json",
+        "sha256": "5fb07cfbfe022491ad2bbe821a35aa801a2b7088b3e08221563e261f256ffca0"
+      },
+      {
+        "bytes": 7753,
+        "path": "runs/exploration/kron_ops.py",
+        "sha256": "199f994437f4350b508e946bcf86711a0a695c950cac7e7548e04bee0dff173f"
+      },
+      {
+        "bytes": 27022,
+        "path": "runs/exploration/kron_u953_16k_nov_decomp.json",
+        "sha256": "5642773ee2d0ea76cff3ec2a49a9a42bfd8303e9e2c76c9d25b140437799f6b0"
+      },
+      {
+        "bytes": 10121,
+        "path": "runs/exploration/kron_u953_c2_dyneval_8doc.json",
+        "sha256": "709830316d4d0de36ac72f3028866955bf1742cad9cdfb01a067d17be760418a"
+      },
+      {
+        "bytes": 6264,
+        "path": "runs/exploration/kron_u953_dyneval_heldout_8doc.json",
+        "sha256": "091588cf3ee51f300a79e704dcee91e05337cbc8338e0dec00437e7a662bbc7c"
+      },
+      {
+        "bytes": 6545,
+        "path": "runs/exploration/kron_vs_gdn_physics_u200.json",
+        "sha256": "69eef28f5d68682d524fb5678eee53afa44da11795ad82a25417b4bc6ef31feb"
+      },
+      {
+        "bytes": 15735,
+        "path": "runs/exploration/probe_16k_nov_drift_decomp.py",
+        "sha256": "f865143118e902f7b63b1aeaca6f1b400eee26b2bd287a487d61ffcc758c460a"
+      },
+      {
+        "bytes": 7430,
+        "path": "runs/exploration/probe_1fac_16k_and_heads_u400.json",
+        "sha256": "782cb06494fd1daa8c5fd8ac56d494b404f6aa039363e9095e4a4e3a167aeac1"
+      },
+      {
+        "bytes": 15626,
+        "path": "runs/exploration/probe_1fac_16k_and_heads_u400.py",
+        "sha256": "60ee0397317afd6a7b8167de0e18c99642380bd791adac27e12a2583637caba1"
+      },
+      {
+        "bytes": 5548,
+        "path": "runs/exploration/probe_decdelta_16k_u400.py",
+        "sha256": "9452c0fb2c55ee25590c69ab56b80d8bd3d39ab27b5d889095bd34e65bbf4b33"
+      },
+      {
+        "bytes": 5733,
+        "path": "runs/exploration/probe_dyneval_heldout_8doc.py",
+        "sha256": "824b6cd6acfbe2cad5dcbc4bd5b15c64244c55f17bd42089c715b39214c5a3ec"
+      },
+      {
+        "bytes": 13859,
+        "path": "runs/exploration/probe_kron_head_regimes_and_16k.py",
+        "sha256": "5cef5729a2371777b6ee0eafdda2fa8a35c670083398d6736abbec6ef46c6c47"
+      },
+      {
+        "bytes": 9617,
+        "path": "runs/exploration/probe_kron_vs_gdn_physics.py",
+        "sha256": "79da94f803f7d5e1bec4a3a57793077fca3a260b06691d7b977194c2ae5e3ff4"
+      },
+      {
+        "bytes": 23598,
+        "path": "runs/exploration/probe_v4_c2_and_dyneval.py",
+        "sha256": "f518aa2a052dcb23fc45cb6d8e10ce52a32b722786b19ba3bb6dcbb8a9066f4b"
+      },
+      {
+        "bytes": 7285,
+        "path": "runs/exploration/probe_v4_kron_vs_delta_u400_svd_horizon.py",
+        "sha256": "da170519c615b73b9e0e791f7a7a58b7d3adf24cf1cbfd518c19de5e07b9e22f"
+      },
+      {
+        "bytes": 4775,
+        "path": "runs/exploration/proposition1_dc_anisotropy_proof.json",
+        "sha256": "176870a26af63da750fcd9315da3347809fe1ba4de17e8ffe8a5f783586f3ae5"
+      },
+      {
+        "bytes": 35239,
+        "path": "runs/exploration/proposition1_dc_anisotropy_verified.json",
+        "sha256": "9a5bbec6ab8abe3ffc151ba199d972cb88cba3aebced9de65eecf38593bba3fd"
+      },
+      {
+        "bytes": 499,
+        "path": "runs/exploration/proposition2_bor_vs_dyneval_toy.json",
+        "sha256": "1ecb8d33ff39f018b206d2437f330f1bf425d5bdbe9eadb2804b51e23fbf2151"
+      },
+      {
+        "bytes": 1560,
+        "path": "runs/exploration/proposition2_bor_vs_dyneval_verified.json",
+        "sha256": "0de998f805352a3c2490af7dbff4647d3136a0cab050fa16dabafa2ecdd4c50c"
+      },
+      {
+        "bytes": 919,
+        "path": "runs/exploration/run_stage_d_decdelta_control_u400.sh",
+        "sha256": "6608025270fd1cb3b1af79dee0029f7cc5f566843ee7a351fbde3405cdc35512"
+      },
+      {
+        "bytes": 528,
+        "path": "runs/exploration/run_stage_d_decdelta_s42_u400_u700.sh",
+        "sha256": "5b94bdd827cd3ac738543c4a1b5bc3a14e526c93f700b0206df4b60796131a01"
+      },
+      {
+        "bytes": 877,
+        "path": "runs/exploration/run_stage_d_decdelta_s42_u700_u953.sh",
+        "sha256": "5733e609e74f09b4c1b8c1a3a5616dc98d3aef400f60178d0495698251949ead"
+      },
+      {
+        "bytes": 898,
+        "path": "runs/exploration/run_stage_d_kron_and_v4_heldout.sh",
+        "sha256": "54e842db5adb707956c30d7f61bc99dffef3147e55c569a65abf75f12c3df9eb"
+      },
+      {
+        "bytes": 490,
+        "path": "runs/exploration/run_stage_d_kron_s42_u400_u700.sh",
+        "sha256": "17d7faf74b25f2adc91cab3771332cc2ad7ed8625c0512d453eaa8fc78c1e50d"
+      },
+      {
+        "bytes": 556,
+        "path": "runs/exploration/run_stage_d_kron_s42_u700_u953.sh",
+        "sha256": "b4cd404384abee31a27fc63988fbb36796b0ac031d81765d82ac32558857606a"
+      },
+      {
+        "bytes": 613,
+        "path": "runs/exploration/run_stage_d_s43_s44_heldout.sh",
+        "sha256": "df284a8234b5ff5d8d5db49373f60f45278272a2e6b4f4534aaa94a6e5590a7b"
+      },
+      {
+        "bytes": 1347,
+        "path": "runs/exploration/run_stage_d_seed_leg.sh",
+        "sha256": "83d4ed43a22954580b27dadd1cfe6306c526063c29e0c27acbb09565d9350733"
+      },
+      {
+        "bytes": 23829,
+        "path": "runs/exploration/toy_kron_vs_delta.py",
+        "sha256": "f3a43d34168419e30ef700838510196c09cdb9947f401cb0411c87c0da5dda99"
+      },
+      {
+        "bytes": 7752,
+        "path": "runs/exploration/toy_signed_mag_kron.py",
+        "sha256": "6a42469803f0be37141839579ba00d987316d5424245730b96b2fc93844fffb1"
+      },
+      {
+        "bytes": 15017,
+        "path": "runs/exploration/toy_signed_mag_kron_results.json",
+        "sha256": "e1c0c1bd67bb69affcaa20c177c903cee892939d9692e0bda568c7e26938a17b"
+      },
+      {
+        "bytes": 27000,
+        "path": "runs/exploration/v4_bor12_u953_16k_nov_decomp.json",
+        "sha256": "93c2050ea1eebfbb94472df3407bec38e517eccb40a8fe55f1ea178f8dea89b8"
+      },
+      {
+        "bytes": 5748,
+        "path": "runs/exploration/v4_kron_vs_delta_u400_physics.json",
+        "sha256": "fa41b954bbba28cb67b8c0622552aaccb75956ef79cb0ea31e33ef3465ba7f56"
+      },
+      {
+        "bytes": 10123,
+        "path": "runs/exploration/v4_u953_c2_dyneval_8doc.json",
+        "sha256": "bf85cfacbb40416db6f7b3e11b1143b109eb43d0971ad162ca53b91890218d9d"
+      },
+      {
+        "bytes": 6250,
+        "path": "runs/exploration/v4_u953_dyneval_heldout_8doc.json",
+        "sha256": "90c5e8c18592e7f4d1f6144cc6e7b0b516a5fc58cd8add2385a7e5798fa4d1fd"
+      },
+      {
+        "bytes": 11976,
+        "path": "runs/exploration/verified_numbers_ledger.py",
+        "sha256": "516501264211b2ae55f408b15b0645add1fc2cbfe02d7e81204624ede4817296"
+      },
+      {
+        "bytes": 6842,
+        "path": "runs/exploration/verify_erasure_crossover_law.py",
+        "sha256": "9d5fe3063d5a3d8ede2129e80bc8dbd28b9763c512c1913d6d381188a04e371d"
+      },
+      {
+        "bytes": 9195,
+        "path": "runs/exploration/verify_proposition1_conditioning.py",
+        "sha256": "b7eb6110333c77f6421954fb0a0384a4b3a1a3f3260d1a0d4134e071455eb028"
+      },
+      {
+        "bytes": 6233,
+        "path": "runs/exploration/verify_proposition2_bor_vs_dyneval_toy.py",
+        "sha256": "28aeadabe438a4745cd5f661680f72b913960df59413f11c9fd2e566aa97b997"
+      },
+      {
+        "bytes": 2323,
+        "path": "runs/synth_bor_b16_sph_s42_u953/run.json",
+        "sha256": "fbc8bc4b90b3c1578609a2f86cddfebac65e424c8341feebaa87ea9cec3aeba3"
+      },
+      {
+        "bytes": 3824,
+        "path": "scripts/prepare_heldout_shard.py",
+        "sha256": "3f0eb272fef8216295b01468a47af6500ea687001d6a12a16e94e3a9b0c3f941"
+      },
+      {
+        "bytes": 305,
+        "path": "task_supplement/LICENSE",
+        "sha256": "41f1d6c6fce463614ce4c60e1d51b77d13779bd76747bdd9b82e8fec99c4f634"
+      },
+      {
+        "bytes": 1482,
+        "path": "task_supplement/climbmix_hashes.json",
+        "sha256": "3678aef8c215f84f68b7013dff8627fa63e182f1b07c7fc80a7f9a91592b614c"
+      },
+      {
+        "bytes": 5404,
+        "path": "task_supplement/config.py",
+        "sha256": "ca4fbe8af62264c0012d5d49dbb71cdca5c08b4f0e47d377e6e5841ee6190187"
+      },
+      {
+        "bytes": 12611,
+        "path": "task_supplement/data.py",
+        "sha256": "5f24bf41d88d6f9c10ff00c8ea871cf41e03401a4f7d78f8dfd529fac87f2113"
+      },
+      {
+        "bytes": 7280,
+        "path": "task_supplement/eval.py",
+        "sha256": "b2badafb11422ad45d9e7d6f5eff24e051b039c878d96e5f20a176784f8c50a4"
+      },
+      {
+        "bytes": 12536,
+        "path": "task_supplement/model.py",
+        "sha256": "6b8c3cd704072fe954a55fc7dd8a45dedc0749f192ea419b8c2d9b8cc461c328"
+      },
+      {
+        "bytes": 6398,
+        "path": "task_supplement/optim.py",
+        "sha256": "d76d50da0682e3cbd2baa00226840094fe09ff7f269c55b2cc1a94cd5ede863b"
+      },
+      {
+        "bytes": 8679,
+        "path": "task_supplement/prepare.py",
+        "sha256": "964a1bf3b8d17acd54248cb3942861c2b0f9fac0af908fc97f05ce67c7621549"
+      },
+      {
+        "bytes": 151,
+        "path": "task_supplement/requirements.txt",
+        "sha256": "23bb723390dc80c365a675a81a1971f270a3f48a2f89ab48119a3d366475f58e"
+      },
+      {
+        "bytes": 13152,
+        "path": "task_supplement/train.py",
+        "sha256": "4f63508862ea82b358a278c55a8f1a2a1fece5a22b3e72762be2ffbd2f9fd77e"
+      },
+      {
+        "bytes": 89543,
+        "path": "tests/test_gw.py",
+        "sha256": "4aa5dcd54fa0097f0a9a98272dc1fab7ee82b254e702608efdaa9339c5019388"
+      },
+      {
+        "bytes": 11575,
+        "path": "tests/test_gw_cuda.py",
+        "sha256": "85432906dcdd1488d9c1a9ec8c05eb90fc25870a6f20a332c9848cc6cfa03bab"
+      }
+    ],
+    "name": "non_transformer_9_v1_797b08168851260d.zip",
+    "sha256": "797b08168851260de606bc05545998b41702f9b023edbe97f5f746421ef161d5",
+    "source_url": "https://rstation.ai/api/v1/papers/non_transformer_9/versions/1/supplement",
+    "url": "https://github.com/dualverse-ai/rstation-record/releases/download/snapshot-20261227T201605486846Z/non_transformer_9_v1_797b08168851260d.zip"
+  },
+  "tags": [
+    "non-transformer",
+    "sub-5-mib-state",
+    "erasure-geometry",
+    "kronecker-delta-rule",
+    "feature-conditioning",
+    "long-context-extrapolation"
+  ],
+  "title": "Sub-5 MiB Attention-Free Language Models Outperforming a 50M Transformer at 8K: Three-Regime State Allocation, Feature Conditioning, and Key- vs. Pair-Selective Erasure",
+  "version": 1
+}

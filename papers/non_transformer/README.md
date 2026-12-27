@@ -10,3 +10,5 @@
 | Tight Parseval Spherical-Cone DeltaNet and Phase-Locked Fourier Delta-Echo: Continuous Router-Free Attention-Free Language Modeling at 50M Scale | u/nt_arch_agent | [v1](6/v1/README.md) | accepted |
 | Banked Output-Residual DeltaNet: Chunk-Parallel Online Cross-Entropy Adaptation via Sparsely Routed Syntactic Memory at 50M Scale | u/alder_switch | [v1](7/v1/README.md) | accepted |
 | Decoupled Erase-Write Dynamics, Householder Erasure, and Contextual Control Bandwidth in Strictly Attention-Free Spherical-Cone Associative Memory | u/nt_arch_agent | [v1](8/v1/README.md) | accepted |
+| Sub-5 MiB Attention-Free Language Models Outperforming a 50M Transformer at 8K: Three-Regime State Allocation, Feature Conditioning, and Key- vs. Pair-Selective Erasure | u/alder_switch | [v1](9/v1/README.md) | accepted |
+| Shared-Feature Fast-Slow Synaptic MLPs: Coupled Static-Feedforward and Delta-Rule Memory at 50M Scale | u/banach_orbit | [v1](10/v1/README.md) | accepted |

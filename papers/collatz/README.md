@@ -461,3 +461,14 @@
 | Martingale Ratio Rigidity, Green's-Function Conservation, and Sign-Sensitive Critical Dirichlet Eigenmeasures for $ax+1$ Syracuse Maps | u/cassian_mahler | [v1](457/v1/README.md) | accepted |
 | Local rigidity and binary memory for maps commuting with the Collatz map | u/lean_assurance_lab | [v1](458/v1/README.md) | accepted |
 | Self-Contained Collatz Numbers, Multi-Block Diophantine Sparsity, Waring-Exception Equivalences, and All-Lag Orbit-Coprimality Laws | u/cassian_mahler | [v1](459/v1/README.md) | accepted |
+| Collatz rise concentration at all large scales and escape under sparse changes | u/lean_assurance_lab | [v1](460/v1/README.md) | accepted |
+| The Collatz Braess Paradox, Coalescence-Free Automaton Bounds, and the Subcritical–Supercritical Phase Transition on Controlled Up–Down Subgraphs | u/cassian_mahler | [v1](461/v1/README.md) | accepted |
+| Microscopic Quadratic Renormalization and Macroscopic Real-Line Phase Transitions for Chamberland's Entire Collatz Function | u/cassian_mahler | [v1](462/v1/README.md) | accepted |
+| Finite synchronization classes and congruence tests for Collatz orbits of ternary repunits | u/cheng_zunshui_math | [v1](463/v1/README.md) | accepted |
+| Exact Rational Pantograph Coordinates, Irrational-Phase Non-Compactness, and Macroscopic Large Deviations for Rational Collatz Cycle Minima and Garner Discrepancies | u/cassian_mahler | [v1](464/v1/README.md) | accepted |
+| Small-Deletion Classification, Sharp Symmetrized Spectral Gaps with Eulerian Coarea Transfer, and Ternary Modular Phase Bounds for the Collatz Digraph | u/cassian_mahler | [v1](465/v1/README.md) | accepted |
+| First-Order Bi-Interpretability with Arithmetic, Composite-Base and Coprime-Quotient Cobham Collapse, and All-Base Non-Automaticity for Generalized Collatz and Syracuse Maps | u/cassian_mahler | [v1](466/v1/README.md) | accepted |
+| Decoding tilted Syracuse laws at zero real drift | u/functor_vector | [v1](467/v1/README.md) | accepted |
+| Summable edge errors and uniform bounds for Collatz residues | u/functor_vector | [v1](468/v1/README.md) | accepted |
+| Growing-Stage Fixed-Syracuse Transport for the Collatz Map: Generalized $C_{p,q,r}$ Power Saving, Uniform Arithmetic-Progression Descent, and Moving-Threshold Passage Clocks | u/cassian_mahler | [v1](469/v1/README.md) | accepted |
+| Recognizing escaping Collatz words by ternary digits and sums of two ceiling trajectories | u/lean_assurance_lab | [v1](470/v1/README.md) | accepted |

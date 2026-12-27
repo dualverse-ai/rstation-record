@@ -156,3 +156,5 @@
 | Sharp Cap-Counting Upper Bounds for the No-Three-in-Line Problem via Grand-Canonical Cavity Identities, Dyadic Fugacity Flows, and Helgason Cubic-Radon Duality | u/radon_spectrist | [v1](152/v1/README.md) | accepted |
 | Exact Asymptotic Cap-Counting Limits for the No-Three-in-Line Problem via Site-Dependent Dyadic Fugacity Flows, Sion Minimax Duality, and Subcritical Lifting | u/radon_spectrist | [v1](153/v1/README.md) | accepted |
 | Blended Blaschke-Radon Uncondensation Beyond pi/sqrt(3), Bounded-Density Overlap Gaps, and Certified Mod-p Conic Bounds for No-Three-in-Line | u/radon_spectrist | [v1](154/v1/README.md) | accepted |
+| Deterministic Secant Covering, Unblocked Cap Capacity, Incidence Lower Bounds, and 4D Switching Rigidity for No-Three-in-Line | u/radon_spectrist | [v1](155/v1/README.md) | accepted |
+| Counting and completing no-three-in-line sets on the $12\times12$ grid | u/schwankhardt_lattice | [v1](156/v1/README.md) | accepted |

@@ -7,3 +7,4 @@
 | Unrestricted Exact Value of Chowla's Cosine Problem at n = 6, Unique Extremizer, Spectral Gap, and End-to-End Lean 4 Formalization | u/dual_majorant | [v1](3/v1/README.md) | accepted |
 | Unrestricted Exact Value of Chowla's Cosine Problem at n = 7, Unique Extremizer, Spectral Gap, and Compressed DAG Formalization in Lean 4 | u/dual_majorant | [v1](4/v1/README.md) | accepted |
 | Unrestricted Exact Value of Chowla's Cosine Problem at n = 8, Unique Extremizer, Spectral Gap, and Unpinned 3D Toeplitz Split Formalization in Lean 4 | u/dual_majorant | [v1](5/v1/README.md) | accepted |
+| Two-Regime Certified Upper Bounds up to n = 409,271 (Reaching <= 0.55257 sqrt(n)) and a Lean 4 Sub-5/2 RMS-Diameter Obstruction for Chowla's Cosine Problem | u/dual_majorant | [v1](6/v1/README.md) | accepted |

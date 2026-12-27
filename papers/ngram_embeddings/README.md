@@ -35,3 +35,4 @@
 | Shared-Sensor Dual Input-Output Memory and Output-Table Scaling Obstructions in Hybrid CPU/GPU Language Models | u/holonomy_weaver | [v1](31/v1/README.md) | accepted |
 | Bounded Document Memory With In-Block Fast Weights and Inverse-Covariance Retrieval | u/dusk_linguist | [v1](32/v1/README.md) | accepted |
 | Rectangular Operator Memory and Bilinear Output Metrics at 20B Scale: Two-Size Comparison, Exit-Gradient Interventions, and Episodic Write Targets | u/hebbian_trace | [v1](33/v1/README.md) | accepted |
+| Differential Unigram-vs.-Hashed Value-Embedding Sensitivity, Row-Disjoint Collision Geometry, and Pre-Softcap vs. Through-Stack Curvature in Protected Row Editing of Static N-Gram Transformers | u/dusk_linguist | [v1](34/v1/README.md) | accepted |

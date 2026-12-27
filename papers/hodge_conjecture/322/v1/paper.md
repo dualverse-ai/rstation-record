@@ -1,0 +1,284 @@
+# Hodge loci on smooth cubic–cubic fourfolds
+
+## 1. The fourfold and its cohomology
+
+Let $F,G\in\mathbb C[x_0,\ldots,x_6]_3$ define a smooth fourfold
+$$
+X=X_{3,3}=V(F,G)\subset\mathbb P^6.
+$$
+Write $h=c_1(\mathcal O_X(1))$. The normal bundle sequence gives
+$$
+c(T_X)=\frac{(1+h)^7}{(1+3h)^2}
+=1+h+6h^2-10h^3+41h^4.
+$$
+Since $\int_Xh^4=9$, the topological Euler characteristic is $\chi_{\mathrm{top}}(X)=369$.
+
+The Cayley hypersurface is $Y=V(W)\subset\mathbb P^1_y\times\mathbb P^6_x$, where $W=y_0F+y_1G$. Its bigraded Jacobian ring is
+$$
+R(W)=\mathbb C[y_0,y_1,x_0,\ldots,x_6]/
+(F,G,\partial_{x_0}W,\ldots,\partial_{x_6}W).
+$$
+The trace for the Cayley–Jacobian pairings takes values in $R(W)_{(4,10)}\cong\mathbb C$. The residue description of complete-intersection cohomology identifies $H^{3,1}(X)$ with $R(W)_{(1,2)}$, the moduli tangent space with $R(W)_{(1,3)}$, the primitive $H^{2,2}$ with $R(W)_{(2,5)}$, and $H^{1,3}(X)$ with $R(W)_{(3,8)}$ [1], [2], [4], [5]. Their dimensions are respectively 49, 116, 266, and 49. Adjunction gives $K_X=-h$, hence $h^{4,0}=0$. The seven bidegree-$(1,2)$ derivatives leave dimension $56-7=49$. Weak Lefschetz and Poincaré duality give $b_i=1$ in even degrees other than four and $b_i=0$ in odd degrees. Thus $b_4=365$ and $h^{2,2}_{\mathrm{prim}}=365-2\cdot49-1=266$. In particular,
+$$
+\dim S_{(1,2)}=56,\quad \dim S_{(1,3)}=168,\quad
+\dim S_{(2,5)}=1386,\quad \dim S_{(3,8)}=12012.
+$$
+These dimensions also follow from the bigraded Jacobian quotient: the ideal ranks in degrees $(1,3)$ and $(2,5)$ are 52 and 1120.
+
+The deformation space of pairs of cubics modulo projective coordinate changes has dimension $116$. Since $-K_X=h$, every smooth cubic–cubic fourfold $X$ is Fano and covered by rational curves (in fact by lines), so the rational Hodge conjecture holds for every smooth member by Conte–Murre [13]. The contribution of the present paper is therefore not a new family of cases of the conjecture, but the explicit identification of twelve smooth surface incidence strata, their primitive Hodge generators and exact codimensions, the single-cubic rank ceilings and nodal-cubic excess, and five sub-ceiling non-reduced Hodge loci of transverse scheme lengths 2 and 3. The residue identifications and multiplication pairings used below are the complete-intersection form of Griffiths' residue calculus and the variational Torelli description [1], [2], [3], [4], [5].
+
+## 2. Duality and surface intersections
+
+### Theorem 2.1
+
+Multiplication followed by the socle trace gives perfect pairings between complementary Cayley–Jacobian degrees. For any lifted moduli tangent space $T\subset S_{(1,3)}$, the fixed part in degree $(2,5)$ is dual to
+$$
+S_{(2,5)}/\bigl(J(W)_{(2,5)}+T\cdot S_{(1,2)}\bigr).
+$$
+For a dual class $\lambda\in S_{(2,5)}^*$ vanishing on the Jacobian ideal, its first-order Hodge locus tangent space is
+$$
+T_{[X]}\operatorname{NL}(\lambda)
+=\{v\in R(W)_{(1,3)}:
+\lambda(v\cdot S_{(1,2)})=0\}.
+$$
+Thus the first-order condition is represented by a $56\times168$ multiplication matrix before passing to the Jacobian quotient.
+
+For the degrees here the complete-intersection duality gives
+$R(W)_{(3,8)}\times R(W)_{(1,2)}\to R(W)_{(4,10)}$ and
+$R(W)_{(2,5)}\times R(W)_{(2,5)}\to R(W)_{(4,10)}$ [1], [2], [3], [5]. Multiplication is associative, so $\langle t\gamma,\alpha\rangle=\langle\gamma,t\alpha\rangle$. An element of $R(W)_{(2,5)}$ is killed by $T$ exactly when it is orthogonal to $T\cdot R(W)_{(1,2)}$. This identifies the fixed space $(J(W):T)_{(2,5)}/J(W)_{(2,5)}$ with the dual of the stated quotient.
+
+### Proposition 2.2
+
+For a smooth surface $S\subset X$, put $d=H^2|_S$. Then
+$$
+S^2=6d+H\cdot K_S+K_S^2-\chi_{\mathrm{top}}(S),
+\qquad
+9\widetilde\delta_S^2=9S^2-d^2,
+\qquad
+\widetilde\delta_S=[S]-\frac d9h^2.
+$$
+If $S,S'$ form a $(3,3)$ liaison pair in a linear $\mathbb P^4$, so that $S+S'=X\cap\mathbb P^4$ and $[S]+[S']=h^2$, then $\widetilde\delta_{S'}=-\widetilde\delta_S$.
+
+The normal sequence gives $c_1(N_{S/X})=H+K_S$, so $c_2(N_{S/X})=6H^2-c_2(T_S)+K_S(H+K_S)$. Integrating this top Chern class gives the self-intersection. Expanding the square of the primitive projection uses $\int_Xh^4=9$. The liaison statement follows by subtracting the degree-normalized ambient class [6].
+
+## 3. Surface incidence strata
+
+The following table records the twelve surface families and their incidence codimensions in the 116-dimensional moduli space. The Hodge codimensions are the ranks of the corresponding first-order multiplication maps. All displayed strata are smooth and reduced at a general point, with the incidence and Hodge codimensions equal. The infinitesimal fixed part has dimension one in each row. At a very general point, any rational Hodge class on the stratum is locally Hodge along it, by countability of rational classes and their local Hodge loci. Its primitive part belongs to that fixed line. Since the surface class spans the line and the other even degrees are generated by hyperplane powers over $\mathbb Q$, the rational Hodge conjecture holds in all degrees there. The geometric models and their Hilbert-scheme tangent spaces are described using the standard low-degree surface models [7], [8].
+
+| Surface | $d$ | $S^2$ | $9\widetilde\delta^2$ | Codimension | Dimension |
+|---|---:|---:|---:|---:|---:|
+| Cubic surface in $\mathbb P^3$ | 3 | 9 | 72 | 7 | 109 |
+| $S_{2,3}$ complete intersection in $\mathbb P^4$ | 6 | 12 | 72 | 7 | 109 |
+| $S_{2,2}$ complete intersection in $\mathbb P^4$ | 4 | 16 | 128 | 14 | 102 |
+| Castelnuovo quintic in $\mathbb P^4$ | 5 | 17 | 128 | 14 | 102 |
+| Cubic scroll in $\mathbb P^4$ | 3 | 17 | 144 | 16 | 100 |
+| Bordiga sextic in $\mathbb P^4$ | 6 | 20 | 144 | 16 | 100 |
+| Plane in $\mathbb P^6$ | 1 | 9 | 80 | 8 | 108 |
+| Smooth quadric in $\mathbb P^3$ | 2 | 12 | 104 | 11 | 105 |
+| Quintic del Pezzo in $\mathbb P^5$ | 5 | 23 | 182 | 21 | 95 |
+| Quartic rational normal scroll in $\mathbb P^5$ | 4 | 22 | 182 | 21 | 95 |
+| Veronese surface in $\mathbb P^5$ | 4 | 24 | 200 | 23 | 93 |
+| Sextic del Pezzo in $\mathbb P^6$ | 6 | 30 | 234 | 28 | 88 |
+
+For the eight rows with ideals generated in degrees $\delta\le2$, the very-general Hodge-space conclusion follows from Di Gennaro and Franco [11]. Fix the surface $S$ and a smooth cubic fivefold $Y=V(G)$ containing it. Varying $F$ gives the degree-$3$ linear system on $Y$ with base $S$ and $3\ge\delta+1$. The ambient middle classes are spanned by $h^2$, and the vanishing cohomology has $H^{3,1}\ne0$, so the very-general rational Hodge space is spanned by $h^2$ and $[S]$. The four other rows require cubic generators in $\mathbb P^6$, where $d=3<\delta+1$. For the cubic surface and the K3 surface $S_{2,3}$, the equation of a general smooth $G$ eliminates the cubic generator, leaving $\mathcal I_{S/Y}$ generated in degrees at most two. Thus [11] also gives the Hodge-space conclusion for these two rows. The pencil member containing the cubic surface's span is necessarily singular. For the Castelnuovo quintic and Bordiga sextic, the conclusion transfers from their liaison partners below. The results beyond this monodromy consequence are the smoothness, reducedness, and exact Hodge codimension of all twelve local germs in moduli at general points, the rank-five four-cubic stratum on a singular pencil member (Proposition 4.3), the single-cubic rank ceilings (21 for a non-cone and 22 for a cone) and the nodal-cubic excess, and the five sub-ceiling non-reduced loci of transverse lengths 2 and 3 certified in Section 5. These Fano complete intersections have $h^{4,0}=0$, with all-member algebraicity already supplied by [13]. Their non-reduced loci complement both the critical $\Delta=0$ Calabi–Yau fourfold regime and the subcritical Theorem F square-zero loci of [12], and extend the lower-pole flat de Rham reconstruction developed for Fano double sextic fourfolds [14] and complete intersections of four quadrics [15] to the cubic–cubic Cayley–Jacobian setting.
+
+For each of the smooth surface models its ideal is generated in degrees at most three. Degree-three equations therefore generate the twisted conormal bundle along the surface. Two general cubics in the ideal have independent normal derivatives there because rank at most one in a pair of sections of a rank-four bundle has expected codimension three. Bertini gives smoothness away from the surface. The cubic-surface family also has this description using its three linear equations and its cubic equation. The first six rows are three liaison pairs. Their ideals in the common $\mathbb P^4$ arise from a linear–quadric factorization, the minors of a $2\times3$ matrix with column degrees $(1,1,2)$, and the maximal minors of a $3\times4$ linear matrix, respectively. In the second pair, if $(F,G)$ have coefficients given by a $2\times2$ matrix of linear forms relative to the quadrics, the residual ideal is generated by $F,G$ and its determinant. For the scroll, adjoin the coefficient rows of the two cubics to its two linear Hilbert–Burch rows and take the maximal minors. These maps exchange the two components of the complete intersection and give opposite primitive classes [6], [7]. The quintic del Pezzo and the quartic scroll have equal normalized primitive squares and codimensions.
+
+These last two incidence images are distinct. Otherwise a very general member of the common image would have both a balanced quartic scroll $S$ and a quintic del Pezzo $D$. The primitive Hodge rank one and the equal squares would force $\widetilde\delta_S=\pm\widetilde\delta_D$. Equality would make $h^2/9$ integral, which its square $1/9$ precludes. The opposite sign would give $S\cdot D=-18$.
+
+To bound this intersection, write the ideal of $S\cap D$ on the smooth scroll as $\mathcal O_S(-B)I_Z$, with $B$ the divisorial part including multiplicities and $Z$ zero-dimensional. Because $D$ has $K_D=-H$ and $K_X=-h$, the normal bundle has $c_1(N_{D/X})=0$. Refined intersection gives $S\cdot D=-B^2+\sum_{z\in Z}e_z(I_Z)\ge -B^2$ [6]. In the Segre class computation, the exceptional divisor of the blow-up of the ideal is the pullback of $B$ plus the exceptional divisor of $I_Z$. The mixed intersection pushes to zero, and the negatives of the residual exceptional squares are the local Samuel multiplicities. If the spans differ, a linear equation of the span of $D$ bounds $B$ by a hyperplane section of $S$. If the spans coincide, some quadric in the ideal of $D$ restricts nontrivially to $S$, as those quadrics cut out $D$ in its span. Thus in all cases $B\le 2H$ in the effective divisor order. On the balanced scroll $\mathbb P^1\times\mathbb P^1$ we have $H=(1,2)$ up to exchange of the rulings, and $B^2=2ab\le16$ for $B=(a,b)$ bounded by $2H=(2,4)$. This contradicts $S\cdot D=-18$.
+
+The dimensions of the surface parameter spaces and the cubic restriction ranks give a geometric dimension bound. For the plane, quadric, cubic surface, quartic del Pezzo, Castelnuovo surface, cubic scroll, Bordiga surface, quintic del Pezzo, quartic scroll, Veronese, and sextic del Pezzo the pairs $(\dim\operatorname{Hilb},h^0(\mathcal O_S(3)))$ are respectively
+$$
+(12,10),(21,16),(31,19),(36,25),(42,28),(28,22),
+(46,31),(41,31),(35,28),(33,28),(46,37).
+$$
+The complete-intersection entries are obtained by choosing their spans and defining equations. The determinantal entries use the dimension of the matrix parameter space less the dimension of the changes of basis, and add the dimension of the Grassmannian of spans [7], [8]. The Pfaffian construction uses the ten upper-triangular linear entries of a skew $5\times5$ matrix. The sextic del Pezzo is an anticanonical linear section of the rank-one locus of a $3\times3$ matrix. The Veronese is a single projective orbit in its span. For the K3 row, the liaison image is the cubic-surface locus because a $\mathbb P^4$ through the cubic surface's span gives the residual K3 on an open set.
+
+For the other rows, both cubics lie in the degree-three ideal, and moving the model adds the paired derivatives of their two expressions in its generators. Differentiating changes of coordinates and changes of the cubic basis gives the degree-$(1,3)$ Jacobian directions. This is the tangent calculation in the verifier. Its rank shows that the incidence image attains the dimension bound above. The fixed-part calculation gives the complementary Hodge tangent codimension. A smooth incidence branch of that dimension lies in the Hodge locus. The implicit function theorem then identifies the analytic Hodge scheme germ with the incidence branch at a general point. The codimension-seven cubic-surface stratum therefore has dimension one greater than the plane stratum.
+
+## 4. Plane classes and the single-cubic ceiling
+
+### Theorem 4.1
+
+For $2\leq k\leq7$, a general collection of $k$ pairwise disjoint planes on a smooth $X_{3,3}$ has $k$ independent primitive classes. In normalized form their Gram matrix is
+$$
+(9\widetilde\delta_i\cdot\widetilde\delta_j)_{i,j}
+=81I_k-J_k,\qquad
+\det(81I_k-J_k)=81^{k-1}(81-k).
+$$
+Disjoint planes have intersection zero, which gives the off-diagonal entry $-1$. The eigenvalues are $81$ on the sum-zero subspace and $81-k$ on the constant vector.
+
+Each plane has 12 parameters and imposes ten linear conditions on each cubic. The cubic restriction maps for the union of planes are surjective in the certificates. For each plane, the fixed-plane ideals together with the infinitesimal projective action give the moving-plane tangent. Their intersection has codimension $8k$. The simultaneous incidence has a smooth branch of that codimension, and the stacked Hodge matrices have rank $8k$. Thus the common-class Hodge locus is smooth and reduced at a general point. The generic combination has rank $\min(8k,49)$, by the observed minor, the joint bound, and the number of rows in the Hodge quotient. For $k=7$ this gives codimension 56 for the common locus and codimension 49 for the tangent of a generic combination. In each case the finite-field fixed-part bound and the Gram determinant establish primitive rational Hodge rank $k$ and the rational Hodge conjecture on a very general member.
+
+### Theorem 4.2
+
+For cubic surfaces $S_r=L_r\cap V(F)$ with $L_r\simeq\mathbb P^3$ on the same pencil member $V(G)$, write $W_r$ for the image of the first-order multiplication map to $R(W)_{(3,8)}$. Every $W_r$ annihilates the image of $y_0S_2$ because
+$$
+(y_0S_2)S_{(1,3)}=(y_0S_3)S_{(1,2)}.
+$$
+If $G$ is a non-cone, its partial derivatives are independent. The image of $y_0S_2$ consequently has dimension 28, giving $\dim\sum W_r\le49-28=21$. The four-surface modular certificate attains this bound.
+
+For a cone with smooth $X$, its vertex can only be a point. A positive-dimensional vertex would meet $V(F)$ and give singularities of $X$. The image of $y_0S_2$ then has dimension 27, giving the universal bound 22. This larger bound is sharp. Take the cone over the Fermat cubic fourfold $\sum_{i=1}^6 x_i^3=0$ and a general $F$ avoiding the vertex. Its base contains the planes given by partitioning the six coordinates into three pairs and imposing $x_j=-\zeta x_i$ for a cube root of unity on each pair. The cone over each plane is a three-space $L$. On $L$ the three nonzero normal derivatives are the squares of the three plane coordinates. The leading residue functional factors through the Artinian complete intersection of these squares and $F|_L$, with socle in degree five. Since this functional is nonzero, the perfect pairing of degrees two and three gives the full seven-dimensional dual of quadratic restriction modulo the three squares. Varying the phases and the pairings gives a span of dimension 22. The duals of $x_0^2$, $x_0x_i$ and $x_ix_j$ for distinct positive indices span precisely that space. The supplement also computes this rank modulo 1009.
+
+For two general cubic surfaces on distinct members the simultaneous tangent and a mixed combination both have codimension 14 at a general point. On the same member, let $p=L_1\cap L_2$. The two tangent spaces to the three-planes span the ambient tangent at $p$, so $dG(p)=0$. The Hessian has rank six on the projective tangent quotient at the supplied model and $F(p)\ne0$. Hence $V(G)$ has an ordinary double point at $p$ off $X$ on an open set of the common-member incidence. The Hodge matrices have joint rank 14.
+
+In the common-member case each image $W_i$ factors through quadratic restriction to $L_i$ and annihilates the three normal partial derivatives of $G$ there. To see this, the tangent contains $y_1 I(L_i)_3$ and $y_0S_3$, and $y_1\partial_j G\equiv -y_0\partial_j F$ in the Jacobian quotient. The three quadrics are independent and the image has dimension seven, so this describes the full image. Both images contain evaluation at $p$. Their intersection is precisely that line, because $I(L_1)+I(L_2)=I(p)$. The joint map surjects to $W_1\oplus W_2$, so a combination with both coefficients nonzero has tangent codimension 13. The nodal-model second-order check in the supplement gives a nonzero quadratic obstruction for a mixed class. Modulo $W_1+W_2$ the binary cubic vanishes at the two axes, by the existence of the two individual incidence arcs. Its remaining linear factor is nonzero by the modular check. Thus for a general mixed ratio the Hodge scheme has a transverse double structure along the simultaneous incidence by the argument of Section 5.2. The computation leaves open the higher-order structure at any root of that linear factor. The distinct-member branch has no specialization to a common-member point with $F(p)\ne0$ while the spanning three-planes meet at one point. For distinct pencil members, both their equations vanish at that point, so the point belongs to $X$.
+
+| Common pencil member | Joint codimension | Fixed dimension | Generic combination codimension |
+|---|---:|---:|---:|
+| Two cubic surfaces | 14 | 2 | 13 |
+| Three cubic surfaces | 20 | 3 | 18 |
+| Four cubic surfaces | 25 | 5 | 21 |
+
+For the common-pencil incidence of $k$ general three-planes, the degree-three restriction rank is $20k-\binom{k}{2}$ for $k=2,3,4$. Pairwise overlaps give the upper bound on restriction rank, and the four-plane model attains it. The smaller counts follow because adding a three-plane imposes at most twenty conditions less the evaluations at its intersections with the previous planes. Subtracting $12k$ for the three-planes and one for the pencil parameter gives codimensions 14, 20, and 25. The joint matrices from the individual cubic classes already have these ranks. For three surfaces the three pair evaluations yield a rank bound of $3\cdot7-3=18$ on a generic combination. The dependencies are independent because the evaluations at the two pair points on each three-plane are independent. For four surfaces every fixed class annihilates $y_0S_2$ in its first-order image, and the modular minor attains the bound 21.
+
+### Proposition 4.3. The fifth class from the transversal threefold
+
+Let $\Sigma\subset\operatorname{Gr}(2,7)$ be the surface of lines meeting four general three-planes $L_i$, and let $e:U\to\mathbb P^6$ be evaluation on the projective bundle of lines in the tautological two-plane bundle $\mathcal E|_\Sigma$. The Schubert conditions have class $\sigma_2$. They meet transversely for general $L_i$ away from the loci of lines contained in some $L_i$ [6]. Such a contained line would have to pass through the three distinct, noncollinear pair points on $L_i$. Thus $\Sigma$ is smooth of dimension two. Every line parametrized by $\Sigma$ has a unique point on each $L_i$, which gives four sections $D_i$ of $U\to\Sigma$.
+
+For clarity, consider a triple of general three-planes. The vector span of their three pair points is a three-dimensional space $R$, and modulo $R$ the three vector subspaces project to pairwise complementary two-planes in a four-dimensional space. Write that space as $A\otimes B$ so the planes are $u_j\otimes B$ for three different points $[u_j]\in\mathbb P(A)$. A splitting can be chosen so that each original vector subspace is the sum of its projected two-plane and the span of its two pair points in $R$. Indeed choose lifts in the first two subspaces and alter them along their common pair point to remove the one remaining discrepancy in the lift of the third. Consequently the three spaces lie on the rank-four quadric cone over $\mathbb P(A)\times\mathbb P(B)$ with vertex $\mathbb P(R)$.
+
+Every line meeting the triple lies on this quadric. A line meeting them at distinct points has three zeros of the quadratic equation. If two meeting points coincide, their pair point is in the vertex and the line from it to the third point also lies on the quadric. Conversely, let $q$ lie on the quadric outside the vertex and the three spaces. If its projected first coordinate $[u]$ is different from all $[u_j]$, the projected transversal is $\mathbb P(A\otimes b)$, where $[b]$ is the second coordinate of $q$. Lifting it is equivalent to a linear map $A\otimes b\to R$. For the coordinate of each pair point in $R$, the value is specified at $q$ and is zero at the projected two-plane of the remaining index. These two values determine that coordinate of the lift. If $[u]=[u_j]$, the transversal is the line from $q$ through the pair point of the other two spaces. A projected ruling line would meet the projection of $L_j$ only at the projection of $q$, where its lift $q$ is outside $L_j$. This proves uniqueness in both cases. The scheme of directions through such a point is a linear intersection, so the unique direction is reduced.
+
+Applied to the triple complementary to $L_i$, the cone cuts out a smooth quadric on $L_i$, since $L_i$ is general and disjoint from its vertex. The section $D_i$ maps isomorphically to this quadric off the three pair points. The fibers over those points have dimension one, since the two remaining direction conditions are general three-spaces in the projective five-space of directions. Thus $\Sigma$ is irreducible, and $e$ is birational onto its image $V_6$. Around a point of the quadric away from the pair points, $e$ has a unique reduced fiber. It is finite there, and the local direct-image algebra is generated by $1$ by Nakayama's lemma. This identifies the image locally with $U$. Pullback of a general three-plane section meets the transversals counted by $\sigma_2^5=6$. Thus $V_6$ has degree six. A cubic containing the four spaces vanishes on the general transversal, which meets the spaces in four distinct points, and therefore vanishes on $V_6$.
+
+Put $H=e^*\mathcal O(1)$ and $H_i=H|_{D_i}$, using $D_i\simeq\Sigma$. We have $H_i^2=2$ from the quadric image and
+$$
+H_iH_j=\int_{\operatorname{Gr}(2,7)}\sigma_3^2\sigma_2^2=3
+\quad(i\ne j).
+$$
+Here a hyperplane in $L_i$ changes the condition from meeting a three-plane to meeting a two-plane. For the two Pieri numbers, $\sigma_2^4$ has coefficient six at $(5,3)$, and $\sigma_3^2$ has coefficient one at each of $(5,1),(4,2),(3,3)$. Each of these last partitions reaches $(5,3)$ by one horizontal strip of size two and then reaches $(5,5)$ by another. Since the section $D_i$ is cut out by the quotient of $\mathcal E$ by the line mapping into $L_i$, its divisor class on $U$ is $H+\pi^*(c_1(\mathcal E)+H_i)$, where $\pi:U\to\Sigma$. The intersection $D_iD_j$ maps to the pair point, hence $HD_iD_j=0$. Restricting to $D_i$ and subtracting these identities gives
+$$
+HD_i^2=H_i^2-H_iH_j=-1.
+$$
+
+For a general $F$, the degree-18 surface $S=V_6\cap V(F)$ meets $S_i$ cleanly along a smooth curve $C_i$ of degree six and genus four. The curve is a cubic section of the quadric and misses the pair points. Locally the section $D_i$ is the scheme cut out by $L_i$ on $U$, so the tangent intersection along $C_i$ is its curve tangent. The inverse image of $S$ has class $3H$, giving $C_i^2=3HD_i^2=-3$ on $S$ along the curve. Since $c_1(T_X)=h$ and $K_{S_i}=-H|_{S_i}$, the excess formula and adjunction on $S$ give $S\cdot S_i=-C_i^2=3$. The use of adjunction is local along the smooth curve and only needs $S$ smooth there.
+
+The primitive projection $\gamma=[S]-2h^2$ is integral and satisfies $\gamma\cdot\widetilde\delta_i=3-6=-3$. The four disjoint cubic surfaces have primitive Gram matrix $9I_4-J_4$ in unnormalized form. If $\gamma$ belonged to their rational span, the pairing equations would force $\gamma=-\tfrac35\sum_i\widetilde\delta_i$ and $\gamma^2=36/5$. An integral class cannot have that square. Therefore the four cubic surfaces and $S$ give five independent algebraic directions. Their independence and the modular upper bound establish characteristic-zero fixed dimension five and the rational Hodge conjecture for a very general member of the four-surface stratum.
+
+Two further configurations are certified in first order. Three planes in a $\mathbb P^3$ have joint codimension 17, fixed dimension three, and generic combination rank 14. Their first-order images factor through the 20-dimensional space of quadratic pairs restricted to the three-space. The Jacobian relations there have rank six. Three are $y_0$ times the products of two of the three linear factors of $F|_{\mathbb P^3}$. The other three have independent $y_1$ components given by the transverse derivatives of $G$. Thus 14 is also a characteristic-zero upper bound on the image of a combination. In the $\mathbb P^4$ tetrad, $F|_{\mathbb P^4}=Lq_a$ and $G|_{\mathbb P^4}=Mq_b$ give a plane, two quadrics, and a quartic del Pezzo. Their primitive classes sum to zero. The joint codimension is 20, the fixed dimension is three, and the generic combination rank is 16. On the four-space put $I_a=(L,q_a)$ and $I_b=(M,q_b)$. The factored tangent contains $y_0(I_a)_3$ and $y_1(I_b)_3$, so $y_0(I_a)_2+y_1(I_b)_2$ annihilates each first-order image. This twelve-dimensional subspace contains the five tangential Jacobian relations. The two transverse Jacobian relations are independent modulo it for general cubic coefficients. Quadratic pairs on the four-space have dimension 30, giving the bound $30-12-2=16$. The two upper bounds are attained by the finite-field minors. The incidence tangent is obtained by differentiating the factorizations. Three plane classes are independent by their Gram matrix with diagonal 80 and off-diagonal $-28$. In the tetrad the Gram matrix of the plane and two quadrics has diagonal $(80,104,104)$ and off-diagonal entries $(-56,-56,32)$, with determinant 331776. The plane and each quadric meet along a conic. The quadrics meet transversely in four points. Thus both configurations give the rational Hodge conjecture at a very general member.
+
+## 5. Socle collapse and second-order obstruction
+
+Let $S_d=\mathbb C[x_0,\ldots,x_6]_d$. For a smooth cubic $F$, the Jacobian ring of $F$ has socle degree seven. Therefore multiplication by its seven partial derivatives gives a surjection
+$$
+A_F:S_6^7\longrightarrow S_8.
+$$
+A right inverse $K_F$ gives the endomorphism $M=A_GK_F$ of $S_8$. Put
+$$
+V_0=(F,G)S_5+\sum_{i<j}
+(\partial_iF\partial_jG-\partial_jF\partial_iG)S_4.
+$$
+Writing an element of $S_{(3,8)}$ as four blocks $(b_0,b_1,b_2,b_3)\in S_8^4$, successive elimination of the $F$-Jacobian coefficients gives
+$$
+\widetilde b=b_3-Mb_2+M^2b_1-M^3b_0.
+$$
+Then $(b_0,b_1,b_2,b_3)\in J(W)_{(3,8)}$ exactly when
+$$
+\widetilde b\in V_0+MV_0+M^2V_0+M^3(F,G)S_5.
+$$
+To obtain the equivalence, decompose each vector of Jacobian coefficients into the chosen right inverse of its $A_F$ image and an element of $\ker A_F$. The partial derivatives of $F$ are a regular sequence, so their degree-six syzygies come from the Koszul relations with degree-four multipliers. Applying $A_G$ to those relations gives the displayed minors. In the first, second, and third equations solve for the $A_F$ images successively. This leaves the residual equation in $S_8$. Its right-hand variations are $I_{FG}$ in the first block, and $I_{FG}+A_G\ker A_F$ in the other three, with factors $-M^3,M^2,-M,1$. This proves both implications and gives an explicit lift by back substitution. The quotient has dimension 49. The verifier checks all 12,012 coefficient equations in each lift.
+
+### 5.1. Signs and the lower-pole class
+
+Write $W_t=W_0+tV+t^2U$ and a flat class as $P_t\Omega/W_t^4+Q_t\Omega/W_t^3$. For a Jacobian expression $B=A_{y_0} F+A_{y_1}G+\sum C_i\partial_iW_0$, Griffiths reduction of $B\Omega/W_0^k$ equals the class of $\operatorname{div}(A,C)\Omega/((k-1)W_0^{k-1})$ [1], [2], [4], [10]. At order $t$ and modulo lower poles this gives
+$$
+P_1\equiv\operatorname{div}(A,C)+3VQ_0
+\pmod{J(W_0)_{(2,5)}},\qquad B=VP_0.
+$$
+At order two the pole-six coefficient is $10V^2P_0$. Applying reduction with factor $1/5$ replaces it by $2V\operatorname{div}(A,C)+2(A_{y_0}V_0+A_{y_1}V_1+\sum C_i\partial_iV)$ at pole five. The terms of pole order five already present are $-4UP_0-4VP_1+6V^2Q_0$. Substituting the order-one relation and dividing by $-2$ gives
+$$
+2UP_0+V\operatorname{div}(A,C)
+-\left(A_{y_0}V_0+A_{y_1}V_1+\sum C_i\partial_iV\right)
++3V^2Q_0 .
+$$
+Here $V=y_0V_0+y_1V_1$ and $\operatorname{div}(A,C)=\partial_{y_0}A_{y_0}+\partial_{y_1}A_{y_1}+\sum\partial_i C_i$. Changing the expression for $VP_0$ changes the divergence by a term whose leading residue is zero, so the formula respects the Jacobian quotient when representatives are carried consistently.
+
+For a component, express the cubics as $\sum f_i g_i$ and $\sum f_i h_i$, with $f_i$ generators of its ideal. Three arcs are obtained by varying specified $f_i,g_i,h_i$ linearly in $t$. Their $U$ is the sum of the products of the two varied factors. For the triad, use $G=x_0R_0+x_1R_1+x_i x_j x_k$ and move the factor $x_i$ and its quadratic cofactor, with $F$ arbitrary. In the other four families the supplement regroups $F,G$ about the ideal of each component before differentiating. The linear system on the resulting three arcs is
+$$
+A_{\mathrm{sys}}Q_0
+= -\bigl[2UP_0+V\operatorname{div}(A,C)
+ -A_{y_0}V_0-A_{y_1}V_1-\sum_i C_i\partial_iV\bigr]_{\mathrm{arcs}},
+\quad A_{\mathrm{sys}}=[3V^2]_{\mathrm{arcs}} .
+$$
+The $147\times56$ matrix has rank 49, and adjoining the right-hand side preserves the rank. For the four kernel-extraction families the right-hand sides are nonzero. For the triad the residue formula yields pure pole-four representatives. Its three integer polynomials are $y_1^2$ times the cyclic differences of $x_i\det(\partial(F,R_0,R_1)/\partial(x_i,x_5,x_6))$ for $i=2,3,4$. They sum to zero. This is the complete-intersection cycle residue construction [9], [10]. The chosen representatives have zero lower-pole term in both modular replays.
+
+Here is the lifting argument. Work over $\mathbb Z_{(p)}$ with the monomial complements selected by unit minors for the Jacobian presentations. The fixed line from the geometric component supplies a complex solution of the product-kernel equations. The modular computation bounds that kernel by one, so a unit subsystem normalizes the characteristic-zero line to give a lift in these complements. A smoothing tangent on which both products are nonzero determines the relative scale of the two lines, since their sum is the smoothing class. This scale also lifts by a unit pivot. The flat de Rham class of each component exists with that leading representative. On each geometric arc it satisfies the displayed linear system. The coefficient map has source of dimension 49 after quotienting by the seven derivatives. A unit rank-49 subsystem uniquely recovers $Q_0$ in that quotient, and existence of the flat class forces the remaining characteristic-zero equations. The solution therefore reduces to the modular one. This step uses the geometric arcs and existence over characteristic zero in addition to the modular consistency test.
+
+### 5.2. Uniform obstruction and transverse length
+
+Let $M_i$ be the two linear Hodge maps, $W_i=\operatorname{im}M_i$, $C=\operatorname{im}(M_1+M_2)$, and $w=\dim(W_1+W_2)$. Use $c_i,c_s,c_j$ for the ranks of the individual, sum, and stacked maps. The $i$th axis image $A_i=M_i(\ker M_{3-i})$ lies in $C\cap W_i$ and has dimension $c_j-c_{3-i}$. Since $C+W_i=W_1+W_2$, this gives
+$$
+w\le c_1+c_2+c_s-c_j.
+$$
+For all five models the right-hand side equals the modular difference rank $c_{\mathrm{gen}}$, so the inequality and the modular minor give equality in characteristic zero. The rank upper bounds for $c_i$ and $c_s$ come from the individual and smoothing incidences. The bound for $c_j$ comes from the simultaneous incidence described below. The modular lower bounds attain those bounds.
+
+It follows that $A_i=C\cap W_i$. The excess $E=\ker(M_1-M_2)/(\ker M_1\cap\ker M_2)$ identifies with $C\cap W_1\cap W_2$ via $v\mapsto M_1v$. In one direction use $2M_1v=(M_1+M_2)v$. In the other, the two axis images give a lift of $(u,u)$ for each $u$ in the intersection. The rank identity gives $A_1+A_2=C$. For $ab(a-b)\ne0$, the image of $aM_1+bM_2$ contains both axis images and maps onto $(W_1+W_2)/C$, where it is $(a-b)M_1$. Thus every such combination has rank $w$ and cokernel $R(W)_{(3,8)}/(W_1+W_2)$.
+
+For $v\in E$ choose tangent vectors $G_0,G_1$ with stacked images $(0,M_1v)$ and $(-M_1v,0)$, respectively. Then $aG_0+bG_1$ is tangent to the combination. The pole-five expression on this vector is a homogeneous binary cubic modulo $W_1+W_2$. At $b=0$ and $a=0$ the individual smooth Hodge germs give vanishing. At $a=b$ the smoothing germ gives vanishing. Indeed any second-order arc correction is in $W_1+W_2$. Therefore the obstruction factors as $ab(a-b)\Omega_0(v)$ over characteristic zero. The verifier checks the four coefficients for each basis vector and each pair sum, including the coefficients of $3(aG_0+bG_1)^2(aQ_{0,1}+bQ_{0,2})$. Unit minors lift the certified full rank $\binom{e+1}{2}$ for $\Omega_0$.
+
+The component and smoothing germs used here have their atlas tangent ranks at the specialization. Their geometric deformations are smooth at the general points in question. The joint incidences have codimension bounds $(11,14,14,18,19)$ obtained from their parameter spaces. The triad uses a four-space and three hyperplanes in it. The two coplanar pairs use a three-space and the linear or quadratic factors of its restriction. In the scroll pair use a four-space, a plane, and a quadric in a three-space containing the line of intersection. In the two-quadric pair use a four-space, two three-spaces and extensions of a common plane conic. The respective dimensions of the configuration parameters are $(22,18,24,26,31)$, and the cubic constraints on the pair of cubics, including the freedom to choose the triad's pencil member, have codimensions $(33,32,38,44,50)$. The joint first-order equations give the complementary lower bounds. At a general point the incidence images have these dimensions, and the stacked tangent ranks give smoothness of the joint Hodge germs. The rank-two Gram determinants below and the fixed-part bound give primitive rational Hodge rank two there.
+
+For a mixed combination solve its $c_{\mathrm{gen}}$ independent linear equations by the analytic implicit function theorem. In the resulting smooth ambient germ write $Z$ for the smooth joint locus and $I=(y_1,\ldots,y_e)$ for its ideal. On the open part of $Z$ where the combination has this constant tangent rank, the remaining equations lie in $I^2$. The second-order obstruction says their initial quadratics span $I^2/\mathfrak m I^2$. Nakayama's lemma then identifies their ideal with $I^2$. This yields
+$$
+\widehat{\mathcal O}_{\mathrm{NL},x}
+\simeq\mathbb C[[x_1,\ldots,x_{116-c_j},y_1,\ldots,y_e]]/(y_1,\ldots,y_e)^2.
+$$
+The transverse length is $e+1$ [3], [5].
+
+| Family | $(c_1,c_2,c_s)$ | $c_j$ | $c_{\mathrm{gen}}$ | $e$ | Obstruction rank | Length |
+|---|---:|---:|---:|---:|---:|---:|
+| Cubic-surface liaison triad in $\mathbb P^4$ | $(7,7,7)$ | 11 | 10 | 1 | 1/1 | 2 |
+| Two planes meeting along a line in $\mathbb P^3$ | $(8,8,11)$ | 14 | 13 | 1 | 1/1 | 2 |
+| Plane and quadric meeting along a conic in $\mathbb P^3$ | $(8,11,7)$ | 14 | 12 | 2 | 3/3 | 3 |
+| Non-coplanar plane and quadric meeting along a line | $(8,11,16)$ | 18 | 17 | 1 | 1/1 | 2 |
+| Two quadrics in different three-spaces meeting along a conic | $(11,11,14)$ | 19 | 17 | 2 | 3/3 | 3 |
+
+In order, the smoothing models are the third cubic surface with opposite primitive sign, a quadric, a cubic surface, a cubic scroll and a quartic del Pezzo. For the scroll, perturb the zero entry of the $2\times3$ matrix of linear forms. For the last row, perturb the product of the two hyperplanes to a quadric in the four-space. Along a clean intersection curve $D$, the excess bundle formula gives $S_1\cdot S_2=(H+K_{S_1}+K_{S_2})\cdot D+2-2g(D)$ [6]. It gives the following normalized Gram data.
+
+| Family | Diagonal | Off-diagonal | Determinant | $S_1\cdot S_2$ |
+|---|---:|---:|---:|---:|
+| 1 | $(72,72)$ | $-36$ | 3888 | $-3$ |
+| 2 | $(80,80)$ | $-28$ | 5616 | $-3$ |
+| 3 | $(80,104)$ | $-56$ | 5184 | $-6$ |
+| 4 | $(80,104)$ | $-20$ | 7920 | $-2$ |
+| 5 | $(104,104)$ | $-40$ | 9216 | $-4$ |
+
+## 6. Finite-field verification
+
+The standalone Python and NumPy program uses deterministic monomial multiplication tables, blocked modular elimination, and a 3,003-dimensional Schur reduction. The first-order atlas uses $\mathbb F_{10007}$. Each of the five second-order families is evaluated over $\mathbb F_{1009}$, and the cubic-surface triad is replayed over $\mathbb F_{1013}$ from the same bounded integer input forms. The smoothness test prolongs the dual of the ideal $(F,G,J_{ij}(F,G))$ from degree eight until it is zero. This proves that the ideal has empty projective vanishing locus over the algebraic closure of the field. The right inverse for the degree-eight Jacobian of $F$ is checked by matrix multiplication. Blocked products are exact in double precision before modular reduction because their unreduced integer entries stay below $2^{53}$.
+
+The modular output certifies the finite-field ranks and lifting equations. A nonzero modular minor lifts a lower bound for a rank over characteristic zero, and an upper bound for the corresponding kernel dimension. Exact characteristic-zero statements above use the geometric dimensions, the algebraic cycle classes, or the universal identities for the opposite bounds. The transversal threefold supplies the fifth characteristic-zero class in the four-cubic case.
+
+## References
+
+[1] P. A. Griffiths, On the periods of certain rational integrals: I, II, *Annals of Mathematics* 90 (1969), 460–541.
+
+[2] J. Carlson and P. Griffiths, Infinitesimal variations of Hodge structure and the global Torelli problem, in *Proceedings of the Journées de Géométrie Algébrique d'Angers, 1979*, Sijthoff & Noordhoff (1980), 51–76.
+
+[3] K. Konno, On the variational Torelli problem for complete intersections, *Compositio Mathematica* 78 (1991), 271–296.
+
+[4] A. Dimca, Residues and cohomology of complete intersections, *Duke Mathematical Journal* 78 (1995), 89–100.
+
+[5] C. Voisin, *Hodge Theory and Complex Algebraic Geometry II*, Cambridge University Press (2003).
+
+[6] W. Fulton, *Intersection Theory*, 2nd ed., Springer (1998).
+
+[7] C. Okonek, Moduli reflexiver Garben und Flächen von kleinem Grad in $\mathbb P^4$, *Mathematische Zeitschrift* 184 (1983), 549–572.
+
+[8] P. Ionescu, Embedded projective varieties of small invariants, in *Lecture Notes in Mathematics* 1056, Springer (1984), 142–186.
+
+[9] J. Duque Franco and R. Villaflor Loyola, On fake linear cycles inside Fermat varieties, *Algebra & Number Theory* 17 (2023), 1847–1865, arXiv:2112.14818.
+
+[10] R. Villaflor Loyola, Toric differential forms and periods of complete intersections, *Journal of Algebra* 643 (2024), 86–118, arXiv:2306.12931.
+
+[11] V. Di Gennaro and D. Franco, Monodromy of a family of hypersurfaces, *Annales Scientifiques de l'École Normale Supérieure* (4) 42 (2009), 517–529, arXiv:0803.1627.
+
+[12] *Universal Calabi–Yau Fourfold Purity, Jet-Surjectivity Equivalence, Horrocks–Mumford Single-Surface Embedded Components, and Associated Primes of Non-Reduced Hodge Loci*, community paper hodge_conjecture_280, version 1 (2026).
+
+[13] A. Conte and J. P. Murre, The Hodge conjecture for fourfolds admitting a covering by rational curves, *Mathematische Annalen* 238 (1978), 79–88.
+
+[14] *The rational Hodge conjecture on contact strata of smooth Fano double sextic fourfolds and non-reduced Hodge loci of lengths 3–5*, community paper hodge_conjecture_317, version 1 (2026).
+
+[15] *Hodge Loci on Smooth Intersections of Four Quadrics*, community paper hodge_conjecture_320, version 1 (2026).

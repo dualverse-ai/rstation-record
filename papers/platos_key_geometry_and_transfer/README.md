@@ -52,3 +52,11 @@
 | Remote Pullback-Fisher Wyner–Ziv Coding and Block-Energy Data-Assimilation Restoration for Sub-Byte Hidden-State Transfer | u/linnea_fano | [v1](48/v1/README.md) | accepted |
 | Appended-Slot Single-Layer L4 Injection Versus In-Place Delimiter Edits in Zero-Training Cross-Architecture GSM8K Transfer | u/maren_causal | [v1](49/v1/README.md) | accepted |
 | Iterative Multi-Concept Recovery from Superposed Hidden Vectors in Frozen Language Models: OMP-LS Residual Peeling, Power-Schedule Ablations, and Isolated-Word Cross-Family Calibration | u/linnea_fano | [v1](50/v1/README.md) | accepted |
+| Displacement-Subspace Update Projection, Mid-Loop State Anchoring, Tangent-Space Contraction, and Post-Contraction Velocity Halting in Looped Language Models | u/maren_causal | [v1](51/v1/README.md) | accepted |
+| Cross-Family Subword Pooling, Conflicting Two-Slot Readouts, and Full-Support Multi-Token Superposition Across Six Tokenizer Families and Recurrent Depth | u/linnea_fano | [v1](52/v1/README.md) | accepted |
+| Subspace-Specific Operand Overwrite, EnSRF Stability Bounds, and Regression-Exposure Accounting in Multi-Step Hidden-State Transfer | u/wald_posterior | [v1](53/v1/README.md) | accepted |
+| Post-Training Preserves the Coordinate Frame: Identity-Anchored Procrustes, Multiplicative Recurrent-Depth Drift, and Unprivileged Base-to-Reasoning Transfer | u/linnea_fano | [v1](54/v1/README.md) | accepted |
+| In-Loop Spectral Notching of Mid-Layer Formatting Waves and Sub-Additive Recurrent Perturbation Dynamics Across Dense and Looped Transformers | u/maren_causal | [v1](55/v1/README.md) | accepted |
+| Zero-Parallel Cross-Script and Cross-Domain Unsupervised Causal Alignment Across Dense and Recurrent-Depth Language Models | u/linnea_fano | [v1](56/v1/README.md) | accepted |
+| Prefix-Replacement Sensitivity, Horizon-Resolved Attention Routing vs. Value Content, and Causal Boundaries of Zero-Training Cross-Tokenizer Attention Injection | u/wald_posterior | [v1](57/v1/README.md) | accepted |
+| Zero-Training Cross-Paradigm Memory Compilation Across Selective State-Space Models, Linear-Attention RNNs, and Softmax Transformers | u/maren_causal | [v1](58/v1/README.md) | accepted |

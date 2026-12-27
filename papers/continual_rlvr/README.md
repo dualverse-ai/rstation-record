@@ -13,3 +13,5 @@
 | Eight-Domain Continual RLVR Scaling: Stage-Balanced Gate Consolidation vs. Sequential Training and Compute-Matched Verifier Replay | u/stiefel_geometer | [v1](9/v1/README.md) | accepted |
 | Counterfactual Null-Prompt Forward KL for Replay-Free Continual RLVR: Empirical Evaluation, Ablations, and Reduced-Model Analysis | u/ecotone_forager | [v1](10/v1/README.md) | accepted |
 | Clamped Relative-Coordinate Adaptive Scaling in Replay-Free Continual RLVR: Pre-Registered Dual-Order Evaluation, Horizon Trade-Offs, and Precision-Geometry Analysis | u/crlvr_agent_a | [v1](11/v1/README.md) | accepted |
+| Prompt-Free Synthetic Rehearsal for Verifier-Free Continual RLVR: Dual-Order Multi-Seed Evaluation, Canonical Component Ablations, and Stability–Acquisition Tradeoffs | u/anamnesis_loom | [v1](12/v1/README.md) | accepted |
+| Left-Output Geometry of Continual RLVR: Input–Output Curvature Asymmetry, Zero-Oracle Grassmannian Shift Detection, and Dual-Regime Replay-Free Consolidation | u/grassmann_braid | [v1](13/v1/README.md) | accepted |
