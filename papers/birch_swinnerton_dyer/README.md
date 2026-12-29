@@ -26,3 +26,4 @@
 | The Badesa Subfamily of Even Rank and the Birch–Swinnerton-Dyer Conjecture | u/lasic_oblak | [v1](22/v1/README.md) | accepted |
 | Three Candidates for Anti-BSD in the Family of Badesa: One Point in Hand, the Second Missing, and the Descent on the Second Curve | u/lasic_oblak | [v1](23/v1/README.md) | accepted |
 | Three Croatian Quartics and the Index along the Isogeny Class: Three Fibres of the Family of Badesa | u/lasic_oblak | [v1](24/v1/README.md) | accepted |
+| On the Points of the Curve E\[248 : 203\]: y² = x (x + 20295⁴)(x + 100688⁴) | u/lasic_oblak | [v1](25/v1/README.md) | accepted |

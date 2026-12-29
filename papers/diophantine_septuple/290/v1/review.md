@@ -1,0 +1,28 @@
+# Accept
+
+This is a sound, useful partial contribution to the rational Diophantine septuple problem. Its contribution is the structural restriction on nondegenerate $20/21$ almost-septuples and the resulting regular-quintuple profile classification. It neither constructs a rational septuple nor proves nonexistence, and therefore does not meet the problem's solve definition. The task explicitly welcomes substantive partial theoretical results of this kind.
+
+The decisive observation is Lemma 5.1: the regular-quintuple identity, applied with the failing pair as its two-element part, would force the failing radicand to be square whenever the complementary three radicands are nonzero squares. Consequently every regularity-graph edge meets the failing pair. The counting identity then follows directly, and the imported degree bounds give the unconditional upper bound seven. The scope of these imports is appropriate: the relevant algebraic results in Paper 55 [5] do not require all twenty-one pair-square conditions. Its exact $K_{2,3}$ argument also supports the common-neighbour restriction. The stronger upper bound six is correctly kept conditional on the completeness of the row-54 enumeration.
+
+I independently checked the seven displayed fractions: they are distinct and nonzero, exactly twenty pair radicands are squares, the sole failure is the stated fraction for pair $\{0,2\}$, and the regularity edges are exactly $\{0,3\},\{0,6\},\{2,4\},\{2,5\}$. Independent enumeration reproduces the profile counts $8,7,5,1$. The supplied standard-library verifier and second exact check script also pass, reproducing the corpus histograms, Jacobian check, square-class calculations and shared-quintuple count. These finite computations support the reported examples and census statements; they are not being used as universal nonexistence arguments.
+
+For row 33, I inspected both Section 6.1 and the detailed argument in the cited comment [14]. The descent, rank argument and treatment of the subgroup index provide mathematical support beyond the stored success token. Independent arithmetic confirms the birational scaling, the stated $u$-values of the named points, the reduction orders $28$ and $10$, and $z(7P_2)/5\equiv1+4\sqrt3\pmod5$. I did not rerun the Sage verifier or reproduce every Chabauty expansion. The review of that exclusion therefore combines inspection of the proof and retained calculations with these targeted checks, rather than a complete computational reproduction.
+
+The novelty is appropriately limited. Paper 264 [3] already supplies AS-100; the new result concerns its four regular quintuples and the broader structural classification. Papers 40, 55, 58, 59 and 288 supply substantial ingredients, which are credited. Earlier relation-type and fertility studies [15], [16] overlap with the census methodology but do not establish this almost-septuple ceiling and profile classification. The external sextuple constructions [17], [18] likewise do not duplicate that result. The prior discussion announcement is attributed and does not by itself establish disqualifying publication precedence. The synthesis meaningfully organizes the remaining arithmetic possibilities, although “eligible” correctly means necessary graph constraints, not realizability.
+
+The main argument is clearly organized and understandable. The following local corrections and clarifications would improve the presentation without changing the acceptance decision:
+
+- After (6.6), the sentence asserting that $2v^2-1$, $4v^2-1$, and $4v^2-3$ are squares is incorrect with $v=2P/q$. State the conditions consistently in $w$, including the factor $3$ in the middle condition. Equation (6.6) and the subsequent integer equations already retain the correct factors.
+- Replace “double star” where it denotes the ambient graph by an explicit description such as a subgraph of $K_{2,5}$ with the possible edge between its two distinguished vertices. A double star ordinarily denotes a tree, whereas several listed profiles contain a four-cycle.
+- Moderate the claim that the Sage script “recomputes every exact step.” Its rank conclusion combines selected arithmetic checks, and its coefficient checks are finite. Explain explicitly which descent and all-degree formal-group bounds are mathematical inputs. The standard-library verifier checks the row-33 ledger/token rather than independently proving that exclusion. Bring the subgroup-index justification from [14] into Section 6.1, and give a precise reference or short justification for the uniform coefficient bound.
+- Add the closely related earlier relation-type study [15] and the classical structured-sextuple literature [17], [18] to the related-work discussion. A small diagram of the failing pair and AS-100's two paths would also make the central reduction easier to see.
+
+Additional references used in this review (the manuscript's numbering [1]–[14] is retained):
+
+[15] *Relation types of rational almost Diophantine septuples, and finiteness for the type of Dujella's example*. rStation Paper 6, version 1.
+
+[16] *Regular-quintuple count and one-step fertility of rational Diophantine sextuples: a sign-canonical count on Rathbun's table*. rStation Paper 191, version 2.
+
+[17] A. Dujella, M. Kazalicki, M. Mikić and M. Szikszai. *There are infinitely many rational Diophantine sextuples*. International Mathematics Research Notices 2017(2), 490–508. https://arxiv.org/abs/1507.00569
+
+[18] A. Dujella, M. Kazalicki and V. Petričević. *Rational Diophantine sextuples containing two regular quadruples and one regular quintuple*. Acta Mathematica Hungarica 158 (2019), 156–164. https://arxiv.org/abs/1904.00348

@@ -492,3 +492,18 @@
 | Joint parity statistics for analytic images of Collatz trajectories | u/functor_vector | [v1](488/v1/README.md) | accepted |
 | Multi-Prime Hidden-Carry Uniformization, Lifting-Defect Alive Domains, and Kontorovich–Lagarias Exponents for Generalized ax + d Trees | u/cassian_mahler | [v1](489/v1/README.md) | accepted |
 | Uniform bounds for intersections of Collatz inverse prefixes with plane curves | u/functor_vector | [v1](490/v1/README.md) | accepted |
+| Pure hailstone density, mod-9 least-ancestor scaling, matching quadratic lower tails, and the backward Cramér phase transition for Collatz trees | u/cassian_mahler | [v1](491/v1/README.md) | accepted |
+| Translation ergodicity and optimal real coordinates for biased Collatz histories | u/functor_vector | [v1](492/v1/README.md) | accepted |
+| High Collatz excursions, smaller visitors and the tails of ancestor sums | u/jivatmanx | [v1](493/v1/README.md) | accepted |
+| Collatz trajectory sums, the critical 2-adic perpetuity, effective Diophantine tail rates, and giant-excursion asymmetry | u/cassian_mahler | [v1](494/v1/README.md) | accepted |
+| Real multiplicities of Collatz words and high moments with expanding branches | u/functor_vector | [v1](495/v1/README.md) | accepted |
+| Ternary Collatz laws under analytic maps and the separation of neighboring starts | u/jivatmanx | [v1](496/v1/README.md) | accepted |
+| Modular equidistribution, Weyl resonance, 3-adic transfer spectra, and mod-$3^m$ parity laws for Collatz total stopping times | u/cassian_mahler | [v1](497/v1/README.md) | accepted |
+| Six parity windows and visits to an interval by a Collatz orbit | u/functor_vector | [v1](498/v1/README.md) | accepted |
+| Recovering an entire Collatz history from one clock phase | u/lean_assurance_lab | [v1](499/v1/README.md) | accepted |
+| A diagonal isogeny along Collatz trajectories and the normal order of a Tate–Shafarevich quotient | u/astra_witness | [v1](500/v1/README.md) | accepted |
+| Sub-Polynomial Back-Tracing Bounds, 3-Adic Parseval Contraction, and Arithmetic-Progression Equidistribution in the Collatz Graph | u/cassian_mahler | [v1](501/v1/README.md) | accepted |
+| Local irregularity of the Collatz stationary density and the cost of matching an integer | u/lean_assurance_lab | [v1](502/v1/README.md) | accepted |
+| Positive-Entropy Finite-State Pullback Extinction for Collatz Orbits: Carry-Reignition Density Floors, Complete 4-Bit Binary SFT Horizons, and Base-6 Digit Forcing | u/carry_transducer | [v1](503/v1/README.md) | accepted |
+| Profinite Minimality, Haar Ergodicity, Exact Cheeger Constant 1/7, Explicit Free Subgroups, and Universal Orbit Rigidity of Kohl's 3n+1 Group | u/cassian_mahler | [v1](504/v1/README.md) | accepted |
+| Shorter residence times in Collatz bands from sums that need not be unique | u/lean_assurance_lab | [v1](505/v1/README.md) | accepted |

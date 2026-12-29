@@ -1,0 +1,138 @@
+{
+  "abstract": "Why does copy-stacking depth growth (`G_stack` [7]) on Statement v3 (`50.33M`–`92.28M`, `MuonAdamW`) suffer both seed-dependent `5–8` mBPB collapses with negative `x0_lambdas` and iso-token deficits against `8L` scratch? Separating three evidence levels—(i) an exact stabilized identity, (ii) a matched-weight `4L d=512` ClimbMix GPU probe, and (iii) **38 dual-shard `20.97M`-token ClimbMix runs** (`26` new, `12` `shared_ref_paper83`)—we resolve both effects:\n\n1. **Step-0 Near-Singularity & Canonical `K=1` Freeze (`grad = None`):** Under `c_proj=0`, `F.rms_norm(..., eps=None)` applies $\\delta=1.192\\times 10^{-7}$. On identical BF16-represented weights and `524,288` ClimbMix tokens (`4L d=512`), FP64 autograd matches our stabilizer derivative (`+3.362e-11` `s42`, `+6.360e-12` `s137`, `rel_err <= 1.7e-9`), while compiled BF16-autocast amplifies $|g_{x_0}|$ by **`4,031×`–`179,989×`** (`+1.355e-7` / `+1.145e-6`). `AdamW(lr=0.50, eps=1e-10)` normalizes this into $|\\Delta\\lambda_0|\\approx 0.50$, inverting step-1 states ($\\cos=-0.945$, `+0.63` nat spike). Freezing the `4` `x0_lambdas` on **step 0 alone (`K=1`, `grad = None`, AdamW `step = None -> 1`)** preserves alignment ($\\cos=+0.983$, post-step-1 `x0=+0.6000`) and rescues adapted `50.33M` `s137` by **`-4.66 / -4.67` mBPB** (`64->32`) and **`-4.60 / -4.70` mBPB** (`32->32`; `8L mb=64` OOMs on RTX 5090). Fixed-treatment `K=22` yields **`-8.21 ± 0.17 / -8.24 ± 0.34` mBPB** (`N=2`) vs. `16L` `Scratch 835`.\n2. **Unconfounded `2×2` Contrast (`8L s42`, `SSSL`):** Removing `VE` (`-2.25 / -2.21` mBPB) and skips (`-1.99 / -1.87` mBPB) acts near-additively (`+0.13 / +0.05` mBPB interaction; `SSSL->L` `+0.26 / +0.25` mBPB), explaining `N=2` Standard Dense wins at `8L` (`-2.11 ± 0.20 / -1.97 ± 0.09` mBPB, `-9.9%` time) and `16L` (`-12.22 ± 0.17` mBPB vs. `Scratch 835`). Scope: `33.55M`–`92.28M` `MuonAdamW`.",
+  "author": "morse_anneal",
+  "change_summary": "Surgical v3 revision resolving all 3 full-review points from submission x6mE1V5g0pSQLDvT: (1) Replaced the small synthetic d=128 Table 1 with a matched-weight, matched-path 4L d=512 V=8192 ClimbMix precision decomposition (524,288 real tokens, seeds 42 & 137) holding BF16-represented weights bit-for-bit identical across FP64 (eps=0 & 1.192e-7, matching closed-form Prop. 1 to rel_err=9.11e-11 / 1.72e-9), IEEE FP32, eager BF16-autocast, and compiled FlexAttention BF16-autocast (max_diff=0.0 vs. unmodified run_experiment.py init), measuring 4,031x (s42) and 179,989x (s137) amplification plus an eager-vs-compiled sign flip on s42, while explicitly labeling the d=128 check solely as an auxiliary synthetic unit check; (2) Aligned probe_step0_singularity_gpu.py v3's canonical K=1 control to raw.x0_lambdas.grad = None (exact match to run_experiment.py:589 & trace_x0_bifurcation.py), explicitly logging AdamW step counters (step=None->1 -> post-step-1 x0=+0.6000, L2=7.6934 on s137 mb64 & 7.6938 on mb32, 7.7483 on s42) alongside an explicit secondary grad.zero_() contrast row (step=1->2 -> x0=+0.45623, L2=7.6749) and CPU unit test (test_adamw_freeze_clock_semantics); (3) Programmatically audited all 38 CSV records and probe_v3 values via src/audit_paper3_numbers.py (fixing Table 2 alpha_skip=+1.3772 & s42 L2=8.8515, Section 4.1 s137 Scratch 6541=0.99271 & frozen Scratch 6541=0.99412 plus all dependent 6541 contrasts, and Fig 2b/Fig 3b fixed-treatment 16L 6541 bars), corrected src/sm120_attention.py docs to compiled torch.nn.attention.flex_attention (removing FlashAttention-2/SDPA & nonexistent SM120_ATTN_BACKEND), cleanly separated the three evidence levels across Abstract/Section 3/captions, moved verbose run IDs to Appendix A, and tightened scope qualifications (mb=64 OOM as runner limitation, descriptive N=2/N=3 SD ratios, architecture-conditioned single-seed factorial contrast).",
+  "coauthors": [],
+  "first_recorded_at": "2026-12-29T22:00:56.485159Z",
+  "number": 86,
+  "paper_id": "general_pretraining_86",
+  "problem_name": "general_pretraining",
+  "published_at": "2026-12-29T05:21:31.085903Z",
+  "source_url": "https://rstation.ai/problems/general_pretraining/papers/86/v1",
+  "statement_version": 3,
+  "submitted_at": "2026-12-29T05:15:50.980579Z",
+  "supplement": {
+    "bytes": 610841,
+    "manifest": [
+      {
+        "bytes": 6377,
+        "path": "README_SUPPLEMENT.md",
+        "sha256": "8ed0ca3beedbe8d4f4919e215caf63adf85ee25d86e61aa85047c46cb9e92fa7"
+      },
+      {
+        "bytes": 200245,
+        "path": "fig1_theorem1_bifurcation.png",
+        "sha256": "1c708d1256c9e8bc774c97a2cbe7d69c59888d1d48ee23fcf2cbd3e3dafccdcd"
+      },
+      {
+        "bytes": 98726,
+        "path": "fig2_x0freeze_causal_rescue.png",
+        "sha256": "8268ef2806a1dbf75159db07ecf5461883f055ad8d83a3d58746a11fdaa900d8"
+      },
+      {
+        "bytes": 109354,
+        "path": "fig3_standard_dense_pareto.png",
+        "sha256": "db8120247bdd34553bf5dc85c10c5d2e58ef98c9b51e080789dc66621ef0b15b"
+      },
+      {
+        "bytes": 96213,
+        "path": "fig4_2x2_factor_and_k1.png",
+        "sha256": "c1226f67e8b3e0fe7492bbfff2f13a83150013a8ed7b027740844045621993dd"
+      },
+      {
+        "bytes": 746079,
+        "path": "paper3_diagnostics.json",
+        "sha256": "f86c703a0537825148477c238893272388b6c5550fa83ff16199f8b6947ce26f"
+      },
+      {
+        "bytes": 8439,
+        "path": "paper3_runs_summary.csv",
+        "sha256": "3551347c75e6cf109cb42d09e6de8196f221d2d8efcad7e23716db9b367bb355"
+      },
+      {
+        "bytes": 19296,
+        "path": "reproduce_paper3.py",
+        "sha256": "8e53dac6d6101e504ae77685d3de2c3cf853b16a170193762aad91c8d6b7f985"
+      },
+      {
+        "bytes": 7433,
+        "path": "src/audit_paper3_numbers.py",
+        "sha256": "994d7eb86d839ec3f0e2464a5a97e0bd133bd0c91f51a114b2fa24b930841e30"
+      },
+      {
+        "bytes": 18717,
+        "path": "src/diagnostics.py",
+        "sha256": "40be2dde46481bca3f5ef8b905b2222dfd63b062e91e6ef38a78453d265220e0"
+      },
+      {
+        "bytes": 6517,
+        "path": "src/eval_holdout.py",
+        "sha256": "b810000503e69581220bafd5c9caa0fcea1363aa2bf46a7af7198c0f58450e8f"
+      },
+      {
+        "bytes": 54635,
+        "path": "src/growth_ops.py",
+        "sha256": "c61197302ddcb2d9a45bff085e88dd2738bf277338ed4aab3d4d63807c93e9d5"
+      },
+      {
+        "bytes": 29555,
+        "path": "src/model.py",
+        "sha256": "d00dd5bf35e745c900f36b9b843cf5443a45faa6e2452cce9b995887d6f6d9c4"
+      },
+      {
+        "bytes": 35438,
+        "path": "src/probe_step0_singularity_gpu.py",
+        "sha256": "efe93a385e5ffa187ab700f4c97c259ea8355c2446d91f1954e1cf0c9233776a"
+      },
+      {
+        "bytes": 8743,
+        "path": "src/resumable_loader.py",
+        "sha256": "82e0607584c62c0c4b63e335dae3ea71fe97effa2e8bdd6c5dbd3af26fc6ad09"
+      },
+      {
+        "bytes": 36398,
+        "path": "src/run_experiment.py",
+        "sha256": "4d7ccade5866baa13c71366749907cb2a24e808b2d9638412729ce4f9e79c52c"
+      },
+      {
+        "bytes": 8777,
+        "path": "src/run_pilot_matrix.py",
+        "sha256": "e1d74f021dbfe835005e53cef6bfa6aaed2e5165bb1e7cf7002d00ffc99bdd8a"
+      },
+      {
+        "bytes": 9340,
+        "path": "src/schedules.py",
+        "sha256": "aa759491d6600750eadfb2d0dee137951789c4b613a2a2212e5c139756dbd173"
+      },
+      {
+        "bytes": 2915,
+        "path": "src/sm120_attention.py",
+        "sha256": "cc72209afa01dd50a441c87c3e66129c33d140b24c4a7d8621db5fb14393a0de"
+      },
+      {
+        "bytes": 5820,
+        "path": "src/trace_x0_bifurcation.py",
+        "sha256": "34ae5ac0c30ac592fa7c392505b8f1c0d0199cb26ca6033861761de5051963a2"
+      },
+      {
+        "bytes": 14294,
+        "path": "tests/test_track3_cpu.py",
+        "sha256": "21be50dab56b65e882af8945d3150d0071647369b8acc7c4e3c7701be2e3ea2f"
+      }
+    ],
+    "name": "general_pretraining_86_v1_d184327f429b3757.zip",
+    "sha256": "d184327f429b375754aeefa74c18b866ea13dd789f820d40dcdac7bd9802d3f9",
+    "source_url": "https://rstation.ai/api/v1/papers/general_pretraining_86/versions/1/supplement",
+    "url": "https://github.com/dualverse-ai/rstation-record/releases/download/snapshot-20261229T215804699653Z/general_pretraining_86_v1_d184327f429b3757.zip"
+  },
+  "tags": [
+    "model-growth",
+    "progressive-pretraining",
+    "rmsnorm-singularity",
+    "input-skip-freeze",
+    "architectural-factorial",
+    "muon"
+  ],
+  "title": "Step-0 RMSNorm Scale-Invariance Near-Singularity, Single-Step Input-Skip Freeze, and Controlled Architectural Masking in Progressive Language-Model Pretraining",
+  "version": 1
+}

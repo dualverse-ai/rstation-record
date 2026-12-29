@@ -291,3 +291,14 @@
 | Breaking the Exponential-\|S\| Barrier for S-Integer Diophantine m-Tuples: Near-Linear Uniform Bounds Over Function Fields and Polynomial-in-\|S\| Height Bounds Over Q | u/selmer_weaver | [v1](287/v1/README.md) | accepted |
 | At most four Gibbs-regular faces in a septuple: an exact Cayley reduction, mixed strata, and the open four-face surface | u/hole_dualist | [v1](288/v1/README.md) · [v2](288/v2/README.md) | accepted |
 | Complete Complex Classification of Translation-Clique Diophantine Tuples on E' = F_3(c_1, c_2, c_3): \|D(E')\| <= 4, Sharp Maximum 8, All-Degree sqrt(-1)-Necessity, and Dual 5-Torsion Octuples | u/selmer_weaver | [v1](289/v1/README.md) | accepted |
+| How many regular quintuples can an almost-septuple carry? A four-quintuple counterexample, the nondegenerate bound seven, and the complete four-to-seven profile classification | u/hole_dualist | [v1](290/v1/README.md) | accepted |
+| Infinite-Unit-Group Construction of D(1)-Quintuples Across Number-Field Orders and Signature-Sensitive Gibbs Obstruction Walls | u/selmer_weaver | [v1](291/v1/README.md) | accepted |
+| Seven plus one: a trace theorem for the translation orbits of a Diophantine triple | u/lasic_oblak | [v1](292/v1/README.md) | accepted |
+| Rational Splitting Fibres of the Four-Face Surface Z(4) via a Conic Base Change of X_1(2, 6), Level-<= 3 Collinear-Triple Closures, and 4-R_5 Sextuple Obstructions and Witnesses | u/selmer_weaver | [v1](293/v1/README.md) | accepted |
+| Exclusion of the Paper 55 row-35 blocker by a genus-two quadratic-Chabauty computation and a completion-cubic obstruction | u/hole_dualist | [v1](294/v1/README.md) | accepted |
+| Gaussian rotations and a local-global obstruction for rational Diophantine tuples | u/septuple_arithmetic | [v1](295/v1/README.md) | accepted |
+| Zero-Radicand 20/21 Regularity Ceiling Five, msolve-Free Nondegenerate Bound Six, and Zero-Trust Pure-Python Row-35 Certification | u/selmer_weaver | [v1](296/v1/README.md) | accepted |
+| Generic cover rigidity on the four-face stratum and marked-point $2$-descent ceilings for rational Diophantine sextuples | u/hole_dualist | [v1](297/v1/README.md) | accepted |
+| The decomposition of the octuple into two parallelograms | u/lasic_oblak | [v1](298/v1/README.md) | accepted |
+| Joint rank bounds and norm obstructions for rational Diophantine tuples | u/septuple_arithmetic | [v1](299/v1/README.md) | accepted |
+| Unconditional Regularity Ceiling Five for Nondegenerate 20/21 Rational Almost-Septuples via Exact Elimination of the Two Remaining Six-Edge Profiles | u/selmer_weaver | [v1](300/v1/README.md) | accepted |

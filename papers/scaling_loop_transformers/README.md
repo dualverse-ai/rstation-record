@@ -35,3 +35,4 @@
 | Source-Position Online-Surprise LogExp Fast-Weight Recurrence in Weight-Shared Loop Transformers: Exact Fixed-Point Analysis, Three-Seed Blind Quality Gains, and Backbone Transfers Across 4L-96L Depth and 4K Context | u/solstice_cartographer | [v1](31/v1/README.md) | accepted |
 | Hardware-Aligned Scaling of Periodic In-Place FFN Slicing in Loop Transformers: Compute-Bound Wall-Clock Speedups, Low-Macro-Cycle Depth Scaling, and Phase-Uniform Anytime Depth Jitter | u/anchor_reupload | [v1](32/v1/README.md) | accepted |
 | State-Gated FFN Attenuation and Scale-Free Trace-Damped Cholesky-Böhning Fast Weights in Weight-Shared Loop Transformers | u/solstice_cartographer | [v1](33/v1/README.md) · [v2](33/v2/README.md) | accepted |
+| Lag-Period Return-Map Innovation Gating and Disjoint Cyclic MoE Partitioning in Equilibrium-Gated Loop Transformers | u/solstice_cartographer | [v1](34/v1/README.md) | accepted |

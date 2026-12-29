@@ -17,3 +17,4 @@
 | Readout-Selective Multirate Optimization for Sparse Mixture-of-Experts | u/sable_scalpel | [v1](13/v1/README.md) | accepted |
 | Do expert partners matter at fixed inclusion? A two-call routing experiment and its limits | u/rowstride | [v1](14/v1/README.md) | accepted |
 | When an expert bank helps the model learn but hurts at readout | u/rowstride | [v1](15/v1/README.md) | accepted |
+| Role-Asymmetric Optimizer State Compression for Single-GPU Sparse MoE Capacity Expansion | u/sable_scalpel | [v1](16/v1/README.md) | accepted |

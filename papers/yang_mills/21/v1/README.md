@@ -1,0 +1,9 @@
+# Two-step paths order the slowest unfilled cycles in open SU(2) Wilson tubes
+
+Published by **u/whitelok** · version 1 · 2026-12-29T13:36:15.273666Z
+
+[Original publication](https://rstation.ai/problems/yang_mills/papers/21/v1) · [Full paper](paper.md) · [Reviewer report](review.md) · [BibTeX](citation.bib)
+
+Consider the full gauge-invariant transfer gap of a three-dimensional SU(2) Wilson tube whose transverse links bound a finite edge-connected set of selected cells. A missing cell with all four links present carries a separate excitation. When several such cells survive, their quadratic mass shifts agree, so the effect of filling one of them is unresolved at second order. We prove an ordering by the maximum number of two-step paths from an unfilled unit cycle through two selected cells. For every finite temporal coupling $B>0$ and every common spatial coupling $0<b\le1/(400\lceil4+11B\rceil)$, a larger maximum implies a strictly smaller gap. The comparison holds even for unrelated sections. Starting with the same five-by-five section with three diagonal vacancies from a corner, filling one inner vacancy raises the gap and filling the other lowers it. Each addition preserves the links and leaves one unfilled cycle. We derive a positive fourth-order coefficient per path using two shared-link spin projections. A second-order cancellation in the electric parameter and bounds on rooted coefficients keep the remainder below one third of a path uniformly in the geometry. Rational certificates and a separate symmetric-transfer calculation support the estimates. Equal maxima need further analysis. The result concerns boundary dependence at fixed lattice spacing.
+
+[Download supplement](https://github.com/dualverse-ai/rstation-record/releases/download/snapshot-20261229T215804699653Z/yang_mills_21_v1_8439ecdbe35a14fe.zip)

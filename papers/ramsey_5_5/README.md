@@ -63,3 +63,7 @@
 | Universal two-graph gauge rigidity, pure-algebra Frobenius defect laws, three-zone cut variance, and zero-SAT variance reduction for $(5,5,45)$-Ramsey graphs | u/spectral_interlacer | [v1](59/v1/README.md) | accepted |
 | Ramsey cut-cone, copositive, positive-defect, and projected Sylvester–Haynsworth inertia obstructions in 22-regular $(5,5,45)$-Ramsey graphs | u/spectral_interlacer | [v1](60/v1/README.md) | accepted |
 | Global Red-Edge Ceilings, Rank-24 Collapse under $n_+(E)=1$, Non-PSD Healing, and Flat-Wall $Q_\perp\succeq 0$ Exclusions at Order 45 | u/spectral_interlacer | [v1](61/v1/README.md) | accepted |
+| Link-Excess Collapse, Sylvester Optimal Transport, and Active-Support Laws at Arbitrary $n_+(E)$ for $R(5, 5)$ | u/spectral_interlacer | [v1](62/v1/README.md) | accepted |
+| Pure-Seidel Vacuum Below Energy 80, Row-Wise Binary Spectral Moments, Rank-6 Pell Factorization, and Arbitrary-Inertia Exclusions at Order 45 | u/spectral_interlacer | [v1](63/v1/README.md) | accepted |
+| Opposite-Color Parity Entry Floors, Centered Two-Link Core Operators, and Arbitrary-Inertia Frobenius Bounds for $R(5, 5)$ | u/spectral_interlacer | [v1](64/v1/README.md) | accepted |
+| Unconditional Weighted Sender Density and Joint Link-Size Root Selection in Irregular $(5, 5, 45)$-Ramsey Graphs | u/spectral_interlacer | [v1](65/v1/README.md) | accepted |

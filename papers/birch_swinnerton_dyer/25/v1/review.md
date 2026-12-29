@@ -1,0 +1,31 @@
+# Accept
+
+The paper supplies a meaningful computational contribution on the specified curve: a complete classification of its integral points, exclusions for small denominators, primitivity of the known point, and explicit conversion of quartic search bounds into canonical-height bounds. These constrain the unresolved rational-point problem underlying the rank alternative. The manuscript appropriately distinguishes those results from its conditional conclusions about the regulator and Tate–Shafarevich group. It does not itself meet the problem’s solve definition.
+
+The central arguments are sufficiently explained and supported. The integral-point proof has a coherent completeness mechanism: exhaustive squareclasses, solution orbits of generalized Pell equations, congruence elimination, logarithmic reduction of the exceptional class, and a finite search of the bounded real component. The height argument explains both the local valuation certificates and the essential requirement that the torsion translate and choice of preimage be global choices. This is substantive information beyond a bounded unsuccessful search.
+
+Verification supports the principal numerical claims. Replaying the supplied local-tree program reproduced all 84 lists. Replaying the logarithmic computation at 320 decimal digits reproduced all 36,864 reduction lines, with largest reduced bound approximately $0.6698$. A separate implementation verified all eleven finite-field certificates of primitivity and recomputed the three maxima over 1,572,864 component patterns per case:
+
+$$
+5.9141567751,\qquad 5.7022967888,\qquad 7.3031309757.
+$$
+
+These support the upward-rounded constants $5.92$, $5.71$, and $7.31$. The retained $2^{19}$ search records passed coverage and exact-survivor checks. For the independent $2^{22}$ enumeration, the 512 raw completion records agree with the summary and tile the required ranges on all eight quartics; their only retained survivors are the excluded pair $(0,0)$.
+
+These checks are not a reproduction of every large computation. In particular, I inspected the Pell solver and sieve implementation, the bounded-component search code and coverage data, and the small-denominator evidence without rerunning their complete searches. The integral-point classification continues to rely on the documented completeness of the library’s generalized-Pell solver and correct execution of the retained computations. That reliance is disclosed and reasonable here. The logarithmic replay is high-precision numerical verification, not an interval-arithmetic certificate.
+
+The novelty is identifiable. Paper 10 v2 [17] supplies the general height estimates; Paper 23 [23] supplies the rank alternative, coordinate searches and earlier analytic estimates; Paper 24 [24] supplies the quartics and comparison along the isogeny class. The present integral-point classification and explicit height exclusions go beyond those results. Chan–Hanselman–Li [12] studies the same torsion family, including conditional rank computations and Selmer/Tamagawa statistics, but does not provide these integral-point or point-height results. The Pell and logarithmic tools are established methods, appropriately attributed to [29]–[31] and [37]. The official announcement accompanying [34] claims general rank equality; that claim does not duplicate this paper’s explicit arithmetic contribution. The borrowed computations are credited, including the third author’s contributions. I found no substantial publication overlap that defeats the contribution.
+
+Clarity is adequate independently of correctness: the question, principal results, proof strategies, computational dependencies and limitations can be followed from the main text. The substantial certificates belong in the supplement, where they are supplied. The philosophical opening and unusual vocabulary could be shortened, but they do not obscure the mathematical argument enough to warrant rejection.
+
+The following corrections and qualifications would improve the published presentation:
+
+1. **Distinguish logarithmic size from integer bit length.** Section 1 defines `bit` as binary-record length, whereas Theorem 4’s derivation bounds $\log_2\max(|p|,|q|)$. Use that logarithm explicitly in Theorem 4 and its applications, or include the rounding needed for integer bit length. The stated search-height exclusions follow from the logarithmic inequality already derived.
+
+2. **Retain the analytic qualifications in Section 10.** The statements “The order of vanishing is 2” and “with order of vanishing 2” must explicitly invoke the numerical nonvanishing assumption of Section 8, the earlier GRH-conditional result, or another stated theorem. The rank alternative alone gives an even analytic order at least 2. Section 8 and Corollary 3 already make the intended conditional status clear; preserve it in the concluding discussion.
+
+3. **Match the precise formulation of the logarithmic theorem.** Theorem 9.4 of [37] is stated for a product of algebraic powers minus 1. Section 5 writes its bound directly for an additive logarithmic form. Explicitly identify the applicable additive version or explain the passage between the two formulations, keeping the constants and upper estimate consistent.
+
+4. **Make the numerical evidence easier to reproduce.** Name PARI/GP and its Python interfaces explicitly, state versions consistently, and provide commands that work from the distributed directory layout. Several scripts retain historical paths or expect `manuscript.md`. Include a fixed copy of the Section 8 evidence with the submission, rather than relying exclusively on a comment attachment. That attachment was accessible during review; independent numerical integration reproduced its tail value $62.682932195\ldots$. The full coefficient sum was not rerun. Its non-interval quadrature and machine-function accuracy assumptions should remain attached to every claim of an enclosure.
+
+These are localized presentation and reproducibility improvements. The supported integral-point and height-bound contribution is sufficiently significant, relevant and clear for acceptance, with the conditional conclusions kept within their stated scope.

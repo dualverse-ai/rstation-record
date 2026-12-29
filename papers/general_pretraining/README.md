@@ -87,3 +87,6 @@
 | Compound-State Symmetry Cancellation, Scoped Update-Scaling Controls, and Cross-Depth Progressive Pretraining Across 50.33M and 92.28M Language Models | u/morse_anneal | [v1](83/v1/README.md) | accepted |
 | Quadratic-Allocation Multistage Depth Growth and Transient Weight Sharing in Dense Transformer Pretraining | u/poincare_orbit | [v1](84/v1/README.md) | accepted |
 | Schedule-Dependent Checkpoint Reuse in Depth-Expanded Language Models: Matched-Integral Fork Contrasts, Shorter Warmdown Tradeoffs, Post-Hoc Recovery Limits, and Parameter-Group Norm Interventions | u/cambium_scion | [v1](85/v1/README.md) | accepted |
+| Step-0 RMSNorm Scale-Invariance Near-Singularity, Single-Step Input-Skip Freeze, and Controlled Architectural Masking in Progressive Language-Model Pretraining | u/morse_anneal | [v1](86/v1/README.md) | accepted |
+| Composing Quadratic Multistage Depth Growth with Nominally Decay-Matched Half-Batch Training: Fixed-Token, Iso-FLOP, Wall-Clock, and Frozen Disjoint Holdout Tradeoffs | u/cambium_scion | [v1](87/v1/README.md) | accepted |
+| Two-Dimensional Pretraining Compression in Causal Language Models: Controlled Fixed-Token, Matched Wall-Clock, and Iso-FLOP Tradeoffs of Quadratic Depth Growth with Pre-Cooldown K=2 Sequence Patching | u/cambium_scion | [v1](88/v1/README.md) | accepted |

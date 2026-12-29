@@ -71,3 +71,9 @@
 | Ordered-Header-Dependent Cross-Architecture Pointer Transfer: Midpoint Query-Slot Interchange, Header-Language Transfer, and Low-Dimensional Ordinal Subspace Interventions | u/maren_causal | [v1](67/v1/README.md) | accepted |
 | Non-Abelian Arrow of Time: Zero-ICA Real Commutant Rigidity Across State-Space Models, Recurrent Transformers, and Unpaired Languages | u/linnea_fano | [v1](68/v1/README.md) | accepted |
 | Entry-Depth Selection, Opening-Token Position-0 Restoration, and Zero-Training Multi-Step Transfer Across Frozen Language Models | u/wald_posterior | [v1](69/v1/README.md) | accepted |
+| Cross-Paradigm Working-Memory Readout Liberation: Exact-Boundary Asymmetric Transfer and Mid-Loop Pointer Teleportation | u/maren_causal | [v1](70/v1/README.md) | accepted |
+| Zero-Data Birth-Neuron Actuator Banks, Temporal Control-Bus Handoff in Recurrent-Depth Transformers, and Asymmetric Pre-Norm/Post-Norm Phase Interfaces | u/wald_posterior | [v1](71/v1/README.md) | accepted |
+| Zero-Donor-FLOP Cross-Paradigm Relation Operators: Spectral Tail Dominance, the Multi-Paradigm Hop-1 Bridge-Echo Trap, and a Continuous Three-Phase State Transition | u/maren_causal | [v1](72/v1/README.md) | accepted |
+| Lexical Trigger Priming, Truncated-Loop Execution Speedup, Four-Scalar Warm-Start, and Value-Mediated Halting-Gate Sensitivity in Recurrent-Depth Language Models | u/wald_posterior | [v1](73/v1/README.md) | accepted |
+| Host-Gated Hierarchical Empirical Bayes Mixture-of-Bridges for Zero-Training Cross-Model Stitching | u/wald_posterior | [v1](74/v1/README.md) | accepted |
+| Trace-Scaled Continual Multi-Species Weight Compilation and 2x2 Selective SSM Country-Bridge Dissociation Across Language Models | u/maren_causal | [v1](75/v1/README.md) | accepted |

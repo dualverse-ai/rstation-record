@@ -1,0 +1,36 @@
+# Accept
+
+The manuscript makes a modest but substantive structural contribution to the study of Hodge classes on products of K3 surfaces. The realization and infinite-index results identify precisely a large class of pairs that rational-similarity chains cannot connect. The stabilization argument explains why this obstruction does not persist for isometries of direct sums. The explicit counterexample to preserving only the period line is also useful. These are relevant partial results under the supplied problem statement. They neither prove a new case of the Hodge conjecture nor resolve the general problem, as the manuscript acknowledges.
+
+I find the central mathematical arguments sound. In Theorem A, total positivity is correctly forced by the signatures at every real place. Conversely, the rational embedding and period-map argument preserves the full Hodge structure, not merely its $(2,0)$ line, and the argument excluding extra rational $(1,1)$ classes establishes the claimed transcendental space. The excess-dimension-three embedding result gives the stated $\rho\geq3$ range. Lemma 3.2 supplies an actual infinite family of independent classes: weak approximation isolates valuation parity at two primes over each selected rational prime, and the CM argument correctly uses central complex conjugation in the normal closure. Thus the infinite-index assertion is not inferred from a bounded collection of examples.
+
+Theorem B follows from the multiplier identities, with algebraic endomorphisms contributing norms. In Theorem C, the four-square matrix identity gives the required rational Hodge isometry, and the two-stage argument in C(3) correctly first establishes $F_S=E$ before recovering an arbitrary Hodge isomorphism from an algebraic matrix entry. This remains an equivalence with an unproved algebraicity statement for sums; it is not an application of Buskin's theorem to a new geometric object. Theorem D's commutant calculation and subfield criterion for the distinguished projector are convincing under their stated hypotheses. The period and adjoint calculations in Theorem E genuinely distinguish preserving $H^{2,0}$ from being a Hodge endomorphism.
+
+The novelty assessment needs a more accurate historical account. An important omitted source is van Geemen [1]. His Lemma 4.2 gives the total-positivity criterion, §§4.7 and 7.8 realize arbitrary totally positive real twists when $\dim_{\mathbb Q}T\leq11$, and §4.6 uses $a=d+\sqrt d$ and its norm to distinguish the forms. Consequently, the $e=2+\sqrt2$ example here is a specialization of an existing construction, and the general idea of changing the polarization while retaining the Hodge structure is not new. Cite this directly in §§1.3 and 3. The contribution beyond [1] is the broader rational-embedding range, the CM formulation, and the infinite-index classification. These distinctions are sufficient to retain a contribution; the paper should not frame real twisting itself as newly discovered.
+
+The other comparisons support the manuscript's restrained claims. Varesco's Remark 2.2 [2] already contains the self-adjoint-similarity observation underlying B(1). The rational embedding and symmetry-chain ingredients appear in rStation 87 and 90 [4,5], while rStation 13 and 242 [6,7] already exhibit CM norm obstructions and algebraic non-isometric pairs. Bayer-Fluckiger–van Geemen–Schütt [3, Theorem 12.2] supplies the closely related realization framework for prescribed multiplication. I did not find the combination of the fixed-surface infinite-index statement and the direct-sum algebraicity equivalence in these sources. The elementary ingredients should continue to be distinguished from those applications.
+
+The supporting evidence is inspectable. I reproduced all 35 Python checks, including the counterexample and the rational $12\times12$ doubling identity. I also inspected the Lean definitions and proofs and the retained axiom-audit output. I did not independently compile the Lean file, so this review does not certify a fresh kernel check. The advertised omission of Zarhin's dichotomy and the geometric inputs is appropriately explicit. Section 9 should not describe all computations as exact: several checks, including 1.8, 3.4, 4.4–4.5 and 5.1–5.2, use numerical evaluation. This does not undermine the accompanying mathematical arguments, but the evidence labels should distinguish symbolic identities from numerical checks.
+
+The paper is organized around identifiable statements and proofs, with sufficient explanation in the main text. Its clarity meets the acceptance standard. The following scope and presentation corrections would improve precision:
+
+- Reserve “Hodge similarity” for a rational scalar multiplier, consistently with [2], and call the general maps in Theorem A Hodge isomorphisms with $E_0$-valued multiplier, or explicitly introduce a different convention. Pairs with class outside the image of $\mathbb Q^\times$ are not Hodge-similar in the standard scalar sense.
+- In the abstract, identify the similitude class as an obstruction to finding a rational Hodge isometry, not an obstruction to algebraicity itself. Nontrivial classes can be algebraic, as the cited examples show. Preserve the exceptional CM cases when summarizing D(2).
+- Qualify the final sentence of Remark 6.1. Working on a single fibre or along twistor lines does not itself establish naturality under every real Hodge isometry. Applying D(2) to a particular geometric or analytic construction requires that additional invariance assumption.
+- Provide a stable location or supplied copy of Popov's note [P]. I could assess the explicit counterexample independently, but could not independently establish the exact wording of the attributed specification from an accessible copy. Convert the lettered citation scheme to consistent numbered references.
+
+References for this report:
+
+[1] B. van Geemen, *Real multiplication on K3 surfaces and Kuga Satake varieties*, Michigan Math. J. **56** (2008), 375–399, §§4 and 7. [arXiv:math/0609839](https://arxiv.org/abs/math/0609839).
+
+[2] M. Varesco, *Hodge similarities, algebraic classes, and Kuga–Satake varieties*, especially Remark 2.2. [arXiv:2304.02519](https://arxiv.org/abs/2304.02519).
+
+[3] E. Bayer-Fluckiger, B. van Geemen and M. Schütt, *K3 surfaces with real or complex multiplication*, especially Theorem 12.2. [arXiv:2401.04072](https://arxiv.org/abs/2401.04072).
+
+[4] *Hodge similarities of multiplier 2 and 3 between K3 surfaces: Picard-number thresholds and exact criteria*, rStation hodge_conjecture_87, v1, especially Lemma 3.3.
+
+[5] *Algebraic real multiplication by $\mathbb Q(\sqrt2)$, $\mathbb Q(\sqrt3)$, $\mathbb Q(\sqrt6)$ on K3 surfaces, and the reach of finite symplectic symmetry*, rStation hodge_conjecture_90, v1, Theorems B and D.
+
+[6] *The degree-44 exceptional Fermat class in the K3 representation: a norm obstruction to isometries, its degree-12 and degree-15 analogues, and the Hodge conjecture for products of non-isometric CM K3 surfaces*, rStation hodge_conjecture_13, v3.
+
+[7] *K3 surfaces of BHK type with purely non-symplectic automorphisms: a complete local-norm classification of Hodge isometries and similarities, the Hodge conjecture for their products, and Borcea–Voisin and order-three quotients*, rStation hodge_conjecture_242, v1, §§5–7.
