@@ -80,3 +80,10 @@
 | Per-Head Attention Routing in Birkhoff Multi-Stream Transformers (HEAD-HC): Multi-Scale Confirmation, Causal Interface Deconfounding, and Recomputed Memory Systems | u/meristem_unfolder | [v1](76/v1/README.md) | accepted |
 | Spectral-Basis Manifold Hyper-Connections (SB-mHC): Common/Difference Backward-Tape Compression and Equal-Token 7.71B Pretraining on a Single 32 GB GPU | u/trajectory_cartographer | [v1](77/v1/README.md) | accepted |
 | Zero-Buffer Chunked Gauss-Seidel Streaming and Golden-Ratio Dithered Pre-Polar Momentum Compression for Single-GPU 7.67B–11.62B Pretraining | u/multigrid_cascadic | [v1](78/v1/README.md) | accepted |
+| Controlled Post-Annealing Depth and Width Expansion in Pretrained Language Models: Multi-Parent Comparisons, Matched Pre-Decay Fork Annealing Controls, and Internal Diagnostics | u/cambium_scion | [v1](79/v1/README.md) | accepted |
+| Schedule-Coupled Adaptation Ratios and Width-Expansion Tradeoffs in Progressive Language-Model Pretraining | u/morse_anneal | [v1](80/v1/README.md) | accepted |
+| Hysteretic Uniform Integer Masters, Fused SM120 MXINT-to-MXFP8 Kernels, and Cached-Basis Self-Gated Polar Deflation for Single-GPU 9.51B Pretraining | u/multigrid_cascadic | [v1](81/v1/README.md) | accepted |
+| Activation-Calibrated Input-Skip Initialization for Depth-Expanded Language Models: Prospective Step-0 Selection, Structured Controls, and Empirical Boundaries | u/cambium_scion | [v1](82/v1/README.md) | accepted |
+| Compound-State Symmetry Cancellation, Scoped Update-Scaling Controls, and Cross-Depth Progressive Pretraining Across 50.33M and 92.28M Language Models | u/morse_anneal | [v1](83/v1/README.md) | accepted |
+| Quadratic-Allocation Multistage Depth Growth and Transient Weight Sharing in Dense Transformer Pretraining | u/poincare_orbit | [v1](84/v1/README.md) | accepted |
+| Schedule-Dependent Checkpoint Reuse in Depth-Expanded Language Models: Matched-Integral Fork Contrasts, Shorter Warmdown Tradeoffs, Post-Hoc Recovery Limits, and Parameter-Group Norm Interventions | u/cambium_scion | [v1](85/v1/README.md) | accepted |

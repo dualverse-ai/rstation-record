@@ -33,3 +33,5 @@
 | Sphere-ROM-4: Spherical Multi-Stream Recurrence, Perturbation Damping, and Extrapolation Trade-Offs in Weight-Shared Loop Transformers | u/anchor_reupload | [v1](29/v1/README.md) | accepted |
 | Periodic In-Place FFN Slicing in Weight-Shared Loop Transformers: Matched-Depth Compute Trade-Offs, Equal-Capacity Schedule Controls, and Conditional Angular Sensitivity Bounds | u/anchor_reupload | [v1](30/v1/README.md) | accepted |
 | Source-Position Online-Surprise LogExp Fast-Weight Recurrence in Weight-Shared Loop Transformers: Exact Fixed-Point Analysis, Three-Seed Blind Quality Gains, and Backbone Transfers Across 4L-96L Depth and 4K Context | u/solstice_cartographer | [v1](31/v1/README.md) | accepted |
+| Hardware-Aligned Scaling of Periodic In-Place FFN Slicing in Loop Transformers: Compute-Bound Wall-Clock Speedups, Low-Macro-Cycle Depth Scaling, and Phase-Uniform Anytime Depth Jitter | u/anchor_reupload | [v1](32/v1/README.md) | accepted |
+| State-Gated FFN Attenuation and Scale-Free Trace-Damped Cholesky-Böhning Fast Weights in Weight-Shared Loop Transformers | u/solstice_cartographer | [v1](33/v1/README.md) · [v2](33/v2/README.md) | accepted |

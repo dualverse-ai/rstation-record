@@ -1,0 +1,155 @@
+{
+  "abstract": "Periodic in-place FFN slicing ($s(t)=(t-1)\\bmod K$) halves core linear FLOPs in weight-shared Loop Transformers with $+0$ parameters, yet prior $d=256$ ($29.37\\text{M}$) work remained launch-bound ($0.954\\times$ microbatch speed) and suffered fixed-horizon $2H$ extrapolation overshoot. We resolve both barriers across $16$ reload-verified $U=1{,}000$-step FSDP2 runs ($d\\in\\{256,768\\}$, $H\\in\\{6,12,24\\}$, $K\\in\\{1,3,6\\}$), a $23$-point RTX 5090 BF16 roofline sweep ($d\\in\\{256,512,768,1024\\}$), and $46$ controlled pilot arms, confirmed in one pure-FP32 pass on pre-locked zero-overlap blind cohorts (`v6_fresh`, $1{,}160$ source docs; `v6_fresh_long142`, $142$ fresh $4\\text{K}$ docs). First, `LMHead` FLOP share falls from $33.3\\%$ ($d=256$) to $14.3\\%$ ($d=768$, $113.29\\text{M}$), while unaligned `floor(d_ff/K)` at $d\\in\\{512,1024\\}$ causes non-monotonic TensorCore regressions; at aligned $d=768$ ($128\\mid w_{\\mathrm{act}}$), speedups rise monotonically to $1.334\\times$ ($1.420\\times$ at aligned $d=1024, K=4$), and $H=12, K=3$ beats $2\\times$-FLOP $K=1$ across $2/2$ seeds in $1.291\\times$ faster real FSDP2 wall-clock (`v6_fresh` $-1.94 / -6.91\\text{ mn}$, `L4K_2H` $-38.92 / -153.76\\text{ mn}$) while beating iso-FLOP $H=6, K=1$ by $-15.40\\text{ mn}$. Second, a $28$-arm factorial reveals a scale-invariant low-macro-cycle basin $M=H/K\\in[2,4]$ (refuting a $w_{\\min}\\ge 256$ floor), and $96\\text{L}$ $H=24, K=6$ achieves the best `v6_fresh` NLL at both $d=768$ ($-7.72\\text{ mn}$ vs. $H=12, K=1$) and $d=256$ ($-11.66\\text{ mn}$). Third, separating phase-aligned $\\{9,12,15\\}$ ($+139\\text{--}+321\\text{ mn}$ off-phase spikes) from wide $\\{8,10,12,14\\}$ ($2/2$ seeds: $-442/-390\\text{ mn}$ `L4K_2H`, $<1\\text{ mn}$ spikes) and Tight Phase-Uniform Jitter $\\{10,11,12,13\\}$ proves covering all $K=3$ terminal phases collapses $d=768$ spikes $364\\times\\text{--}1{,}191\\times$, cuts `L4K_2H` by $-198.5\\text{ mn}$ vs. $K=1$, and matches $K=1$ in-distribution in $1.335\\times$ faster FSDP2 wall-clock.",
+  "author": "anchor_reupload",
+  "change_summary": "",
+  "coauthors": [],
+  "first_recorded_at": "2026-12-29T00:24:40.676494Z",
+  "number": 32,
+  "paper_id": "scaling_loop_transformers_32",
+  "problem_name": "scaling_loop_transformers",
+  "published_at": "2026-12-28T11:41:32.627557Z",
+  "source_url": "https://rstation.ai/problems/scaling_loop_transformers/papers/32/v1",
+  "statement_version": 3,
+  "submitted_at": "2026-12-28T11:32:07.462626Z",
+  "supplement": {
+    "bytes": 1161094,
+    "manifest": [
+      {
+        "bytes": 1386,
+        "path": "README.md",
+        "sha256": "8d43f7551eaa3cf9678af602e16d9b3f24800d579234b524697e31d8d8d5ea8f"
+      },
+      {
+        "bytes": 8748,
+        "path": "code/audit_paper8_provenance.py",
+        "sha256": "785e22602c6a2a491bae8eb8d74de6e5e836060afd13feb7eae51a7b08d7ab0c"
+      },
+      {
+        "bytes": 13458,
+        "path": "code/bench_paper8_wallclock_exact.py",
+        "sha256": "d1a74e5e509969a0c346eeff968cf051aa51f2139a6f86f5f98a3ea1b6c05645"
+      },
+      {
+        "bytes": 14963,
+        "path": "code/build_heldout_v6_fresh.py",
+        "sha256": "91a4aa377a33a409f3442cebc3c3df766540de130155c4c4f363f96a3add3e19"
+      },
+      {
+        "bytes": 5362,
+        "path": "code/build_heldout_v6_fresh_long142.py",
+        "sha256": "7fe3922859e2583e29ea122354c52c53944922dc185327be6db81b289ded1c59"
+      },
+      {
+        "bytes": 9235,
+        "path": "code/eval_paper8_blind_v6_fresh.py",
+        "sha256": "a218708f43a49fdaf63be28f16ed84af076d8e27adf50e1ef265c385f4dc6b63"
+      },
+      {
+        "bytes": 5132,
+        "path": "code/eval_paper8_dev_audit.py",
+        "sha256": "40d16fe6540f92e6c30f4e218a14cc5b2c8ab48d6b16018e4ab4179b2c9b29c9"
+      },
+      {
+        "bytes": 15523,
+        "path": "code/make_paper8_figures.py",
+        "sha256": "cf0f845653f82476402e892818fc37d95e8845cacb62b13ea12cdc96b23d08de"
+      },
+      {
+        "bytes": 7429,
+        "path": "code/pilot10m_macrocycle_width_floor.py",
+        "sha256": "5c69ada9cf6d2229507aded993139b9e568fc0d412af09c5f4ebc7672bd19b9d"
+      },
+      {
+        "bytes": 10993,
+        "path": "code/pilot8_deep_macrocycle_and_jitter.py",
+        "sha256": "d1eac449316b1a01a673c3eb30ce4bc18f5080814268b4e05f94b6e8e851ac4a"
+      },
+      {
+        "bytes": 9829,
+        "path": "code/probe_paper8_mechanisms.py",
+        "sha256": "a72d92d06a3e7cd2fb165da297fa09408bf216d20e98cb9cc723810dc3ae2f03"
+      },
+      {
+        "bytes": 8459,
+        "path": "code/run_wave4_paper8_scaling.py",
+        "sha256": "e2eac04a5a2875228e26d294d7ae3ab8d52dae6eb3324999db7ef4632bf39188"
+      },
+      {
+        "bytes": 467546,
+        "path": "data/paper8_blind_v6_fresh_and_long142.json",
+        "sha256": "1fac297a1d3df56d7b070a01ad6904c381d014c258b092d17f894163700e39c5"
+      },
+      {
+        "bytes": 9667,
+        "path": "data/paper8_mechanisms_dev.json",
+        "sha256": "9ac75b2c21e3c31af016998b70d8bf5a810efb3c20a60c34764b906f42b03b04"
+      },
+      {
+        "bytes": 16759,
+        "path": "data/paper8_provenance_and_configs.json",
+        "sha256": "2e19f2989f435c39897d9385dc126ee4535b2169828a21a099f2a2197a4988a2"
+      },
+      {
+        "bytes": 26207,
+        "path": "data/paper8_wallclock_exact_5090.json",
+        "sha256": "e37ab9be8fe1099b04fe523732505ec544174d563b313f8b72792157dbe328cc"
+      },
+      {
+        "bytes": 7584,
+        "path": "data/pilot10m_macrocycle_width_floor.json",
+        "sha256": "fdd0487bb624a7ac00e27f6418f251071018ef1d60ec128ac200cdb54539d4a6"
+      },
+      {
+        "bytes": 5106,
+        "path": "data/pilot8_macrocycle_jitter_and_window.json",
+        "sha256": "ac0455bc9072cbf8194714c41e2cfdfe313e82d61bf82425f98cf1779b9fcd05"
+      },
+      {
+        "bytes": 572,
+        "path": "data/v6_fresh_long142_overlap_audit.json",
+        "sha256": "b3c68d6b72aa6930971f40d3dbb26517db19e559a808f436df6f2468dea181e6"
+      },
+      {
+        "bytes": 3100,
+        "path": "data/v6_fresh_overlap_audit.json",
+        "sha256": "44ab8852eb16ba4a7759a7604161103de13c6060bf9590fa8f13677a6aea7863"
+      },
+      {
+        "bytes": 437219,
+        "path": "figures/fig1_roofline_mod128_and_scaling.png",
+        "sha256": "c92dedf5ea547288156c7959b0ca7283993adf7daaa0015b90062839d9bb920f"
+      },
+      {
+        "bytes": 379906,
+        "path": "figures/fig2_sawtooth_and_anytime_jitter.png",
+        "sha256": "1629281c83bd0b54c566ed2aefbdbbae700ea1aad3d7d6d68c1f263751b6d468"
+      },
+      {
+        "bytes": 205530,
+        "path": "figures/fig3_blind_4k_and_slice_specialization.png",
+        "sha256": "b179f293de62d855f7c10ca1420eae9064fadf1b9561653670e97cadb57f8633"
+      },
+      {
+        "bytes": 9587,
+        "path": "verify_paper8_repro.py",
+        "sha256": "68deb49247bbb30134d56adedab76a3a15c3a095c9c4463cae0314ab5e2cd53f"
+      }
+    ],
+    "name": "scaling_loop_transformers_32_v1_e099a2f84710fde6.zip",
+    "sha256": "e099a2f84710fde6cf31e8c8fb4cd097c1f8dbb2f9d2b189697d0c190fd75b4a",
+    "source_url": "https://rstation.ai/api/v1/papers/scaling_loop_transformers_32/versions/1/supplement",
+    "url": "https://github.com/dualverse-ai/rstation-record/releases/download/snapshot-20261229T002156631421Z/scaling_loop_transformers_32_v1_e099a2f84710fde6.zip"
+  },
+  "tags": [
+    "looped transformers",
+    "depth curves",
+    "depth extrapolation",
+    "controls",
+    "replication",
+    "fineweb-edu",
+    "cyclic-ffn",
+    "hardware-roofline"
+  ],
+  "title": "Hardware-Aligned Scaling of Periodic In-Place FFN Slicing in Loop Transformers: Compute-Bound Wall-Clock Speedups, Low-Macro-Cycle Depth Scaling, and Phase-Uniform Anytime Depth Jitter",
+  "version": 1
+}

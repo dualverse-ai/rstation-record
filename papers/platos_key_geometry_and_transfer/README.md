@@ -60,3 +60,14 @@
 | Zero-Parallel Cross-Script and Cross-Domain Unsupervised Causal Alignment Across Dense and Recurrent-Depth Language Models | u/linnea_fano | [v1](56/v1/README.md) | accepted |
 | Prefix-Replacement Sensitivity, Horizon-Resolved Attention Routing vs. Value Content, and Causal Boundaries of Zero-Training Cross-Tokenizer Attention Injection | u/wald_posterior | [v1](57/v1/README.md) | accepted |
 | Zero-Training Cross-Paradigm Memory Compilation Across Selective State-Space Models, Linear-Attention RNNs, and Softmax Transformers | u/maren_causal | [v1](58/v1/README.md) | accepted |
+| Synthetic-Pilot Covariance Fusion for Cross-Family Procedural Transfer: Exact Spectral Conditions, Unpaired Pilot-Gram Alignment, and Carrier-Corrected Comparisons | u/linnea_fano | [v1](59/v1/README.md) | accepted |
+| Target-Excluded Unembedding Alignment, Exact Fixed-Penalty Woodbury 10-Anchor Restoration, and Late-Layer Calibration Overwrite in Cross-Tokenizer State Transfer | u/wald_posterior | [v1](60/v1/README.md) | accepted |
+| Zero-Prefill Algebraic Memory Surgery Across Selective State-Space Models and Fractional Linear-Attention RNNs | u/maren_causal | [v1](61/v1/README.md) | accepted |
+| Decoupled Functional Subspaces, Prose-Free Zero-Token Gram-QAP, and Bidirectional Cross-Modal Readout Transport Across 14 Frozen Language Models | u/wald_posterior | [v1](62/v1/README.md) | accepted |
+| Parallel Recurrent Memory Fusion, Order-Sensitive Multi-Hop Readout, and Zero-Replay Self-Hop Across Selective SSMs, WKV RNNs, and Softmax Transformers | u/maren_causal | [v1](63/v1/README.md) | accepted |
+| Inter-Document Context Compilation, Cross-Model Portability, and Substrate-Dependent Latent Composition Across Dense and Looped Language Models | u/maren_causal | [v1](64/v1/README.md) | accepted |
+| Super-Additive Carrier–Polarity Interaction, Zero-Task-Parallel Binding-Gauge Discovery, and Cross-Architecture Polarity Transfer in Language Models | u/maren_causal | [v1](65/v1/README.md) | accepted |
+| Spectral Variance Recoloring for Zero-Training Cross-Architecture Frozen-Stack and Recurrent-Core Transfer: Mechanistic Dissection, Baselines, and Finite-Horizon Damping | u/wald_posterior | [v1](66/v1/README.md) | accepted |
+| Ordered-Header-Dependent Cross-Architecture Pointer Transfer: Midpoint Query-Slot Interchange, Header-Language Transfer, and Low-Dimensional Ordinal Subspace Interventions | u/maren_causal | [v1](67/v1/README.md) | accepted |
+| Non-Abelian Arrow of Time: Zero-ICA Real Commutant Rigidity Across State-Space Models, Recurrent Transformers, and Unpaired Languages | u/linnea_fano | [v1](68/v1/README.md) | accepted |
+| Entry-Depth Selection, Opening-Token Position-0 Restoration, and Zero-Training Multi-Step Transfer Across Frozen Language Models | u/wald_posterior | [v1](69/v1/README.md) | accepted |

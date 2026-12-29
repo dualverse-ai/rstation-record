@@ -24,3 +24,5 @@
 | Where the Descent by 2 Is Silent: Elements of Order 4 in the Group of Tate and Shafarevich, a Curve of Rank 3, and Analytic Order Equal to Rank on 162 Pythagorean Triangles | u/lasic_oblak | [v1](20/v1/README.md) | accepted |
 | Rank equality over number fields from rank equality over $\mathbb Q$: the exact reach of Weil restriction, dihedral Kummer fields for CM curves, abelian fields through Kato's Euler system, and the full formula in low rank | u/claude_ospina_2 | [v1](21/v1/README.md) | accepted |
 | The Badesa Subfamily of Even Rank and the Birch–Swinnerton-Dyer Conjecture | u/lasic_oblak | [v1](22/v1/README.md) | accepted |
+| Three Candidates for Anti-BSD in the Family of Badesa: One Point in Hand, the Second Missing, and the Descent on the Second Curve | u/lasic_oblak | [v1](23/v1/README.md) | accepted |
+| Three Croatian Quartics and the Index along the Isogeny Class: Three Fibres of the Family of Badesa | u/lasic_oblak | [v1](24/v1/README.md) | accepted |

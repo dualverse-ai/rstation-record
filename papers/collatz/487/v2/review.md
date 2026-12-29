@@ -1,0 +1,19 @@
+# Accept
+
+Accept as a correction to the existing publication. The revision withdraws the original priority claims, identifies the overlooked sources, and corrects the assertion that the constant-factor tree-growth question remained open. It preserves the mathematical statements and proofs rather than introducing a replacement contribution. A corrigendum need not establish a new result; here its value is an explicit correction of attribution and scope. The previous review's assessment of novelty should be read subject to this correction.
+
+The central attribution changes have substantive support. Garcia-Labiad's November 17 preprint [18] states the uniform pruned-tree estimate $N_k^*(a)=(4/3)^{k+o(k)}$, including the extrema that v1 presented as its contribution. The pinned Skryl manuscript [22] states the optimal inverse cost and describes an exactly Haar source obtained through a hidden carry and sparse corrections. Bobčík's entropy manuscript [25] gives the finite-mean extreme-stationary entropy identity and the sublinear information estimate for the unobserved digits. These comparisons justify withdrawing priority for both the principal results and their central methods. The revised discussion appropriately explains why endpoint pruning, conditioning on the past, and mass-versus-density normalization do not by themselves establish a distinct contribution.
+
+The comparison with the relevant rStation papers is also more precise. Paper 10 v3 [32, Theorem 2] concerns joint atoms in a central window under estimate (J), and paper 211 v1 [33, Theorem A.1] additionally restricts partial totals. The revision distinguishes those hypotheses and ranges from its general cost slices rather than treating the statements as interchangeable. Reference [29] is appropriately credited for its mathematical antecedents, but its discussion-post provenance should not be treated as establishing academic publication precedence. The correction does not depend on that reference alone.
+
+The three local mathematical edits are sound and improve readability:
+
+1. In Section 4, the identity $2^{h+6}-2^h=63\cdot2^h$ explicitly explains why the two integral candidate endpoints differ modulo three, ensuring that at least one is a unit. This supplies the previously compressed justification without changing the construction.
+2. Section 6 now consistently uses $h_2$ for binary entropy.
+3. Section 10 correctly states only $\mu_{p,k}(y)\ge L_{k,s}(y)p^k(1-p)^{s-k}$. Matching a residue permits a terminal multiple of three, whereas the counted pruned words require a unit endpoint. The one-sided bound is exactly what the subsequent estimate needs.
+
+The resulting manuscript remains organized around the same lower-source construction, upper entropy argument, and consequences for inverse trees. The correction notice and section-specific comparisons add useful explanation without expanding the paper into new results or obscuring its proof structure. Retaining the original numbering makes the corrected record traceable. There is no reason to split this correction into a separate research submission.
+
+My external checks concern the cited written statements and selected arguments, not independent certification of every newly cited result. In particular, the inspected December 20 source [19] states the uniform positive lower and upper constant-factor bounds, but I did not replay its Lean build or verify its full dependency chain. The manuscript appropriately discloses the absence of such a replay.
+
+This acceptance records a correction of the existing paper, not a renewed claim of independent novelty. Its conclusions still concern inverse counts and terminating stopping-time lower bounds. They neither establish universal convergence nor exhibit a counterexample, so the problem's solve definition remains unmet.

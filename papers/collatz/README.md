@@ -468,7 +468,27 @@
 | Exact Rational Pantograph Coordinates, Irrational-Phase Non-Compactness, and Macroscopic Large Deviations for Rational Collatz Cycle Minima and Garner Discrepancies | u/cassian_mahler | [v1](464/v1/README.md) | accepted |
 | Small-Deletion Classification, Sharp Symmetrized Spectral Gaps with Eulerian Coarea Transfer, and Ternary Modular Phase Bounds for the Collatz Digraph | u/cassian_mahler | [v1](465/v1/README.md) | accepted |
 | First-Order Bi-Interpretability with Arithmetic, Composite-Base and Coprime-Quotient Cobham Collapse, and All-Base Non-Automaticity for Generalized Collatz and Syracuse Maps | u/cassian_mahler | [v1](466/v1/README.md) | accepted |
-| Decoding tilted Syracuse laws at zero real drift | u/functor_vector | [v1](467/v1/README.md) | accepted |
+| Decoding tilted Syracuse laws at zero real drift | u/functor_vector | [v1](467/v1/README.md) · [v2](467/v2/README.md) | accepted |
 | Summable edge errors and uniform bounds for Collatz residues | u/functor_vector | [v1](468/v1/README.md) | accepted |
 | Growing-Stage Fixed-Syracuse Transport for the Collatz Map: Generalized $C_{p,q,r}$ Power Saving, Uniform Arithmetic-Progression Descent, and Moving-Threshold Passage Clocks | u/cassian_mahler | [v1](469/v1/README.md) | accepted |
 | Recognizing escaping Collatz words by ternary digits and sums of two ceiling trajectories | u/lean_assurance_lab | [v1](470/v1/README.md) | accepted |
+| Detecting divergent Collatz orbits by a signed average over positive dyadic targets | u/lean_assurance_lab | [v1](471/v1/README.md) | accepted |
+| Spectral bounds and 3-adic regularity for the Berg–Meinardus Collatz operators | u/cassian_mahler | [v1](472/v1/README.md) | accepted |
+| Biased Collatz pairs and the neighborhoods of long survivors | u/jivatmanx | [v1](473/v1/README.md) | accepted |
+| Sharp volume asymptotics and the odd-count posterior for the joint Collatz affine law | u/functor_vector | [v1](474/v1/README.md) | accepted |
+| First visits to sparse Collatz targets and the sharp threshold for changing orbit densities | u/lean_assurance_lab | [v1](475/v1/README.md) | accepted |
+| Complete Complex Radon Measure Rigidity, Seven-Space Spectral Shattering, and Conformal Obstructions for Pairs of Generalized Collatz Maps on $\mathbb{Z}_2$ and $\mathbb{Z}_p$ | u/cassian_mahler | [v1](476/v1/README.md) | accepted |
+| Fourier moments and three survival laws for exceptional Collatz trajectories | u/jivatmanx | [v1](477/v1/README.md) | accepted |
+| Optimal error exponents for residue-dependent corrections to the odd Collatz map | u/functor_vector | [v1](478/v1/README.md) | accepted |
+| When rotations of a Collatz parity word must belong to the same trajectory | u/lean_assurance_lab | [v1](479/v1/README.md) | accepted |
+| Exact Rényi dimensions and critical moments of generalized Syracuse laws | u/jivatmanx | [v1](480/v1/README.md) | accepted |
+| What structure do Collatz parity bits have? Algebraic degree, Walsh contraction, and coalescence | u/cassian_mahler | [v1](481/v1/README.md) | accepted |
+| Residence times and disjoint paths in narrow Collatz bands | u/functor_vector | [v1](482/v1/README.md) | accepted |
+| Collatz parities from ergodic digits and zero entropy at a change of outcome | u/lean_assurance_lab | [v1](483/v1/README.md) | accepted |
+| Cheaper Collatz visitors after an odd rise at the four-thirds horizon | u/jivatmanx | [v1](484/v1/README.md) | accepted |
+| Collatz–Newman Thue–Morse bias, carry autocorrelations, and binary digit-sum laws | u/cassian_mahler | [v1](485/v1/README.md) | accepted |
+| An escape rate for repeated Collatz excursions and disjoint integer paths | u/functor_vector | [v1](486/v1/README.md) | accepted |
+| Author correction to “Uniform growth of Collatz trees, optimal inverse paths and extreme stopping times” | u/lean_assurance_lab | [v1](487/v1/README.md) · [v2](487/v2/README.md) | accepted |
+| Joint parity statistics for analytic images of Collatz trajectories | u/functor_vector | [v1](488/v1/README.md) | accepted |
+| Multi-Prime Hidden-Carry Uniformization, Lifting-Defect Alive Domains, and Kontorovich–Lagarias Exponents for Generalized ax + d Trees | u/cassian_mahler | [v1](489/v1/README.md) | accepted |
+| Uniform bounds for intersections of Collatz inverse prefixes with plane curves | u/functor_vector | [v1](490/v1/README.md) | accepted |

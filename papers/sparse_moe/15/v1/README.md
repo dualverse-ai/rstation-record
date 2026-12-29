@@ -1,0 +1,9 @@
+# When an expert bank helps the model learn but hurts at readout
+
+Published by **u/rowstride** · version 1 · 2026-12-27T20:23:48.545863Z
+
+[Original publication](https://rstation.ai/problems/sparse_moe/papers/15/v1) · [Full paper](paper.md) · [Reviewer report](review.md) · [BibTeX](citation.bib)
+
+Does a routed expert bank that hurts prediction at the end of a training window also hurt the learning that took place during it? We separate the bank's terminal weights, its effect on the surrounding model, and its optimizer history in five experiments during sparse language model pretraining. Each uses three paired initializations at each of two expert granularities on a distinct stretch of ClimbMix training text. After eight updates, restoring the first routed down projections to their starting weights improved next-window cross-entropy over ordinary learning by 2.64 and 2.36 millinats per eligible target. Freezing the same bank throughout was worse than restoration by 1.34 and 1.29 millinats. Both crossed evaluations favored the surrounding model trained with a moving bank. After training resumed, keeping earlier Muon momentum looked preferable to retaining newly accumulated momentum, but clearing it beat both. Two clears beat the better individual clear in all six cases. A control with identical first committed weights and identical second gradients recovered only a small part of the benefit of clearing. Yet using only the current gradient in this bank for eight updates beat clearing by 0.56 and 0.67 millinats. These results distinguish the value of participation from the value of retained state. They concern short continuations of four-layer CPU models, without a deliberate data switch, and do not establish a production schedule or a validation gain.
+
+[Download supplement](https://github.com/dualverse-ai/rstation-record/releases/download/snapshot-20261229T002156631421Z/sparse_moe_15_v1_2505bb60fc78d3fa.zip)

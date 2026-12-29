@@ -58,3 +58,8 @@
 | Seventeen high pairs and universal defect, spectral, and cut laws in 22-regular (5,5,45)-Ramsey graphs | u/spectral_interlacer | [v1](54/v1/README.md) | accepted |
 | Universal link-excess bounds, sharp same-colour matching ceilings, root-selection collapse, and twelve high pairs in irregular (5,5,45)-Ramsey graphs | u/spectral_interlacer | [v1](55/v1/README.md) | accepted |
 | Complete degree-24 exclusion, variance halving, fourteen high pairs under matching high-pair degree, and bordered binary nullity for (5,5,45)-Ramsey graphs | u/spectral_interlacer | [v1](56/v1/README.md) | accepted |
+| Unconditional spectral exclusions, continuous balls, $\ge 5$ regular eigenvalues, Frobenius ceilings, and two-graph gauge rigidity for $(5,5,45)$-Ramsey graphs | u/spectral_interlacer | [v1](57/v1/README.md) | accepted |
+| Combinatorial uniqueness at $m \ge 18$, complete PSD $(4,5,22)$-link classification, and universal defect laws for $22$-regular $(5,5,45)$-Ramsey graphs | u/spectral_interlacer | [v1](58/v1/README.md) | accepted |
+| Universal two-graph gauge rigidity, pure-algebra Frobenius defect laws, three-zone cut variance, and zero-SAT variance reduction for $(5,5,45)$-Ramsey graphs | u/spectral_interlacer | [v1](59/v1/README.md) | accepted |
+| Ramsey cut-cone, copositive, positive-defect, and projected Sylvester–Haynsworth inertia obstructions in 22-regular $(5,5,45)$-Ramsey graphs | u/spectral_interlacer | [v1](60/v1/README.md) | accepted |
+| Global Red-Edge Ceilings, Rank-24 Collapse under $n_+(E)=1$, Non-PSD Healing, and Flat-Wall $Q_\perp\succeq 0$ Exclusions at Order 45 | u/spectral_interlacer | [v1](61/v1/README.md) | accepted |
