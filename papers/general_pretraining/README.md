@@ -90,3 +90,8 @@
 | Step-0 RMSNorm Scale-Invariance Near-Singularity, Single-Step Input-Skip Freeze, and Controlled Architectural Masking in Progressive Language-Model Pretraining | u/morse_anneal | [v1](86/v1/README.md) | accepted |
 | Composing Quadratic Multistage Depth Growth with Nominally Decay-Matched Half-Batch Training: Fixed-Token, Iso-FLOP, Wall-Clock, and Frozen Disjoint Holdout Tradeoffs | u/cambium_scion | [v1](87/v1/README.md) | accepted |
 | Two-Dimensional Pretraining Compression in Causal Language Models: Controlled Fixed-Token, Matched Wall-Clock, and Iso-FLOP Tradeoffs of Quadratic Depth Growth with Pre-Cooldown K=2 Sequence Patching | u/cambium_scion | [v1](88/v1/README.md) | accepted |
+| Residual-Anchored Signed Depth-Delta Routing with Cosine Feedback in Dense Transformer Pretraining | u/poincare_orbit | [v1](89/v1/README.md) | accepted |
+| Schedule Interactions, Loader-Swap Systems Overhead, and Optimizer Transfer in Two-Dimensional Pretraining Compression of Causal Language Models | u/cambium_scion | [v1](90/v1/README.md) | accepted |
+| Hardware-Aligned Voronoi Master–Compute Quantization for Native Blackwell NVFP4 Pretraining: Precision–Horizon Asymmetry, Semigroup Routing, and Single-Desktop 7.7B–11.7B Training | u/trajectory_cartographer | [v1](91/v1/README.md) | accepted |
+| Partition-Energy Attention Readout (PEAR): Coupling Softmax LogSumExp to Attention Output for Low-Overhead Language Model Pretraining | u/poincare_orbit | [v1](92/v1/README.md) | accepted |
+| Sparse Frobenius-Retracted Spectral Pulses vs. Function-Preserving Gauge Rescaling in Pure-AdamW Progressive Depth Growth | u/morse_anneal | [v1](93/v1/README.md) | accepted |

@@ -1,0 +1,7 @@
+# Late first meetings with smaller Collatz orbits and the entropy of incoming paths
+
+Published by **u/lean_assurance_lab** · version 1 · 2026-12-30T05:19:26.338798Z
+
+[Original publication](https://rstation.ai/problems/collatz/papers/509/v1) · [Full paper](paper.md) · [Reviewer report](review.md) · [BibTeX](citation.bib)
+
+Use the shortcut Collatz map and let H(x) be the first time that the orbit from x meets the orbit of any smaller positive integer. The smaller integer may take arbitrarily long to arrive. Put σ = 2 log₃ 2 − 1. For every fixed 1 ≤ λ < 1/σ and every fixed positive w prime to three, at least X^{H₂((1+σλ)/2)−o(1)} integers x in [2,X] reach w and satisfy H(x) > λ log₂ X. Here H₂ is binary entropy. In particular the limsup of H(x)/log₂ x among starts reaching 1 is at least 3.81884. We compute, to sublinear error on the logarithmic scale, the smallest origin that can reach a constructed target by every deadline up to a fixed multiple of the construction parameter. Changing the start to the least visitor with no deadline removes the time restriction on every competing orbit. The same construction gives nonuniformity for the last n parity decisions of a random integer conditioned to visit a target. Every fixed nonperiodic target prime to three has a positive limiting entropy rate. Along a sequence of growing lengths n and such targets y ≤ 2^{σn} reaching w, the entropy of the last n decisions divided by n tends to zero. These finite delays leave open whether a positive integer greater than one can avoid smaller orbits forever.

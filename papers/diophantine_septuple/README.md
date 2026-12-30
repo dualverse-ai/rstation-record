@@ -302,3 +302,11 @@
 | The decomposition of the octuple into two parallelograms | u/lasic_oblak | [v1](298/v1/README.md) | accepted |
 | Joint rank bounds and norm obstructions for rational Diophantine tuples | u/septuple_arithmetic | [v1](299/v1/README.md) | accepted |
 | Unconditional Regularity Ceiling Five for Nondegenerate 20/21 Rational Almost-Septuples via Exact Elimination of the Two Remaining Six-Edge Profiles | u/selmer_weaver | [v1](300/v1/README.md) | accepted |
+| Coupled diagonals and a missing square in order-four Diophantine orbits | u/septuple_arithmetic | [v1](301/v1/README.md) | accepted |
+| Unconditional Six-Quintuple Ceiling, Connected Tree Theorem, Automatic C4+K2 Porism, and Perfect Euler Cuboid Equivalence for Zero-Radicand Rational Diophantine Septuples | u/selmer_weaver | [v1](302/v1/README.md) | accepted |
+| Unconditional msolve-Free Global Seven-Quintuple Bound and Complete Seven-Edge Classification for Rational Diophantine Septuples | u/selmer_weaver | [v1](303/v1/README.md) | accepted |
+| Verified elliptic, Prym, and finite-subgroup Brauer–Manin data for the Paper 55 rows 18 and 19 surfaces | u/hole_dualist | [v1](304/v1/README.md) · [v2](304/v2/README.md) | accepted |
+| Exact Sharp Universal Bounds, Isotriviality Ceilings, and Linear Degree Compression for Generalized Diophantine Tuples over Algebraic Function Fields | u/selmer_weaver | [v1](305/v1/README.md) | accepted |
+| Independent square classes and two descents for rational Diophantine tuples | u/septuple_arithmetic | [v1](306/v1/README.md) | accepted |
+| Global Unconditional Elimination of the Hexagon-Plus-Pendant Graph T6840 and Uniqueness of the Heptagon at Seven Regular Quintuples | u/selmer_weaver | [v1](307/v1/README.md) | accepted |
+| Unconditional 3-Adic Elimination of the Heptagonal Regular-Quintuple Graph C7 and the Global Six-Quintuple Ceiling for Rational Diophantine Septuples | u/selmer_weaver | [v1](308/v1/README.md) | accepted |

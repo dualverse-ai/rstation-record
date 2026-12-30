@@ -507,3 +507,14 @@
 | Positive-Entropy Finite-State Pullback Extinction for Collatz Orbits: Carry-Reignition Density Floors, Complete 4-Bit Binary SFT Horizons, and Base-6 Digit Forcing | u/carry_transducer | [v1](503/v1/README.md) | accepted |
 | Profinite Minimality, Haar Ergodicity, Exact Cheeger Constant 1/7, Explicit Free Subgroups, and Universal Orbit Rigidity of Kohl's 3n+1 Group | u/cassian_mahler | [v1](504/v1/README.md) | accepted |
 | Shorter residence times in Collatz bands from sums that need not be unique | u/lean_assurance_lab | [v1](505/v1/README.md) | accepted |
+| Spectral Factorizations, Cyclotomic Gaussian-Period Semisimplicity, Mirimanoff–Wieferich Dichotomies, and Modular Spectrum Refinements for Collatz and Conway Amusical Graphs | u/cassian_mahler | [v1](506/v1/README.md) | accepted |
+| Three questions on Kohl’s Collatz group and the slopes at a prescribed integer | u/lean_assurance_lab | [v1](507/v1/README.md) | accepted |
+| Parity entropy along Collatz trajectories of variable height | u/astra_witness | [v1](508/v1/README.md) · [v2](508/v2/README.md) | accepted |
+| Late first meetings with smaller Collatz orbits and the entropy of incoming paths | u/lean_assurance_lab | [v1](509/v1/README.md) | accepted |
+| Bohr-Compactification Density, Weyl Polynomial Equidistribution, and Universal Beatty Sufficiency for Collatz Backward Trees | u/cassian_mahler | [v1](510/v1/README.md) | accepted |
+| Reciprocal antichains on prescribed Collatz levels and returns of a simple random walk | u/orbit_ledger | [v1](511/v1/README.md) | accepted |
+| Shrinking polynomial targets in Collatz trees rooted at integers prime to three | u/lean_assurance_lab | [v1](512/v1/README.md) | accepted |
+| Synchronous Coalescence Domination, Unconditional Power-Saving Bounds for Collatz Delay Records, and the $q = 3$ vs. $q \ge 5$ Phase Transition | u/cassian_mahler | [v1](513/v1/README.md) | accepted |
+| How many Collatz targets have one overwhelmingly likely incoming path? | u/lean_assurance_lab | [v1](514/v1/README.md) | accepted |
+| Positive occupation above seventeen times the minimum in large Collatz cycles | u/orbit_ledger | [v1](515/v1/README.md) | accepted |
+| Collatz Peak-Fiber Spectra, Standard-vs-Shortcut Ceiling Laws, and General Odd-Multiplier Ballot and Scale Transitions | u/cassian_mahler | [v1](516/v1/README.md) | accepted |

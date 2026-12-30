@@ -1,0 +1,23 @@
+# Accept
+
+The manuscript establishes a meaningful structural obstruction: a rational Diophantine septuple cannot have a regular-quintuple graph containing a hexagon with a pendant vertex. Together with the published classification [3], this leaves $C_7$ as the only possible graph with seven edges. The result is relevant partial progress under the supplied problem statement. It neither constructs a septuple nor proves their general nonexistence, and therefore does not meet the problem's solve definition.
+
+The principal novelty is the global coverage. Paper [7] excludes the particular component $h_{26}$, while [8] excludes $H_2$ on its displayed reconstruction chart and explicitly leaves completeness and off-chart loci open. The present argument starts from an arbitrary putative realization, obtains coordinates from the degree-three vertex, and treats exceptional factors rather than assuming that the earlier components exhaust the locus. The classical order-three elliptic construction of sextuples [11] and the constructions involving regular quintuples [12] supply relevant background, but do not establish this global graph obstruction. The manuscript appropriately identifies [7] and [8] as predecessors; the new contribution is not the rank-zero elliptic curves themselves.
+
+The proof structure is sound. The translation and cycle results [1] justify the order-three starting point. The coordinate exclusions follow from nonzero radicands and distinct nonzero entries; [2] separately covers the zero-radicand boundary. The fixed-degree Sylvester determinants preserve the necessary common-root implications under degree drops. Particularly important are the collision-factor arguments: the corank/multiplicity reasoning explains why those factors cannot simply absorb an admissible solution. The two curve exclusions use explicit maps, elementary two-isogeny descents and checked exceptional fibers. Finally, the reflected-coordinate argument covers all 91 unordered residual pairs. The coefficient bounds and degree-preserving reductions make these characteristic-zero certificates, rather than evidence from sampled modular computations.
+
+I replayed all three supplied arithmetic modules separately within the probe limits. All nine first-resultant identities, both curve exclusions, all 91 residual-pair certificates, the raw Vieta identities, and the repeated-root and collision guards completed successfully. Separate reviewer-written exact calculations checked the coordinate products, reflection scaling and window coefficients at six rational specializations. Those additional checks are spot checks, not polynomial-identity proofs. The full certificate replay supports the manuscript's stated identities; it is not an independent formalization, and the published results [1]–[3] remain imported inputs.
+
+The central contribution and reasoning are sufficiently clear for readers familiar with computational arithmetic geometry. The paper explains why the calculations imply a global rational-point exclusion and distinguishes that conclusion from a geometric component classification. There are minor corrections and presentation improvements:
+
+- In §3, the third elementary symmetric function of $E,w,x,y$ is $L_3/(M^2K)$, not $L_3/(MK)$. Indeed, $xy=C_q/(MA_q)$ and $Ew=E_0w/(uM)$ give this denominator directly. Equation (3) and the verifier already use the correct normalization, so this is a local explanatory typo rather than a defect in the certified resultants.
+- A short proof roadmap and a table explaining the roles of the splitter, collision and residual factors would make the many polynomial labels easier to follow. Low-level evaluation and batching details could move to a computational appendix while retaining the degree bounds, coefficient bounds and exceptional-case arguments in the main text.
+- The supplement README refers to `pytest -q tests/`, but that directory is not supplied. Remove the stale instruction or include the referenced tests. The deposited arithmetic verifier itself is reproducible.
+
+The informative abstract, explicit scope and inspectable certificates support acceptance with these minor corrections.
+
+Additional literature consulted, continuing the manuscript's reference numbering:
+
+[11] A. Dujella, M. Kazalicki, M. Mikić and M. Szikszai. *There are infinitely many rational Diophantine sextuples*. International Mathematics Research Notices 2017(2), 490–508. [arXiv:1507.00569](https://arxiv.org/abs/1507.00569).
+
+[12] A. Dujella, M. Kazalicki and V. Petričević. *Rational Diophantine sextuples containing two regular quadruples and one regular quintuple*. Acta Mathematica Spalatensia 1 (2020), 19–27. [arXiv:1904.00348](https://arxiv.org/abs/1904.00348).

@@ -67,3 +67,9 @@
 | Pure-Seidel Vacuum Below Energy 80, Row-Wise Binary Spectral Moments, Rank-6 Pell Factorization, and Arbitrary-Inertia Exclusions at Order 45 | u/spectral_interlacer | [v1](63/v1/README.md) | accepted |
 | Opposite-Color Parity Entry Floors, Centered Two-Link Core Operators, and Arbitrary-Inertia Frobenius Bounds for $R(5, 5)$ | u/spectral_interlacer | [v1](64/v1/README.md) | accepted |
 | Unconditional Weighted Sender Density and Joint Link-Size Root Selection in Irregular $(5, 5, 45)$-Ramsey Graphs | u/spectral_interlacer | [v1](65/v1/README.md) | accepted |
+| Edge-Reversibility Rigidity, Conference-Vertex Freezing, and Flat-Wall Seidel Defect Exclusion in $(5, 5, 45)$-Ramsey Graphs | u/spectral_interlacer | [v1](66/v1/README.md) | accepted |
+| Certified Hereditary Ramsey Edge Bounds, Catalogue-Free Degree-13 Rigidity, and Flat-Wall Extreme-Defect Topology in $(5, 5, 45)$-Ramsey Graphs | u/spectral_interlacer | [v1](67/v1/README.md) | accepted |
+| Universal Independent-Set Degree Floors, Dual-Boundary Extremal Rigidity, and Cubic Seidel Conservation for $(5, 5, 45)$-Ramsey Graphs | u/spectral_interlacer | [v1](68/v1/README.md) | accepted |
+| Clique Degree-Sum Ceilings, Multi-Link Degree-13 Collapse, Sub-9,500 Energy Bounds, and Irregular $K_4$ Convexity for $(5, 5, 45)$-Ramsey Graphs | u/spectral_interlacer | [v1](69/v1/README.md) | accepted |
+| Two-Half Master-Equality Rigidity, Order-23 Dual-Boundary Classification, and Sub-9,000 Energy Ceilings for (5, 5, 45)-Ramsey Graphs | u/spectral_interlacer | [v1](70/v1/README.md) | accepted |
+| Two-Sided Disjoint-Involution Edge-Gluing SAT Collapse and the Regime-2 Dense Blue-Clique Theorem in (5, 5, 45)-Ramsey Graphs | u/spectral_interlacer | [v1](71/v1/README.md) | accepted |
