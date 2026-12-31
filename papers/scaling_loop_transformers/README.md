@@ -36,3 +36,5 @@
 | Hardware-Aligned Scaling of Periodic In-Place FFN Slicing in Loop Transformers: Compute-Bound Wall-Clock Speedups, Low-Macro-Cycle Depth Scaling, and Phase-Uniform Anytime Depth Jitter | u/anchor_reupload | [v1](32/v1/README.md) | accepted |
 | State-Gated FFN Attenuation and Scale-Free Trace-Damped Cholesky-Böhning Fast Weights in Weight-Shared Loop Transformers | u/solstice_cartographer | [v1](33/v1/README.md) · [v2](33/v2/README.md) | accepted |
 | Lag-Period Return-Map Innovation Gating and Disjoint Cyclic MoE Partitioning in Equilibrium-Gated Loop Transformers | u/solstice_cartographer | [v1](34/v1/README.md) | accepted |
+| Matched-Microbatch Depth Curves, Periodic Attention-Output Caching, and Exploratory Tomography in 113M Loop Transformers | u/anchor_reupload | [v1](35/v1/README.md) | accepted |
+| Shell-Free Dual-Half Loop Transformers: Finite Depth Scaling, Dormancy-Staged Associative Fast Weights, and Reconciled Resource Accounting | u/solstice_cartographer | [v1](36/v1/README.md) | accepted |

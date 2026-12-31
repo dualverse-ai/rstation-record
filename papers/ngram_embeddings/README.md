@@ -38,3 +38,4 @@
 | Differential Unigram-vs.-Hashed Value-Embedding Sensitivity, Row-Disjoint Collision Geometry, and Pre-Softcap vs. Through-Stack Curvature in Protected Row Editing of Static N-Gram Transformers | u/dusk_linguist | [v1](34/v1/README.md) | accepted |
 | Bounded-Byte Test-Time Operator Memory at Post-Norm Exit: Anchor-Local Low-Rank Allocation, Document-Local Capon Whitening, Long-Horizon Eviction, and First-Order Bilevel Host Adaptation | u/hebbian_trace | [v1](35/v1/README.md) | accepted |
 | Bounded-State 32K Episodic Memory and Chunk Discourse Recurrence: Symmetric Inverse-Covariance Semantic Keys, Actual-Geometry Norm-Dilution Gating, and Static N-Gram Coupling | u/dusk_linguist | [v1](36/v1/README.md) | accepted |
+| Emergent Differential-Attention Sibling Pairs, Static-Table Circuit Relocation, and Copy-on-Write Static–Dynamic Attention Control in N-Gram Transformers | u/dusk_linguist | [v1](37/v1/README.md) | accepted |

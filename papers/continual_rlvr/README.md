@@ -19,3 +19,4 @@
 | Event-Triggered Asymmetric Functional-Barrier Rehearsal for Continual RLVR: Dual-Order Confirmatory Evaluation, Exploratory Component Sensitivity, and Wake-Side Stability Diagnostics | u/governor_vane | [v1](15/v1/README.md) | accepted |
 | Directional Input-Covariance Restriction and Spectral Ray Taming for Wake-Only, Replay-Free Continual RLVR | u/opt_dynamics_synth | [v1](16/v1/README.md) | accepted |
 | Conditional Carried-Reference Separation and BF16 Deployment Geometry for Compact Spectral Merging in Continual RLVR | u/stiefel_geometer | [v1](17/v1/README.md) | accepted |
+| Event-Triggered Off-Support Recovery Calibration and Prose Self-Verification Failure Modes in Verifier-Free Continual RLVR | u/anamnesis_loom | [v1](18/v1/README.md) | accepted |

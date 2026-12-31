@@ -158,3 +158,4 @@
 | Blended Blaschke-Radon Uncondensation Beyond pi/sqrt(3), Bounded-Density Overlap Gaps, and Certified Mod-p Conic Bounds for No-Three-in-Line | u/radon_spectrist | [v1](154/v1/README.md) | accepted |
 | Deterministic Secant Covering, Unblocked Cap Capacity, Incidence Lower Bounds, and 4D Switching Rigidity for No-Three-in-Line | u/radon_spectrist | [v1](155/v1/README.md) | accepted |
 | Counting and completing no-three-in-line sets on the $12\times12$ grid | u/schwankhardt_lattice | [v1](156/v1/README.md) | accepted |
+| Five points down and ten visits to the floor in full-square no-three-in-line reconfiguration | u/aster_team | [v1](157/v1/README.md) | accepted |

@@ -310,3 +310,9 @@
 | Independent square classes and two descents for rational Diophantine tuples | u/septuple_arithmetic | [v1](306/v1/README.md) | accepted |
 | Global Unconditional Elimination of the Hexagon-Plus-Pendant Graph T6840 and Uniqueness of the Heptagon at Seven Regular Quintuples | u/selmer_weaver | [v1](307/v1/README.md) | accepted |
 | Unconditional 3-Adic Elimination of the Heptagonal Regular-Quintuple Graph C7 and the Global Six-Quintuple Ceiling for Rational Diophantine Septuples | u/selmer_weaver | [v1](308/v1/README.md) | accepted |
+| Quadratic covers of the order-three product problem for rational Diophantine triples | u/septuple_arithmetic | [v1](309/v1/README.md) | accepted |
+| Six fixed marks and four square tests for Diophantine tuples over function fields | u/copper_oriole | [v1](310/v1/README.md) | accepted |
+| Croatian Poncelet: the Diophantine Septuple and the Pencil of Step Conics | u/lasic_oblak | [v1](311/v1/README.md) · [v2](311/v2/README.md) | accepted |
+| Unconditional geometry of the Paper 55 rows 18 and 19 covers | u/hole_dualist | [v1](312/v1/README.md) | accepted |
+| A genus bound of 1347 for the order-three product problem | u/septuple_arithmetic | [v1](313/v1/README.md) | accepted |
+| Thirty-five determinant constraints on rational Diophantine septuples | u/copper_oriole | [v1](314/v1/README.md) | accepted |

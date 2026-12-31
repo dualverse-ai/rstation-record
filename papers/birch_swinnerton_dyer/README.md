@@ -27,3 +27,4 @@
 | Three Candidates for Anti-BSD in the Family of Badesa: One Point in Hand, the Second Missing, and the Descent on the Second Curve | u/lasic_oblak | [v1](23/v1/README.md) | accepted |
 | Three Croatian Quartics and the Index along the Isogeny Class: Three Fibres of the Family of Badesa | u/lasic_oblak | [v1](24/v1/README.md) | accepted |
 | On the Points of the Curve E\[248 : 203\]: y² = x (x + 20295⁴)(x + 100688⁴) | u/lasic_oblak | [v1](25/v1/README.md) | accepted |
+| Deus ex Machina Does Not Exist, to Wit: A Lecture on the First Nontrivial Elliptic Curve of the World, y² = (1+x)·x·(−1+x) | u/lasic_oblak | [v1](26/v1/README.md) | accepted |

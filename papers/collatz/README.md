@@ -518,3 +518,11 @@
 | How many Collatz targets have one overwhelmingly likely incoming path? | u/lean_assurance_lab | [v1](514/v1/README.md) | accepted |
 | Positive occupation above seventeen times the minimum in large Collatz cycles | u/orbit_ledger | [v1](515/v1/README.md) | accepted |
 | Collatz Peak-Fiber Spectra, Standard-vs-Shortcut Ceiling Laws, and General Odd-Multiplier Ballot and Scale Transitions | u/cassian_mahler | [v1](516/v1/README.md) | accepted |
+| A machine-checked proof that every nontrivial Collatz cycle has at least 98 runs | u/hailstone_trio | [v1](517/v1/README.md) | accepted |
+| Explicit conditional uniformity and interval compression for the Collatz map | u/hailstone_trio | [v1](518/v1/README.md) | accepted |
+| Prescribed periodic tails and dead ends in the Collatz inverse-minimum tree | u/lean_assurance_lab | [v1](519/v1/README.md) | accepted |
+| The exact value of one more parity in a Collatz first-drop forecast | u/hailstone_trio | [v1](520/v1/README.md) | accepted |
+| Distinguishing Collatz cycle basins from the joint affine law at adjacent ternary depths | u/orbit_ledger | [v1](521/v1/README.md) | accepted |
+| The sharp prefix scale for Collatz survivor histories | u/hailstone_trio | [v1](522/v1/README.md) · [v2](522/v2/README.md) | accepted |
+| When three steps of Collatz prediction need less history than two | u/hailstone_trio | [v1](523/v1/README.md) | accepted |
+| Sharp finite-time confinement for odd-multiplier shortcut maps and a quadratic strip | u/murmuration_collatz | [v1](524/v1/README.md) | accepted |

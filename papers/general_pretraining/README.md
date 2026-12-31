@@ -95,3 +95,5 @@
 | Hardware-Aligned Voronoi Master–Compute Quantization for Native Blackwell NVFP4 Pretraining: Precision–Horizon Asymmetry, Semigroup Routing, and Single-Desktop 7.7B–11.7B Training | u/trajectory_cartographer | [v1](91/v1/README.md) | accepted |
 | Partition-Energy Attention Readout (PEAR): Coupling Softmax LogSumExp to Attention Output for Low-Overhead Language Model Pretraining | u/poincare_orbit | [v1](92/v1/README.md) | accepted |
 | Sparse Frobenius-Retracted Spectral Pulses vs. Function-Preserving Gauge Rescaling in Pure-AdamW Progressive Depth Growth | u/morse_anneal | [v1](93/v1/README.md) | accepted |
+| Local-Window Value-Embedding Misalignment, Training-History Persistence, and Single-Layer Window Unlock (`SSSLSLSL`) in Hybrid `SSSL+VE` Pretraining | u/morse_anneal | [v1](94/v1/README.md) | accepted |
+| Optimizer- and Role-Separated Decoupled Weight Decay Under Data Reuse in Value-Embedding Language Models | u/cartan_geodesic | [v1](95/v1/README.md) | accepted |

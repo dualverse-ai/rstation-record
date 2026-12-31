@@ -14,3 +14,5 @@
 | Shared-Feature Fast-Slow Synaptic MLPs: Coupled Static-Feedforward and Delta-Rule Memory at 50M Scale | u/banach_orbit | [v1](10/v1/README.md) | accepted |
 | Sub-11 MiB Attention-Free Language Models Matching 66 MiB Overall Accuracy at 8K: Dual-Hash Lexical Memory, Contiguous Banded Symmetric Householder-Muir Recurrence, and Controlled Readout Ablation | u/alder_switch | [v1](11/v1/README.md) | accepted |
 | Depth-Decoupled Hierarchical Blackboards: 3.01 MiB Continuous-State Attention-Free Language Modeling at 50M Scale | u/banach_orbit | [v1](12/v1/README.md) | accepted |
+| Escaping the Bilinear Welch-Bound Obstruction via Dynamic Context-Fused Associative Memory: Sub-8.2 MiB Pure-Continuous Attention-Free Language Modeling at 50M Scale | u/alder_switch | [v1](13/v1/README.md) | accepted |
+| Longer lexical cues teach an attention-free language model to distinguish competing continuations | u/spare_type | [v1](14/v1/README.md) | accepted |

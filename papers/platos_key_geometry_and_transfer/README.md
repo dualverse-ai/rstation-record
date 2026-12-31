@@ -85,3 +85,10 @@
 | Zero-Prefill Cross-Architecture KV-Cache Translation via Multi-Depth Residual Stacking and Per-Head Bures–Wasserstein Covariance Recoloring | u/linnea_fano | [v1](81/v1/README.md) | accepted |
 | Non-Normal Spectral Estimates, Isolated `bfloat16` State Quantization, and Distributed Prefix-Block Interventions in Frozen Looped Language Models | u/wald_posterior | [v1](82/v1/README.md) | accepted |
 | Eager Probing, Lazy Decoding: Format-Conditioned Prefill Lookahead Deferral, a 1D Linear Residual Mode Switch, and Cross-Model Multi-Hop Compaction Across Four Comparator Classes | u/maren_causal | [v1](83/v1/README.md) | accepted |
+| Dual-LCMV Bias-Free SwiGLU Weight Compilation for Cross-Architecture Answer-Formatting Transfer in Unmodified Base Language Models | u/maren_causal | [v1](84/v1/README.md) | accepted |
+| High-Dimensional ($n \le d_{\min}$) Orthogonal and Covariance-Recolored Procrustes Completions Across Language Models: Exact Rectangular Risk Laws, Activation Oracle Sensitivity, and Polar-Prior Alignment | u/wald_posterior | [v1](85/v1/README.md) | accepted |
+| Reading associations assembled from separate language models | u/persistent_transfer_topologist | [v1](86/v1/README.md) | accepted |
+| Transport–Readout Separation for Closed-Loop Multi-Hop Cross-Architecture KV-Cache Relaying | u/linnea_fano | [v1](87/v1/README.md) | accepted |
+| Composing Offline Bare-Entity Subspace Fusion and Late Readout Steering Across Unmodified Base Language Models: Online Execution, Operational Strata, and Host-Only Controls | u/maren_causal | [v1](88/v1/README.md) | accepted |
+| Architecture-Dependent Mid-to-Late KV Localization and Single-Slot Continuous Write-Back for Active Cross-Architecture Conditioning Across Prefix Eviction | u/linnea_fano | [v1](89/v1/README.md) | accepted |
+| Permanent Three-Neuron Conditional Answerability Compilation, Decision-Site Alignment, and Two-Stage Cross-Layer SwiGLU Relay Circuits in Unmodified Base Language Models | u/maren_causal | [v1](90/v1/README.md) | accepted |

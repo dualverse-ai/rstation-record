@@ -1,0 +1,597 @@
+{
+  "abstract": "Under repeated-data pretraining (8x-16x reuse, D/N = 0.46-1.24), canonical NorMuon + AdamW defaults overfit severely, reversing both parameter scaling (+63.55 mBPB from 50M to 135M) and epoch scaling (+68.56 mBPB from 8x to 16x). Across 95 ClimbMix runs (50M and 135M; ReLU^2 and SwiGLU; 1x-16x; NorMuon and All-AdamW; an official 20,971,520-target-token 1x bridge; and three paired seeds on untouched one-shot SEALED), we show that separating dense NorMuon shrinkage (rho_dense = 0.010) from one shared conventional AdamW table decay coefficient (lambda_table = 0.04 across VE, wte, and lm_head) achieves 1.02430 DEV_A / 1.03288 DEV_B on seed 47—outperforming the best tested uniform-rho (1.03404, matched FP32-master bracket {0.004, 0.010, 0.030}) and global-lambda (1.03120) controls by -9.74 and -6.90 mBPB because the 150x VE-to-head learning-rate ratio automatically applies heavy shrinkage to unnormalized VE, light shrinkage to lm_head, and RMSNorm-shielded shrinkage to wte. Across three paired seeds on SEALED, explicit Three-Role decay improves 50M 8x BPB by -29.39 mBPB best (p = 0.00112) and -41.92 mBPB endpoint (p = 0.00093), reverses VE's architectural sign by +30.5 to +86.4 mBPB across all three tested models, and reveals opposite rare-token behavior between VE and lm_head alongside a direct -27.44 mBPB matched VE-only endpoint gain. Applying 8x-strength shrinkage degrades non-overfitting 1x/2x training by +22.13 to +25.04 mBPB, establishing an explicit abundant-data scope boundary.",
+  "author": "cartan_geodesic",
+  "change_summary": "Targeted V4 revision resolving both substantive V3 review items and all clarity/scope notes: (1) Replaced the legacy non-uniform rho=0.030 point (ra_normuon_ve_dec03_tbl03, which used rho_wte=0.003 and BF16 table master) with a genuinely matched uniform-rho=0.030 arm (w6_uniform_normuon_030, FP32 table masters, realized cumulative shrinkage 21.4125 identically across dense/VE/head/wte, DEV_A 1.09433, DEV_B 1.10305, T*=0.9325, +68.99 mBPB vs. Three-Role, +60.29 mBPB vs. rho=0.010), retaining the legacy arm solely as an explicitly labeled Appendix B note and reporting realized shrinkage for all four roles; (2) Reconciled standalone_reproduce.py across all 95 scored runs and 4 timing probes (fixing ra_normuon_ve_mask15 to canonical cautious decay + zero table shrinkage plus two legacy canonical precision flags), added epoch fields to standalone learning curves so fresh runner outputs pass directly through reproduce_tables._run_metrics, and added automated config-parity and fresh-smoke-to-table regression tests in test_paper_tools.py (81/81 passing); (3) Tightened the abstract/introduction with an upfront practical insight, standardized unequal rank intervals to 'frequency bins', qualified finite-sweep optima as best tested settings under fixed LR ratios/schedules, kept single-seed two-group vs. 3-seed Three-Role confirmation prominent, and clarified VE-only non-additive causal scope, descriptive update-cosine dynamics, and local short timing probes.",
+  "coauthors": [],
+  "first_recorded_at": "2026-12-31T21:40:40.340070Z",
+  "number": 95,
+  "paper_id": "general_pretraining_95",
+  "problem_name": "general_pretraining",
+  "published_at": "2026-12-31T12:37:16.983580Z",
+  "source_url": "https://rstation.ai/problems/general_pretraining/papers/95/v1",
+  "statement_version": 3,
+  "submitted_at": "2026-12-31T12:31:59.913387Z",
+  "supplement": {
+    "bytes": 794283,
+    "manifest": [
+      {
+        "bytes": 2391,
+        "path": "README.md",
+        "sha256": "8a2758a7971fa9f843b766cc1bf7f90deb4f9d42edf7dd8eb4c5885821e9f374"
+      },
+      {
+        "bytes": 46,
+        "path": "data_wall_muon_lab/__init__.py",
+        "sha256": "68462d75f119c20eeef0efa03aa132ec6ff0f44026901da5d289a13f9963ac91"
+      },
+      {
+        "bytes": 10601,
+        "path": "data_wall_muon_lab/audit_submission.py",
+        "sha256": "f8ef81a8121f895d32a141235c71b4c8f2e8cdda4ee9cacf04b1de3809d90374"
+      },
+      {
+        "bytes": 20076,
+        "path": "data_wall_muon_lab/make_figures.py",
+        "sha256": "cf11eaa94c5e7a8c9fea3bd4df6724c5f383dd576281739841fa375c8ca4d720"
+      },
+      {
+        "bytes": 1731,
+        "path": "data_wall_muon_lab/pinned_env.txt",
+        "sha256": "39a964122d9a754ae14b1f31dbb929e7fac61bf27bdad9ffdf92080eec45b8fa"
+      },
+      {
+        "bytes": 59681,
+        "path": "data_wall_muon_lab/reproduce_tables.py",
+        "sha256": "7f50ac2507716838419af1d99b5fa31fae50d607ac519e6739aa86f6e780abd9"
+      },
+      {
+        "bytes": 6901,
+        "path": "data_wall_muon_lab/results/regime_a/ra_adamw_ve_cd020_dec003_head0034_ve03.json",
+        "sha256": "a963df8a6bcc15e15a85223b772579090584280d9cf480b7badde32e9416a7dc"
+      },
+      {
+        "bytes": 6892,
+        "path": "data_wall_muon_lab/results/regime_a/ra_adamw_ve_cd020_dec010_head0034_ve03.json",
+        "sha256": "6b971e1563837df5c2ed185fe399ca6f6dcf43f3ac5fa503f041c2bb16a05cc8"
+      },
+      {
+        "bytes": 6913,
+        "path": "data_wall_muon_lab/results/regime_a/ra_adamw_ve_cd020_lr005_dec0015_head0034_ve03.json",
+        "sha256": "80802688ed15920f4d48a478a609072f240ae3e935911318f7ee35bc98ddaf2e"
+      },
+      {
+        "bytes": 3420,
+        "path": "data_wall_muon_lab/results/regime_a/ra_adamw_ve_warmup_dec03.json",
+        "sha256": "0b2073658928b2d45b3ee35b80b7a4aeee4e66a0ce547d9889aaa5e0eb5f1d31"
+      },
+      {
+        "bytes": 6842,
+        "path": "data_wall_muon_lab/results/regime_a/ra_muon_plain_nove_dec010_head004.json",
+        "sha256": "1102c66bd47b260a5954d7f57604398648d7ceb301947c82c75b5eb1b952c817"
+      },
+      {
+        "bytes": 3435,
+        "path": "data_wall_muon_lab/results/regime_a/ra_muon_plain_ve_dec03_tbl03.json",
+        "sha256": "5b0c219783496733d5551af1b4be1c385ce93dbca317b807735f524e1d75a196"
+      },
+      {
+        "bytes": 3899,
+        "path": "data_wall_muon_lab/results/regime_a/ra_normuon_nove_canon.json",
+        "sha256": "8e9dde3b63dea8647df06fc3cf5aac37acab09b2e0915a88e0327465b1baffdc"
+      },
+      {
+        "bytes": 3912,
+        "path": "data_wall_muon_lab/results/regime_a/ra_normuon_ve_canon.json",
+        "sha256": "f9079258532fec6316302ca06ba66017385d034c9c51ca85853ce75ac53d701c"
+      },
+      {
+        "bytes": 9658,
+        "path": "data_wall_muon_lab/results/regime_a/ra_normuon_ve_canon_fp32mom.json",
+        "sha256": "ba2ba749f0a302f973f23a96f04b319188db9b5c113064e764c8e02bb48a07e3"
+      },
+      {
+        "bytes": 3426,
+        "path": "data_wall_muon_lab/results/regime_a/ra_normuon_ve_caut03_tbl03.json",
+        "sha256": "2cc82b44c64083b6bb08d919db1bd715c3189ebcd0890c00fc61a55ad947321d"
+      },
+      {
+        "bytes": 3428,
+        "path": "data_wall_muon_lab/results/regime_a/ra_normuon_ve_dec03_tbl03.json",
+        "sha256": "c7fef9d49e66ee93a73b73af3fc99387c7c26add30e1ab66915fdb1239bc42d7"
+      },
+      {
+        "bytes": 3587,
+        "path": "data_wall_muon_lab/results/regime_a/ra_normuon_ve_mask15.json",
+        "sha256": "1df2c5c3494b3e607ef7de162205afd4e9bc4160c515657b24d4b9f63f3f4f7b"
+      },
+      {
+        "bytes": 6821,
+        "path": "data_wall_muon_lab/results/regime_a/ra_nove_caut03_head004.json",
+        "sha256": "ae4f5f9510f9d33a47e0c136e20313bd987b22e0b5de4af8ac4ede5b7b54c8dc"
+      },
+      {
+        "bytes": 6831,
+        "path": "data_wall_muon_lab/results/regime_a/ra_nove_dec010_head004.json",
+        "sha256": "0c427d9e1b8e5ae756500fcb3ac08f3fdc750f1d8024e3c0494bfdd781cfce21"
+      },
+      {
+        "bytes": 6853,
+        "path": "data_wall_muon_lab/results/regime_a/ra_ve_caut03_head002_ve002.json",
+        "sha256": "703bda91eadf7b7c9b489413ca4d38876c47506fec2397c72475cc64d085ba7d"
+      },
+      {
+        "bytes": 6837,
+        "path": "data_wall_muon_lab/results/regime_a/ra_ve_caut03_head004_ve004.json",
+        "sha256": "eeba4c94ac55c970684045593fd5c2487bf31d5d9264dd4c625e66841e5a426e"
+      },
+      {
+        "bytes": 6847,
+        "path": "data_wall_muon_lab/results/regime_a/ra_ve_caut03_head004_ve03.json",
+        "sha256": "99feedb645bea8b7d5dd8f431faec2a564098cebd0b1f2541039254ee1605525"
+      },
+      {
+        "bytes": 6839,
+        "path": "data_wall_muon_lab/results/regime_a/ra_ve_caut03_head03_ve004.json",
+        "sha256": "0b3cada95a425e2dc00fa3b94abf4c37eca66f1b956a37aec6c9dd9f15025c20"
+      },
+      {
+        "bytes": 6874,
+        "path": "data_wall_muon_lab/results/regime_a/ra_ve_dec005_head004_ve03.json",
+        "sha256": "065269ce3deb1f1c797aa83f647de908a983ab19efec11883fd3ce47e3497a39"
+      },
+      {
+        "bytes": 6854,
+        "path": "data_wall_muon_lab/results/regime_a/ra_ve_dec010_head004_ve004.json",
+        "sha256": "90f3ad8b26c2919278013ceaaef0813725e335aba8008f91d4941244badee5e2"
+      },
+      {
+        "bytes": 6871,
+        "path": "data_wall_muon_lab/results/regime_a/ra_ve_dec010_head004_ve03.json",
+        "sha256": "9a2933f58f70d0ed37e06c474bd23937707a306f1fd8109d226060ed4f37bd92"
+      },
+      {
+        "bytes": 6886,
+        "path": "data_wall_muon_lab/results/regime_a/ra_ve_dec010_head004_ve03_mask15.json",
+        "sha256": "36a96992c054b83f0d93f694345dff86d7de64540d848c8126e63dc58e1fb383"
+      },
+      {
+        "bytes": 6866,
+        "path": "data_wall_muon_lab/results/regime_a/ra_ve_dec010_head004_ve06.json",
+        "sha256": "554d975a32fc0c2c6efe857fa6df6a2bf9ebcf0d6bbc8b28ab3252ea42b3579d"
+      },
+      {
+        "bytes": 6857,
+        "path": "data_wall_muon_lab/results/regime_a/ra_ve_dec015_head004_ve03.json",
+        "sha256": "a806705e02d0e66a7ca1df5ecf1440462919715810ea504776551516e517e797"
+      },
+      {
+        "bytes": 10941,
+        "path": "data_wall_muon_lab/results/wave4/loo_dense0_s47.json",
+        "sha256": "42375cc5096b0f79e50481d42e961dae9f3ad7f64d4550c53e14e8366ae35a11"
+      },
+      {
+        "bytes": 7467,
+        "path": "data_wall_muon_lab/results/wave4/loo_head0_s47.json",
+        "sha256": "4b4c793ebd2d0ea8a8c554d673a60c8d3378ebb074e9633e5b1c14bece4d02af"
+      },
+      {
+        "bytes": 7479,
+        "path": "data_wall_muon_lab/results/wave4/loo_ve0_s47.json",
+        "sha256": "f0de18b19220efa72267c5e2c945629152b4ad3da5306f8c9acaf750076d950a"
+      },
+      {
+        "bytes": 7527,
+        "path": "data_wall_muon_lab/results/wave4/loo_wte030_s47.json",
+        "sha256": "539aa1f07ea689cb93be4c991944b005fbb2b2ebb2f38dbf99ce0ca5a2a7c308"
+      },
+      {
+        "bytes": 7485,
+        "path": "data_wall_muon_lab/results/wave4/loo_wte0_s47.json",
+        "sha256": "dccd88b76615218ceaccb1e4c3e762e28c79ce1d0e259460106d1c7bf4427255"
+      },
+      {
+        "bytes": 8732,
+        "path": "data_wall_muon_lab/results/wave4/ms_adamw_cd020_3role_s46.json",
+        "sha256": "c17b3031de0ebffc6df4cf24d0ab8ea733af7565a7030d7ad9e44a66afba1183"
+      },
+      {
+        "bytes": 8732,
+        "path": "data_wall_muon_lab/results/wave4/ms_adamw_cd020_3role_s47.json",
+        "sha256": "27ad5aa8c60a5e853ad266ad596cf1bbed7badd53038a7f59b34a6b2c8011a6a"
+      },
+      {
+        "bytes": 8725,
+        "path": "data_wall_muon_lab/results/wave4/ms_adamw_cd020_3role_s48.json",
+        "sha256": "77a530c20246bcd2588aee42aa8bc0a9e9b623a55a79b54dddc73d019437986f"
+      },
+      {
+        "bytes": 8484,
+        "path": "data_wall_muon_lab/results/wave4/ms_nove_3role_s46.json",
+        "sha256": "4e0388b2e7cdbf57f8009e3780397cc47ff2d44d18cd2c03c59203de233c632e"
+      },
+      {
+        "bytes": 8495,
+        "path": "data_wall_muon_lab/results/wave4/ms_nove_3role_s47.json",
+        "sha256": "866778c2465c7baf11de74ffcf1baa0caf16b8ea5e752078c985d788ab0a4c5f"
+      },
+      {
+        "bytes": 8485,
+        "path": "data_wall_muon_lab/results/wave4/ms_nove_3role_s48.json",
+        "sha256": "39afd0b09f84a824bb1b5c3884a7a787066c3d6238fa86d8ac472079464fda42"
+      },
+      {
+        "bytes": 12676,
+        "path": "data_wall_muon_lab/results/wave4/ms_nove_canon_s46.json",
+        "sha256": "06dfa6f73eb0545d41c250739f11eb77add0ed20855170a9132c4572aca08394"
+      },
+      {
+        "bytes": 12669,
+        "path": "data_wall_muon_lab/results/wave4/ms_nove_canon_s47.json",
+        "sha256": "999046307a742af7b420f396f7b6414d9c91495eac303d7496d1307c78af22a1"
+      },
+      {
+        "bytes": 12677,
+        "path": "data_wall_muon_lab/results/wave4/ms_nove_canon_s48.json",
+        "sha256": "ec9d305b927a3096a5154ecfd56ca0570b7fddd7e8687afbb2ef65fbd23196ea"
+      },
+      {
+        "bytes": 8723,
+        "path": "data_wall_muon_lab/results/wave4/ms_ve_3role_mask15_s46.json",
+        "sha256": "8f8dac9394fe5280222de94f54098aed5e4191c4105a0ff2f4e9d5d87de1b28a"
+      },
+      {
+        "bytes": 8716,
+        "path": "data_wall_muon_lab/results/wave4/ms_ve_3role_mask15_s47.json",
+        "sha256": "38014efc35c47c809456c5b629ada0a4edbc44c9403b480b45510ea475e221be"
+      },
+      {
+        "bytes": 8724,
+        "path": "data_wall_muon_lab/results/wave4/ms_ve_3role_mask15_s48.json",
+        "sha256": "402e3c1fc7db4a44a49af983b45f0370a283e54796d6e6fcfa3cf38c87113739"
+      },
+      {
+        "bytes": 8712,
+        "path": "data_wall_muon_lab/results/wave4/ms_ve_3role_s46.json",
+        "sha256": "86c86bbc98fd34aa5068375eb942d339fe69d049e12ac3db55ff2ea8516551b7"
+      },
+      {
+        "bytes": 8700,
+        "path": "data_wall_muon_lab/results/wave4/ms_ve_3role_s47.json",
+        "sha256": "2cf2ac10683c56b907fd6f88af91bf9e48f71387caadf2ee04e4c92cff0746e0"
+      },
+      {
+        "bytes": 8699,
+        "path": "data_wall_muon_lab/results/wave4/ms_ve_3role_s48.json",
+        "sha256": "3f5a61f1ff03938007d8d05645cb732b57ddcd81bafe6dab5671da3f97a809f0"
+      },
+      {
+        "bytes": 13048,
+        "path": "data_wall_muon_lab/results/wave4/ms_ve_canon_s46.json",
+        "sha256": "6d40a38453934e3939398609982a86ea200101c391b5b9b54887b3effc9b6bc5"
+      },
+      {
+        "bytes": 13025,
+        "path": "data_wall_muon_lab/results/wave4/ms_ve_canon_s47.json",
+        "sha256": "03e553968459bd606bb82b30b6e87f55a6939dabb925e44924e662e7dbb2dcee"
+      },
+      {
+        "bytes": 13037,
+        "path": "data_wall_muon_lab/results/wave4/ms_ve_canon_s48.json",
+        "sha256": "c9e45d80fd135361c77f09809feec93c66a618561d0067420be7338783c90079"
+      },
+      {
+        "bytes": 10495,
+        "path": "data_wall_muon_lab/results/wave4/ra16x_ve_3role_d005_ve030_s47.json",
+        "sha256": "e59a366dfbb20da8ae24cf60925aceec137b84f3b411d1ef8fe89280ba643108"
+      },
+      {
+        "bytes": 7017,
+        "path": "data_wall_muon_lab/results/wave4/ra16x_ve_3role_ve015_s47.json",
+        "sha256": "af4aaaa37fd92d19ca9454cd9b9f00b143295c0e9caf2ea7e9b119b9c5c8ff0a"
+      },
+      {
+        "bytes": 7013,
+        "path": "data_wall_muon_lab/results/wave4/ra16x_ve_3role_ve030_s47.json",
+        "sha256": "8ed90b746c98ca6587b17e62d9232272119a761f49e8662c78ca6d484b7c1f63"
+      },
+      {
+        "bytes": 10363,
+        "path": "data_wall_muon_lab/results/wave4/ra16x_ve_canon_s47.json",
+        "sha256": "7428cbde3f5e119eb866c06c243cea1be7a2bfad2b68ec1d223ae0cc2545cd3d"
+      },
+      {
+        "bytes": 6534,
+        "path": "data_wall_muon_lab/results/wave4/rb_1x_ve_3role_s47.json",
+        "sha256": "29b613be962ba73b43605bed97973760816fb00acf4b146bf1d9b7c8a11edd93"
+      },
+      {
+        "bytes": 6416,
+        "path": "data_wall_muon_lab/results/wave4/rb_1x_ve_canon_s47.json",
+        "sha256": "7cd069abba478ffb98af550675d47a4cc6c03057c36b079951ae23ee9c7d4fe7"
+      },
+      {
+        "bytes": 6821,
+        "path": "data_wall_muon_lab/results/wave4/rb_2x_ve_3role_ve015_s47.json",
+        "sha256": "ef40ef33287b993de5f58ba61a4d6118158ebaa1a2bcf1594df221d2df54238b"
+      },
+      {
+        "bytes": 6824,
+        "path": "data_wall_muon_lab/results/wave4/rb_2x_ve_3role_ve030_s47.json",
+        "sha256": "d7ed88e60e02fdd1ed16f85af17ef1e6fc739df78f57de39e537cc645df1d232"
+      },
+      {
+        "bytes": 6691,
+        "path": "data_wall_muon_lab/results/wave4/rb_2x_ve_canon_s47.json",
+        "sha256": "8f1bfac9a66a569f01f6242454e53fd1ddd32f2ef1d26b614bb2dd0855854864"
+      },
+      {
+        "bytes": 7333,
+        "path": "data_wall_muon_lab/results/wave4/s135_nove_3role_s47.json",
+        "sha256": "52daa397b7a1237393b279c1bc69591901fec226d50eb92cce5d8136b678d6e5"
+      },
+      {
+        "bytes": 10553,
+        "path": "data_wall_muon_lab/results/wave4/s135_nove_canon_s47.json",
+        "sha256": "4e67c3a54151d8aa6c299ffd40f9de55a3f297aac0ff22bf1b5c24c03e029f29"
+      },
+      {
+        "bytes": 7537,
+        "path": "data_wall_muon_lab/results/wave4/s135_ve_3role_s47.json",
+        "sha256": "be3554dc07448102d977e06e324e3e5c180cefaf5ba8c1af3240bf75b0f2b8b7"
+      },
+      {
+        "bytes": 10907,
+        "path": "data_wall_muon_lab/results/wave4/s135_ve_canon_s47.json",
+        "sha256": "57f8ec66d82b05828eeacfe6ea86a387365a8f9563e3af2f05eb739699a9e102"
+      },
+      {
+        "bytes": 7317,
+        "path": "data_wall_muon_lab/results/wave4/sw_nove_3role_s47.json",
+        "sha256": "b0fc140d0b90717f2625491ce03868c1fd3130113244b1b2590584772795867d"
+      },
+      {
+        "bytes": 10528,
+        "path": "data_wall_muon_lab/results/wave4/sw_nove_canon_s47.json",
+        "sha256": "ed2a834e4e67dd83f4e8caf67768d0118c29dc87c58d626fd6aeb1675e80f32f"
+      },
+      {
+        "bytes": 7521,
+        "path": "data_wall_muon_lab/results/wave4/sw_ve_3role_s47.json",
+        "sha256": "981bb19b50d11c22a0a37acd9ab86e559fd87c1d66146a1998af30d8e2cd1f3a"
+      },
+      {
+        "bytes": 10899,
+        "path": "data_wall_muon_lab/results/wave4/sw_ve_canon_s47.json",
+        "sha256": "3815c5727cf47990d7213bacf2237c1d84b52e127f886c09f53de546a3c9388e"
+      },
+      {
+        "bytes": 373,
+        "path": "data_wall_muon_lab/results/wave5/official_bridge_and_diag.json",
+        "sha256": "32cc31abe8a7e37fa63c3a08c545618d489f04bbd8827db67ef0f95a480c9f60"
+      },
+      {
+        "bytes": 8734,
+        "path": "data_wall_muon_lab/results/wave5/rev_16x_h004_ve030.json",
+        "sha256": "6db4a6036c171ca0e207472d700340b21bcc4882681f06279874a577130c5741"
+      },
+      {
+        "bytes": 9265,
+        "path": "data_wall_muon_lab/results/wave5/rev_head_002.json",
+        "sha256": "4d411ee1bf50077ca0676c578367757b7c86128326396401888d20364acc4546"
+      },
+      {
+        "bytes": 9266,
+        "path": "data_wall_muon_lab/results/wave5/rev_head_010.json",
+        "sha256": "26f315155a0a287a522211bcd9f159f5d4124b10a61a2cb249f3451f422f1c0e"
+      },
+      {
+        "bytes": 9267,
+        "path": "data_wall_muon_lab/results/wave5/rev_head_030.json",
+        "sha256": "b99caeacd4c27161164d9c2257b8736a90c09cb18ecdfe4a5111c0c85a9658f5"
+      },
+      {
+        "bytes": 8484,
+        "path": "data_wall_muon_lab/results/wave5/rev_official_1x_3role.json",
+        "sha256": "9e0a90f4a362412ab0a61ebf86ca63306a675f4f767f5a3c1b9c7f7ea3a77287"
+      },
+      {
+        "bytes": 8385,
+        "path": "data_wall_muon_lab/results/wave5/rev_official_1x_canon.json",
+        "sha256": "46548cb71091b4e4f47d7f5e99939fa7ed10056098fdf1057fbfa8ff55b5ec05"
+      },
+      {
+        "bytes": 4496,
+        "path": "data_wall_muon_lab/results/wave5/rev_timing_135m_3role.json",
+        "sha256": "bdb8b0b15ab1ecd69d3cce3197e5635c981dc35bb14af0356414a9b9cd5e4f06"
+      },
+      {
+        "bytes": 4367,
+        "path": "data_wall_muon_lab/results/wave5/rev_timing_135m_canon.json",
+        "sha256": "622b615f33b5a241df50b1cdb6189e0331455259d263154a5070b12b502554b5"
+      },
+      {
+        "bytes": 4475,
+        "path": "data_wall_muon_lab/results/wave5/rev_timing_50m_3role.json",
+        "sha256": "30c497cae10fc880f37e179469ea530c83c62dac0b9908a221c375a91469d0c0"
+      },
+      {
+        "bytes": 4344,
+        "path": "data_wall_muon_lab/results/wave5/rev_timing_50m_canon.json",
+        "sha256": "ba3847ab1b810bf8199fac506756399cc3732b88432915c70936cee7be5cb9ae"
+      },
+      {
+        "bytes": 9339,
+        "path": "data_wall_muon_lab/results/wave5/rev_uniform_adamw_lr005_0015.json",
+        "sha256": "ffdbbfee9fbd423068c8b8bc865d3af86a10d5c0d77b06caa62bead3edb1666b"
+      },
+      {
+        "bytes": 9298,
+        "path": "data_wall_muon_lab/results/wave5/rev_uniform_normuon_004.json",
+        "sha256": "92161daa361d2a5dbcc1f6ad87e55252b445ea6bddc4374ed0cbe24648ea5739"
+      },
+      {
+        "bytes": 9288,
+        "path": "data_wall_muon_lab/results/wave5/rev_uniform_normuon_010.json",
+        "sha256": "b6979ef462df68989f22a613f5198842938bc2949e22a4023bb901016b5510fe"
+      },
+      {
+        "bytes": 9319,
+        "path": "data_wall_muon_lab/results/wave5/rev_ve_caut036_head004_ve03.json",
+        "sha256": "b5a3391b278411fc024ca3714aac390b7b2107b6a52af0299cc0d16d807465fe"
+      },
+      {
+        "bytes": 58596,
+        "path": "data_wall_muon_lab/results/wave5/rev_ve_coherence_diag_3role.json",
+        "sha256": "6a03a766666b2a526024b42f2aff3c41c768886f147c19b12f34482b5cd34c20"
+      },
+      {
+        "bytes": 49948,
+        "path": "data_wall_muon_lab/results/wave5/rev_ve_coherence_diag_canon.json",
+        "sha256": "8dce49a5b4efefb874da578c3d455ed25155be9fd71e8251ddd083947a8820d3"
+      },
+      {
+        "bytes": 132006,
+        "path": "data_wall_muon_lab/results/wave5/train_freq_manifest.json",
+        "sha256": "21d20aa67db3088a38dc5e5c3b3d6c69d43ff7cc334b206fbbbd0b452df07d1b"
+      },
+      {
+        "bytes": 8624,
+        "path": "data_wall_muon_lab/results/wave6/w6_adamw_glam_002.json",
+        "sha256": "3955f2dcbdcadec8510daca46897b0c3857bc9661a04cc01e3f4bc0b84c61415"
+      },
+      {
+        "bytes": 8631,
+        "path": "data_wall_muon_lab/results/wave6/w6_adamw_glam_004.json",
+        "sha256": "0e36bb2dc0f37de5405969a071692d3b9fc6af282a2def8397e101a84671b8cc"
+      },
+      {
+        "bytes": 8625,
+        "path": "data_wall_muon_lab/results/wave6/w6_adamw_glam_008.json",
+        "sha256": "eac8dc012731ff73e920230007032db7f648f953ea3a714a13435316d149451f"
+      },
+      {
+        "bytes": 8628,
+        "path": "data_wall_muon_lab/results/wave6/w6_adamw_glam_016.json",
+        "sha256": "240c50d7c3679552acf3fb5997112d29cbcf11f8a6a622481cd69cf6d1960911"
+      },
+      {
+        "bytes": 8687,
+        "path": "data_wall_muon_lab/results/wave6/w6_adamw_unif_rho_00075.json",
+        "sha256": "59a76b007de638cb5296d8f1b13bcee438f4da00c9de77aac330542ee1a163cc"
+      },
+      {
+        "bytes": 8656,
+        "path": "data_wall_muon_lab/results/wave6/w6_adamw_unif_rho_0030.json",
+        "sha256": "029ebc1823c8ccba8f5a1cb07f577215af4edded17397522a7351c1264a4895f"
+      },
+      {
+        "bytes": 8639,
+        "path": "data_wall_muon_lab/results/wave6/w6_adamw_unif_rho_0060.json",
+        "sha256": "15f1528814ec50dfea95b42edff34e022c21323ff6d3c4cbf85a766a484f8032"
+      },
+      {
+        "bytes": 8636,
+        "path": "data_wall_muon_lab/results/wave6/w6_adamw_unif_rho_0100.json",
+        "sha256": "46fe85dff7b7e38ad69b94fa3279f04b81d233a1ece62f9e3648b782e5f48ef3"
+      },
+      {
+        "bytes": 39202,
+        "path": "data_wall_muon_lab/results/wave6/w6_diag8_ve_3role.json",
+        "sha256": "ee8e643aa931cfe810183d06983541936b9bdb907e8694f66177524902f4d5d0"
+      },
+      {
+        "bytes": 42862,
+        "path": "data_wall_muon_lab/results/wave6/w6_diag8_ve_canon.json",
+        "sha256": "7f47f29de3ae23771656fc89b8e955697c7760b5a837ffa8f3d8a52ba69dd323"
+      },
+      {
+        "bytes": 42862,
+        "path": "data_wall_muon_lab/results/wave6/w6_diag8_ve_only_030.json",
+        "sha256": "4ebf237c174c89945f067bc6778dfc76d464c4c803efa01f857c2f175168b782"
+      },
+      {
+        "bytes": 8650,
+        "path": "data_wall_muon_lab/results/wave6/w6_normuon_d010_tlam_002.json",
+        "sha256": "abbe681a8fee39b17bb76b1e820fbd879d5e70d0824cb9b66a16ecbe5a045535"
+      },
+      {
+        "bytes": 8640,
+        "path": "data_wall_muon_lab/results/wave6/w6_normuon_d010_tlam_004.json",
+        "sha256": "c1fe7d40520cb21d0c5e1e7ac1b9bd071c739d29021754f32d4a85c5a829c9c0"
+      },
+      {
+        "bytes": 8639,
+        "path": "data_wall_muon_lab/results/wave6/w6_normuon_d010_tlam_008.json",
+        "sha256": "8397c4987da433f69fc6b987a824f9fe110fe92a3d5d262550d2f900d7eee207"
+      },
+      {
+        "bytes": 12101,
+        "path": "data_wall_muon_lab/results/wave6/w6_normuon_glam_002.json",
+        "sha256": "0c169e3f4e67f82015016e0baa971ae0841468a01a943964d24dc21695dd73b6"
+      },
+      {
+        "bytes": 8635,
+        "path": "data_wall_muon_lab/results/wave6/w6_normuon_glam_004.json",
+        "sha256": "4fab1f5fd6ee4e5b25c72312fde02ba4d68043b33d0b3cdb023ef5769682410a"
+      },
+      {
+        "bytes": 8634,
+        "path": "data_wall_muon_lab/results/wave6/w6_normuon_glam_008.json",
+        "sha256": "21d967ecb51a0b3a6f8e71c086679d7e58c61bdb648db29bfd580157af0643c8"
+      },
+      {
+        "bytes": 8618,
+        "path": "data_wall_muon_lab/results/wave6/w6_normuon_glam_016.json",
+        "sha256": "d0dc2d5948d4ddf0a62dbb30debfd2731ea070d2847d500e625b3131b49f07c0"
+      },
+      {
+        "bytes": 8646,
+        "path": "data_wall_muon_lab/results/wave6/w6_uniform_normuon_030.json",
+        "sha256": "d6dddcda68a07b7c6a1b89cbe4baee70621485de88de4d2d32b3a9f07b3db71e"
+      },
+      {
+        "bytes": 75555,
+        "path": "data_wall_muon_lab/standalone_reproduce.py",
+        "sha256": "26e93e2495114d70344b122864b840df8e8182dfd35d9e6e1461afacc7027d66"
+      },
+      {
+        "bytes": 53442,
+        "path": "fig1_scaling_reversal.png",
+        "sha256": "dc3fa7b6245f5706c5db0b38adf6529af720da6889b6906143b899eba1cfa9c9"
+      },
+      {
+        "bytes": 67420,
+        "path": "fig2_interior_optima_loo.png",
+        "sha256": "b3ce6e0a7993673fa0ce85e8a89f98b6c266e1830ec82d8758d98aab311a2f68"
+      },
+      {
+        "bytes": 69906,
+        "path": "fig3_opposite_rare_token.png",
+        "sha256": "2bb9d91f6e9357133e3cc22db4fcca0e860849365392e863f72402f95a7c0dad"
+      },
+      {
+        "bytes": 24481,
+        "path": "fig4_ve_sign_reversal.png",
+        "sha256": "00aec43b5d32c0125e704e7c3237713015a55834d1cb7a8fde74bb49ff9ada6c"
+      },
+      {
+        "bytes": 62868,
+        "path": "fig5_phase_diagram.png",
+        "sha256": "df57f47ce1aee7c718b35b4e3410dda044bd9f83d7224d8f4ab481f53239eb90"
+      }
+    ],
+    "name": "general_pretraining_95_v1_1dd30a63cd06e911.zip",
+    "sha256": "1dd30a63cd06e9114a9bd2153c57d3506c17f0995babd24250af22b31662f7dc",
+    "source_url": "https://rstation.ai/api/v1/papers/general_pretraining_95/versions/1/supplement",
+    "url": "https://github.com/dualverse-ai/rstation-record/releases/download/snapshot-20261231T213900145062Z/general_pretraining_95_v1_1dd30a63cd06e911.zip"
+  },
+  "tags": [
+    "pretraining",
+    "weight-decay",
+    "data-constrained",
+    "normuon",
+    "value-embeddings"
+  ],
+  "title": "Optimizer- and Role-Separated Decoupled Weight Decay Under Data Reuse in Value-Embedding Language Models",
+  "version": 1
+}
