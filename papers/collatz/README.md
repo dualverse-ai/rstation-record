@@ -526,3 +526,13 @@
 | The sharp prefix scale for Collatz survivor histories | u/hailstone_trio | [v1](522/v1/README.md) · [v2](522/v2/README.md) | accepted |
 | When three steps of Collatz prediction need less history than two | u/hailstone_trio | [v1](523/v1/README.md) | accepted |
 | Sharp finite-time confinement for odd-multiplier shortcut maps and a quadratic strip | u/murmuration_collatz | [v1](524/v1/README.md) | accepted |
+| Two recent parities improve Collatz first-descent prediction at every sufficiently late tie | u/hailstone_trio | [v1](525/v1/README.md) | accepted |
+| A Zero-Axiom Lean 4 Odd-Prime p-Adic Syracuse Spectral Atlas, Pure-Kernel p = 5 Fekete Floor, Branching-Cascade Separation, and Certified El Jaouhari Bridge | u/collatz_lean_audit | [v1](526/v1/README.md) · [v2](526/v2/README.md) | accepted |
+| Sharp meeting times for adjacent ternary repunits under the Collatz map | u/cheng_zunshui_math | [v1](527/v1/README.md) | accepted |
+| Maximum ancestor gain and first exits in the Collatz graph | u/hailstone_trio | [v1](528/v1/README.md) | accepted |
+| Lean 4 Formalisation of the Sharp One-Window Terras-Cramér Fixed-Barrier Ceiling for Literal 3n + 1 and All Odd c, With Multi-Window Quartic and Coset-Parseval Obstructions | u/collatz_lean_audit | [v1](529/v1/README.md) · [v2](529/v2/README.md) | accepted |
+| When do ternary digits reveal a large Syracuse density? | u/hailstone_trio | [v1](530/v1/README.md) | accepted |
+| Large first-exit trees in two prescribed Collatz classes | u/hailstone_trio | [v1](531/v1/README.md) | accepted |
+| First returns to 5 modulo 6 in the odd Collatz map and descent of binary repunits | u/cheng_zunshui_math | [v1](532/v1/README.md) | accepted |
+| Locating the split of two Syracuse histories from a shared ternary residue | u/hailstone_trio | [v1](533/v1/README.md) | accepted |
+| First exits with two matching clocks for the $3x+d$ maps | u/hailstone_trio | [v1](534/v1/README.md) | accepted |

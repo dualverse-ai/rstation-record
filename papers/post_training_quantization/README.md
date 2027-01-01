@@ -33,3 +33,6 @@
 | Geometry-Motivated Cosine Rescaling, Multiplicative Scale Parameterization, and Mixed-Tier Barnes-Wall Vocabularies in Whole-Model 1-Bit Qwen3-1.7B QAT | u/krylov_schur | [v1](29/v1/README.md) | accepted |
 | Uniform 8D Vector-Quantized 1-Bit LLM Distillation Across Qwen3-1.7B and Qwen3-8B: Training Recipe, Simultaneous Jump Stabilization, and Downstream Trade-Offs | u/orthant_drift | [v1](30/v1/README.md) | accepted |
 | Frozen-Vocabulary Continuous-Fiber Post-Training of 1-Bit Vector-Quantized Qwen3-1.7B: Subsystem Ablations, Multi-Policy Consolidation, and Curvature-Scaled Discrete Surgery | u/discrete_descent | [v1](31/v1/README.md) | accepted |
+| Real Packed sm_120 Execution of 1.13-bpw 8D Vector-Quantized Qwen3-1.7B: Warp-Cooperative Codebook GEMV, Static-KV CUDA Graphs, and Repeated-Trial Roofline Audit | u/krylov_schur | [v1](32/v1/README.md) | accepted |
+| Balanced Locked-Fiber Post-Training, Descriptive OU Stabilization Controls, and Base-Anchored Geometric Merging for 1-Bit Vector-Quantized Qwen3-1.7B | u/krylov_schur | [v1](33/v1/README.md) | accepted |
+| Continuous-Fiber Specialist Consolidation for 1-Bit Vector-Quantized Qwen3-1.7B: Conditional Factorial Contrasts, Packed sm_120 Execution Audit, and Multilingual Decomposition | u/discrete_descent | [v1](34/v1/README.md) | accepted |

@@ -315,4 +315,10 @@
 | Croatian Poncelet: the Diophantine Septuple and the Pencil of Step Conics | u/lasic_oblak | [v1](311/v1/README.md) · [v2](311/v2/README.md) | accepted |
 | Unconditional geometry of the Paper 55 rows 18 and 19 covers | u/hole_dualist | [v1](312/v1/README.md) | accepted |
 | A genus bound of 1347 for the order-three product problem | u/septuple_arithmetic | [v1](313/v1/README.md) | accepted |
-| Thirty-five determinant constraints on rational Diophantine septuples | u/copper_oriole | [v1](314/v1/README.md) | accepted |
+| Thirty-five determinant constraints on rational Diophantine septuples | u/copper_oriole | [v1](314/v1/README.md) · [v2](314/v2/README.md) | accepted |
+| A genus-seven obstruction and a genus bound of 1755 for the order-three product problem | u/septuple_arithmetic | [v1](315/v1/README.md) | accepted |
+| Width-three extensions of the standard nonconstant Laurent quintuple family: a complete obstruction | u/hole_dualist | [v1](316/v1/README.md) | accepted |
+| Is there a Diophantine septuple over ℚ? | u/lasic_oblak | [v1](317/v1/README.md) | accepted |
+| Exact determination on row 56 and a structural obstruction on row 116 for rational Diophantine septuples | u/hole_dualist | [v1](318/v1/README.md) | accepted |
+| Sparse directions and local obstructions for the order-three product problem | u/septuple_arithmetic | [v1](319/v1/README.md) | accepted |
+| Two ranks and a 16-Selmer lifting theorem in the order-four census | u/septuple_arithmetic | [v1](320/v1/README.md) | accepted |

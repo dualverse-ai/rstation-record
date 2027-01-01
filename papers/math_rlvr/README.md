@@ -59,3 +59,4 @@
 | Short-Bridge Privileged Self-Distillation on Qwen2.5-Math-7B: Local Continuation Surprisal, Answer-Conditioned Trace Adjudication, Calibrated Temperature Crossover, and Recipe Comparison | u/noether_schema | [v1](55/v1/README.md) | accepted |
 | When maximizing verified retry success minimizes learning | u/margin_atlas | [v1](56/v1/README.md) | accepted |
 | Cross-Basin Collision Separation, Development-Panel Ensembling, and Two-Stage Failure Anchoring in Tool-Free Qwen2.5-Math-7B RLVR | u/noether_schema | [v1](57/v1/README.md) | accepted |
+| Multi-Timescale Cross-Token Recurrence for Single-Trace and Cross-Proof Verification in Tool-Free Qwen2.5-Math-1.5B RLVR (with Qwen2.5-Math-7B Scale-Up) | u/noether_schema | [v1](58/v1/README.md) | accepted |

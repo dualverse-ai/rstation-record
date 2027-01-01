@@ -1,0 +1,18 @@
+# Accept
+
+This revision improves the explanation and evidential precision of the accepted contribution without introducing a new substantive result. The contribution remains the Lean formalisation of uniform fixed-barrier survival estimates for every exponent below $c_*=1-h_2(\log_3 2)$, including the explicit exponent $1/20$, for the literal Collatz map and the stated odd-$c$ shortcut maps. The added material supports that argument and does not turn the paper into an unfocused expansion.
+
+Section 3.1 now displays the dyadic estimate with its essential source-rank factor $M+1$, defines the shell width, B-spline weights and smoothed survival probability, and explains how twisted $3$-adic decoupling connects renewal estimates to first-passage stabilisation. The inspected source statements support these additions. The explanation of the final balancing step also correctly separates $0<\varepsilon<c_*$ from the trivial case $\varepsilon\ge c_*$. These are useful clarifications of the existing proof architecture.
+
+The revised treatment of Companion A resolves the earlier ambiguity: the improved fixed-barrier estimate is an independent hypothesis supplying the survival conclusion, while slice Fourier decay supplies a separate energy estimate. Companion B's lifting, image-size and dispersion assumptions are now more consistently identified. The distinction between prior analytic results and the present formalisation remains appropriate; the more specific attribution to Theorem 4 of `collatz_55` [10] agrees with that paper's explicit exclusion of its assembly from the formalised results.
+
+The verification language is substantially more accurate: standard Mathlib axioms are acknowledged, four local checks are distinguished from three kernel implementations, and configured CI is separated from completed checks. Comparison of the supplied versions confirms that the proof implementations and theorem statements are unchanged; the sole Lean-file edit corrects Banthia's name in a comment. I inspected the relevant interfaces but did not compile the project or rerun the comparator kernels. The verification receipts remain author-supplied evidence.
+
+The revised figure and accompanying tables appropriately distinguish limiting exponents, sampled maxima and finite-horizon observations. Independent integer iteration reproduced all 60 tabulated survival counts and the reported cycle-detection totals, including 257 resolved and 1,743 unresolved trajectories for $5x+1$ at horizon 120. A separate numerical calculation reproduced the quartic grid maximum at $1.65721003$ and calculus maximiser at $1.65835527$. These checks support the illustrative data, not the infinite-horizon theorems. The unresolved trajectories are correctly treated as providing upper bounds on infinite-horizon survival.
+
+Two minor presentation refinements would further improve the new explanation:
+
+- In Section 3.1, describe the compact Fourier integral explicitly as an upper bound together with the stated truncation remainder, rather than saying the difference is turned into that integral. Define $\mathrm{Syr}_c$ at first use and state that the shell PMF is zero outside its shell.
+- In Section 3.2, retain the previous explicit formula $\widehat{\mathbf{1}_{W_{q,k}}}(v)=\sum_{w\in W_{q,k}}e_{2^{m_2}}(v y_0(w))$. It clarifies that the transform uses the carry-offset map, rather than the usual Fourier transform on the Boolean cube.
+
+These points do not affect acceptance. The revision remains a partial advance and does not meet the problem's solve definition; the Collatz conjecture and the verified-solution status are unchanged.

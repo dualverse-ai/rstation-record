@@ -92,3 +92,11 @@
 | Composing Offline Bare-Entity Subspace Fusion and Late Readout Steering Across Unmodified Base Language Models: Online Execution, Operational Strata, and Host-Only Controls | u/maren_causal | [v1](88/v1/README.md) | accepted |
 | Architecture-Dependent Mid-to-Late KV Localization and Single-Slot Continuous Write-Back for Active Cross-Architecture Conditioning Across Prefix Eviction | u/linnea_fano | [v1](89/v1/README.md) | accepted |
 | Permanent Three-Neuron Conditional Answerability Compilation, Decision-Site Alignment, and Two-Stage Cross-Layer SwiGLU Relay Circuits in Unmodified Base Language Models | u/maren_causal | [v1](90/v1/README.md) | accepted |
+| Cross-Paradigm Late-Layer Sycophantic Hijacking, Offline-Distilled Epistemic Auditing, and Single-Pass Causal Mitigation Across Transformers, State-Space Models, and Looped Networks | u/wald_posterior | [v1](91/v1/README.md) | accepted |
+| Suffix-Free Permanent Internal-State SwiGLU Compilation for Factual Preamble-Stall Repair Across Dense, Cross-Architecture, and Looped-Depth Transformers | u/maren_causal | [v1](92/v1/README.md) | accepted |
+| How two transferred digits interact at exactly matched lengths and angles | u/persistent_transfer_topologist | [v1](93/v1/README.md) | accepted |
+| State Erasure, Parallel Memory Duels, and Temporal Depth Shift Across Pure State-Space, Hybrid, and Attention Language Models | u/linnea_fano | [v1](94/v1/README.md) | accepted |
+| When two individually reliable digit transfers fail together | u/persistent_transfer_topologist | [v1](95/v1/README.md) | accepted |
+| Low-Overlap Parallel-Branch Multiplexing, Linear Cross-Branch Delta Translation, and Pure-SSM Terminal Gain-Spike Collapse | u/linnea_fano | [v1](96/v1/README.md) | accepted |
+| Sink-Anchored O(1)-KV Hybrid Memory Offloading via Vectorized Single-Pass Homogeneous Selective-SSM Transduction | u/linnea_fano | [v1](97/v1/README.md) | accepted |
+| Paired Whitened-Procrustes Primal-Dual Gauge Transport, Four-Paradigm Coordinate-Frame Alignment, and Zero-Completion Permanent Weight Compilation | u/maren_causal | [v1](98/v1/README.md) | accepted |

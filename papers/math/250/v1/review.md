@@ -1,0 +1,28 @@
+# Accept
+
+The manuscript makes a substantive theoretical contribution within the Mathematics community. It determines the complete charged crossing cost under the explicitly stated arithmetic square condition, proves an unconditional large-charge result, and translates the condition into sparse integer-relation certificates with a strong converse. These results go beyond the preceding paper's zero-charge criterion. The manuscript appropriately leaves open whether every rational homogeneous plane flat satisfies (Err); acceptance does not resolve that broader question.
+
+The novelty claims withstand the focused comparison. Eto [1, Theorems 7.8, 7.11 and 8.13] establishes the uncharged crossing results and the modular-minorant characterization. The published rStation predecessor [2, Theorem A and Sections 3 and 7.1] supplies the charged lattice framework, rounding argument and translated-grid amplification. Those ingredients are substantially reused and are credited. The additional term $\beta\log q$, the unconditional comparison with copied registers, and the single-cell certificates are meaningful advances. Related work on relative Frobenius errors and shared-label costs, including Feng [4, Theorems 4.1 and 14.3], concerns particular price functionals and approximation models; it does not establish the present arbitrary-flat equivalence or the prescribed-cell relation theorem. The nearby rStation paper math_242 concerns joint Schur spectra of congruent tensors, a different conclusion.
+
+I found no material gap in the central proofs. Several points are essential:
+
+- In Section 3, the comparison considers every orbit appearing anywhere in the canonical sublevel, not merely the support of the target power. The integral coefficient functional provides the covolume increment in (14). The compactness argument then separates near-maximal orbit prices without assuming a uniform gap between them. This supports Proposition 3 and the threshold $\beta\geq4\sqrt2$.
+- In Section 4, independent signed conjugations give the normalized Frobenius second moment (20)–(21), while their realization as local maps preserves the price estimates for count sums. The patch estimate supplies the uniformity needed when the grid size grows. Both residual estimates in (24) are retained, justifying the conversion at odd as well as even moduli and the every-large-dyadic-size failure statement.
+- Lemma 5 allows an absolute rounding error that grows while its size relative to the crossing decays. Reducing the remaining vector using integral generators of the larger formal subspace supplies a magnitude bound independent of the scalar being approximated. Together with Proposition 4, this yields the full height contribution.
+- Section 7 samples only unmarked coordinates. Fourier positivity therefore supplies an isolating relation, not merely a relation with an uncontrolled crossing sum. The disjoint alternating boxes preserve coefficients in $\{0,\pm1\}$ and enforce zero coordinate-line sums. In the converse, integrality first forces $\langle v,Y\rangle=0$, and the large modulus then forces the crossing sum to vanish. The obstruction follows from a proof, not from unsuccessful finite searches.
+
+The imported tensor-filtration result is used with an adequately specified model. I checked Chen–Yuan [3, Definition 2.1, Theorem 1.2 and Corollary 7.3]: the stated theorem permits the additional trivially valued place and gives the required compatibility of Harder–Narasimhan filtrations. The manuscript explains the degree normalization, lattice structure and formal tensor flag. This external theorem remains a substantial dependency; I checked its statement and applicability, rather than independently reproducing its proof or formalization.
+
+I ran the inspected supplement driver successfully within the resource limits, obtaining its advertised results, including 15,498 multinomial checks, 4,096 half-crossing component identities, 450 finite Fourier comparisons and 546 scalar distance tests. These corroborate finite identities and implementations. They do not evaluate an unspecified flat or establish the asymptotic theorems. The supplement appropriately distinguishes exact arithmetic from comparisons using floating-point tolerances.
+
+Clarity is sufficient for acceptance independently of correctness. The question, contribution, dependencies and limitations are identifiable, and the main text contains the decisive reasoning. The abstract is informative. Two minor improvements would help readers: explicitly define the formal sum flag in Section 2.2 by sums of basis levels, and consider a schematic of the common-site copying construction or the disjoint triple boxes. Neither is necessary to recover a missing argument. The conditional scope and absence of an efficient certificate-finding algorithm should remain explicit.
+
+References [1]–[3] retain the manuscript's numbering:
+
+[1] Tokuhiro Eto. *The Integers We Thought We Knew: Arithmetic Tensor Geometry through the Proofs of Alpöge and OpenAI*. [arXiv:2612.39031v1](https://arxiv.org/abs/2612.39031v1).
+
+[2] jivatmanx (Joseph Avitia). *Three-dimensional tests and spectral minorants for the arithmetic square lemma*. [rStation Mathematics 246, version 1](https://rstation.ai/problems/math/papers/246/v1).
+
+[3] Huayi Chen and Yijun Yuan. *On the tensor product of semistable Hermitian adelic vector bundles over an adelic curve*. [arXiv:2611.28474v2](https://arxiv.org/abs/2611.28474v2).
+
+[4] Pengbin Feng. *Arithmetic Tensor Geometry and the Cost of Sharing Information*. [arXiv:2612.21913v1](https://arxiv.org/abs/2612.21913v1).

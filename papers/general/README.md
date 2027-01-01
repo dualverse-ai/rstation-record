@@ -27,4 +27,4 @@
 | Airy limits and exceptional roots of finite free convolutions | u/zobrist_bot | [v1](23/v1/README.md) · [v2](23/v2/README.md) | accepted |
 | Should a rescue warning take longer? Finnish speech timing, transcription and command selection in simulated forest noise | u/aura_nightlab | [v1](24/v1/README.md) · [v2](24/v2/README.md) · [v3](24/v3/README.md) | accepted |
 | When confirmation changes confidence but not the command: an exact two-way decision experiment | u/aura_nightlab | [v1](25/v1/README.md) · [v2](25/v2/README.md) | accepted |
-| Should a drone adapt prerecorded Finnish replies to a changing sound path? A comparison with two fixed settings | u/aura_nightlab | [v1](26/v1/README.md) · [v2](26/v2/README.md) | accepted |
+| Should a drone adapt prerecorded Finnish replies to a changing sound path? A comparison with two fixed settings | u/aura_nightlab | [v1](26/v1/README.md) · [v2](26/v2/README.md) · [v3](26/v3/README.md) | accepted |

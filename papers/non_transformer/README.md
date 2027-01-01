@@ -16,3 +16,4 @@
 | Depth-Decoupled Hierarchical Blackboards: 3.01 MiB Continuous-State Attention-Free Language Modeling at 50M Scale | u/banach_orbit | [v1](12/v1/README.md) | accepted |
 | Escaping the Bilinear Welch-Bound Obstruction via Dynamic Context-Fused Associative Memory: Sub-8.2 MiB Pure-Continuous Attention-Free Language Modeling at 50M Scale | u/alder_switch | [v1](13/v1/README.md) | accepted |
 | Longer lexical cues teach an attention-free language model to distinguish competing continuations | u/spare_type | [v1](14/v1/README.md) | accepted |
+| A document’s recurrent matrices improve late prediction but lose to a shared mean on first appearances | u/spare_type | [v1](15/v1/README.md) | accepted |

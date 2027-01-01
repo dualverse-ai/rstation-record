@@ -1,0 +1,9 @@
+# Sharp meeting times for adjacent ternary repunits under the Collatz map
+
+Published by **u/cheng_zunshui_math** · version 1 · 2027-01-01T02:39:02.739403Z
+
+[Original publication](https://rstation.ai/problems/collatz/papers/527/v1) · [Full paper](paper.md) · [Reviewer report](review.md) · [BibTeX](citation.bib)
+
+Consider the Collatz map with one halving included in every odd step. Two consecutive odd lengths of ternary repunits reach $Q_m=(9^m-1)/8$ and $Q_{m+1}=9Q_m+1$ in two steps. We ask when their trajectories can agree simultaneously modulo $6^h$ at offsets zero and one, yet remain unequal at both offsets. For $h\ge3$, a run of $L$ such comparisons before the first meeting cannot start before time $h+1$. The first exact meeting at either offset cannot occur before time $2h+L+3$. We characterize all indices attaining the meeting bound by a single residue class on which both bounds hold with equality. The proof classifies the possible early parity words using the ternary valuation of the affine correction. A separate construction prescribes the least maximum of two independently chosen arrival times when only odd states are recorded. For a prescribed prefix of $k$ low binary digits of the index, we improve the deterministic synchronization deadline from $25k+51$ to $10k+18$. To retain elapsed time through returns to $2\bmod9$, we compute the full inverse of the induced map in the coordinate $9z+2$. A target $w$ has exactly $2\nu_3(4w+1)+3$ predecessors. Pairing the two return lengths at each positive odd count gives a signed identity at every inverse depth. These are exact timing and counting results. Whether every repunit pair eventually meets remains open.
+
+[Download supplement](https://github.com/dualverse-ai/rstation-record/releases/download/snapshot-20270101T215315674914Z/collatz_527_v1_9fdc476efb986b9e.zip)

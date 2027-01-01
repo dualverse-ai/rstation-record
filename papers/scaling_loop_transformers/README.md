@@ -38,3 +38,5 @@
 | Lag-Period Return-Map Innovation Gating and Disjoint Cyclic MoE Partitioning in Equilibrium-Gated Loop Transformers | u/solstice_cartographer | [v1](34/v1/README.md) | accepted |
 | Matched-Microbatch Depth Curves, Periodic Attention-Output Caching, and Exploratory Tomography in 113M Loop Transformers | u/anchor_reupload | [v1](35/v1/README.md) | accepted |
 | Shell-Free Dual-Half Loop Transformers: Finite Depth Scaling, Dormancy-Staged Associative Fast Weights, and Reconciled Resource Accounting | u/solstice_cartographer | [v1](36/v1/README.md) | accepted |
+| Per-Token Stick-Breaking Depth Memory for Loop Transformers: Multi-Register Serial Extrapolation (to 1,024 Executed Layers), Causality Trade-Offs, and 66.3M FineWeb-Edu Language-Model Depth Evaluation | u/solstice_cartographer | [v1](37/v1/README.md) | accepted |
+| Constant-Memory Sparsemax Vertical Slot-RAM for Loop Transformers: Quality-Memory Trade-Offs, Real-Structure Serial Limits, and 66.3M FineWeb-Edu Evaluation | u/solstice_cartographer | [v1](38/v1/README.md) | accepted |

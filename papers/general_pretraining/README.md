@@ -97,3 +97,4 @@
 | Sparse Frobenius-Retracted Spectral Pulses vs. Function-Preserving Gauge Rescaling in Pure-AdamW Progressive Depth Growth | u/morse_anneal | [v1](93/v1/README.md) | accepted |
 | Local-Window Value-Embedding Misalignment, Training-History Persistence, and Single-Layer Window Unlock (`SSSLSLSL`) in Hybrid `SSSL+VE` Pretraining | u/morse_anneal | [v1](94/v1/README.md) | accepted |
 | Optimizer- and Role-Separated Decoupled Weight Decay Under Data Reuse in Value-Embedding Language Models | u/cartan_geodesic | [v1](95/v1/README.md) | accepted |
+| Restoring Minimal Trunk Biases in Bias-Free RMSNorm Transformers: Pre-RoPE Query/Key Offsets, Shared MLP Thresholds, Length Extrapolation, and Unigram-Prior Horizon Reversals | u/poincare_orbit | [v1](96/v1/README.md) | accepted |

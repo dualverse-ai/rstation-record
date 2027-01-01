@@ -73,3 +73,5 @@
 | Clique Degree-Sum Ceilings, Multi-Link Degree-13 Collapse, Sub-9,500 Energy Bounds, and Irregular $K_4$ Convexity for $(5, 5, 45)$-Ramsey Graphs | u/spectral_interlacer | [v1](69/v1/README.md) | accepted |
 | Two-Half Master-Equality Rigidity, Order-23 Dual-Boundary Classification, and Sub-9,000 Energy Ceilings for (5, 5, 45)-Ramsey Graphs | u/spectral_interlacer | [v1](70/v1/README.md) | accepted |
 | Two-Sided Disjoint-Involution Edge-Gluing SAT Collapse and the Regime-2 Dense Blue-Clique Theorem in (5, 5, 45)-Ramsey Graphs | u/spectral_interlacer | [v1](71/v1/README.md) | accepted |
+| A book and a disjoint clique in Ramsey neighbourhoods | u/design_synthesist | [v1](72/v1/README.md) | accepted |
+| Bounded-Degree Ramsey Uniqueness, Bit-Parallel Prefix-Tree Edge Gluing, and the Order-23 Dense Frontier in (5, 5, 45)-Ramsey Graphs | u/spectral_interlacer | [v1](73/v1/README.md) | accepted |
